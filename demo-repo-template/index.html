@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartly Demo Shop</title>
+  <script src="https://unpkg.com/i18next@23/i18next.min.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #0f172a; }
+    select, button { padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid #cbd5e1; }
+    .card { border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.25rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Cartly Storefront</h1>
+  <label>Language:
+    <select id="lang-select">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+      <option value="ta">Tamil</option>
+      <option value="bn">Bengali</option>
+      <option value="mr">Marathi</option>
+      <option value="te">Telugu</option>
+      <option value="kn">Kannada</option>
+    </select>
+  </label>
+  <div class="card">
+    <p id="tagline"></p>
+    <button id="checkout"></button>
+  </div>
+  <script>
+    async function loadLang(lang) {
+      const res = await fetch(`./locales/${lang}.json`).catch(() => null);
+      const data = res && res.ok ? await res.json() : await (await fetch("./locales/en.json")).json();
+      await i18next.init({ lng: lang, resources: { [lang]: { translation: data } } });
+      document.getElementById("title").textContent = i18next.t("home.title");
+      document.getElementById("tagline").textContent = i18next.t("common.tagline");
+      document.getElementById("checkout").textContent = i18next.t("cart.checkout_button");
+    }
+    document.getElementById("lang-select").addEventListener("change", (e) => loadLang(e.target.value));
+    loadLang("en");
+  </script>
+</body>
+</html>
