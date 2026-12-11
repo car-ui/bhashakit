@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T17:11:59.932616+00:00",
+  "generated_at": "2026-12-11T17:25:04.693875+00:00",
   "eval_set": {
     "size": 300,
     "per_language": 50,
@@ -74,7 +74,11 @@
     "status": "running",
     "best_win_rate": 0.4908,
     "iterations_completed": 2.0,
-    "adaptive_data_eval": null,
+    "adaptive_data_eval": {
+      "dataset_id": "3ef11f8a-ea88-4ea4-b907-473503d84ea1",
+      "status": null,
+      "quality": null
+    },
     "leaderboard_url": "https://adaptionlabs.ai/auto-scientist-leaderboard"
   },
   "systems": [
@@ -86,7 +90,7 @@
         "chrf": 64.31,
         "placeholder_safe": 100.0,
         "script_ok": 99.3,
-        "too_long": 0.0,
+        "too_long": 4.3,
         "latency_ms_p50": 621.5,
         "credits_per_1k": 0.0091
       },
@@ -131,7 +135,7 @@
         "chrf": 62.91,
         "placeholder_safe": 100.0,
         "script_ok": 99.7,
-        "too_long": 0.0,
+        "too_long": 2.9,
         "latency_ms_p50": 631.9,
         "credits_per_1k": 0.1598
       },
@@ -176,7 +180,7 @@
         "chrf": 56.2,
         "placeholder_safe": 99.3,
         "script_ok": 99.7,
-        "too_long": 0.0,
+        "too_long": 7.1,
         "latency_ms_p50": 3834.7,
         "credits_per_1k": 0.1027
       },

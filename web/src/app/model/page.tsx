@@ -162,6 +162,7 @@ export default function ModelPage() {
                   <th className="py-2 pr-4">chrF (word_order=2)</th>
                   <th className="py-2 pr-4">Placeholder Safe</th>
                   <th className="py-2 pr-4">Script OK</th>
+                  <th className="py-2 pr-4">Too Long</th>
                   <th className="py-2 pr-4">Median Latency</th>
                   <th className="py-2 pr-4">Credits / 1k</th>
                 </tr>
@@ -183,6 +184,7 @@ export default function ModelPage() {
                     </td>
                     <td className="py-2.5 pr-4 font-semibold text-emerald-700">{s.overall.placeholder_safe}%</td>
                     <td className="py-2.5 pr-4">{s.overall.script_ok}%</td>
+                    <td className="py-2.5 pr-4">{s.overall.too_long !== undefined ? `${s.overall.too_long}%` : "—"}</td>
                     <td className="py-2.5 pr-4">{s.overall.latency_ms_p50 ? `${s.overall.latency_ms_p50} ms` : "—"}</td>
                     <td className="py-2.5 pr-4">{s.overall.credits_per_1k !== undefined ? s.overall.credits_per_1k : "—"}</td>
                   </tr>
