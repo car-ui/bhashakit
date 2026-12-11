@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic>=2
+adaption==0.21.0
+lxml
+sqlalchemy>=2
+psycopg[binary]
+PyGithub
+rank-bm25
+httpx
+python-dotenv
