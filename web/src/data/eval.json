@@ -1,0 +1,279 @@
+{
+  "generated_at": "2026-12-11T17:11:59.932616+00:00",
+  "eval_set": {
+    "size": 300,
+    "per_language": 50,
+    "note": "held-out human translations from open-source apps; zero overlap with training"
+  },
+  "dataset": {
+    "rows_train": 31620,
+    "rows_sft": 15000,
+    "rows_per_language": {
+      "hi": 2500,
+      "bn": 2500,
+      "mr": 2500,
+      "te": 2500,
+      "ta": 2500,
+      "kn": 2500
+    },
+    "sources": [
+      {
+        "name": "aosp-mirror/platform_packages_apps_settings",
+        "licence": "Apache-2.0",
+        "rows": 32478,
+        "url": "https://github.com/aosp-mirror/platform_packages_apps_settings"
+      },
+      {
+        "name": "thunderbird/thunderbird-android",
+        "licence": "Apache-2.0",
+        "rows": 1016,
+        "url": "https://github.com/thunderbird/thunderbird-android"
+      },
+      {
+        "name": "excalidraw/excalidraw",
+        "licence": "MIT",
+        "rows": 1829,
+        "url": "https://github.com/excalidraw/excalidraw"
+      },
+      {
+        "name": "jitsi/jitsi-meet",
+        "licence": "Apache-2.0",
+        "rows": 2939,
+        "url": "https://github.com/jitsi/jitsi-meet"
+      },
+      {
+        "name": "louislam/uptime-kuma",
+        "licence": "MIT",
+        "rows": 1676,
+        "url": "https://github.com/louislam/uptime-kuma"
+      },
+      {
+        "name": "zulip/zulip",
+        "licence": "Apache-2.0",
+        "rows": 2066,
+        "url": "https://github.com/zulip/zulip"
+      }
+    ],
+    "cleaning": {
+      "raw": 42004,
+      "kept": 31620,
+      "dropped": {
+        "placeholder_mismatch": 3471,
+        "duplicate": 5522,
+        "same_as_en": 609,
+        "script_fail": 341,
+        "too_long_en": 388,
+        "no_letters": 53
+      }
+    }
+  },
+  "adaption": {
+    "dataset_id": "05b615f8-d92b-419d-b7e4-eaaf075cd869",
+    "run_id": "45b65f2e-fe04-4d02-afbd-f10362e5025e",
+    "base_model": "Qwen/Qwen3.5-4B",
+    "status": "running",
+    "best_win_rate": 0.4908,
+    "iterations_completed": 2.0,
+    "adaptive_data_eval": null,
+    "leaderboard_url": "https://adaptionlabs.ai/auto-scientist-leaderboard"
+  },
+  "systems": [
+    {
+      "id": "bhashakit+fewshot:deepseek-v4-flash",
+      "label": "bhashakit+fewshot:deepseek-v4-flash",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 64.31,
+        "placeholder_safe": 100.0,
+        "script_ok": 99.3,
+        "too_long": 0.0,
+        "latency_ms_p50": 621.5,
+        "credits_per_1k": 0.0091
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 58.07,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 68.23,
+          "placeholder_safe": 100.0,
+          "script_ok": 98.0
+        },
+        "mr": {
+          "chrf": 65.54,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 65.59,
+          "placeholder_safe": 100.0,
+          "script_ok": 98.0
+        },
+        "ta": {
+          "chrf": 67.02,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 59.12,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
+      "id": "bhashakit+fewshot:qwen3.5-397b",
+      "label": "bhashakit+fewshot:qwen3.5-397b",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 62.91,
+        "placeholder_safe": 100.0,
+        "script_ok": 99.7,
+        "too_long": 0.0,
+        "latency_ms_p50": 631.9,
+        "credits_per_1k": 0.1598
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 60.85,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 72.18,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 56.53,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 58.82,
+          "placeholder_safe": 100.0,
+          "script_ok": 98.0
+        },
+        "ta": {
+          "chrf": 62.67,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 63.86,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
+      "id": "naive:qwen3.5-397b",
+      "label": "naive:qwen3.5-397b",
+      "kind": "naive",
+      "overall": {
+        "chrf": 56.2,
+        "placeholder_safe": 99.3,
+        "script_ok": 99.7,
+        "too_long": 0.0,
+        "latency_ms_p50": 3834.7,
+        "credits_per_1k": 0.1027
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 51.13,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 58.59,
+          "placeholder_safe": 98.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 54.21,
+          "placeholder_safe": 98.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 55.01,
+          "placeholder_safe": 100.0,
+          "script_ok": 98.0
+        },
+        "ta": {
+          "chrf": 61.89,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 54.0,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "lang": "hi",
+      "en": "Stop showing subtitles",
+      "ref": "उपशीर्षक दिखाना बंद करें",
+      "outputs": {
+        "bhashakit+fewshot:deepseek-v4-flash": "उपशीर्षक दिखाना बंद करें",
+        "bhashakit+fewshot:qwen3.5-397b": "उपशीर्षक दिखाना बंद करें",
+        "naive:qwen3.5-397b": "उपशीर्षक दिखाना बंद करें।"
+      }
+    },
+    {
+      "lang": "bn",
+      "en": "Channel access token",
+      "ref": "চ্যানেল অ্যাক্সেস টোকেন",
+      "outputs": {
+        "bhashakit+fewshot:deepseek-v4-flash": "চ্যানেল অ্যাক্সেস টোকেন",
+        "bhashakit+fewshot:qwen3.5-397b": "চ্যানেল অ্যাক্সেস টোকেন",
+        "naive:qwen3.5-397b": "চ্যানেল অ্যাক্সেস টোকেন"
+      }
+    },
+    {
+      "lang": "mr",
+      "en": "Search for participants",
+      "ref": "सहभागींचा शोध घ्या",
+      "outputs": {
+        "bhashakit+fewshot:deepseek-v4-flash": "सहभागी शोधा",
+        "bhashakit+fewshot:qwen3.5-397b": "सहभागी शोधा",
+        "naive:qwen3.5-397b": "सहभागी शोधा"
+      }
+    },
+    {
+      "lang": "te",
+      "en": "Create your admin account",
+      "ref": "మీ నిర్వాహక ఖాతాను సృష్టించండి",
+      "outputs": {
+        "bhashakit+fewshot:deepseek-v4-flash": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
+        "bhashakit+fewshot:qwen3.5-397b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
+        "naive:qwen3.5-397b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి"
+      }
+    },
+    {
+      "lang": "ta",
+      "en": "Expand direct messages",
+      "ref": "நேரடி செய்திகளை விரிவாக்குங்கள்",
+      "outputs": {
+        "bhashakit+fewshot:deepseek-v4-flash": "நேரடி செய்திகளை விரிவாக்கு",
+        "bhashakit+fewshot:qwen3.5-397b": "நேரடி செய்திகளை விரிவாக்கு",
+        "naive:qwen3.5-397b": "நேரடி செய்திகளை விரிவுபடுத்து"
+      }
+    },
+    {
+      "lang": "kn",
+      "en": "No account is currently storing backed up data",
+      "ref": "ಬ್ಯಾಕ್‌ ಅಪ್‌ ಆಗಿರುವ ಡೇಟಾವನ್ನು ಯಾವುದೇ ಖಾತೆಯು ಪ್ರಸ್ತುತ ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
+      "outputs": {
+        "bhashakit+fewshot:deepseek-v4-flash": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯಲ್ಲಿ ಬ್ಯಾಕಪ್ ಡೇಟಾ ಸಂಗ್ರಹವಾಗಿಲ್ಲ",
+        "bhashakit+fewshot:qwen3.5-397b": "ಯಾವುದೇ ಖಾತೆಯು ಈಗ ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
+        "naive:qwen3.5-397b": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ದತ್ತಾಂಶವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ."
+      }
+    }
+  ]
+}
