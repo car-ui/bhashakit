@@ -1,0 +1,12 @@
+{
+  "dataset_id": "05b615f8-d92b-419d-b7e4-eaaf075cd869",
+  "dataset_status": "pending",
+  "dataset_row_count": null,
+  "run_id": "45b65f2e-fe04-4d02-afbd-f10362e5025e",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "run_status": "running",
+  "iterations_completed": 2.0,
+  "best_win_rate": 0.4908,
+  "adapt_dataset_id": "3ef11f8a-ea88-4ea4-b907-473503d84ea1",
+  "adapt_run_id": "dataset-5348515a-7f07-40b5-ad1d-3ec305f5a07f-1797009087366"
+}
