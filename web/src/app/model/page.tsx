@@ -102,6 +102,16 @@ export default function ModelPage() {
                   : "Pending"}
               </dd>
             </div>
+            {evalData.adaption.adaptive_data_eval?.quality && (
+              <div className="flex justify-between">
+                <dt className="text-slate-500">Adaptive Data Quality</dt>
+                <dd className="font-semibold text-emerald-700">
+                  {evalData.adaption.adaptive_data_eval.quality.grade_before} ({evalData.adaption.adaptive_data_eval.quality.score_before}) →{" "}
+                  {evalData.adaption.adaptive_data_eval.quality.grade_after} ({evalData.adaption.adaptive_data_eval.quality.score_after},{" "}
+                  +{evalData.adaption.adaptive_data_eval.quality.improvement_percent}%)
+                </dd>
+              </div>
+            )}
           </dl>
           <a
             href={evalData.adaption.leaderboard_url}
