@@ -1,0 +1,108 @@
+from typing import Any, Literal
+from pydantic import BaseModel, Field
+
+
+class UnitIO(BaseModel):
+    key: str
+    text: str
+    context: str = "text"
+    max_len: int | None = None
+    path: list[Any]
+    icu: dict[str, Any] | None = None
+
+
+class ExtractRequest(BaseModel):
+    filename: str
+    content: str
+
+
+class ExtractResponse(BaseModel):
+    format: Literal["json", "android"]
+    file_path: str
+    units: list[UnitIO]
+    warnings: list[str]
+    count: int
+
+
+class RepoScanRequest(BaseModel):
+    repo_url: str
+
+
+class RepoCandidate(BaseModel):
+    path: str
+    format: Literal["json", "android"]
+    size: int
+
+
+class RepoScanResponse(BaseModel):
+    repo: str
+    branch: str
+    candidates: list[RepoCandidate]
+
+
+class RepoExtractRequest(BaseModel):
+    repo_url: str
+    path: str
+
+
+class RepoExtractResponse(ExtractResponse):
+    repo: str
+
+
+class TranslateRequest(BaseModel):
+    lang: str
+    units: list[UnitIO] = Field(..., min_length=1, max_length=25)
+    glossary: list[str] = Field(default_factory=list, max_length=50)
+    mode: Literal["sample", "real"] = "real"
+
+
+class CheckOut(BaseModel):
+    name: str
+    ok: bool
+    severity: Literal["block", "warn"]
+    detail: str
+
+
+class TranslateItemOut(BaseModel):
+    key: str
+    translation: str
+    status: Literal["ok", "fixed", "flagged", "cached"]
+    checks: list[CheckOut]
+    source: Literal["tm", "model", "fallback", "source_copy"]
+    model: str
+    attempts: int
+
+
+class TranslateResponse(BaseModel):
+    lang: str
+    results: list[TranslateItemOut]
+    usage: dict[str, int]
+    model: str
+
+
+class BuildRequest(BaseModel):
+    format: Literal["json", "android"]
+    file_path: str
+    original_content: str
+    translations: dict[str, dict[str, str]]
+    stats: dict[str, Any] | None = None
+
+
+class BuiltFileOut(BaseModel):
+    path: str
+    content: str
+
+
+class BuildResponse(BaseModel):
+    files: list[BuiltFileOut]
+    report_md: str
+
+
+class PRRequest(BaseModel):
+    translations: dict[str, dict[str, str]]
+    report_md: str
+
+
+class PRResponse(BaseModel):
+    pr_url: str
+    branch: str

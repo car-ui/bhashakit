@@ -1,0 +1,322 @@
+import os
+from dataclasses import asdict
+from pathlib import Path
+from typing import Any
+
+from dotenv import load_dotenv
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
+from bhashakit.build_android import build_android, output_android_path
+from bhashakit.build_json import build_json, output_json_path
+from bhashakit.detect import UnsupportedFormat, detect_format
+from bhashakit.extract_android import extract_android
+from bhashakit.extract_json import extract_json
+from bhashakit.github_pr import GitHubUnavailable, open_sample_pr
+from bhashakit.github_repo import RepoError, fetch_repo_file, scan_repo
+from bhashakit.languages import LANGUAGES, get_language
+from bhashakit.llm import LLMUnavailable, is_fake_mode
+from bhashakit.pipeline import translate_batch
+from bhashakit.tm import init_tm
+from bhashakit.units import Unit
+
+from .ratelimit import rate_limiter
+from .schemas import (
+    BuildRequest,
+    BuildResponse,
+    ExtractRequest,
+    ExtractResponse,
+    PRRequest,
+    PRResponse,
+    RepoExtractRequest,
+    RepoExtractResponse,
+    RepoScanRequest,
+    RepoScanResponse,
+    TranslateRequest,
+    TranslateResponse,
+)
+
+load_dotenv()
+
+app = FastAPI(title="BhashaKit API", version="0.1.0")
+
+allowed_origins = [
+    o.strip()
+    for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+    if o.strip()
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://bhashakit[a-z0-9-]*\.vercel\.app",
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
+
+SAMPLE_PATH = Path(__file__).resolve().parent.parent / "bhashakit" / "data" / "sample" / "en.json"
+
+
+class APIError(Exception):
+    def __init__(self, status_code: int, code: str, message: str) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.code = code
+        self.message = message
+
+
+@app.exception_handler(APIError)
+async def api_error_handler(_: Request, exc: APIError) -> JSONResponse:
+    return JSONResponse(status_code=exc.status_code, content={"error": exc.code, "message": exc.message})
+
+
+@app.on_event("startup")
+def on_startup() -> None:
+    init_tm()
+
+
+def _db_kind() -> str:
+    url = os.getenv("DATABASE_URL", "")
+    if url.startswith(("postgres://", "postgresql://", "postgresql+")):
+        return "postgres"
+    return "sqlite"
+
+
+def _fewshot_counts() -> dict[str, int]:
+    data_dir = Path(__file__).resolve().parent.parent / "bhashakit" / "data" / "fewshot"
+    counts: dict[str, int] = {}
+    for code in LANGUAGES:
+        p = data_dir / f"{code}.jsonl"
+        if p.exists():
+            with p.open("r", encoding="utf-8") as f:
+                counts[code] = sum(1 for line in f if line.strip())
+        else:
+            counts[code] = 0
+    return counts
+
+
+def _client_ip(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+@app.get("/api/health")
+def health() -> dict[str, Any]:
+    return {
+        "ok": True,
+        "fake": is_fake_mode(),
+        "model_primary": os.getenv("MODEL_PRIMARY", "qwen3.5-397b"),
+        "db": _db_kind(),
+        "fewshot": _fewshot_counts(),
+    }
+
+
+@app.get("/api/languages")
+def list_languages() -> list[dict[str, Any]]:
+    return [asdict(lang) for lang in LANGUAGES.values()]
+
+
+@app.get("/api/sample")
+def get_sample() -> dict[str, str]:
+    if not SAMPLE_PATH.exists():
+        raise APIError(404, "sample_missing", "Sample en.json not found")
+    return {"filename": "en.json", "content": SAMPLE_PATH.read_text(encoding="utf-8")}
+
+
+@app.post("/api/extract", response_model=ExtractResponse)
+def extract_endpoint(req: ExtractRequest) -> ExtractResponse:
+    try:
+        fmt = detect_format(req.filename, req.content)
+    except UnsupportedFormat as exc:
+        raise APIError(400, "unsupported_format", str(exc)) from exc
+
+    if fmt == "json":
+        units, warnings = extract_json(req.content)
+    else:
+        units, warnings = extract_android(req.content)
+
+    return ExtractResponse(
+        format=fmt,  # type: ignore[arg-type]
+        file_path=req.filename,
+        units=[asdict(u) for u in units],  # type: ignore[arg-type]
+        warnings=warnings,
+        count=len(units),
+    )
+
+
+@app.post("/api/repo/scan", response_model=RepoScanResponse)
+def repo_scan_endpoint(req: RepoScanRequest) -> RepoScanResponse:
+    try:
+        res = scan_repo(req.repo_url)
+    except RepoError as exc:
+        raise APIError(exc.status_code, exc.code, exc.message) from exc
+    return RepoScanResponse(**res)
+
+
+@app.post("/api/repo/extract", response_model=RepoExtractResponse)
+def repo_extract_endpoint(req: RepoExtractRequest) -> RepoExtractResponse:
+    try:
+        repo_slug, content = fetch_repo_file(req.repo_url, req.path)
+        fmt = detect_format(req.path, content)
+    except RepoError as exc:
+        raise APIError(exc.status_code, exc.code, exc.message) from exc
+    except UnsupportedFormat as exc:
+        raise APIError(400, "unsupported_format", str(exc)) from exc
+
+    if fmt == "json":
+        units, warnings = extract_json(content)
+    else:
+        units, warnings = extract_android(content)
+
+    max_units = int(os.getenv("MAX_UNITS_REAL", "500"))
+    if len(units) > max_units:
+        raise APIError(
+            413,
+            "too_many_strings",
+            f"File has {len(units)} strings; max allowed is {max_units}.",
+        )
+
+    return RepoExtractResponse(
+        repo=repo_slug,
+        format=fmt,  # type: ignore[arg-type]
+        file_path=req.path,
+        units=[asdict(u) for u in units],  # type: ignore[arg-type]
+        warnings=warnings,
+        count=len(units),
+    )
+
+
+@app.post("/api/translate", response_model=TranslateResponse)
+def translate_endpoint(req: TranslateRequest, request: Request) -> TranslateResponse:
+    ip = _client_ip(request)
+    if not rate_limiter.check_ip(ip, per_min=60, per_hour=600):
+        raise APIError(429, "rate_limited", "Too many translation requests; slow down and retry.")
+
+    try:
+        get_language(req.lang)
+    except ValueError as exc:
+        raise APIError(422, "unsupported_language", str(exc)) from exc
+
+    units = [
+        Unit(
+            key=u.key,
+            path=u.path,
+            text=u.text,
+            context=u.context,
+            max_len=u.max_len,
+            icu=u.icu,
+        )
+        for u in req.units
+    ]
+
+    try:
+        res = translate_batch(units, req.lang, glossary=req.glossary, use_tm=True)
+    except LLMUnavailable as exc:
+        raise APIError(503, "llm_unavailable", "AI translation service is busy; please try again.") from exc
+    except ValueError as exc:
+        raise APIError(422, "invalid_request", str(exc)) from exc
+
+    return TranslateResponse(**res)
+
+
+def _build_report_md(
+    translations: dict[str, dict[str, str]],
+    stats: dict[str, Any] | None,
+    models_used: list[str],
+) -> str:
+    lines = [
+        "# BhashaKit Localization Report",
+        "",
+        "| Language | Strings | OK | Fixed | Flagged | Cached | Too-long Warnings |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    flagged_notes: list[str] = []
+    for lang_code, tmap in translations.items():
+        lang_name = get_language(lang_code).name if lang_code in LANGUAGES else lang_code
+        st = (stats or {}).get(lang_code, {})
+        total = st.get("total", len(tmap))
+        ok = st.get("ok", len(tmap))
+        fixed = st.get("fixed", 0)
+        flagged = st.get("flagged", 0)
+        cached = st.get("cached", 0)
+        too_long = st.get("too_long", 0)
+        lines.append(f"| {lang_name} (`{lang_code}`) | {total} | {ok} | {fixed} | {flagged} | {cached} | {too_long} |")
+        for item in st.get("flagged_items", []):
+            flagged_notes.append(f"- `{lang_code}` `{item.get('key', '')}`: {item.get('reason', 'check failed')}")
+
+    lines.append("")
+    if flagged_notes:
+        lines.append("## Flagged Keys")
+        lines.extend(flagged_notes)
+        lines.append("")
+    if models_used:
+        lines.append(f"**Models used:** {', '.join(models_used)}")
+        lines.append("")
+    lines.append("Generated by BhashaKit: placeholders and scripts checked automatically.")
+    return "\n".join(lines) + "\n"
+
+
+@app.post("/api/build", response_model=BuildResponse)
+def build_endpoint(req: BuildRequest) -> BuildResponse:
+    built_files: list[dict[str, str]] = []
+    for lang_code, tmap in req.translations.items():
+        try:
+            get_language(lang_code)
+        except ValueError as exc:
+            raise APIError(422, "unsupported_language", str(exc)) from exc
+
+        if req.format == "json":
+            out_path = output_json_path(req.file_path, lang_code)
+            content = build_json(req.original_content, tmap)
+        else:
+            out_path = output_android_path(req.file_path, lang_code)
+            content = build_android(req.original_content, tmap)
+        built_files.append({"path": out_path, "content": content})
+
+    models_used = []
+    if req.stats:
+        seen_models: set[str] = set()
+        for st in req.stats.values():
+            if isinstance(st, dict) and st.get("model"):
+                m = str(st["model"])
+                if m not in seen_models:
+                    seen_models.add(m)
+                    models_used.append(m)
+
+    report_md = _build_report_md(req.translations, req.stats, models_used)
+    return BuildResponse(files=built_files, report_md=report_md)  # type: ignore[arg-type]
+
+
+@app.post("/api/pr", response_model=PRResponse)
+def pr_endpoint(req: PRRequest) -> PRResponse:
+    if not rate_limiter.check_global("pr", per_hour=10):
+        raise APIError(429, "rate_limited", "PR rate limit reached; try again later.")
+    if not SAMPLE_PATH.exists():
+        raise APIError(404, "sample_missing", "Sample en.json not found")
+
+    sample_content = SAMPLE_PATH.read_text(encoding="utf-8")
+    langs: list[str] = []
+    files: list[dict[str, str]] = []
+    for lang_code, tmap in req.translations.items():
+        try:
+            get_language(lang_code)
+        except ValueError as exc:
+            raise APIError(422, "unsupported_language", str(exc)) from exc
+        langs.append(lang_code)
+        files.append({
+            "path": f"locales/{lang_code}.json",
+            "content": build_json(sample_content, tmap),
+        })
+
+    if not files:
+        raise APIError(422, "empty_translations", "Select at least one language before opening a PR.")
+
+    try:
+        res = open_sample_pr(files, langs, req.report_md)
+    except GitHubUnavailable as exc:
+        raise APIError(503, "github_unavailable", str(exc)) from exc
+
+    return PRResponse(**res)
