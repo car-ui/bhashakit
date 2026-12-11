@@ -11,6 +11,7 @@ export interface LangProgress {
   tooLong: number;
   model: string;
   usedCacheFallback: boolean;
+  isPrecomputed: boolean;
   results: TranslateItemOut[];
 }
 
@@ -36,6 +37,42 @@ async function fetchSampleCache(lang: string): Promise<Record<string, string>> {
   if (!res.ok) return {};
   const json = await res.json();
   return flattenJson(json);
+}
+
+export async function runSamplePrecomputed(
+  units: UnitIO[],
+  langs: string[],
+  onProgress: (lang: string, progress: LangProgress) => void,
+): Promise<Record<string, LangProgress>> {
+  const stateMap: Record<string, LangProgress> = {};
+  for (const lang of langs) {
+    const cachedMap = await fetchSampleCache(lang);
+    const results: TranslateItemOut[] = units.map((u) => ({
+      key: u.key,
+      translation: cachedMap[u.key] || u.text,
+      status: "cached",
+      checks: [],
+      source: "tm",
+      model: "precomputed",
+      attempts: 0,
+    }));
+    stateMap[lang] = {
+      lang,
+      total: units.length,
+      done: units.length,
+      placeholdersSafe: 0,
+      fixed: 0,
+      flagged: 0,
+      cached: units.length,
+      tooLong: 0,
+      model: "precomputed",
+      usedCacheFallback: false,
+      isPrecomputed: true,
+      results,
+    };
+    onProgress(lang, { ...stateMap[lang] });
+  }
+  return stateMap;
 }
 
 async function callWithTimeoutAndRetry(
@@ -80,6 +117,7 @@ export async function runTranslation(
       tooLong: 0,
       model: "",
       usedCacheFallback: false,
+      isPrecomputed: false,
       results: [],
     };
     onProgress(lang, { ...stateMap[lang] });
@@ -95,14 +133,13 @@ export async function runTranslation(
             key: u.key,
             translation: cachedMap[u.key] || u.text,
             status: "cached",
-            checks: [{ name: "placeholders_ok", ok: true, severity: "block", detail: "" }],
+            checks: [],
             source: "tm",
             model: "cache",
             attempts: 0,
           });
           prog.done += 1;
           prog.cached += 1;
-          prog.placeholdersSafe += 1;
         }
         prog.usedCacheFallback = true;
         onProgress(lang, { ...prog, results: [...prog.results] });
@@ -120,7 +157,7 @@ export async function runTranslation(
           if (item.status === "flagged") prog.flagged += 1;
           if (item.status === "cached") prog.cached += 1;
           const phCheck = item.checks.find((c) => c.name === "placeholders_ok");
-          if (!phCheck || phCheck.ok) prog.placeholdersSafe += 1;
+          if (phCheck && phCheck.ok) prog.placeholdersSafe += 1;
           const lenCheck = item.checks.find((c) => c.name === "too_long");
           if (lenCheck && !lenCheck.ok) prog.tooLong += 1;
         }
@@ -133,14 +170,13 @@ export async function runTranslation(
               key: u.key,
               translation: cachedMap[u.key] || u.text,
               status: "cached",
-              checks: [{ name: "placeholders_ok", ok: true, severity: "block", detail: "" }],
+              checks: [],
               source: "tm",
               model: "cache",
               attempts: 0,
             });
             prog.done += 1;
             prog.cached += 1;
-            prog.placeholdersSafe += 1;
           }
           prog.usedCacheFallback = true;
           onProgress(lang, { ...prog, results: [...prog.results] });
@@ -151,7 +187,6 @@ export async function runTranslation(
     }
   };
 
-  // Up to 2 languages in parallel
   const queue = [...langs];
   const workers = Array.from({ length: Math.min(2, queue.length) }, async () => {
     while (queue.length > 0) {

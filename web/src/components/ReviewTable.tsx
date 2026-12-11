@@ -93,16 +93,27 @@ export function ReviewTable({
           <tbody className="divide-y divide-slate-100">
             {rows.map(({ unit, res }) => {
               const failedChecks = (res?.checks || []).filter((c) => !c.ok);
+              const unverifiedCache = res?.status === "cached" && (res.checks || []).length === 0;
               const tooltip =
                 failedChecks.length > 0
                   ? failedChecks.map((c) => `${c.name}: ${c.detail}`).join(" | ")
-                  : "All checks passed";
+                  : unverifiedCache
+                    ? "cached, not checked live"
+                    : "All checks passed";
               return (
                 <tr key={unit.key} className="hover:bg-slate-50">
                   <td className="px-3 py-2 font-mono text-[11px] text-slate-600">{unit.key}</td>
                   <td className="px-3 py-2 text-slate-800">{unit.text}</td>
                   <td className="px-3 py-2 font-medium text-slate-900">
-                    {res ? res.translation : <span className="text-slate-400">Pending...</span>}
+                    {res ? (
+                      res.status === "flagged" ? (
+                        <span className="italic text-rose-700">Omitted (flagged — fallback to English)</span>
+                      ) : (
+                        res.translation
+                      )
+                    ) : (
+                      <span className="text-slate-400">Pending...</span>
+                    )}
                   </td>
                   <td className="px-3 py-2">
                     {res ? (
@@ -112,7 +123,7 @@ export function ReviewTable({
                           STATUS_STYLES[res.status] || STATUS_STYLES.cached
                         }`}
                       >
-                        {res.status}
+                        {unverifiedCache ? "cached (unverified)" : res.status}
                         {failedChecks.some((c) => c.name === "too_long") ? " (long)" : ""}
                       </span>
                     ) : (

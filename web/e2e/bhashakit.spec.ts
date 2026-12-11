@@ -14,12 +14,18 @@ test("1. Landing renders and CTAs navigate", async ({ page }) => {
   await expect(page).toHaveURL(/\/translate/);
 });
 
-test("2. Demo runs hi + ta, switches to Tamil, downloads zip", async ({ page }) => {
+test("2. Demo runs cache-first hi + ta, switches to Tamil, downloads zip, and supports live re-translate", async ({ page }) => {
+  let translateCalls = 0;
+  page.on("request", (req) => {
+    if (req.url().includes("/api/translate")) translateCalls += 1;
+  });
+
   await page.goto("/demo");
   await page.getByRole("button", { name: "Make it Bharat-ready" }).click();
 
   await expect(page.getByRole("button", { name: "Download language pack" })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("Translation Review (82 rows)")).toBeVisible();
+  expect(translateCalls).toBe(0);
 
   await page.getByRole("button", { name: "Tamil (தமிழ்)" }).click();
   const phoneText = await page.getByTestId("phone-screen").innerText();
@@ -36,6 +42,10 @@ test("2. Demo runs hi + ta, switches to Tamil, downloads zip", async ({ page }) 
   expect(zip.file("locales/hi.json")).toBeTruthy();
   expect(zip.file("locales/ta.json")).toBeTruthy();
   expect(zip.file("REPORT.md")).toBeTruthy();
+
+  await page.getByRole("button", { name: "Live re-translate via Adaption API" }).click();
+  await expect(page.getByRole("button", { name: "Download language pack" })).toBeVisible({ timeout: 30_000 });
+  expect(translateCalls).toBeGreaterThan(0);
 });
 
 test("4. Translate upload Android strings.xml -> kn zip", async ({ page }) => {

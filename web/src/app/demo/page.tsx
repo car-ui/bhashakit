@@ -8,7 +8,7 @@ import {
   extractFile,
   openSamplePrApi,
 } from "@/lib/api";
-import { LangProgress, runTranslation } from "@/lib/runner";
+import { LangProgress, runSamplePrecomputed, runTranslation } from "@/lib/runner";
 import { downloadLanguagePackZip } from "@/lib/zip";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { ProgressPanel } from "@/components/ProgressPanel";
@@ -75,11 +75,29 @@ export default function DemoPage() {
     });
   };
 
-  const handleRun = async () => {
+  const handleRunCached = async () => {
     if (units.length === 0 || selectedLangs.length === 0) return;
     setRunning(true);
     setError("");
     setPrUrl("");
+    setProgress({});
+    try {
+      await runSamplePrecomputed(units, selectedLangs, (lang, prog) => {
+        setProgress((prev) => ({ ...prev, [lang]: prog }));
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not load sample locales");
+    } finally {
+      setRunning(false);
+    }
+  };
+
+  const handleRunLive = async () => {
+    if (units.length === 0 || selectedLangs.length === 0) return;
+    setRunning(true);
+    setError("");
+    setPrUrl("");
+    setProgress({});
     try {
       await runTranslation(units, selectedLangs, ["UPI", "OTP", "Cartly"], "sample", (lang, prog) => {
         setProgress((prev) => ({ ...prev, [lang]: prog }));
@@ -98,6 +116,7 @@ export default function DemoPage() {
       const clone = JSON.parse(JSON.stringify(enJson)) as Record<string, unknown>;
       const unitMap = new Map(units.map((u) => [u.key, u.path]));
       for (const r of prog.results) {
+        if (r.status === "flagged" || !r.translation) continue;
         const p = unitMap.get(r.key);
         if (p) setNested(clone, p, r.translation);
       }
@@ -125,19 +144,24 @@ export default function DemoPage() {
   const buildTranslationPayload = () => {
     const translations: Record<string, Record<string, string>> = {};
     const stats: Record<string, unknown> = {};
+    const flagged_keys: Record<string, string[]> = {};
     for (const [lang, prog] of Object.entries(progress)) {
       const tmap: Record<string, string> = {};
       const flaggedItems: { key: string; reason: string }[] = [];
+      const fKeys: string[] = [];
       let ok = 0;
       for (const r of prog.results) {
-        tmap[r.key] = r.translation;
-        if (r.status === "ok") ok++;
         if (r.status === "flagged") {
           const reason = r.checks.filter((c) => !c.ok).map((c) => c.detail).join("; ");
           flaggedItems.push({ key: r.key, reason });
+          fKeys.push(r.key);
+          continue;
         }
+        tmap[r.key] = r.translation;
+        if (r.status === "ok") ok++;
       }
       translations[lang] = tmap;
+      flagged_keys[lang] = fKeys;
       stats[lang] = {
         total: prog.total,
         ok,
@@ -149,13 +173,13 @@ export default function DemoPage() {
         flagged_items: flaggedItems,
       };
     }
-    return { translations, stats };
+    return { translations, stats, flagged_keys };
   };
 
   const handleDownload = async () => {
-    const { translations, stats } = buildTranslationPayload();
+    const { translations, stats, flagged_keys } = buildTranslationPayload();
     try {
-      const built = await buildOutputsApi("json", "locales/en.json", enRaw, translations, stats);
+      const built = await buildOutputsApi("json", "locales/en.json", enRaw, translations, stats, flagged_keys);
       await downloadLanguagePackZip(built.files, built.report_md, "cartly-bhashakit-pack.zip");
     } catch {
       // Offline/API-stopped fallback: package translated JSON directly
@@ -163,7 +187,7 @@ export default function DemoPage() {
         path: `locales/${lang}.json`,
         content: JSON.stringify(obj, null, 2) + "\n",
       }));
-      await downloadLanguagePackZip(files, "# BhashaKit Localization Report\n\nServed from local cache.\n", "cartly-bhashakit-pack.zip");
+      await downloadLanguagePackZip(files, "# BhashaKit Localization Report\n\nServed from precomputed cache.\n", "cartly-bhashakit-pack.zip");
     }
   };
 
@@ -171,8 +195,8 @@ export default function DemoPage() {
     setPrLoading(true);
     setError("");
     try {
-      const { translations, stats } = buildTranslationPayload();
-      const built = await buildOutputsApi("json", "locales/en.json", enRaw, translations, stats);
+      const { translations, stats, flagged_keys } = buildTranslationPayload();
+      const built = await buildOutputsApi("json", "locales/en.json", enRaw, translations, stats, flagged_keys);
       const pr = await openSamplePrApi(translations, built.report_md);
       setPrUrl(pr.pr_url);
     } catch (err) {
@@ -216,14 +240,24 @@ export default function DemoPage() {
               })}
             </div>
 
-            <button
-              type="button"
-              onClick={handleRun}
-              disabled={running || units.length === 0}
-              className="mt-4 w-full rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800 disabled:opacity-50"
-            >
-              {running ? "Translating & Checking..." : "Make it Bharat-ready"}
-            </button>
+            <div className="mt-4 space-y-2">
+              <button
+                type="button"
+                onClick={handleRunCached}
+                disabled={running || units.length === 0}
+                className="w-full rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800 disabled:opacity-50"
+              >
+                {running ? "Translating & Checking..." : "Make it Bharat-ready"}
+              </button>
+              <button
+                type="button"
+                onClick={handleRunLive}
+                disabled={running || units.length === 0}
+                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+              >
+                Live re-translate via Adaption API
+              </button>
+            </div>
 
             {error && (
               <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">

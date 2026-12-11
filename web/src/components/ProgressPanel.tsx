@@ -19,9 +19,14 @@ export function ProgressPanel({ progress }: { progress: Record<string, LangProgr
                 {langMeta ? `${langMeta.name} (${langMeta.native})` : p.lang}
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-600">
+                {p.isPrecomputed && (
+                  <span className="rounded-full bg-indigo-50 px-2 py-0.5 font-medium text-indigo-700">
+                    precomputed cache
+                  </span>
+                )}
                 {p.usedCacheFallback && (
                   <span className="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800">
-                    served from cache
+                    served from cache (not live-checked)
                   </span>
                 )}
                 <span className="font-semibold text-indigo-700">{pct}%</span>
@@ -38,7 +43,9 @@ export function ProgressPanel({ progress }: { progress: Record<string, LangProgr
             <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
               <span>Found: <strong className="text-slate-900">{p.total}</strong></span>
               <span>Translated: <strong className="text-slate-900">{p.done}/{p.total}</strong></span>
-              <span>Placeholders safe: <strong className="text-emerald-700">{p.placeholdersSafe}/{p.done || p.total}</strong></span>
+              {!p.isPrecomputed && !p.usedCacheFallback && (
+                <span>Placeholders safe: <strong className="text-emerald-700">{p.placeholdersSafe}/{p.done || p.total}</strong></span>
+              )}
               <span>Auto-fixed: <strong className="text-amber-700">{p.fixed}</strong></span>
               <span>Flagged: <strong className="text-rose-700">{p.flagged}</strong></span>
               <span>Cached: <strong className="text-slate-800">{p.cached}</strong></span>

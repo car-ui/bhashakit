@@ -109,8 +109,9 @@ export async function buildOutputsApi(
   original_content: string,
   translations: Record<string, Record<string, string>>,
   stats?: Record<string, unknown>,
+  flagged_keys?: Record<string, string[]>,
 ): Promise<{ files: { path: string; content: string }[]; report_md: string }> {
-  return postJson("/api/build", { format, file_path, original_content, translations, stats });
+  return postJson("/api/build", { format, file_path, original_content, translations, stats, flagged_keys });
 }
 
 export async function openSamplePrApi(

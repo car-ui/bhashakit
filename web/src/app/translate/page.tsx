@@ -129,18 +129,28 @@ export default function TranslatePage() {
     if (!extracted) return;
     const translations: Record<string, Record<string, string>> = {};
     const stats: Record<string, unknown> = {};
+    const flagged_keys: Record<string, string[]> = {};
     for (const [lang, prog] of Object.entries(progress)) {
       const tmap: Record<string, string> = {};
+      const flaggedItems: { key: string; reason: string }[] = [];
+      const fKeys: string[] = [];
       let ok = 0;
       for (const r of prog.results) {
+        if (r.status === "flagged") {
+          const reason = r.checks.filter((c) => !c.ok).map((c) => c.detail).join("; ");
+          flaggedItems.push({ key: r.key, reason });
+          fKeys.push(r.key);
+          continue;
+        }
         tmap[r.key] = r.translation;
         if (r.status === "ok") ok++;
       }
       translations[lang] = tmap;
-      stats[lang] = { total: prog.total, ok, fixed: prog.fixed, flagged: prog.flagged, cached: prog.cached, too_long: prog.tooLong, model: prog.model };
+      flagged_keys[lang] = fKeys;
+      stats[lang] = { total: prog.total, ok, fixed: prog.fixed, flagged: prog.flagged, cached: prog.cached, too_long: prog.tooLong, model: prog.model, flagged_items: flaggedItems };
     }
     const sourceText = originalContent || JSON.stringify(Object.fromEntries(extracted.units.map((u) => [u.key, u.text])), null, 2);
-    const built = await buildOutputsApi(extracted.format, extracted.file_path, sourceText, translations, stats);
+    const built = await buildOutputsApi(extracted.format, extracted.file_path, sourceText, translations, stats, flagged_keys);
     await downloadLanguagePackZip(built.files, built.report_md, "bhashakit-repo-pack.zip");
   };
 
