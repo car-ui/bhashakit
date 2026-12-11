@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name" translatable="false">Cartly</string>
+    <string name="welcome_title">Welcome to Cartly</string>
+    <string name="checkout_btn">Pay %1$s via UPI</string>
+    <string name="wifi_label">"வைஃபை"</string>
+    <string name="escape_test">It\'s line 1\nLine 2</string>
+    <string name="greeting_xliff">Hi <xliff:g id="name">%1$s</xliff:g>, check your order</string>
+    <string name="ref_copy">@string/welcome_title</string>
+    <plurals name="items_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <string-array name="payment_methods">
+        <item>UPI</item>
+        <item>Cash on delivery</item>
+    </string-array>
+</resources>

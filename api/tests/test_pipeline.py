@@ -1,0 +1,73 @@
+import pytest
+from bhashakit import pipeline
+from bhashakit.llm import LLMUnavailable
+from bhashakit.units import Unit
+
+
+def test_pipeline_fakellm_batch_and_tm(monkeypatch, tmp_path):
+    monkeypatch.setenv("FAKE_LLM", "1")
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{(tmp_path / 'tm.db').as_posix()}")
+
+    units = [
+        Unit(key=f"item_{i}", path=[f"item_{i}"], text=f"Item number {i} {{{{n}}}}", context="text")
+        for i in range(25)
+    ]
+    res1 = pipeline.translate_batch(units, "ta", glossary=["UPI"], use_tm=True)
+    assert len(res1["results"]) == 25
+    assert all(r["status"] == "ok" for r in res1["results"])
+
+    res2 = pipeline.translate_batch(units, "ta", glossary=["UPI"], use_tm=True)
+    assert all(r["status"] == "cached" for r in res2["results"])
+
+
+def test_pipeline_failonce_retries(monkeypatch, tmp_path):
+    monkeypatch.setenv("FAKE_LLM", "1")
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{(tmp_path / 'tm2.db').as_posix()}")
+
+    u = Unit(key="k1", path=["k1"], text="FAILONCE Pay {{amt}} via UPI", context="button")
+    res = pipeline.translate_batch([u], "hi", glossary=["UPI"], use_tm=False)
+    r = res["results"][0]
+    assert r["status"] == "fixed"
+    assert r["attempts"] == 2
+    assert "{{amt}}" in r["translation"]
+    assert "UPI" in r["translation"]
+
+
+def test_pipeline_llm_down_fallback_and_unavailable(monkeypatch, tmp_path):
+    monkeypatch.setenv("FAKE_LLM", "0")
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{(tmp_path / 'tm3.db').as_posix()}")
+
+    calls = []
+
+    def fake_call_chat(messages, model, n_items=1):
+        calls.append(model)
+        raise LLMUnavailable("down")
+
+    monkeypatch.setattr(pipeline, "call_chat", fake_call_chat)
+    u = Unit(key="k1", path=["k1"], text="Save changes", context="button")
+    with pytest.raises(LLMUnavailable):
+        pipeline.translate_batch([u], "ta", glossary=[], use_tm=False)
+    assert len(calls) == 2
+
+
+def test_pipeline_fallback_succeeds_when_primary_fails(monkeypatch, tmp_path):
+    monkeypatch.setenv("FAKE_LLM", "0")
+    monkeypatch.setenv("MODEL_PRIMARY", "qwen3.5-397b")
+    monkeypatch.setenv("MODEL_FALLBACK", "deepseek-v4-flash")
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{(tmp_path / 'tm4.db').as_posix()}")
+
+    seen_models = []
+
+    def fake_call_chat(messages, model, n_items=1):
+        seen_models.append(model)
+        if model == "qwen3.5-397b":
+            raise LLMUnavailable("primary timeout")
+        return '{"items":[{"id":"u0","t":"மாற்றங்களைச் சேமி"}]}', {"prompt_tokens": 10, "completion_tokens": 5}
+
+    monkeypatch.setattr(pipeline, "call_chat", fake_call_chat)
+    u = Unit(key="k1", path=["k1"], text="Save changes", context="button")
+    res = pipeline.translate_batch([u], "ta", glossary=[], use_tm=False)
+    assert seen_models == ["qwen3.5-397b", "deepseek-v4-flash"]
+    assert res["results"][0]["source"] == "fallback"
+    assert res["results"][0]["model"] == "deepseek-v4-flash"
+    assert res["results"][0]["translation"] == "மாற்றங்களைச் சேமி"
