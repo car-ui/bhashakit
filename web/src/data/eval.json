@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T17:31:32.389853+00:00",
+  "generated_at": "2026-12-11T18:57:26.234708+00:00",
   "eval_set": {
     "size": 300,
     "per_language": 50,
@@ -183,6 +183,51 @@
   },
   "systems": [
     {
+      "id": "base:qwen3.5-4b",
+      "label": "base:qwen3.5-4b",
+      "kind": "base",
+      "overall": {
+        "chrf": 43.74,
+        "placeholder_safe": 90.3,
+        "script_ok": 100.0,
+        "too_long": 8.6,
+        "latency_ms_p50": 708.2,
+        "credits_per_1k": 0.0
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 46.91,
+          "placeholder_safe": 98.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 48.94,
+          "placeholder_safe": 86.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 41.67,
+          "placeholder_safe": 92.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 40.96,
+          "placeholder_safe": 90.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 44.02,
+          "placeholder_safe": 98.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 37.15,
+          "placeholder_safe": 78.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
       "id": "bhashakit+fewshot:deepseek-v4-flash",
       "label": "bhashakit+fewshot:deepseek-v4-flash",
       "kind": "hosted_fewshot",
@@ -273,6 +318,51 @@
       }
     },
     {
+      "id": "finetuned:qwen3.5-4b",
+      "label": "finetuned:qwen3.5-4b",
+      "kind": "finetuned",
+      "overall": {
+        "chrf": 56.41,
+        "placeholder_safe": 99.7,
+        "script_ok": 100.0,
+        "too_long": 2.9,
+        "latency_ms_p50": 993.0,
+        "credits_per_1k": 0.0
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 56.84,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 54.98,
+          "placeholder_safe": 98.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 53.37,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 58.24,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 55.17,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 59.37,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
       "id": "naive:qwen3.5-397b",
       "label": "naive:qwen3.5-397b",
       "kind": "naive",
@@ -324,8 +414,10 @@
       "en": "Stop showing subtitles",
       "ref": "उपशीर्षक दिखाना बंद करें",
       "outputs": {
+        "base:qwen3.5-4b": "सबटाइटल दिखाएँ नहीं",
         "bhashakit+fewshot:deepseek-v4-flash": "उपशीर्षक दिखाना बंद करें",
         "bhashakit+fewshot:qwen3.5-397b": "उपशीर्षक दिखाना बंद करें",
+        "finetuned:qwen3.5-4b": "उपशीर्षक न दिखाएं",
         "naive:qwen3.5-397b": "उपशीर्षक दिखाना बंद करें।"
       }
     },
@@ -334,8 +426,10 @@
       "en": "Channel access token",
       "ref": "চ্যানেল অ্যাক্সেস টোকেন",
       "outputs": {
+        "base:qwen3.5-4b": "চ্যানেল অ্যাক্সেস টোকেন",
         "bhashakit+fewshot:deepseek-v4-flash": "চ্যানেল অ্যাক্সেস টোকেন",
         "bhashakit+fewshot:qwen3.5-397b": "চ্যানেল অ্যাক্সেস টোকেন",
+        "finetuned:qwen3.5-4b": "চ্যানেল অ্যাক্সেস টোকেন",
         "naive:qwen3.5-397b": "চ্যানেল অ্যাক্সেস টোকেন"
       }
     },
@@ -344,8 +438,10 @@
       "en": "Search for participants",
       "ref": "सहभागींचा शोध घ्या",
       "outputs": {
+        "base:qwen3.5-4b": "संशोधनकर्ते शोधण्यासाठी",
         "bhashakit+fewshot:deepseek-v4-flash": "सहभागी शोधा",
         "bhashakit+fewshot:qwen3.5-397b": "सहभागी शोधा",
+        "finetuned:qwen3.5-4b": "स्पीकर शोधा",
         "naive:qwen3.5-397b": "सहभागी शोधा"
       }
     },
@@ -354,8 +450,10 @@
       "en": "Create your admin account",
       "ref": "మీ నిర్వాహక ఖాతాను సృష్టించండి",
       "outputs": {
+        "base:qwen3.5-4b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
         "bhashakit+fewshot:deepseek-v4-flash": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
         "bhashakit+fewshot:qwen3.5-397b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
+        "finetuned:qwen3.5-4b": "మీ నిర్వాహకులు ఖాతాను క్రియేట్ చేయండి",
         "naive:qwen3.5-397b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి"
       }
     },
@@ -364,8 +462,10 @@
       "en": "Expand direct messages",
       "ref": "நேரடி செய்திகளை விரிவாக்குங்கள்",
       "outputs": {
+        "base:qwen3.5-4b": "நேரடியான செய்திகளை விரிவுபடுத்தவும்",
         "bhashakit+fewshot:deepseek-v4-flash": "நேரடி செய்திகளை விரிவாக்கு",
         "bhashakit+fewshot:qwen3.5-397b": "நேரடி செய்திகளை விரிவாக்கு",
+        "finetuned:qwen3.5-4b": "நேரடி செய்திகளை விரிவாக்கு",
         "naive:qwen3.5-397b": "நேரடி செய்திகளை விரிவுபடுத்து"
       }
     },
@@ -374,8 +474,10 @@
       "en": "No account is currently storing backed up data",
       "ref": "ಬ್ಯಾಕ್‌ ಅಪ್‌ ಆಗಿರುವ ಡೇಟಾವನ್ನು ಯಾವುದೇ ಖಾತೆಯು ಪ್ರಸ್ತುತ ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
       "outputs": {
+        "base:qwen3.5-4b": "ಈಗಾಗಲೇ ಯಾವುದೇ ಖಾತೆ ಬ್ಯಾಕ್‌ಅಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸಿಲ್ಲ.",
         "bhashakit+fewshot:deepseek-v4-flash": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯಲ್ಲಿ ಬ್ಯಾಕಪ್ ಡೇಟಾ ಸಂಗ್ರಹವಾಗಿಲ್ಲ",
         "bhashakit+fewshot:qwen3.5-397b": "ಯಾವುದೇ ಖಾತೆಯು ಈಗ ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
+        "finetuned:qwen3.5-4b": "ಪರಿವರ್ತನೆ ಮಾಡಲಾದ ಡೇಟಾವನ್ನು ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆ ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
         "naive:qwen3.5-397b": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ದತ್ತಾಂಶವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ."
       }
     }

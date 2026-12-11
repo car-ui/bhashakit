@@ -72,7 +72,14 @@ def main() -> None:
         if not preds:
             continue
         system_preds[sys_id] = preds
-        kind = "naive" if sys_id.startswith("naive:") else "hosted_fewshot"
+        if sys_id.startswith("naive:"):
+            kind = "naive"
+        elif sys_id.startswith("base:"):
+            kind = "base"
+        elif sys_id.startswith("finetuned:"):
+            kind = "finetuned"
+        else:
+            kind = "hosted_fewshot"
         scored = score_predictions(preds)
         systems.append({
             "id": sys_id,
