@@ -45,13 +45,10 @@ def main() -> None:
 
     if "--status" in sys.argv:
         ev = client.datasets.get_evaluation(ds2_id)
-        runs["adaptive_data_eval"] = {
-            "dataset_id": ds2_id,
-            "status": getattr(ev, "status", None),
-            "quality": getattr(ev, "quality", None),
-        }
-        RUNS_PATH.write_text(json.dumps(runs, indent=2), encoding="utf-8")
-        print("Evaluation:", ev)
+        ev_dict = ev.model_dump() if hasattr(ev, "model_dump") else {"status": getattr(ev, "status", None), "quality": str(getattr(ev, "quality", None))}
+        runs["adaptive_data_eval"] = ev_dict
+        RUNS_PATH.write_text(json.dumps(runs, indent=2, default=str), encoding="utf-8")
+        print("Evaluation:", json.dumps(ev_dict, indent=2, default=str))
         return
 
     if "--run" in sys.argv:

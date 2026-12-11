@@ -10,6 +10,7 @@ __pycache__/
 ml/data/raw/
 ml/data/clean/
 ml/out/*.tar*
+ml/out/*.zst
 .build/
 CLAUDE.md
 AGENTS.md
