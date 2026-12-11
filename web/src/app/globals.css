@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+body {
+  font-family: var(--font-latin), var(--font-deva), var(--font-beng), var(--font-taml), var(--font-telu), var(--font-knda), system-ui, sans-serif;
+}

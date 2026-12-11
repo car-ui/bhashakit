@@ -1,0 +1,130 @@
+"use client";
+
+import { useState } from "react";
+import { INDIC_LANGUAGES, TranslateItemOut, UnitIO } from "@/lib/api";
+import { LangProgress } from "@/lib/runner";
+
+const STATUS_STYLES: Record<string, string> = {
+  ok: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  fixed: "bg-amber-50 text-amber-700 border-amber-200",
+  flagged: "bg-rose-50 text-rose-700 border-rose-200",
+  cached: "bg-slate-100 text-slate-700 border-slate-200",
+};
+
+export function ReviewTable({
+  units,
+  progress,
+}: {
+  units: UnitIO[];
+  progress: Record<string, LangProgress>;
+}) {
+  const langs = Object.keys(progress);
+  const [selectedLang, setSelectedLang] = useState<string>(langs[0] || "");
+  const [filter, setFilter] = useState<string>("all");
+
+  const activeLang = langs.includes(selectedLang) ? selectedLang : langs[0] || "";
+  if (!activeLang) return null;
+
+  const langProg = progress[activeLang];
+  const resultMap = new Map<string, TranslateItemOut>();
+  for (const r of langProg?.results || []) {
+    resultMap.set(r.key, r);
+  }
+
+  const rows = units
+    .map((u) => ({ unit: u, res: resultMap.get(u.key) }))
+    .filter((row) => {
+      if (filter === "all") return true;
+      return row.res?.status === filter;
+    });
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="text-base font-bold text-slate-900">Translation Review ({rows.length} rows)</h3>
+          <p className="text-xs text-slate-500">Every string is checked for placeholders, target script, glossary terms, and length.</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex rounded-lg border border-slate-200 p-0.5 text-xs">
+            {langs.map((code) => {
+              const meta = INDIC_LANGUAGES.find((l) => l.code === code);
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setSelectedLang(code)}
+                  className={`rounded-md px-2.5 py-1 font-medium ${
+                    activeLang === code ? "bg-indigo-700 text-white" : "text-slate-600 hover:bg-slate-100"
+                  }`}
+                >
+                  {meta ? meta.name : code}
+                </button>
+              );
+            })}
+          </div>
+
+          <select
+            aria-label="Filter by status"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
+          >
+            <option value="all">All statuses</option>
+            <option value="ok">OK</option>
+            <option value="fixed">Auto-fixed</option>
+            <option value="flagged">Flagged</option>
+            <option value="cached">Cached</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="max-h-[420px] overflow-auto rounded-xl border border-slate-200">
+        <table className="w-full border-collapse text-left text-xs">
+          <thead className="sticky top-0 bg-slate-50 text-slate-600">
+            <tr>
+              <th className="border-b border-slate-200 px-3 py-2 font-semibold">Key</th>
+              <th className="border-b border-slate-200 px-3 py-2 font-semibold">English</th>
+              <th className="border-b border-slate-200 px-3 py-2 font-semibold">Translation</th>
+              <th className="border-b border-slate-200 px-3 py-2 font-semibold">Status</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {rows.map(({ unit, res }) => {
+              const failedChecks = (res?.checks || []).filter((c) => !c.ok);
+              const tooltip =
+                failedChecks.length > 0
+                  ? failedChecks.map((c) => `${c.name}: ${c.detail}`).join(" | ")
+                  : "All checks passed";
+              return (
+                <tr key={unit.key} className="hover:bg-slate-50">
+                  <td className="px-3 py-2 font-mono text-[11px] text-slate-600">{unit.key}</td>
+                  <td className="px-3 py-2 text-slate-800">{unit.text}</td>
+                  <td className="px-3 py-2 font-medium text-slate-900">
+                    {res ? res.translation : <span className="text-slate-400">Pending...</span>}
+                  </td>
+                  <td className="px-3 py-2">
+                    {res ? (
+                      <span
+                        title={tooltip}
+                        className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
+                          STATUS_STYLES[res.status] || STATUS_STYLES.cached
+                        }`}
+                      >
+                        {res.status}
+                        {failedChecks.some((c) => c.name === "too_long") ? " (long)" : ""}
+                      </span>
+                    ) : (
+                      <span className="text-slate-400">—</span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,121 @@
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL || "https://github.com/car-ui/bhashakit";
+
+export interface UnitIO {
+  key: string;
+  text: string;
+  context: string;
+  max_len: number | null;
+  path: (string | number)[];
+  icu: Record<string, unknown> | null;
+}
+
+export interface CheckOut {
+  name: string;
+  ok: boolean;
+  severity: "block" | "warn";
+  detail: string;
+}
+
+export interface TranslateItemOut {
+  key: string;
+  translation: string;
+  status: "ok" | "fixed" | "flagged" | "cached";
+  checks: CheckOut[];
+  source: "tm" | "model" | "fallback" | "source_copy";
+  model: string;
+  attempts: number;
+}
+
+export interface ExtractResponse {
+  format: "json" | "android";
+  file_path: string;
+  units: UnitIO[];
+  warnings: string[];
+  count: number;
+  repo?: string;
+}
+
+export interface RepoCandidate {
+  path: string;
+  format: "json" | "android";
+  size: number;
+}
+
+export const INDIC_LANGUAGES = [
+  { code: "hi", name: "Hindi", native: "हिन्दी" },
+  { code: "bn", name: "Bengali", native: "বাংলা" },
+  { code: "mr", name: "Marathi", native: "मराठी" },
+  { code: "te", name: "Telugu", native: "తెలుగు" },
+  { code: "ta", name: "Tamil", native: "தமிழ்" },
+  { code: "kn", name: "Kannada", native: "ಕನ್ನಡ" },
+] as const;
+
+export class ApiError extends Error {
+  code: string;
+  status: number;
+  constructor(status: number, code: string, message: string) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+async function postJson<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new ApiError(res.status, data.error || "api_error", data.message || `Request failed (${res.status})`);
+  }
+  return data as T;
+}
+
+export async function getSample(): Promise<{ filename: string; content: string }> {
+  const res = await fetch(`${API_URL}/api/sample`);
+  if (!res.ok) throw new ApiError(res.status, "sample_error", "Could not fetch sample");
+  return res.json();
+}
+
+export async function extractFile(filename: string, content: string): Promise<ExtractResponse> {
+  return postJson<ExtractResponse>("/api/extract", { filename, content });
+}
+
+export async function scanRepo(repoUrl: string): Promise<{ repo: string; branch: string; candidates: RepoCandidate[] }> {
+  return postJson("/api/repo/scan", { repo_url: repoUrl });
+}
+
+export async function extractRepoFile(repoUrl: string, path: string): Promise<ExtractResponse> {
+  return postJson("/api/repo/extract", { repo_url: repoUrl, path });
+}
+
+export async function translateBatchApi(
+  lang: string,
+  units: UnitIO[],
+  glossary: string[],
+  mode: "sample" | "real",
+  signal?: AbortSignal,
+): Promise<{ lang: string; results: TranslateItemOut[]; usage: Record<string, number>; model: string }> {
+  return postJson("/api/translate", { lang, units, glossary, mode }, signal);
+}
+
+export async function buildOutputsApi(
+  format: "json" | "android",
+  file_path: string,
+  original_content: string,
+  translations: Record<string, Record<string, string>>,
+  stats?: Record<string, unknown>,
+): Promise<{ files: { path: string; content: string }[]; report_md: string }> {
+  return postJson("/api/build", { format, file_path, original_content, translations, stats });
+}
+
+export async function openSamplePrApi(
+  translations: Record<string, Record<string, string>>,
+  report_md: string,
+): Promise<{ pr_url: string; branch: string }> {
+  return postJson("/api/pr", { translations, report_md });
+}

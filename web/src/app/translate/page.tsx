@@ -1,0 +1,344 @@
+"use client";
+
+import { useState } from "react";
+import {
+  ExtractResponse,
+  INDIC_LANGUAGES,
+  RepoCandidate,
+  buildOutputsApi,
+  extractFile,
+  extractRepoFile,
+  scanRepo,
+} from "@/lib/api";
+import { LangProgress, runTranslation } from "@/lib/runner";
+import { downloadLanguagePackZip } from "@/lib/zip";
+import { ProgressPanel } from "@/components/ProgressPanel";
+import { ReviewTable } from "@/components/ReviewTable";
+
+type SourceTab = "repo" | "upload" | "paste";
+
+export default function TranslatePage() {
+  const [tab, setTab] = useState<SourceTab>("repo");
+  const [repoUrl, setRepoUrl] = useState("");
+  const [candidates, setCandidates] = useState<RepoCandidate[]>([]);
+  const [selectedCandidate, setSelectedCandidate] = useState<string>("");
+  const [pasteFilename, setPasteFilename] = useState("en.json");
+  const [pasteContent, setPasteContent] = useState("");
+  const [extracted, setExtracted] = useState<ExtractResponse | null>(null);
+  const [originalContent, setOriginalContent] = useState<string>("");
+
+  const [selectedLangs, setSelectedLangs] = useState<string[]>(["hi"]);
+  const [glossaryInput, setGlossaryInput] = useState("UPI, OTP");
+  const [progress, setProgress] = useState<Record<string, LangProgress>>({});
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const toggleLang = (code: string) => {
+    setSelectedLangs((prev) => {
+      if (prev.includes(code)) return prev.length > 1 ? prev.filter((c) => c !== code) : prev;
+      if (prev.length >= 3) return prev;
+      return [...prev, code];
+    });
+  };
+
+  const handleScan = async () => {
+    setBusy(true);
+    setError("");
+    setCandidates([]);
+    setExtracted(null);
+    try {
+      const res = await scanRepo(repoUrl);
+      setCandidates(res.candidates);
+      if (res.candidates[0]) setSelectedCandidate(res.candidates[0].path);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Repo scan failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleExtractRepo = async () => {
+    if (!selectedCandidate) return;
+    setBusy(true);
+    setError("");
+    try {
+      const res = await extractRepoFile(repoUrl, selectedCandidate);
+      setExtracted(res);
+      setOriginalContent("");
+      setProgress({});
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not extract repo file");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleFileUpload = async (file: File | undefined) => {
+    if (!file) return;
+    setBusy(true);
+    setError("");
+    try {
+      const text = await file.text();
+      const res = await extractFile(file.name, text);
+      setExtracted(res);
+      setOriginalContent(text);
+      setProgress({});
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Extraction failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleExtractPaste = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      const res = await extractFile(pasteFilename, pasteContent);
+      setExtracted(res);
+      setOriginalContent(pasteContent);
+      setProgress({});
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Extraction failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleRun = async () => {
+    if (!extracted || extracted.units.length === 0) return;
+    setBusy(true);
+    setError("");
+    const glossary = glossaryInput.split(",").map((s) => s.trim()).filter(Boolean);
+    try {
+      await runTranslation(extracted.units, selectedLangs, glossary, "real", (lang, prog) => {
+        setProgress((prev) => ({ ...prev, [lang]: prog }));
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Translation failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const allDone =
+    Object.keys(progress).length > 0 &&
+    Object.values(progress).every((p) => p.done === p.total && p.total > 0);
+
+  const handleDownload = async () => {
+    if (!extracted) return;
+    const translations: Record<string, Record<string, string>> = {};
+    const stats: Record<string, unknown> = {};
+    for (const [lang, prog] of Object.entries(progress)) {
+      const tmap: Record<string, string> = {};
+      let ok = 0;
+      for (const r of prog.results) {
+        tmap[r.key] = r.translation;
+        if (r.status === "ok") ok++;
+      }
+      translations[lang] = tmap;
+      stats[lang] = { total: prog.total, ok, fixed: prog.fixed, flagged: prog.flagged, cached: prog.cached, too_long: prog.tooLong, model: prog.model };
+    }
+    const sourceText = originalContent || JSON.stringify(Object.fromEntries(extracted.units.map((u) => [u.key, u.text])), null, 2);
+    const built = await buildOutputsApi(extracted.format, extracted.file_path, sourceText, translations, stats);
+    await downloadLanguagePackZip(built.files, built.report_md, "bhashakit-repo-pack.zip");
+  };
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-extrabold text-slate-900">Translate Your App or Repo</h1>
+        <p className="text-sm text-slate-600">
+          Supports i18next / next-intl JSON and Android <code>res/values/strings.xml</code> (up to 500 strings, max 3 languages).
+        </p>
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="mb-4 flex gap-2 border-b border-slate-200 pb-3">
+          {(
+            [
+              ["repo", "GitHub repo"],
+              ["upload", "Upload file"],
+              ["paste", "Paste"],
+            ] as [SourceTab, string][]
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => {
+                setTab(id);
+                setError("");
+              }}
+              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold ${
+                tab === id ? "bg-indigo-700 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {tab === "repo" && (
+          <div className="space-y-3">
+            <div className="flex flex-wrap gap-2">
+              <input
+                type="url"
+                value={repoUrl}
+                onChange={(e) => setRepoUrl(e.target.value)}
+                placeholder="https://github.com/owner/repo"
+                className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+              />
+              <button
+                type="button"
+                onClick={handleScan}
+                disabled={busy || !repoUrl.trim()}
+                className="rounded-xl bg-indigo-700 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
+              >
+                Scan
+              </button>
+            </div>
+
+            {candidates.length > 0 && (
+              <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <div className="text-xs font-semibold text-slate-700">Found locale files:</div>
+                {candidates.map((c) => (
+                  <label key={c.path} className="flex cursor-pointer items-center gap-2 text-xs text-slate-800">
+                    <input
+                      type="radio"
+                      name="candidate"
+                      checked={selectedCandidate === c.path}
+                      onChange={() => setSelectedCandidate(c.path)}
+                    />
+                    <span className="font-mono">{c.path}</span>
+                    <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px]">{c.format}</span>
+                  </label>
+                ))}
+                <button
+                  type="button"
+                  onClick={handleExtractRepo}
+                  disabled={busy}
+                  className="mt-2 rounded-lg bg-slate-900 px-4 py-1.5 text-xs font-semibold text-white"
+                >
+                  Extract selected file
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {tab === "upload" && (
+          <div className="space-y-2">
+            <input
+              type="file"
+              accept=".json,.xml"
+              onChange={(e) => handleFileUpload(e.target.files?.[0])}
+              className="block w-full text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100"
+            />
+          </div>
+        )}
+
+        {tab === "paste" && (
+          <div className="space-y-3">
+            <input
+              type="text"
+              value={pasteFilename}
+              onChange={(e) => setPasteFilename(e.target.value)}
+              placeholder="en.json or strings.xml"
+              className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-mono"
+            />
+            <textarea
+              rows={6}
+              value={pasteContent}
+              onChange={(e) => setPasteContent(e.target.value)}
+              placeholder='{"welcome": "Welcome to our app"}'
+              className="w-full rounded-xl border border-slate-300 p-3 font-mono text-xs"
+            />
+            <button
+              type="button"
+              onClick={handleExtractPaste}
+              disabled={busy || !pasteContent.trim()}
+              className="rounded-xl bg-indigo-700 px-4 py-2 text-xs font-semibold text-white"
+            >
+              Extract strings
+            </button>
+          </div>
+        )}
+
+        {error && (
+          <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800">
+            {error}
+          </div>
+        )}
+      </div>
+
+      {extracted && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <div>
+              Extracted <strong>{extracted.count}</strong> strings from{" "}
+              <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">{extracted.file_path}</code>{" "}
+              <span className="rounded bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700">
+                {extracted.format}
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div>
+              <div className="mb-2 text-xs font-semibold text-slate-700">Target languages (max 3)</div>
+              <div className="flex flex-wrap gap-1.5">
+                {INDIC_LANGUAGES.map((l) => (
+                  <button
+                    key={l.code}
+                    type="button"
+                    onClick={() => toggleLang(l.code)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
+                      selectedLangs.includes(l.code)
+                        ? "border-indigo-700 bg-indigo-50 text-indigo-800"
+                        : "border-slate-200 text-slate-700"
+                    }`}
+                  >
+                    {l.name} ({l.native})
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-2 text-xs font-semibold text-slate-700">Protected glossary terms (comma-separated)</div>
+              <input
+                type="text"
+                value={glossaryInput}
+                onChange={(e) => setGlossaryInput(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs"
+              />
+            </div>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={handleRun}
+              disabled={busy}
+              className="rounded-xl bg-indigo-700 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
+            >
+              {busy ? "Translating..." : "Run translation"}
+            </button>
+            {allDone && (
+              <button
+                type="button"
+                onClick={handleDownload}
+                className="rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-600"
+              >
+                Download language pack
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      <ProgressPanel progress={progress} />
+      {extracted && <ReviewTable units={extracted.units} progress={progress} />}
+    </div>
+  );
+}
