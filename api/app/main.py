@@ -99,7 +99,8 @@ def _fewshot_counts() -> dict[str, int]:
 def _client_ip(request: Request) -> str:
     forwarded = request.headers.get("x-forwarded-for", "")
     if forwarded:
-        return forwarded.split(",")[0].strip()
+        # Use the rightmost proxy-appended IP rather than the client-spoofable leftmost value.
+        return forwarded.split(",")[-1].strip()
     return request.client.host if request.client else "unknown"
 
 
@@ -268,12 +269,22 @@ def build_endpoint(req: BuildRequest) -> BuildResponse:
         except ValueError as exc:
             raise APIError(422, "unsupported_language", str(exc)) from exc
 
+        omit: set[str] = set((req.flagged_keys or {}).get(lang_code, []))
+        st = (req.stats or {}).get(lang_code, {})
+        for item in st.get("flagged_items", []):
+            if item.get("key"):
+                omit.add(str(item["key"]))
+        for k, v in tmap.items():
+            if not str(v).strip():
+                omit.add(k)
+        clean_tmap = {k: v for k, v in tmap.items() if k not in omit}
+
         if req.format == "json":
             out_path = output_json_path(req.file_path, lang_code)
-            content = build_json(req.original_content, tmap)
+            content = build_json(req.original_content, clean_tmap, omit_keys=omit)
         else:
             out_path = output_android_path(req.file_path, lang_code)
-            content = build_android(req.original_content, tmap)
+            content = build_android(req.original_content, clean_tmap, omit_keys=omit)
         built_files.append({"path": out_path, "content": content})
 
     models_used = []
@@ -306,9 +317,11 @@ def pr_endpoint(req: PRRequest) -> PRResponse:
         except ValueError as exc:
             raise APIError(422, "unsupported_language", str(exc)) from exc
         langs.append(lang_code)
+        omit = {k for k, v in tmap.items() if not str(v).strip()}
+        clean_tmap = {k: v for k, v in tmap.items() if k not in omit}
         files.append({
             "path": f"locales/{lang_code}.json",
-            "content": build_json(sample_content, tmap),
+            "content": build_json(sample_content, clean_tmap, omit_keys=omit),
         })
 
     if not files:

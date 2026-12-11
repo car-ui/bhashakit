@@ -49,10 +49,11 @@ def output_android_path(file_path: str, lang: str) -> str:
     return f"res/values-{lang}/strings.xml"
 
 
-def build_android(original_content: str, translations: dict[str, str]) -> str:
+def build_android(original_content: str, translations: dict[str, str], omit_keys: set[str] | None = None) -> str:
     cleaned = strip_bom(original_content).encode("utf-8")
     parser = etree.XMLParser(recover=True, remove_comments=True, resolve_entities=False)
     root = etree.fromstring(cleaned, parser=parser)
+    omitted = omit_keys or set()
 
     has_xliff = "xliff:" in original_content or any("xliff:" in v for v in translations.values())
     lines = ['<?xml version="1.0" encoding="utf-8"?>']
@@ -72,6 +73,8 @@ def build_android(original_content: str, translations: dict[str, str]) -> str:
                 continue
 
             if child.tag == "string":
+                if name in omitted:
+                    continue
                 raw = (child.text or "") + "".join(
                     etree.tostring(c, encoding=str, with_tail=True) for c in child
                 )

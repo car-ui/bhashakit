@@ -23,6 +23,14 @@ def _set_at_path(root: Any, path: list[Any], value: str) -> None:
     cur[path[-1]] = value
 
 
+def _delete_at_path(root: Any, path: list[Any]) -> None:
+    cur = root
+    for seg in path[:-1]:
+        cur = cur[seg]
+    if isinstance(cur, dict) and path[-1] in cur:
+        del cur[path[-1]]
+
+
 def _get_at_path(root: Any, path: list[Any]) -> Any:
     cur = root
     for seg in path:
@@ -51,16 +59,23 @@ def output_json_path(file_path: str, lang: str) -> str:
     return str(p.with_name(f"{p.stem}.{lang}.json"))
 
 
-def build_json(original_content: str, translations: dict[str, str]) -> str:
+def build_json(original_content: str, translations: dict[str, str], omit_keys: set[str] | None = None) -> str:
     data = json.loads(original_content.lstrip("\ufeff"))
     out = copy.deepcopy(data)
     units, _ = extract_json(original_content)
+    omitted = omit_keys or set()
 
     icu_groups: dict[str, tuple[list[Any], dict[str, Any], dict[str, str]]] = {}
 
     for u in units:
+        if u.key in omitted:
+            _delete_at_path(out, u.path)
+            continue
         if u.icu is not None:
             base_key = u.key.split("#plural.", 1)[0]
+            if base_key in omitted:
+                _delete_at_path(out, u.path)
+                continue
             if base_key not in icu_groups:
                 orig_str = _get_at_path(data, u.path)
                 parsed, _ = parse_icu(orig_str)

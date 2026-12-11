@@ -86,6 +86,7 @@ class BuildRequest(BaseModel):
     original_content: str
     translations: dict[str, dict[str, str]]
     stats: dict[str, Any] | None = None
+    flagged_keys: dict[str, list[str]] | None = None
 
 
 class BuiltFileOut(BaseModel):
