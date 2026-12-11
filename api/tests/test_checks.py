@@ -49,3 +49,15 @@ def test_checks_all_pass_and_each_fail():
     assert grp_ok["ok"]
     grp_bad = check_icu_plurals({"type": "plural"}, {"one": "# உருப்படி"}, "ta")
     assert not grp_bad["ok"]
+
+    # H5: glossary term followed immediately by Indic vowel sign
+    g_tamil = _by_name(run_checks("Pay via UPI", "UPIக்கு செலுத்தவும்", [], "PH", "ta", ["UPI"]))
+    assert g_tamil["glossary_kept"]["ok"]
+    g_hindi = _by_name(run_checks("Pay via UPI", "UPIमें भुगतान करें", [], "PH", "hi", ["UPI"]))
+    assert g_hindi["glossary_kept"]["ok"]
+    g_sub = _by_name(run_checks("Pay via UPI", "COUPON பயன்படுத்து", [], "PH", "ta", ["UPI"]))
+    assert not g_sub["glossary_kept"]["ok"]
+
+    # H1: Tamil & Kannada plural categories
+    kn_ok = _by_name(run_checks("{PH0} items", "{PH0} ವಸ್ತುಗಳು", ["#"], "PH", "kn", [], icu_meta={"type": "plural", "branch": "other"}))
+    assert kn_ok["plurals_ok"]["ok"]

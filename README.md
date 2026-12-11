@@ -16,11 +16,11 @@ Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `t
 Indian app developers, startups, and open-source maintainers who want to reach Bharat's 870M+ Indic-language internet users (98% of 886M users, IAMAI-Kantar 2024) without breaking UI placeholders.
 
 ## Evaluation (300 Held-Out Human Strings)
-| System | chrF (word_order=2) | Placeholder Safe | Script OK | Median Latency | Credits / 1k |
-|---|---:|---:|---:|---:|---:|
-| `bhashakit+fewshot:deepseek-v4-flash` | **64.31** | **100.0%** | 99.3% | 621.5 ms | 0.0091 |
-| `bhashakit+fewshot:qwen3.5-397b` | 62.91 | **100.0%** | **99.7%** | 631.9 ms | 0.1598 |
-| `naive:qwen3.5-397b` | 56.20 | 99.3% | 99.7% | 3834.7 ms | 0.1027 |
+| System | chrF (word_order=2) | Placeholder Safe | Script OK | Too Long | Median Latency | Credits / 1k |
+|---|---:|---:|---:|---:|---:|---:|
+| `bhashakit+fewshot:deepseek-v4-flash` | **64.31** | **100.0%** | 99.3% | 4.3% | 621.5 ms | 0.0091 |
+| `bhashakit+fewshot:qwen3.5-397b` | 62.91 | **100.0%** | **99.7%** | **2.9%** | 631.9 ms | 0.1598 |
+| `naive:qwen3.5-397b` | 56.20 | 99.3% | 99.7% | 7.1% | 3834.7 ms | 0.1027 |
 
 ## Tech stack
 - **Frontend:** Next.js (App Router, TypeScript, Tailwind CSS), `i18next` / `react-i18next`, `jszip`
@@ -56,6 +56,7 @@ FAKE_LLM=1 pytest
 
 ## Known limits
 - Real-repo mode supports **public GitHub repositories only** and caps extraction at **500 strings** and **3 languages** per run.
+- API rate limits: `60 req/min` and `600 req/hour` per IP on `/api/translate`, plus `10 PRs/hour` global on `/api/pr` (in-memory; resets on server restart).
 - Only `i18next` / `next-intl` JSON and Android `res/values/strings.xml` are supported (raw hard-coded JSX string extraction is planned for next phase).
 - Live inference uses Adaption's hosted API + BM25 few-shot retrieval while the AutoScientist `Qwen/Qwen3.5-4B` fine-tune finishes.
 
