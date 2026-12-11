@@ -16,9 +16,14 @@ def normalize_glossary(terms: list[str] | None) -> list[str]:
     return out
 
 
+def glossary_pattern(term: str) -> re.Pattern[str]:
+    # Use ASCII word boundaries so Indic combining vowel signs (e.g., "UPIக்கு") still match.
+    return re.compile(rf"(?<![A-Za-z0-9_]){re.escape(term)}(?![A-Za-z0-9_])")
+
+
+def contains_glossary_term(text: str, term: str) -> bool:
+    return bool(glossary_pattern(term).search(text))
+
+
 def find_glossary_terms(text: str, glossary: list[str]) -> list[str]:
-    found: list[str] = []
-    for term in glossary:
-        if re.search(rf"\b{re.escape(term)}\b", text):
-            found.append(term)
-    return found
+    return [term for term in glossary if contains_glossary_term(text, term)]

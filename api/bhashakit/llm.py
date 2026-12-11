@@ -98,6 +98,15 @@ class FakeLLM:
 
 
 _FAKE_SINGLETON = FakeLLM()
+_CLIENT_SINGLETON: Any = None
+
+
+def _get_adaption_client() -> Any:
+    global _CLIENT_SINGLETON
+    if _CLIENT_SINGLETON is None:
+        from adaption import Adaption
+        _CLIENT_SINGLETON = Adaption(timeout=60.0, max_retries=2)
+    return _CLIENT_SINGLETON
 
 
 def call_chat(
@@ -106,9 +115,9 @@ def call_chat(
     n_items: int = 1,
     json_mode: bool = True,
 ) -> tuple[str, dict[str, int]]:
-    from adaption import Adaption, APIConnectionError, BadRequestError, InternalServerError, RateLimitError
+    from adaption import APIConnectionError, BadRequestError, InternalServerError, RateLimitError
 
-    client = Adaption(timeout=60.0, max_retries=2)
+    client = _get_adaption_client()
     disabled = _BAD_PARAMS_CACHE.setdefault(model, set())
     kwargs: dict[str, Any] = {
         "model": model,

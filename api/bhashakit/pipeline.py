@@ -68,6 +68,7 @@ def translate_batch(
                     lang,
                     clean_glossary,
                     unit.max_len,
+                    unit.icu,
                 )
                 if not has_blocking_failure(checks):
                     unmasked = unmask(tgt_masked, m.tokens, prefix=m.prefix)
@@ -172,7 +173,7 @@ def translate_batch(
                     )
                     _add_usage(total_usage, s_usage)
                     s_cand = s_map.get(uid, "")
-                    s_checks = run_checks(m.masked, s_cand, m.tokens, m.prefix, lang, clean_glossary, unit.max_len)
+                    s_checks = run_checks(m.masked, s_cand, m.tokens, m.prefix, lang, clean_glossary, unit.max_len, unit.icu)
                     if not has_blocking_failure(s_checks):
                         candidate = s_cand
                         checks = s_checks
@@ -183,7 +184,7 @@ def translate_batch(
             if blocked:
                 results[orig_idx] = {
                     "key": unit.key,
-                    "translation": unit.text,
+                    "translation": "",
                     "status": "flagged",
                     "checks": checks,
                     "source": "source_copy",

@@ -1,8 +1,7 @@
 import re
 import unicodedata
 
-from .glossary import find_glossary_terms
-from .icu import parse_icu
+from .glossary import contains_glossary_term, find_glossary_terms, glossary_pattern
 from .languages import get_language
 from .mask import extract_token_ids, unmask
 
@@ -72,8 +71,9 @@ def run_checks(
     stripped_out = _TOKEN_STRIP_RE.sub("", masked_output)
     stripped_src = _TOKEN_STRIP_RE.sub("", masked_source)
     for term in glossary:
-        stripped_out = re.sub(rf"\b{re.escape(term)}\b", "", stripped_out)
-        stripped_src = re.sub(rf"\b{re.escape(term)}\b", "", stripped_src)
+        pat = glossary_pattern(term)
+        stripped_out = pat.sub("", stripped_out)
+        stripped_src = pat.sub("", stripped_src)
 
     # 4. script_ok
     letters = [ch for ch in stripped_out if unicodedata.category(ch).startswith(("L", "M"))]
@@ -107,7 +107,7 @@ def run_checks(
 
     # 6. glossary_kept
     required_terms = find_glossary_terms(masked_source, glossary)
-    missing_terms = [t for t in required_terms if not re.search(rf"\b{re.escape(t)}\b", masked_output)]
+    missing_terms = [t for t in required_terms if not contains_glossary_term(masked_output, t)]
     glossary_ok = len(missing_terms) == 0
     results.append({
         "name": "glossary_kept",
