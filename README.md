@@ -104,11 +104,28 @@ python -m bhashakit check ../web/public/sample/en.json ./out/hi.json --lang hi
 python -m bhashakit init ../web/public/sample/en.json --lang hi,ta,kn --out ./out --consensus --ci
 python -m bhashakit sync --config bhashakit.config.json
 
-# 5. Scan React/Next.js JSX/TSX code for hardcoded English UI strings
+# 5. Scan React/Next.js JSX/TSX code for hardcoded English UI strings (multi-line & {var}-aware)
 python -m bhashakit scan-code ../web/src/components --out suggested_en.json
 
-# 6. Run BhashaKit MCP Server (stdio JSON-RPC 2.0 for OxCode / Cursor / Claude Code / Antigravity)
+# 6. Generate +35% expanded pseudo-localized file to catch UI overflow before translating
+python -m bhashakit pseudoloc ../web/public/sample/en.json --out ./out/pseudo.json
+
+# 7. Run BhashaKit MCP Server (stdio JSON-RPC 2.0 for OxCode / Cursor / Claude Code / Antigravity)
 python -m bhashakit.mcp_server
+```
+
+### MCP Client Config (OxCode / Cursor / Claude Code / Antigravity)
+```json
+{
+  "mcpServers": {
+    "bhashakit": {
+      "command": "python",
+      "args": ["-m", "bhashakit.mcp_server"],
+      "cwd": "./api",
+      "env": { "ADAPTION_API_KEY": "${ADAPTION_API_KEY}" }
+    }
+  }
+}
 ```
 
 ---
@@ -121,11 +138,12 @@ python -m bhashakit.mcp_server
 | `GET` | `/api/languages` | Supported Indic language metadata |
 | `GET` | `/api/tm/stats` | Translation Memory entry count and per-language breakdown |
 | `POST` | `/api/tm/feedback` | Save verified human-in-the-loop edits into Translation Memory |
+| `POST` | `/api/scan-code` | Scan React/Next.js JSX/TSX source for hardcoded UI strings |
 | `GET` | `/api/sample` | Bundled Cartly sample `en.json` units |
 | `POST` | `/api/extract` | Parse JSON / Android XML / XLIFF + run pre-flight audit |
 | `POST` | `/api/repo/scan` | Scan a public GitHub repo for locale files |
 | `POST` | `/api/repo/extract` | Fetch and extract a locale file from a public GitHub repo |
-| `POST` | `/api/translate` | Translate units with TM cache, BM25 few-shot, checks, and auto-fix |
+| `POST` | `/api/translate` | Translate units (single model or `consensus: true` 5-model MBR) with TM cache & auto-fix |
 | `POST` | `/api/build` | Rebuild translated JSON / Android XML / XLIFF files |
 | `POST` | `/api/pr` | Open a localization Pull Request on the demo repository |
 
@@ -142,7 +160,7 @@ bhashakit/
 ├── api/
 │   ├── app/            # FastAPI routes, schemas, rate limiter
 │   ├── bhashakit/      # Extractors, builders, mask, checks, fewshot, consensus, pipeline, tm, cli
-│   └── tests/          # Pytest unit & integration suite (43 tests)
+│   └── tests/          # Pytest unit & integration suite (44 tests)
 ├── web/
 │   ├── src/app/        # Landing, /demo, /translate, /model pages
 │   ├── src/data/       # Exported eval.json (17 systems)
