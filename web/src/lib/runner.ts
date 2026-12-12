@@ -34,7 +34,7 @@ function flattenJson(obj: unknown, prefix = ""): Record<string, string> {
 
 interface SampleMetaEntry {
   status?: "ok" | "fixed" | "flagged" | "cached";
-  checks?: { name: string; ok: boolean; severity: string; detail?: string }[];
+  checks?: { name: string; ok: boolean; severity: "block" | "warn"; detail: string }[];
   confidence?: number;
   model?: string;
   attempts?: number;
