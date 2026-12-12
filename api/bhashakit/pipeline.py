@@ -12,7 +12,7 @@ from .languages import get_language
 from .llm import LLMUnavailable, _parse_json_reply, call_chat, get_fake_llm, is_fake_mode
 from .mask import mask, unmask
 from .prompts import build_batch_user_message, build_retry_message, build_system_prompt
-from .tm import lookup_tm, save_tm
+from .tm import lookup_tm, lookup_tm_fuzzy, save_tm
 from .units import Unit
 
 
@@ -95,6 +95,11 @@ def translate_batch(
         t_start = time.monotonic()
         miss_units = [u for _, u, _ in misses]
         fewshot_pairs = retrieve_fewshot(miss_units, lang)
+        if use_tm:
+            fuzzy_hits = lookup_tm_fuzzy(lang, [m.masked for _, _, m in misses], limit=4)
+            if fuzzy_hits:
+                seen_en = {p["en"].casefold() for p in fuzzy_hits}
+                fewshot_pairs = fuzzy_hits + [p for p in fewshot_pairs if p["en"].casefold() not in seen_en]
         sys_prompt = build_system_prompt(lang, clean_glossary)
         batch_items = [
             {"id": f"u{i}", "ctx": u.context, "text": m.masked}

@@ -17,6 +17,7 @@ from .glossary import normalize_glossary
 from .languages import get_language
 from .mask import mask
 from .pipeline import translate_batch, translate_batch_consensus
+from .scan_jsx import scan_jsx_path
 
 
 def _extract_file(path: Path):
@@ -276,6 +277,23 @@ def cmd_sync(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_scan_code(args: argparse.Namespace) -> int:
+    target = Path(args.path)
+    if not target.exists():
+        print(f"Path not found: {target}", file=sys.stderr)
+        return 2
+    report = scan_jsx_path(target)
+    print(f"Scanned {report['files_scanned']} JSX/TSX files: {report['count']} hardcoded strings found")
+    for item in report["findings"][:20]:
+        print(f"  {item['file']}:{item['line']} [{item['kind']}] -> {item['suggested_key']}: {item['text']!r}")
+    if args.out:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(report["suggested_en_json"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Wrote suggested keys to {out_path}")
+    return 1 if (args.strict and report["count"] > 0) else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bhashakit", description="BhashaKit Indic UI localization CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -314,6 +332,12 @@ def main(argv: list[str] | None = None) -> int:
     p_sync.add_argument("--config", default="bhashakit.config.json", help="Config path")
     p_sync.add_argument("--no-tm", action="store_true", help="Disable SQLite/Postgres TM cache")
     p_sync.set_defaults(func=cmd_sync)
+
+    p_scan = sub.add_parser("scan-code", help="Scan React/Next.js JSX/TSX files for hardcoded UI strings")
+    p_scan.add_argument("path", help="JSX/TSX file or directory to scan")
+    p_scan.add_argument("--out", default="", help="Optional path to write suggested en.json")
+    p_scan.add_argument("--strict", action="store_true", help="Exit non-zero if hardcoded strings are found")
+    p_scan.set_defaults(func=cmd_scan_code)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

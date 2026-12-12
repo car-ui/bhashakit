@@ -3,6 +3,7 @@ import logging
 import os
 import tempfile
 from datetime import datetime, timezone
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from sqlalchemy import Column, DateTime, MetaData, String, Table, Text, create_engine, func, select
@@ -119,3 +120,43 @@ def get_tm_stats() -> dict[str, object]:
     except Exception as exc:
         logger.warning("TM stats failed: %s", exc)
         return {"total": 0, "by_language": {}}
+
+
+def lookup_tm_fuzzy(
+    lang: str,
+    query_texts: list[str],
+    min_sim: float = 0.65,
+    limit: int = 4,
+) -> list[dict[str, str]]:
+    """Retrieve fuzzy Translation Memory matches (prioritizing human-verified edits)."""
+    cleaned_queries = [q.strip().casefold() for q in query_texts if q and q.strip()]
+    if not cleaned_queries:
+        return []
+    try:
+        engine = get_engine()
+        with engine.connect() as conn:
+            rows = conn.execute(
+                select(tm_table.c.src_masked, tm_table.c.tgt_masked, tm_table.c.model)
+                .where(tm_table.c.lang == lang)
+                .limit(500)
+            ).all()
+    except Exception as exc:
+        logger.warning("TM fuzzy lookup failed: %s", exc)
+        return []
+
+    scored: list[tuple[float, str, str]] = []
+    seen: set[str] = set()
+    for src_m, tgt_m, model in rows:
+        src_str = str(src_m).strip()
+        tgt_str = str(tgt_m).strip()
+        src_cf = src_str.casefold()
+        if not src_str or not tgt_str or src_cf in seen or src_cf in cleaned_queries:
+            continue
+        best_sim = max(SequenceMatcher(None, q, src_cf).ratio() for q in cleaned_queries)
+        if best_sim >= min_sim:
+            boost = 0.15 if str(model) == "human-verified" else 0.0
+            scored.append((best_sim + boost, src_str, tgt_str))
+            seen.add(src_cf)
+
+    scored.sort(key=lambda item: item[0], reverse=True)
+    return [{"en": s, "t": t} for _, s, t in scored[:limit]]
