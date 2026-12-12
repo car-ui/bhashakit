@@ -48,6 +48,7 @@ Live Preview / Download .zip + REPORT.md / GitHub PR / CLI CI Gate
 - **AutoScientist LoRA Fine-Tuning:**
   - `v1` run `45b65f2e…` (`Qwen/Qwen3.5-4B`, `15,000` rows, `dataset_id: 05b615f8…`) succeeded at **64.06%** win rate (`56.41` zero-shot / **62.93** w/ BM25).
   - `v2` run `75aba836…` (`Qwen/Qwen3.5-9B`, `29,265` rows, `dataset_id: c5ace86b…`, Retrieval Index `status: succeeded`) succeeded (`2/2` iters, `56.54` in 4-bit).
+  - `v3` run `31111113…` (`Qwen/Qwen3.6-35B-A3B`, `29,265` rows, `recommend_hyperparams` LoRA) running on Adaption cloud.
 - **Adaptive Data (`client.datasets`):**
   - Audited 1k sample (`3ef11f8a…`, summary `C 5.0 -> B 8.1` vs raw percentile `B 8.2 -> B 8.1`); BhashaKit caught `104/1,000` placeholder mismatches in unvalidated enhanced output and applied its technical-term Visualize insight to `prompts.py`.
 
@@ -72,6 +73,7 @@ Live Preview / Download .zip + REPORT.md / GitHub PR / CLI CI Gate
 | `finetuned+fewshot:qwen3.5-9b` (AutoScientist 9B 4-bit + BM25) | 56.54 | 99.7% | 99.3% | 4.3% | 1004.7 ms | — (GPU) |
 | `finetuned:qwen3.5-4b` (AutoScientist 4B zero-shot) | 56.41 | 99.7% | **100.0%** | **2.9%** | 993.0 ms | — (GPU) |
 | `naive:qwen3.5-397b` | 56.20 | 99.3% | **100.0%** | 7.1% | 3834.7 ms | 0.1027 |
+| `bhashakit+gpu:nllb-200-1.3b` (Meta NLLB-200 1.3B NMT) | 55.72 | 99.3% | **100.0%** | 4.3% | **53.9 ms** | — (GPU) |
 | `base:qwen3.5-4b` (untuned 4B) | 43.74 | 90.3% | **100.0%** | 8.6% | 708.2 ms | — (GPU) |
 
 **Per-language `chrF` for `bhashakit+mbr:5model-consensus`:** Hindi `70.04` · Bengali `74.23` · Marathi `71.79` · Telugu `69.93` · Tamil `71.36` · Kannada `77.67`.
@@ -109,6 +111,7 @@ python -m bhashakit sync --config bhashakit.config.json
 | `GET` | `/api/health` | Service status, DB backend, and fake/live mode |
 | `GET` | `/api/languages` | Supported Indic language metadata |
 | `GET` | `/api/tm/stats` | Translation Memory entry count and per-language breakdown |
+| `POST` | `/api/tm/feedback` | Save verified human-in-the-loop edits into Translation Memory |
 | `GET` | `/api/sample` | Bundled Cartly sample `en.json` units |
 | `POST` | `/api/extract` | Parse JSON / Android XML / XLIFF + run pre-flight audit |
 | `POST` | `/api/repo/scan` | Scan a public GitHub repo for locale files |

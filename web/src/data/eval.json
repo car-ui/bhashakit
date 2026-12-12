@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T16:17:24.406148+00:00",
+  "generated_at": "2026-12-12T18:41:51.549646+00:00",
   "eval_set": {
     "size": 300,
     "per_language": 50,
@@ -777,6 +777,51 @@
       }
     },
     {
+      "id": "bhashakit+gpu:nllb-200-1.3b",
+      "label": "bhashakit+gpu:nllb-200-1.3b",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 55.72,
+        "placeholder_safe": 99.3,
+        "script_ok": 100.0,
+        "too_long": 4.3,
+        "latency_ms_p50": 53.9,
+        "credits_per_1k": null
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 51.03,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 60.42,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 54.53,
+          "placeholder_safe": 96.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 52.29,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 61.17,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 51.55,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
       "id": "base:qwen3.5-4b",
       "label": "base:qwen3.5-4b",
       "kind": "base",
@@ -837,6 +882,7 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "लाइब्रेरी में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
         "bhashakit+fewshot:qwen3.5-397b": "लाइब्रेरी में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
+        "bhashakit+gpu:nllb-200-1.3b": "लाइब्रेरी में छवियों को जोड़ने के लिए समर्थन जल्द ही आ रहा है!",
         "bhashakit+mbr:5model-consensus": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
         "finetuned+fewshot:qwen3.5-4b": "चित्र में संग्रह में जोड़ने के लिए सहायता ज़रिये से जोड़ने की सुविधा ज़यदा ज़यदा आ रही है!",
         "finetuned+fewshot:qwen3.5-9b": "लाइब्रेरी में इमेजेस जोडने के लिए सहायता जल्द ही उपलब्ध होगी!",
@@ -858,6 +904,7 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "সার্ভার টাইমজোনের সমান",
         "bhashakit+fewshot:qwen3.5-397b": "সার্ভার টাইমজোনের সমান",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "সার্ভার টাইমজোনের মতো",
+        "bhashakit+gpu:nllb-200-1.3b": "সার্ভারের টাইমজোনের সাথে একই",
         "bhashakit+mbr:5model-consensus": "সার্ভার টাইমজোনের মতোই",
         "finetuned+fewshot:qwen3.5-4b": "সার্ভার টাইমজোন সাথেই",
         "finetuned+fewshot:qwen3.5-9b": "সার্ভার টাইমজোন",
@@ -879,6 +926,7 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "{{exportSelection}} PNG स्वरूपात फळीवर कॉपी झाली\n({{exportColorScheme}})",
         "bhashakit+fewshot:qwen3.5-397b": "{{exportSelection}} पी-एन-जी स्वरूपात क्लिपबोर्डवर कॉप केले\n({{exportColorScheme}})",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "{{exportSelection}} PNG रूपात क्लिपबोर्डवर कॉपी झाली\n({{exportColorScheme}})",
+        "bhashakit+gpu:nllb-200-1.3b": "पीएनजी म्हणून क्लिपबोर्डवर कॉपी केलेले {{exportSelection}}",
         "bhashakit+mbr:5model-consensus": "{{exportSelection}} फळी वर PNG स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
         "finetuned+fewshot:qwen3.5-4b": "PNG रूपे फळी वर कॉपी झाले {{exportSelection}}\n({{exportColorScheme}})",
         "finetuned+fewshot:qwen3.5-9b": "{{{exportSelection}}} क्लिपबोर्डवर {\n} रूपात कॉपी झाली\n({{{exportColorScheme}}})",
@@ -900,6 +948,7 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "మానిటర్ చేయాల్సిన MQTT టాపిక్",
         "bhashakit+fewshot:qwen3.5-397b": "మానిటర్ చేయాల్సిన MQTT టాపిక్",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
+        "bhashakit+gpu:nllb-200-1.3b": "పర్యవేక్షించవలసిన MQTT అంశం",
         "bhashakit+mbr:5model-consensus": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
         "finetuned+fewshot:qwen3.5-4b": "మానిటర్ చేయాల్సిన MQTT సంభాషణ",
         "finetuned+fewshot:qwen3.5-9b": "మోనిటర్ చేసే MQTT టాపిక్",
@@ -921,6 +970,7 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "அசிஸ்டண்டைத் துவக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:qwen3.5-397b": "உதவியாளரை அழைக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
+        "bhashakit+gpu:nllb-200-1.3b": "உதவியாளரை அழைக்க ஸ்வைப் செய்யவும்",
         "bhashakit+mbr:5model-consensus": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
         "finetuned+fewshot:qwen3.5-4b": "அசிஸ்டண்டைப் பயன்படுத்த, ஸ்வைப் செய்யவும்",
         "finetuned+fewshot:qwen3.5-9b": "சுவைப் பிடித்து அழைக்க",
@@ -942,6 +992,7 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:qwen3.5-397b": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "ಆ್ಯಪ್‌ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "bhashakit+gpu:nllb-200-1.3b": "ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಚಲಾಯಿಸಲು ಅನುಮತಿಸಿ",
         "bhashakit+mbr:5model-consensus": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "finetuned+fewshot:qwen3.5-4b": "ಆ್ಯಪ್‌ಗೆ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "finetuned+fewshot:qwen3.5-9b": "ಆ್ಯಪ್‌ಗೆ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
