@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T09:33:36.030532+00:00",
+  "generated_at": "2026-12-12T09:41:30.582996+00:00",
   "eval_set": {
     "size": 300,
     "per_language": 50,
@@ -8,6 +8,8 @@
   "dataset": {
     "rows_train": 31620,
     "rows_sft": 15000,
+    "rows_sft_v2": 29265,
+    "rows_fewshot": 30149,
     "rows_per_language": {
       "hi": 2500,
       "bn": 2500,
@@ -74,6 +76,13 @@
     "status": "succeeded",
     "best_win_rate": 0.6406,
     "iterations_completed": 3.0,
+    "v2_dataset_id": "c5ace86b-1cdb-448a-8414-c9f169310d81",
+    "v2_dataset_rows": 29265,
+    "v2_run_id": "75aba836-c874-4e50-9894-f7c3831f0434",
+    "v2_base_model": "Qwen/Qwen3.5-9B",
+    "v2_status": "succeeded",
+    "stack_id": "86c5a842-99e6-4ee2-b355-050aff0b9f9d",
+    "stack_model_id": "stack/bhashakit-indic-ui",
     "adaptive_data_eval": {
       "dataset_id": "3ef11f8a-ea88-4ea4-b907-473503d84ea1",
       "status": "succeeded",
@@ -192,7 +201,7 @@
         "script_ok": 100.0,
         "too_long": 4.3,
         "latency_ms_p50": 434.7,
-        "credits_per_1k": 0.0
+        "credits_per_1k": null
       },
       "by_language": {
         "hi": {
@@ -372,7 +381,7 @@
         "script_ok": 100.0,
         "too_long": 2.9,
         "latency_ms_p50": 320.2,
-        "credits_per_1k": 0.0
+        "credits_per_1k": null
       },
       "by_language": {
         "hi": {
@@ -462,7 +471,7 @@
         "script_ok": 100.0,
         "too_long": 10.0,
         "latency_ms_p50": 1061.3,
-        "credits_per_1k": 0.0
+        "credits_per_1k": null
       },
       "by_language": {
         "hi": {
@@ -507,7 +516,7 @@
         "script_ok": 99.3,
         "too_long": 4.3,
         "latency_ms_p50": 1004.7,
-        "credits_per_1k": 0.0
+        "credits_per_1k": null
       },
       "by_language": {
         "hi": {
@@ -552,7 +561,7 @@
         "script_ok": 100.0,
         "too_long": 2.9,
         "latency_ms_p50": 993.0,
-        "credits_per_1k": 0.0
+        "credits_per_1k": null
       },
       "by_language": {
         "hi": {
@@ -642,7 +651,7 @@
         "script_ok": 100.0,
         "too_long": 8.6,
         "latency_ms_p50": 708.2,
-        "credits_per_1k": 0.0
+        "credits_per_1k": null
       },
       "by_language": {
         "hi": {
@@ -681,110 +690,110 @@
   "examples": [
     {
       "lang": "hi",
-      "en": "Stop showing subtitles",
-      "ref": "उपशीर्षक दिखाना बंद करें",
+      "en": "Support for adding images to the library coming soon!",
+      "ref": "प्रतिमायें समूह कोष में जोड़ना शीघ्र ही संभव होगा!",
       "outputs": {
-        "base:qwen3.5-4b": "सबटाइटल दिखाएँ नहीं",
-        "bhashakit+fewshot:deepseek-v4-flash": "उपशीर्षक दिखाना बंद करें",
-        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "उपशीर्षक दिखाना बंद करें",
-        "bhashakit+fewshot:gemma-4-31b-it": "उपशीर्षक दिखाना बंद करें",
-        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "उपशीर्षक दिखाना बंद करें",
-        "bhashakit+fewshot:qwen3.5-397b": "उपशीर्षक दिखाना बंद करें",
-        "bhashakit+fewshot:stack_bhashakit-indic-ui": "उपशीर्षक दिखाना बंद करें",
-        "finetuned+fewshot:qwen3.5-4b": "उपशीर्षक बंद करें",
-        "finetuned+fewshot:qwen3.5-9b": "उपशीर्षक बंद करें",
-        "finetuned:qwen3.5-4b": "उपशीर्षक न दिखाएं",
-        "naive:qwen3.5-397b": "उपशीर्षक दिखाना बंद करें।"
+        "base:qwen3.5-4b": "कृपया ध्यान दें: {PH0} की सहायता के लिए तुरंत आने वाली सुविधा है।",
+        "bhashakit+fewshot:deepseek-v4-flash": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "लाइब्रेरी में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
+        "bhashakit+fewshot:gemma-4-31b-it": "लाइब्रेरी में इमेज जोड़ने की सुविधा जल्द ही आएगी!",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "संग्रह में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
+        "bhashakit+fewshot:qwen3.5-397b": "लाइब्रेरी में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
+        "bhashakit+fewshot:stack_bhashakit-indic-ui": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
+        "finetuned+fewshot:qwen3.5-4b": "चित्र में संग्रह में जोड़ने के लिए सहायता ज़रिये से जोड़ने की सुविधा ज़यदा ज़यदा आ रही है!",
+        "finetuned+fewshot:qwen3.5-9b": "लाइब्रेरी में इमेजेस जोडने के लिए सहायता जल्द ही उपलब्ध होगी!",
+        "finetuned:qwen3.5-4b": "इमेज को संग्रह में जोड़ने के लिए सपोर्ट ज़्यादा ज़्यादा आ रहा है!",
+        "naive:qwen3.5-397b": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द ही उपलब्ध होगा!"
       }
     },
     {
       "lang": "bn",
-      "en": "Channel access token",
-      "ref": "চ্যানেল অ্যাক্সেস টোকেন",
+      "en": "Same as Server Timezone",
+      "ref": "সার্ভার টাইমজোনের মতোই",
       "outputs": {
-        "base:qwen3.5-4b": "চ্যানেল অ্যাক্সেস টোকেন",
-        "bhashakit+fewshot:deepseek-v4-flash": "চ্যানেল অ্যাক্সেস টোকেন",
-        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "চ্যানেল অ্যাক্সেস টোকেন",
-        "bhashakit+fewshot:gemma-4-31b-it": "চ্যানেল অ্যাক্সেস টোকেন",
-        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "চ্যানেল অ্যাক্সেস টোকেন",
-        "bhashakit+fewshot:qwen3.5-397b": "চ্যানেল অ্যাক্সেস টোকেন",
-        "bhashakit+fewshot:stack_bhashakit-indic-ui": "চ্যানেল অ্যাক্সেস টোকেন",
-        "finetuned+fewshot:qwen3.5-4b": "চ্যানেল অ্যাক্সেস টোকেন",
-        "finetuned+fewshot:qwen3.5-9b": "চ্যানেল অ্যাক্সেস টোকেন",
-        "finetuned:qwen3.5-4b": "চ্যানেল অ্যাক্সেস টোকেন",
-        "naive:qwen3.5-397b": "চ্যানেল অ্যাক্সেস টোকেন"
+        "base:qwen3.5-4b": "সার্ভার সময়সূচীর মতোই {PH0}",
+        "bhashakit+fewshot:deepseek-v4-flash": "সার্ভার টাইমজোনের মতোই",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "সার্ভার টাইমজোনের মতোই",
+        "bhashakit+fewshot:gemma-4-31b-it": "সার্ভার টাইমজোনের মতোই",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "সার্ভার টাইমজোনের মতোই",
+        "bhashakit+fewshot:qwen3.5-397b": "সার্ভার টাইমজোনের সমান",
+        "bhashakit+fewshot:stack_bhashakit-indic-ui": "সার্ভার টাইমজোনের মতো",
+        "finetuned+fewshot:qwen3.5-4b": "সার্ভার টাইমজোন সাথেই",
+        "finetuned+fewshot:qwen3.5-9b": "সার্ভার টাইমজোন",
+        "finetuned:qwen3.5-4b": "সার্ভার টাইমজোনের সাথেই",
+        "naive:qwen3.5-397b": "সার্ভারের সময় অঞ্চলের সমান"
       }
     },
     {
       "lang": "mr",
-      "en": "Search for participants",
-      "ref": "सहभागींचा शोध घ्या",
+      "en": "Copied {{exportSelection}} to clipboard as PNG\n({{exportColorScheme}})",
+      "ref": "{{exportSelection}} फळी वर पी-एन-जी स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
       "outputs": {
-        "base:qwen3.5-4b": "संशोधनकर्ते शोधण्यासाठी",
-        "bhashakit+fewshot:deepseek-v4-flash": "सहभागी शोधा",
-        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "सहभागी शोधा",
-        "bhashakit+fewshot:gemma-4-31b-it": "सहभागी शोधा",
-        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "सहभागी शोधा",
-        "bhashakit+fewshot:qwen3.5-397b": "सहभगी शोधा",
-        "bhashakit+fewshot:stack_bhashakit-indic-ui": "सहभागी शोधा",
-        "finetuned+fewshot:qwen3.5-4b": "सहभागी शोधा",
-        "finetuned+fewshot:qwen3.5-9b": "सहभागी शोध",
-        "finetuned:qwen3.5-4b": "स्पीकर शोधा",
-        "naive:qwen3.5-397b": "सहभागी शोधा"
+        "base:qwen3.5-4b": "क्लिपबोर्डमध्ये {{exportSelection}} असे PNG\n({{exportColorScheme}}) कॉपी केले.",
+        "bhashakit+fewshot:deepseek-v4-flash": "{{exportSelection}} फळी वर पी-एन-जी स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "{{exportSelection}} फळी वर PNG\n({{exportColorScheme}}) स्वरूपात कॉपी झाली",
+        "bhashakit+fewshot:gemma-4-31b-it": "{{exportSelection}} पीएनजी स्वरूपात क्लिपबोर्डवर कॉपी झाले\n({{exportColorScheme}})",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "{{exportSelection}} फळी वर पी-एन-जी स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
+        "bhashakit+fewshot:qwen3.5-397b": "{{exportSelection}} पी-एन-जी स्वरूपात क्लिपबोर्डवर कॉप केले\n({{exportColorScheme}})",
+        "bhashakit+fewshot:stack_bhashakit-indic-ui": "{{exportSelection}} PNG रूपात क्लिपबोर्डवर कॉपी झाली\n({{exportColorScheme}})",
+        "finetuned+fewshot:qwen3.5-4b": "PNG रूपे फळी वर कॉपी झाले {{exportSelection}}\n({{exportColorScheme}})",
+        "finetuned+fewshot:qwen3.5-9b": "{{{exportSelection}}} क्लिपबोर्डवर {\n} रूपात कॉपी झाली\n({{{exportColorScheme}}})",
+        "finetuned:qwen3.5-4b": "PNG म्हणून क्लिपबोर्डवर कॉपी झाली {{exportSelection}}\n({{exportColorScheme}})",
+        "naive:qwen3.5-397b": "{{exportSelection}} क्लिपबोर्डवर PNG स्वरूपात कॉपी केले ({{exportColorScheme}})"
       }
     },
     {
       "lang": "te",
-      "en": "Create your admin account",
-      "ref": "మీ నిర్వాహక ఖాతాను సృష్టించండి",
+      "en": "MQTT topic to monitor",
+      "ref": "పర్యవేక్షించడానికి MQTT అంశం",
       "outputs": {
-        "base:qwen3.5-4b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
-        "bhashakit+fewshot:deepseek-v4-flash": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
-        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
-        "bhashakit+fewshot:gemma-4-31b-it": "మీ అడ్మిన్ ఖాతాను క్రియేట్ చేయండి",
-        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "మీ అడ్మిన్ ఖాతాను క్రియేట్ చేయండి",
-        "bhashakit+fewshot:qwen3.5-397b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
-        "bhashakit+fewshot:stack_bhashakit-indic-ui": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
-        "finetuned+fewshot:qwen3.5-4b": "మీ నిర్వాహకుల ఖాతాను క్రియేట్ చేయండి",
-        "finetuned+fewshot:qwen3.5-9b": "మీ అడ్మిన్ ఖాతాను క్రియేట్ చేయండి",
-        "finetuned:qwen3.5-4b": "మీ నిర్వాహకులు ఖాతాను క్రియేట్ చేయండి",
-        "naive:qwen3.5-397b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి"
+        "base:qwen3.5-4b": "నిరీక్షించాల్సిన MQTT టాపిక్ {PH0}",
+        "bhashakit+fewshot:deepseek-v4-flash": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
+        "bhashakit+fewshot:gemma-4-31b-it": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "మానిటర్ చేయాల్సిన MQTT టాపిక్",
+        "bhashakit+fewshot:qwen3.5-397b": "మానిటర్ చేయాల్సిన MQTT టాపిక్",
+        "bhashakit+fewshot:stack_bhashakit-indic-ui": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
+        "finetuned+fewshot:qwen3.5-4b": "మానిటర్ చేయాల్సిన MQTT సంభాషణ",
+        "finetuned+fewshot:qwen3.5-9b": "మోనిటర్ చేసే MQTT టాపిక్",
+        "finetuned:qwen3.5-4b": "మానిటర్ చేయాల్సిన MQTT సంభాషణ",
+        "naive:qwen3.5-397b": "పర్యవేక్షించడానికి MQTT టాపిక్"
       }
     },
     {
       "lang": "ta",
-      "en": "Expand direct messages",
-      "ref": "நேரடி செய்திகளை விரிவாக்குங்கள்",
+      "en": "Swipe to invoke assistant",
+      "ref": "அசிஸ்டண்ட்டைத் துவக்க ஸ்வைப் செய்தல்",
       "outputs": {
-        "base:qwen3.5-4b": "நேரடியான செய்திகளை விரிவுபடுத்தவும்",
-        "bhashakit+fewshot:deepseek-v4-flash": "நேரடி செய்திகளை விரிவாக்கு",
-        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "நேரடி செய்திகளை விரிவாக்கு",
-        "bhashakit+fewshot:gemma-4-31b-it": "நேரடி செய்திகளை விரிவுபடுத்து",
-        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "நேரடி செய்திகளை விரிவுபடுத்து",
-        "bhashakit+fewshot:qwen3.5-397b": "நேரடிக் செய்திகளை விரிவாக்கு",
-        "bhashakit+fewshot:stack_bhashakit-indic-ui": "நேரடி செய்திகளை விரிவாக்கு",
-        "finetuned+fewshot:qwen3.5-4b": "நேரடி செய்திகளை விரிவாக்கு",
-        "finetuned+fewshot:qwen3.5-9b": "விரிவுபடுத்த நேரடிக் கணversations",
-        "finetuned:qwen3.5-4b": "நேரடி செய்திகளை விரிவாக்கு",
-        "naive:qwen3.5-397b": "நேரடி செய்திகளை விரிவுபடுத்து"
+        "base:qwen3.5-4b": "{PH0} உதவியை அழைக்க இழுக்கவும்.",
+        "bhashakit+fewshot:deepseek-v4-flash": "Assistantஐ இயக்க ஸ்வைப் செய்யுங்கள்",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "Assistantடை இயக்க ஸ்வைப் செய்யுங்கள்",
+        "bhashakit+fewshot:gemma-4-31b-it": "அசிஸ்டண்ட்டை இயக்க ஸ்வைப் செய்யவும்",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "Assistantஐ அழைக்க ஸ்வைப் செய்யவும்",
+        "bhashakit+fewshot:qwen3.5-397b": "உதவியாளரை அழைக்க ஸ்வைப் செய்யவும்",
+        "bhashakit+fewshot:stack_bhashakit-indic-ui": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
+        "finetuned+fewshot:qwen3.5-4b": "அசிஸ்டண்டைப் பயன்படுத்த, ஸ்வைப் செய்யவும்",
+        "finetuned+fewshot:qwen3.5-9b": "சுவைப் பிடித்து அழைக்க",
+        "finetuned:qwen3.5-4b": "சேவையகத்தை அழைக்க ச்வைப் செய்யவும்",
+        "naive:qwen3.5-397b": "உதவியாளரை அழைக்க ஸ்வைப் செய்யவும்"
       }
     },
     {
       "lang": "kn",
-      "en": "No account is currently storing backed up data",
-      "ref": "ಬ್ಯಾಕ್‌ ಅಪ್‌ ಆಗಿರುವ ಡೇಟಾವನ್ನು ಯಾವುದೇ ಖಾತೆಯು ಪ್ರಸ್ತುತ ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
+      "en": "Allow the app to run in the background",
+      "ref": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ",
       "outputs": {
-        "base:qwen3.5-4b": "ಈಗಾಗಲೇ ಯಾವುದೇ ಖಾತೆ ಬ್ಯಾಕ್‌ಅಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸಿಲ್ಲ.",
-        "bhashakit+fewshot:deepseek-v4-flash": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
-        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
-        "bhashakit+fewshot:gemma-4-31b-it": "ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸಲು ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಖಾತೆಯಿಲ್ಲ",
-        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "ಯಾವುದೇ ಖಾತೆಯು ಪ್ರಸ್ತುತ ಬ್ಯಾಕಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
-        "bhashakit+fewshot:qwen3.5-397b": "ಯಾವುದೇ ಖಾತೆಯು ಪ್ರಸ್ತುತ ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
-        "bhashakit+fewshot:stack_bhashakit-indic-ui": "ಯಾವುದೇ ಖಾತೆಯು ಈಗ ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
-        "finetuned+fewshot:qwen3.5-4b": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆ ಬ್ಯಾಕಪ್ ಮಾಡಲಾದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
-        "finetuned+fewshot:qwen3.5-9b": "ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಡೇಟೆಯನ್ನು ಸಂಗ್ರಹಿಸಿಲ್ಲ",
-        "finetuned:qwen3.5-4b": "ಪರಿವರ್ತನೆ ಮಾಡಲಾದ ಡೇಟಾವನ್ನು ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆ ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
-        "naive:qwen3.5-397b": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ದತ್ತಾಂಶವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ."
+        "base:qwen3.5-4b": "ಪರತರದಲ್ಲಿ ಅಪ್ಲಿಕೇಷನ್ ಚಲಿಸಲು ಅನುಮತಿಸಿ {PH0}",
+        "bhashakit+fewshot:deepseek-v4-flash": "ಆ್ಯಪ್ ಅನ್ನು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "bhashakit+fewshot:gemma-4-31b-it": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "bhashakit+fewshot:qwen3.5-397b": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "bhashakit+fewshot:stack_bhashakit-indic-ui": "ಆ್ಯಪ್‌ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "finetuned+fewshot:qwen3.5-4b": "ಆ್ಯಪ್‌ಗೆ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "finetuned+fewshot:qwen3.5-9b": "ಆ್ಯಪ್‌ಗೆ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "finetuned:qwen3.5-4b": "ಯಾವುದೇ ಹಿನ್ನೆಲೆ ಪ್ರವರ್ತನೆಯಿರದಿರುವಂತೆ ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿಸಿ",
+        "naive:qwen3.5-397b": "ಅಪ್ಲಿಕೇಶನ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಚಾಲನೆಯಾಗಲು ಅನುಮತಿಸಿ"
       }
     }
   ]

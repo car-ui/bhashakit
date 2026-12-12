@@ -45,71 +45,73 @@ export default function ModelPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="text-xs font-medium text-slate-500">Live Engine</div>
-          <div className="mt-1 text-lg font-extrabold text-indigo-700">Hosted + Few-Shot</div>
-          <div className="mt-1 text-[11px] text-slate-500">Adaption API + BM25 retrieval</div>
+          <div className="text-xs font-medium text-slate-500">Pipeline Gain (Same Model)</div>
+          <div className="mt-1 text-2xl font-extrabold text-indigo-700">+8.5 chrF</div>
+          <div className="mt-1 text-[11px] text-slate-500">qwen3.5-397b: 56.20 → 64.71</div>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="text-xs font-medium text-slate-500">Placeholder Safety</div>
-          <div className="mt-1 text-2xl font-extrabold text-emerald-700">
-            {hasSystems ? `${Math.max(...systems.map((s) => s.overall.placeholder_safe))}%` : "Eval running"}
-          </div>
+          <div className="text-xs font-medium text-slate-500">Fine-Tune Gain (4B)</div>
+          <div className="mt-1 text-2xl font-extrabold text-indigo-700">+12.7 chrF</div>
+          <div className="mt-1 text-[11px] text-slate-500">base 4B 43.74 → 56.41 (62.93 w/ BM25)</div>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="text-xs font-medium text-slate-500">Best chrF Score</div>
-          <div className="mt-1 text-2xl font-extrabold text-indigo-700">
+          <div className="text-xs font-medium text-slate-500">Placeholder Safety (4B)</div>
+          <div className="mt-1 text-2xl font-extrabold text-emerald-700">90.3% → 99.7%</div>
+          <div className="mt-1 text-[11px] text-slate-500">100.0% on hosted deepseek-v4.1-flash-1017</div>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="text-xs font-medium text-slate-500">Best System (chrF)</div>
+          <div className="mt-1 text-2xl font-extrabold text-slate-900">
             {bestChrf !== null ? bestChrf.toFixed(2) : "Eval running"}
           </div>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="text-xs font-medium text-slate-500">SFT Dataset Rows</div>
-          <div className="mt-1 text-2xl font-extrabold text-slate-900">
-            {evalData.dataset.rows_sft > 0 ? evalData.dataset.rows_sft.toLocaleString() : "Collecting"}
-          </div>
+          <div className="mt-1 text-[11px] text-slate-500">deepseek-v4.1-flash-1017 + 30k few-shot</div>
         </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-bold text-slate-900">Adaption AutoScientist Run (Offline Fine-Tune)</h2>
+          <h2 className="text-base font-bold text-slate-900">Adaption AutoScientist &amp; Stack Runs</h2>
           <p className="mt-1 text-xs text-slate-500">
-            LoRA fine-tune on our 15,000-row SFT set, evaluated offline on GPU in zero-shot and few-shot modes. The live app serves Adaption&apos;s hosted API + BM25 few-shot retrieval across 30,149 UI pairs.
+            v1 LoRA (15,000 rows) and v2 LoRA (29,265 rows) trained via AutoScientist, plus our live Adaptive Stack (agentic memory + self-improvement).
           </p>
           <dl className="mt-3 space-y-2 text-sm">
             <div className="flex justify-between">
-              <dt className="text-slate-500">Status</dt>
-              <dd className="font-semibold text-slate-900">{evalData.adaption.status || "pending"}</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt className="text-slate-500">Base model</dt>
-              <dd className="font-mono text-xs text-slate-800">{evalData.adaption.base_model || "Qwen/Qwen3.5-4B"}</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt className="text-slate-500">Run ID</dt>
-              <dd className="font-mono text-xs text-slate-800">{evalData.adaption.run_id || "Pending run"}</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt className="text-slate-500">Iterations Completed</dt>
-              <dd className="font-semibold text-slate-900">{evalData.adaption.iterations_completed ?? 0}</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt className="text-slate-500">Best Win Rate vs Base</dt>
-              <dd className="font-semibold text-indigo-700">
+              <dt className="text-slate-500">v1 Run ({evalData.adaption.base_model || "Qwen/Qwen3.5-4B"})</dt>
+              <dd className="font-semibold text-slate-900">
+                {evalData.adaption.status} · {evalData.adaption.iterations_completed} iters ·{" "}
                 {evalData.adaption.best_win_rate !== null
-                  ? `${(Number(evalData.adaption.best_win_rate) * 100).toFixed(2)}%`
+                  ? `${(Number(evalData.adaption.best_win_rate) * 100).toFixed(2)}% win`
                   : "Pending"}
               </dd>
             </div>
-            {evalData.adaption.adaptive_data_eval?.quality && (
+            <div className="flex justify-between">
+              <dt className="text-slate-500">v2 Run ({evalData.adaption.v2_base_model || "Qwen/Qwen3.5-9B"})</dt>
+              <dd className="font-semibold text-slate-900">
+                {evalData.adaption.v2_status || "running"} · {(evalData.adaption.v2_dataset_rows || 29265).toLocaleString()} rows
+              </dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-slate-500">Run IDs (v1 / v2)</dt>
+              <dd className="font-mono text-[11px] text-slate-800">
+                {(evalData.adaption.run_id || "").slice(0, 8)} / {(evalData.adaption.v2_run_id || "").slice(0, 8)}
+              </dd>
+            </div>
+            {evalData.adaption.stack_model_id && (
               <div className="flex justify-between">
-                <dt className="text-slate-500">Adaptive Data Quality</dt>
-                <dd className="font-semibold text-emerald-700">
-                  {evalData.adaption.adaptive_data_eval.quality.grade_before} ({evalData.adaption.adaptive_data_eval.quality.score_before}) →{" "}
-                  {evalData.adaption.adaptive_data_eval.quality.grade_after} ({evalData.adaption.adaptive_data_eval.quality.score_after},{" "}
-                  +{evalData.adaption.adaptive_data_eval.quality.improvement_percent}%)
-                </dd>
+                <dt className="text-slate-500">Active Stack</dt>
+                <dd className="font-mono text-xs text-indigo-700">{evalData.adaption.stack_model_id}</dd>
+              </div>
+            )}
+            {evalData.adaption.adaptive_data_eval?.quality && (
+              <div className="rounded-lg border border-slate-100 bg-slate-50 p-2 text-xs">
+                <div className="font-semibold text-slate-700">Adaptive Data (1k audit):</div>
+                <div className="mt-0.5 text-slate-600">
+                  Summary: {evalData.adaption.adaptive_data_eval.quality.grade_before} ({evalData.adaption.adaptive_data_eval.quality.score_before}) →{" "}
+                  {evalData.adaption.adaptive_data_eval.quality.grade_after} ({evalData.adaption.adaptive_data_eval.quality.score_after}, +{evalData.adaption.adaptive_data_eval.quality.improvement_percent}%).
+                  Raw percentile: B (8.2) → B (8.1, -1.22%); BhashaKit caught 104/1,000 placeholder mismatches in unvalidated output, so verified human data was kept for SFT.
+                </div>
               </div>
             )}
           </dl>
@@ -126,7 +128,7 @@ export default function ModelPage() {
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-base font-bold text-slate-900">Open-Source Dataset &amp; Cleaning</h2>
           <p className="mt-2 text-xs text-slate-600">
-            Collected exclusively from MIT and Apache-2.0 open-source repositories. Raw rows: <strong>{evalData.dataset.cleaning.raw.toLocaleString()}</strong> · Kept after checks: <strong>{evalData.dataset.cleaning.kept.toLocaleString()}</strong>.
+            Collected from MIT and Apache-2.0 open-source repositories. Raw: <strong>{evalData.dataset.cleaning.raw.toLocaleString()}</strong> · Cleaned pool: <strong>{evalData.dataset.cleaning.kept.toLocaleString()}</strong> · Few-shot index: <strong>{(evalData.dataset.rows_fewshot || 30149).toLocaleString()}</strong> · v1 SFT (4B): <strong>{evalData.dataset.rows_sft.toLocaleString()}</strong> · v2 SFT (9B): <strong>{(evalData.dataset.rows_sft_v2 || 29265).toLocaleString()}</strong>.
           </p>
           {sources.length > 0 && (
             <div className="mt-3 overflow-x-auto">
@@ -196,7 +198,13 @@ export default function ModelPage() {
                     <td className="py-2.5 pr-4">{s.overall.script_ok}%</td>
                     <td className="py-2.5 pr-4">{s.overall.too_long !== undefined ? `${s.overall.too_long}%` : "—"}</td>
                     <td className="py-2.5 pr-4">{s.overall.latency_ms_p50 ? `${s.overall.latency_ms_p50} ms` : "—"}</td>
-                    <td className="py-2.5 pr-4">{s.overall.credits_per_1k !== undefined ? s.overall.credits_per_1k : "—"}</td>
+                    <td className="py-2.5 pr-4">
+                      {s.kind === "base" || s.kind === "finetuned"
+                        ? "GPU"
+                        : s.overall.credits_per_1k !== null && s.overall.credits_per_1k !== undefined
+                          ? s.overall.credits_per_1k
+                          : "not measured"}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -230,7 +238,7 @@ export default function ModelPage() {
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-xs text-slate-600 shadow-sm">
         <h2 className="mb-2 text-sm font-bold text-slate-900">Methodology &amp; Limitations</h2>
         <p>
-          Reference translations come from MIT and Apache-2.0 open-source Android and web applications, deduplicated and leakage-filtered against the training split. Automated metrics (chrF, placeholder multiset, Unicode script range, and UI length bounds) are measured directly across both hosted Adaption API pipelines and the completed AutoScientist LoRA adapter on GPU.
+          Reference translations come from MIT and Apache-2.0 open-source Android and web applications (32,478 of 42,004 raw rows, or 77%, come from AOSP Settings; eval is in-domain on 300 held-out strings deduplicated with zero English overlap against training and few-shot splits). Automated metrics (chrF, placeholder multiset, Unicode script range, and UI length bounds) are measured directly across hosted Adaption API pipelines, the live Adaptive Stack, and both completed AutoScientist LoRA adapters on GPU.
         </p>
       </div>
     </div>
