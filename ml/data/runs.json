@@ -122,7 +122,7 @@
   "v2_run_status": "succeeded",
   "stack_id": "86c5a842-99e6-4ee2-b355-050aff0b9f9d",
   "stack_model_id": "stack/bhashakit-indic-ui",
-  "stack_base_model": "deepseek-v4-flash",
+  "stack_base_model": "deepseek-v4.1-flash-1017",
   "stack_agentic_memory": true,
   "stack_self_improvement": true,
   "v2_retrieval_index": {
