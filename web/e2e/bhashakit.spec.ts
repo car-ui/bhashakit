@@ -73,9 +73,12 @@ test("4. Translate upload Android strings.xml -> kn zip", async ({ page }) => {
   expect(zip.file(".github/workflows/bhashakit-check.yml")).toBeTruthy();
 });
 
-test("5. Model page renders without NaN or undefined", async ({ page }) => {
+test("5. Model page renders without NaN or undefined and runs Live Playground", async ({ page }) => {
   await page.goto("/model");
   await expect(page.getByRole("heading", { name: /Model, Dataset/ })).toBeVisible();
+  await page.getByRole("button", { name: "Compare live" }).click();
+  await expect(page.getByText("Fast Single Model", { exact: true })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("Multi-Model chrF MBR Consensus", { exact: true })).toBeVisible({ timeout: 15_000 });
   const body = await page.locator("body").innerText();
   expect(body).not.toContain("NaN");
   expect(body).not.toContain("undefined");

@@ -7,6 +7,43 @@ import { INDIC_LANGUAGES } from "@/lib/api";
 
 type TabId = "home" | "product" | "cart" | "checkout" | "errors";
 
+const PSEUDO_FROM = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+const PSEUDO_TO = "ÀßÇÐÉƑĜĦÎĴĶŁMÑÔṔQŔŠŤÛVWXÝŽàßçðéƒĝħîĵķłmñôṕqŕšťûvwxýž";
+
+function pseudoString(src: string): string {
+  const tokens = src.split(/(\{\{[^{}]+\}\}|<[^>]+>|\$t\([^)]+\))/g);
+  let prose = 0;
+  const body = tokens
+    .map((part) => {
+      if (/^(\{\{[^{}]+\}\}|<[^>]+>|\$t\([^)]+\))$/.test(part)) return part;
+      return part
+        .split("")
+        .map((ch) => {
+          const idx = PSEUDO_FROM.indexOf(ch);
+          if (idx >= 0) {
+            prose += 1;
+            return PSEUDO_TO[idx];
+          }
+          return ch;
+        })
+        .join("");
+    })
+    .join("");
+  const pad = "~".repeat(Math.max(1, Math.round(prose * 0.35)));
+  return `[!! ${body} ${pad} !!]`;
+}
+
+function pseudoTree(node: unknown): unknown {
+  if (typeof node === "string") return pseudoString(node);
+  if (Array.isArray(node)) return node.map(pseudoTree);
+  if (node && typeof node === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(node)) out[k] = pseudoTree(v);
+    return out;
+  }
+  return node;
+}
+
 function createLocalI18n(resources: Record<string, { translation: Record<string, unknown> }>): I18nInstance {
   const inst = i18next.createInstance();
   inst.use(initReactI18next).init({
@@ -33,7 +70,7 @@ function CartlyScreens({
 }) {
   const { t } = useTranslation();
   const inr = (amount: number) =>
-    new Intl.NumberFormat(activeLang === "en" ? "en-IN" : `${activeLang}-IN`, {
+    new Intl.NumberFormat(activeLang === "en" || activeLang === "pseudo" ? "en-IN" : `${activeLang}-IN`, {
       style: "currency",
       currency: "INR",
       maximumFractionDigits: 0,
@@ -277,13 +314,16 @@ export function PhoneFrame({
   const [activeTab, setActiveTab] = useState<TabId>("home");
   const [highlightEnabled, setHighlightEnabled] = useState<boolean>(false);
 
-  const availableLangs = ["en", ...Object.keys(translatedLocales)];
+  const availableLangs = ["en", ...Object.keys(translatedLocales), ...(enJson ? ["pseudo"] : [])];
   const safeLang = availableLangs.includes(activeLang) ? activeLang : "en";
 
   const i18nInst = useMemo(() => {
     const resources: Record<string, { translation: Record<string, unknown> }> = {
       en: { translation: enJson || {} },
     };
+    if (enJson) {
+      resources.pseudo = { translation: pseudoTree(enJson) as Record<string, unknown> };
+    }
     for (const [code, data] of Object.entries(translatedLocales)) {
       resources[code] = { translation: data };
     }
@@ -302,7 +342,14 @@ export function PhoneFrame({
         <div className="flex flex-wrap gap-1.5">
           {availableLangs.map((code) => {
             const meta = INDIC_LANGUAGES.find((l) => l.code === code);
-            const label = code === "en" ? "English" : meta ? `${meta.name} (${meta.native})` : code;
+            const label =
+              code === "en"
+                ? "English"
+                : code === "pseudo"
+                  ? "Pseudo-L10n (+35%)"
+                  : meta
+                    ? `${meta.name} (${meta.native})`
+                    : code;
             return (
               <button
                 key={code}
