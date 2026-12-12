@@ -114,5 +114,10 @@
       }
     }
   },
-  "adapter_base_model": "togethercomputer/Qwen3.5-4B"
+  "adapter_base_model": "togethercomputer/Qwen3.5-4B",
+  "v2_dataset_id": "c5ace86b-1cdb-448a-8414-c9f169310d81",
+  "v2_dataset_rows": 29265,
+  "v2_run_id": "75aba836-c874-4e50-9894-f7c3831f0434",
+  "v2_base_model": "Qwen/Qwen3.5-9B",
+  "v2_run_status": "running"
 }
