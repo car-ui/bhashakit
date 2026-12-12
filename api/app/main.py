@@ -13,16 +13,19 @@ from bhashakit.audit import audit_units
 from bhashakit.build_android import build_android, output_android_path
 from bhashakit.build_json import build_json, output_json_path
 from bhashakit.build_xliff import build_xliff, output_xliff_path
+from bhashakit.checks import has_blocking_failure, run_checks
 from bhashakit.detect import UnsupportedFormat, detect_format
 from bhashakit.extract_android import extract_android
 from bhashakit.extract_json import extract_json
 from bhashakit.extract_xliff import extract_xliff
 from bhashakit.github_pr import GitHubUnavailable, open_sample_pr
 from bhashakit.github_repo import RepoError, fetch_repo_file, scan_repo
+from bhashakit.glossary import normalize_glossary
 from bhashakit.languages import LANGUAGES, get_language
 from bhashakit.llm import LLMUnavailable, is_fake_mode
+from bhashakit.mask import mask
 from bhashakit.pipeline import translate_batch, translate_batch_consensus
-from bhashakit.tm import get_tm_stats, init_tm
+from bhashakit.tm import get_tm_stats, init_tm, save_tm
 from bhashakit.units import Unit
 
 from .ratelimit import rate_limiter
@@ -37,6 +40,7 @@ from .schemas import (
     RepoExtractResponse,
     RepoScanRequest,
     RepoScanResponse,
+    TMFeedbackRequest,
     TranslateRequest,
     TranslateResponse,
 )
@@ -129,6 +133,30 @@ def list_languages() -> list[dict[str, Any]]:
 @app.get("/api/tm/stats")
 def tm_stats_endpoint() -> dict[str, Any]:
     return get_tm_stats()
+
+
+@app.post("/api/tm/feedback")
+def tm_feedback_endpoint(req: TMFeedbackRequest) -> dict[str, Any]:
+    try:
+        get_language(req.lang)
+    except ValueError as exc:
+        raise APIError(422, "unsupported_language", str(exc)) from exc
+
+    m = mask(req.source_text, icu_branch=req.icu)
+    tgt_masked = req.translation
+    if m.prefix and tgt_masked.startswith(m.prefix):
+        tgt_masked = tgt_masked[len(m.prefix) :]
+    for idx, tok in enumerate(m.tokens):
+        tgt_masked = tgt_masked.replace(tok, f"{{PH{idx}}}", 1)
+
+    clean_glossary = normalize_glossary(req.glossary)
+    checks = run_checks(m.masked, tgt_masked, m.tokens, m.prefix, req.lang, clean_glossary)
+    if has_blocking_failure(checks):
+        failed = "; ".join(c["detail"] for c in checks if not c["ok"] and c["severity"] == "block")
+        raise APIError(422, "invalid_feedback", f"Edit failed verification checks: {failed}")
+
+    save_tm(req.lang, req.context, m.masked, tgt_masked, "human-verified")
+    return {"saved": True, "tm_stats": get_tm_stats()}
 
 
 @app.get("/api/sample")

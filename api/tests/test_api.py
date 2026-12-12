@@ -96,6 +96,27 @@ def test_translate_validation_and_build(monkeypatch, tmp_path):
     assert r_tm.status_code == 200
     assert r_tm.json()["total"] >= 1
 
+    r_fb = client.post(
+        "/api/tm/feedback",
+        json={
+            "lang": "hi",
+            "source_text": "Save {{name}}",
+            "translation": "सहेजें {{name}}",
+            "context": "button",
+        },
+    )
+    assert r_fb.status_code == 200
+    assert r_fb.json()["saved"] is True
+
+    r_cached = client.post(
+        "/api/translate",
+        json={"lang": "hi", "units": [{"key": "save_btn", "text": "Save {{name}}", "context": "button", "path": ["save_btn"]}]},
+    )
+    assert r_cached.status_code == 200
+    assert r_cached.json()["results"][0]["status"] == "cached"
+    assert r_cached.json()["results"][0]["model"] == "human-verified"
+    assert r_cached.json()["results"][0]["translation"] == "सहेजें {{name}}"
+
 
 def test_rate_limit_429(monkeypatch):
     monkeypatch.setattr(rate_limiter, "check_ip", lambda *a, **kw: False)

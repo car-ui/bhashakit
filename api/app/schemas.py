@@ -122,3 +122,12 @@ class PRRequest(BaseModel):
 class PRResponse(BaseModel):
     pr_url: str
     branch: str
+
+
+class TMFeedbackRequest(BaseModel):
+    lang: str
+    source_text: str = Field(..., min_length=1, max_length=1000)
+    translation: str = Field(..., min_length=1, max_length=2000)
+    context: str = "text"
+    glossary: list[str] = Field(default_factory=list, max_length=50)
+    icu: bool = False
