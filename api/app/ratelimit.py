@@ -42,7 +42,7 @@ class RateLimiter:
         if today != self._daily_date:
             self._daily_date = today
             self._daily_strings = 0
-        cap = max_daily if max_daily is not None else int(os.getenv("DAILY_STRING_CAP", "3000"))
+        cap = max_daily if max_daily is not None else int(os.getenv("DAILY_STRING_CAP", "20000"))
         if cap > 0 and self._daily_strings + n_strings > cap:
             logger.warning("Daily string cap reached (%s/%s)", self._daily_strings, cap)
             return False

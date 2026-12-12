@@ -13,7 +13,7 @@ Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `t
 `GitHub Repo / Upload -> Extractors (JSON / Android XML / XLIFF 1.2) -> Mask + 30k Hybrid BM25 Few-Shot -> Adaption API / Stack (with fallback) -> Automated Checks + Batched Auto-Fix -> Live Preview / Zip / GitHub PR`
 
 ## How Adaption Is Used
-- **Hosted Inference (`client.chat.completions`):** `deepseek-v4.1-flash-1017` primary (**70.78 chrF**, **100.0%** placeholder safe) with `deepseek-v4-flash` fallback (**69.89 chrF**), plus `qwen-SEA-LION-v5-397b-a17b-plus` (**149.2 ms** p50), `gemma-4-31b-it`, and `qwen3.5-397b` benchmarked.
+- **Hosted Inference (`client.chat.completions`):** `deepseek-v4.1-flash-1017` primary (**71.15 chrF**, **100.0%** placeholder safe, **198.3 ms** p50) with `deepseek-v4-flash` fallback (**69.89 chrF**), plus `qwen-SEA-LION-v5-397b-a17b-plus` (**149.2 ms** p50), `gemma-4-31b-it`, and `qwen3.5-397b` benchmarked.
 - **Adaptive Stack (`client.responses`):** Active Stack `stack/bhashakit-indic-ui` (`86c5a842…`) with `agentic_memory=True` and `self_improvement=True` (**68.94 chrF**, **71.99** on Bengali).
 - **AutoScientist LoRA Fine-Tuning:** `v1` run `45b65f2e…` (`Qwen/Qwen3.5-4B`, `15,000` rows, `dataset_id: 05b615f8…`) succeeded at **64.06%** win rate (`56.41` zero-shot / **62.93** w/ BM25); `v2` run `75aba836…` (`Qwen/Qwen3.5-9B`, `29,265` rows, `dataset_id: c5ace86b…`) succeeded (`2/2` iters, `56.54` in 4-bit).
 - **Adaptive Data (`client.datasets`):** Audited 1k sample (`3ef11f8a…`, summary `C 5.0 -> B 8.1` vs raw percentile `B 8.2 -> B 8.1`); BhashaKit caught `104/1,000` placeholder mismatches in unvalidated enhanced output and applied its technical-term Visualize insight to `prompts.py`.
@@ -39,7 +39,7 @@ Indian app developers, startups, and open-source maintainers who want to reach B
 ## Tech stack
 - **Frontend:** Next.js (App Router, TypeScript, Tailwind CSS), `i18next` / `react-i18next`, `jszip`
 - **Backend:** FastAPI (Python 3.12), SQLAlchemy 2, `lxml`, `rank-bm25`, `PyGithub`, `httpx`
-- **AI & Training:** Adaption SDK (`adaption==0.21.0`: Hosted Chat Completions, Adaptive Stacks `responses.create` w/ Agentic Memory + Self-Improvement, Adaptive Data `Grade C -> B`, AutoScientist LoRA fine-tuning `Qwen/Qwen3.5-4B` & `Qwen/Qwen3.5-9B`), hybrid BM25 few-shot retrieval
+- **AI & Training:** Adaption SDK (`adaption==0.21.0`: Hosted Chat Completions, Adaptive Stacks `responses.create` w/ Agentic Memory + Self-Improvement, Adaptive Data 1k audit, AutoScientist LoRA fine-tuning `Qwen/Qwen3.5-4B` & `Qwen/Qwen3.5-9B`), hybrid BM25 few-shot retrieval
 
 ## Run locally
 
@@ -78,7 +78,7 @@ python -m bhashakit check ../web/public/sample/en.json ./out/hi.json --lang hi
 
 ## Known limits
 - Real-repo mode supports **public GitHub repositories only** and returns up to the **first 500 strings** (with a truncation warning) and **3 languages** per run.
-- API rate limits: `60 req/min` and `600 req/hour` per IP on `/api/translate`, a `3,000` strings/day global budget guard (`503` when reached while cached demo remains available), plus `10 PRs/hour` global on `/api/pr` (in-memory; resets on server restart).
+- API rate limits: `60 req/min` and `600 req/hour` per IP on `/api/translate`, a `20,000` strings/day global budget guard (`503` when reached while cached demo remains available), plus `10 PRs/hour` global on `/api/pr` (in-memory; resets on server restart).
 - Only `i18next` / `next-intl` JSON, Android `res/values/strings.xml`, and XLIFF 1.2 (`.xlf` / `.xliff`) are supported (raw hard-coded JSX string extraction is planned for next phase).
 - Dataset & eval honesty: `32,478` of `42,004` raw rows (`77%`) come from AOSP Settings; the 300-string eval is in-domain with zero English overlap against training and few-shot splits. Both AutoScientist LoRA runs (`Qwen/Qwen3.5-4B` and `Qwen/Qwen3.5-9B`) have completed and are benchmarked alongside the live hosted pipeline.
 
