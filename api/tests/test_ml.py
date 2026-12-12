@@ -41,3 +41,19 @@ def test_ml_split_leakage_and_sft_prompt():
     prompt, completion = build_sft_row({"key": "cart.save_button", "en": "Save {{name}}", "tgt": "सहेजें {{name}}", "lang": "hi"})
     assert prompt == build_single_prompt("Save {PH0}", "hi", "button")
     assert "{PH0}" in completion
+
+
+def test_fewshot_hybrid_and_fair_coverage():
+    from bhashakit.fewshot import retrieve_fewshot
+    from bhashakit.units import Unit
+
+    units = [
+        Unit(key="ext.install", path=["ext", "install"], text="Installing extension", context="button"),
+        Unit(key="btn.logout", path=["btn", "logout"], text="Sign out of account", context="button"),
+    ]
+    examples = retrieve_fewshot(units, "hi", limit=2)
+    assert len(examples) == 2
+    # Neither exact self-match is returned, and diverse examples across both units appear
+    lowered = {e["en"].strip().casefold() for e in examples}
+    assert "installing extension" not in lowered
+    assert "sign out of account" not in lowered

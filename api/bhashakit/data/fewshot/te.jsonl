@@ -84,6 +84,7 @@
 {"en": "Earlier", "t": "మునుపు"}
 {"en": "Yesterday", "t": "నిన్న"}
 {"en": "You need the {{app}} mobile app to join this meeting on your phone.", "t": "మీ చరవాణి ద్వారా చేరడానికి మీకు {{app}} మొబైల్ అనువర్తనం కావాలి."}
+{"en": "Nothing happened? We tried launching your meeting in the {{app}} desktop app. Try again or launch it in the {{app}} web app.", "t": "ఏమీ కాలేదా? మీ సమావేశాన్ని మేము {{app}} డెస్క్‌టాప్ అనువర్తనంలో తెరవడానికి ప్రయత్నించాము. మళ్ళీ ప్రయత్నించండి లేదా {{app}} జాల అనువర్తనంలో తెరవండి."}
 {"en": "Nothing happened? We tried launching your meeting in the {{app}} desktop app.", "t": "ఏమీ కాలేదా? మీ సమావేశాన్ని {{app}} డెస్క్‌టాప్ అనువర్తనంలో తెరవడానికి ప్రయత్నించాము."}
 {"en": "Download the app", "t": "అనువర్తనాన్ని దించుకోండి"}
 {"en": "If you don't have the app yet:", "t": "మీకు ఇంకా అనువర్తనం లేకపోతే:"}
@@ -113,6 +114,7 @@
 {"en": "Your camera does not satisfy some of the required constraints.", "t": "అవసరమైన కొన్ని నిబంధనలను మీ కేమెరా సంతృప్తి పరచలేదు."}
 {"en": "Camera was not found.", "t": "కేమెరా కనబడలేదు."}
 {"en": "Unable to access camera", "t": "కేమెరాను చేరుకోలేకపోతున్నాం"}
+{"en": "You have not granted permission to use your camera. You can still join the conference but others won't see you. Use the camera button in the address bar to fix this.", "t": "మీ కేమెరాను వాడటానికి మీరు అనుమతిని మంజూరు చెయ్యలేదు. అయినప్పటికీ మీరు సమావేశంలో చేరవచ్చు కానీ ఇతరులు మిమ్మల్ని చూడలేరు. దీన్ని సరిచేయడానికి చిరునామాపట్టీలే కేమెరా ప్రతీకాన్ని నొక్కండి."}
 {"en": "Could not start video source. Timeout occurred!", "t": "వీడియో మూలాన్ని మొదలుపెట్టలేకపోయాం. కాలం చెల్లిపోయింది!"}
 {"en": "Cannot use camera for an unknown reason.", "t": "ఏదో తెలియని కారణం చేత కేమెరాను వాడలేకున్నాం."}
 {"en": "Your camera does not support required video resolution.", "t": "కావాల్సిన వీడియో రిజల్యూషనుకు మీ కేమెరాలో తోడ్పాటు లేదు."}
@@ -143,6 +145,7 @@
 {"en": "Login", "t": "ప్రవేశించు"}
 {"en": "Are you sure you want to logout and leave the conference?", "t": "మీరు నిజంగానే నిష్క్రమించి ఈ సమావేశాన్ని ఆపేయాలనుకుంటున్నారా?"}
 {"en": "Logout", "t": "నిష్క్రమణ"}
+{"en": "The limit for maximum number of participants has been reached. The conference is full. Please contact the meeting owner or try again later!", "t": "సదస్యుల సంఖ్య గరిష్ఠ పరిమితికి చేరుకుంది. సమావేశం నిండుగా ఉంది. దయచేసి సమావేశ యజమానిని సంప్రదించండి లేదా మళ్ళీ ప్రయత్నించండి!"}
 {"en": "Maximum participants limit reached", "t": "సదస్యుల సంఖ్య గరిష్ఠ పరిమితికి చేరుకుంది"}
 {"en": "Your microphone does not satisfy some of the required constraints.", "t": "అవసరమైన కొన్ని నిబంధనలను మీ మైక్రోఫోను సంతృప్తి పరచడంలేదు."}
 {"en": "Microphone was not found.", "t": "మైక్రోఫోను కనబడలేదు."}
@@ -477,6 +480,7 @@
 {"en": "Enable Auth", "t": "ప్రామాణీకరణను ప్రారంభించండి"}
 {"en": "Are you sure want to {disableAuth}?", "t": "మీరు ఖచ్చితంగా {disableAuth}?"}
 {"en": "disable authentication", "t": "ప్రామాణీకరణను నిలిపివేయాలనుకుంటున్నారా"}
+{"en": "It is designed for scenarios {intendThirdPartyAuth} in front of Uptime Kuma such as Cloudflare Access, Authelia or other authentication mechanisms.", "t": "ఇది Cloudflare యాక్సెస్, Authelia లేదా ఇతర ప్రమాణీకరణ మెకానిజమ్‌ల వంటి Uptime Kuma ముందు {intendThirdPartyAuth} దృశ్యాల కోసం రూపొందించబడింది."}
 {"en": "where you intend to implement third-party authentication", "t": "థర్డ్-పార్టీ ప్రామాణీకరణను అమలు చేయాలనుకుంటున్న"}
 {"en": "Please use this option carefully!", "t": "దయచేసి ఈ ఎంపికను జాగ్రత్తగా ఉపయోగించండి!"}
 {"en": "Log out", "t": "లాగ్అవుట్"}
@@ -612,6 +616,7 @@
 {"en": "Enabled", "t": "ప్రారంభించబడింది"}
 {"en": "Set As Default", "t": "డిఫాల్ట్ సెట్ చేయబడింది"}
 {"en": "Are you sure want to delete this proxy for all monitors?", "t": "మీరు ఖచ్చితంగా అన్ని మానిటర్‌ల కోసం ఈ ప్రాక్సీని తొలగించాలనుకుంటున్నారా?"}
+{"en": "This proxy will not effect on monitor requests until it is activated. You can control temporarily disable the proxy from all monitors by activation status.", "t": "ఈ ప్రాక్సీ సక్రియం చేయబడే వరకు మానిటర్ అభ్యర్థనలపై ప్రభావం చూపదు. మీరు యాక్టివేషన్ స్థితి ద్వారా అన్ని మానిటర్‌ల నుండి ప్రాక్సీని తాత్కాలికంగా నిలిపివేయడాన్ని నియంత్రించవచ్చు."}
 {"en": "This proxy will be enabled by default for new monitors. You can still disable the proxy separately for each monitor.", "t": "కొత్త మానిటర్‌ల కోసం ఈ ప్రాక్సీ డిఫాల్ట్‌గా ప్రారంభించబడుతుంది. మీరు ఇప్పటికీ ప్రతి మానిటర్‌కు విడిగా ప్రాక్సీని నిలిపివేయవచ్చు."}
 {"en": "Valid", "t": "చెల్లుబాటు అవుతుంది"}
 {"en": "Invalid", "t": "చెల్లదు"}
@@ -658,6 +663,7 @@
 {"en": "Only games, videos, and more", "t": "గేమ్‌లు, వీడియోలు, అలాగే మరిన్ని మాత్రమే"}
 {"en": "Front display turns on for apps that stop your screen going idle", "t": "మీ స్క్రీన్ ఇన్‌యాక్టివ్‌గా ఉండకుండా చేసే యాప్‌ల కోసం ముందు వైపు డిస్‌ప్లే ఆన్ అవుతుంది"}
 {"en": "Swipe up to continue", "t": "కొనసాగించడానికి పైకి స్వైప్ చేయండి"}
+{"en": "Fold your phone and swipe up on the front display to continue using the app, or wait a few seconds for the screen to lock. Games and video apps will continue automatically.", "t": "యాప్‌ను ఉపయోగించడం కొనసాగించడానికి మీ ఫోన్‌ను ఫోల్డ్ చేసి, ముందు వైపు డిస్‌ప్లే పై పైకి స్వైప్ చేయండి, లేదా స్క్రీన్ లాక్ అయ్యే వరకు కొన్ని సెకన్లు వేచి ఉండండి. గేమ్‌లు, వీడియో యాప్‌లు ఆటోమేటిక్‌గా కొనసాగుతాయి."}
 {"en": "Never", "t": "ఎప్పుడూ ఆన్ చేయవద్దు"}
 {"en": "Front display turns off and locks when you fold your device", "t": "మీరు మీ పరికరాన్ని ఫోల్డ్ చేసినప్పుడు ముందు వైపు డిస్‌ప్లే ఆఫ్ అవుతుంది, లాక్ అవుతుంది"}
 {"en": "Use auto-rotate", "t": "ఆటో-రొటేట్‌ను ఉపయోగించండి"}
@@ -890,6 +896,7 @@
 {"en": "More", "t": "మరింత"}
 {"en": "Unlock with your face", "t": "మీ ముఖంతో అన్‌లాక్ చేయండి"}
 {"en": "Allow face unlock", "t": "ఫేస్ అన్‌లాక్‌ను అనుమతించండి"}
+{"en": "Use your face to unlock your phone or approve purchases.\n\nNote: You can\\u2019t use your face to unlock this device. For more information, contact your organization\\u2019s admin.", "t": "మీ ఫోన్‌ను అన్‌లాక్ చేయడం లేదా కొనుగోళ్లను ఆమోదించడం కోసం మీ ముఖాన్ని ఉపయోగించండి.\n\nగమనిక: మీరు మీ ముఖాన్ని ఉపయోగించి ఈ పరికరాన్ని అన్‌లాక్ చేయలేరు. మరింత సమాచారం కోసం మీ అడ్మిన్‌ను సంప్రదించండి."}
 {"en": "Use your face to unlock your phone, authorize purchases, or sign in to apps", "t": "మీ ఫోన్‌ను అన్‌లాక్ చేయడానికి, కొనుగోళ్లను ప్రామాణీకరించడానికి లేదా యాప్‌లలోకి సైన్-ఇన్ చేయడానికి మీ ముఖాన్ని ఉపయోగించండి"}
 {"en": "Center your face in the circle", "t": "వృత్తం మధ్యలో వచ్చేలా మీ ముఖాన్ని ఉంచండి"}
 {"en": "Can\\u2019t add more faces", "t": "మరిన్ని ముఖాలను జోడించడం సాధ్యపడదు"}
@@ -907,6 +914,9 @@
 {"en": "When using Face Unlock in apps, always require confirmation step", "t": "యాప్‌లలో ఫేస్ అన్‌లాక్‌ను ఉపయోగించేటప్పుడు, నిర్ధారణ దశ అవసరమవుతుంది"}
 {"en": "Delete face model", "t": "ఫేస్ మోడల్‌ను తొలగించండి"}
 {"en": "Delete face model?", "t": "ఫేస్ మోడల్‌ను తొలగించాలా?"}
+{"en": "Your face model will be permanently and securely deleted.\n\nAfter deletion, you will need your PIN, pattern, or password to unlock your phone or for authentication in apps.", "t": "మీ ఫేస్ మోడల్ శాశ్వతంగా, సురక్షితంగా తొలగించబడుతుంది.\n\nతొలగించిన తర్వాత, మీ ఫోన్‌ను అన్‌లాక్ చేయడానికి లేదా యాప్‌లలో ప్రామాణీకరణ కోసం మీ PIN, ఆకృతి లేదా పాస్‌వర్డ్ అవసరం."}
+{"en": "Your face model will be permanently and securely deleted.\n\nAfter deletion, you will need your PIN, pattern, or password to unlock your phone.", "t": "మీ ఫేస్ మోడల్ శాశ్వతంగా మరియు సురక్షితంగా తొలగించబడుతుంది.\n\nతొలగించిన తర్వాత, మీ ఫోన్‌ను అన్‌లాక్ చేయడానికి మీకు మీ PIN, ఆకృతి లేదా పాస్‌వర్డ్ అవసరం."}
+{"en": "Your face model will be permanently and securely deleted.\n\nAfter deletion, you will need your fingerprint, PIN, pattern, or password to unlock your phone.", "t": "మీ ఫేస్ మోడల్ శాశ్వతంగా, సురక్షితంగా తొలగించబడుతుంది.\n\nతొలగించిన తర్వాత, మీ ఫోన్‌ను అన్‌లాక్ చేయడానికి మీకు వేలిముద్ర, PIN, ఆకృతి లేదా పాస్‌వర్డ్ అవసరం."}
 {"en": "Fingerprint", "t": "వేలిముద్ర"}
 {"en": "When using Fingerprint Unlock", "t": "వేలిముద్ర అన్‌లాక్ ఉపయోగిస్తున్నప్పుడు"}
 {"en": "Fingerprint for work", "t": "ఆఫీస్ కోసం వేలిముద్ర"}
@@ -921,6 +931,7 @@
 {"en": "Fingerprint setup only takes a minute or two. If you skip this, you can add your fingerprint later in settings.", "t": "కేవలం ఒకటి రెండు నిమిషాల్లో, వేలిముద్రను సెటప్ చేయవచ్చు. మీరు ఇప్పుడు స్కిప్ చేస్తే, తర్వాత సెట్టింగ్స్‌లో వేలిముద్రను జోడించవచ్చు."}
 {"en": "When you see this icon, use your fingerprint for authentication, like when you sign in to apps or approve a purchase", "t": "మీకు ఈ చిహ్నం కనిపిస్తే, యాప్‌ల సైన్ ఇన్ లేదా కొనుగోలును ఆమోదించడం వంటి ప్రామాణీకరణ కోసం మీ వేలిముద్రను వాడండి"}
 {"en": "How it works", "t": "ఇది ఎలా పని చేస్తుంది"}
+{"en": "For best results, use a screen protector that\\u2019s Made for Google certified. With other screen protectors, your fingerprint may not work.", "t": "ఉత్తమ ఫలితాల కోసం, 'Google కోసం తయారు చేసినది'గా సర్టిఫికెట్ పొందిన స్క్రీన్ ప్రొటెక్టర్‌ను ఉపయోగించండి. ఇతర స్క్రీన్ ప్రొటెక్టర్‌లతో, మీ వేలిముద్ర పని చేయకపోవచ్చు."}
 {"en": "Watch Unlock", "t": "వాచ్ అన్‌లాక్"}
 {"en": "Watch Unlock is another convenient way to unlock your phone, for example, when your fingerprint isn\\u2019t recognized.", "t": "వాచ్ అన్‌లాక్ అనేది ఉదాహరణకు, మీ వేలిముద్ర గుర్తించబడనప్పుడు మీ ఫోన్‌ను అన్‌లాక్ చేయడానికి మరొక అనుకూలమైన మార్గం."}
 {"en": "Watch Unlock is another convenient way to unlock your phone, for example, when your face isn\\u2019t recognized.", "t": "వాచ్ అన్‌లాక్ అనేది ఉదాహరణకు, మీ ముఖం గుర్తించబడనప్పుడు మీ ఫోన్‌ను అన్‌లాక్ చేయడానికి మరొక అనుకూలమైన మార్గం."}
@@ -950,6 +961,7 @@
 {"en": "Watch added", "t": "వాచ్ జోడించబడింది"}
 {"en": "Set up your watch", "t": "మీ వాచ్‌ను సెటప్ చేయండి"}
 {"en": "Continue", "t": "కొనసాగండి"}
+{"en": "Your watch must be unlocked, on your wrist, and within reach of this phone. You won\\u2019t need to unlock your watch again while it\\u2019s on your wrist.", "t": "మీ వాచ్ తప్పనిసరిగా అన్‌లాక్ చేయబడి ఉండాలి, ఇంకా మీ మణికట్టుపై ధరించి ఉండి, ఈ ఫోన్‌కు దగ్గరగా ఉండాలి. మీ వాచ్ మీ మణికట్టు మీద ఉన్నప్పుడు మీరు దాన్ని మళ్లీ అన్‌లాక్ చేయాల్సిన అవసరం లేదు."}
 {"en": "You can remove your watch from Watch Unlock at any time in Settings", "t": "మీరు సెట్టింగ్‌లలో ఎప్పుడైనా వాచ్ అన్‌లాక్ నుండి మీ వాచ్‌ను తీసివేయవచ్చు"}
 {"en": "Tap a notification", "t": "నోటిఫికేషన్‌ను ట్యాప్ చేయండి"}
 {"en": "Swipe up on the lock screen", "t": "లాక్ స్క్రీన్ మీద పైకి స్వైప్ చేయండి"}
@@ -966,6 +978,7 @@
 {"en": "Face & Fingerprint Unlock for work", "t": "వర్క్ ప్రొఫైల్ కోసం ముఖం & వేలిముద్ర అన్‌లాక్"}
 {"en": "Face and fingerprints added", "t": "ముఖం, వేలిముద్రలు జోడించబడ్డాయి"}
 {"en": "Face and fingerprint added", "t": "ముఖం, వేలిముద్ర జోడించబడ్డాయి"}
+{"en": "When you set up Face Unlock and Fingerprint Unlock, your phone will ask for your fingerprint when you wear a mask or are in a dark area", "t": "ఫేస్ అన్‌లాక్, వేలిముద్ర అన్‌లాక్‌ను సెటప్ చేసినప్పుడు, మీరు మాస్క్ ధరించి ఉంటే లేదా చీకటి ప్రదేశంలో ఉంటే మీ ఫోన్, మీ వేలిముద్రను అడుగుతుంది"}
 {"en": "Ways to unlock", "t": "అన్‌లాక్ చేయడానికి మార్గాలు"}
 {"en": "Use face or fingerprint to", "t": "వీటిని చేయడానికి మీ ముఖాన్ని లేదా వేలిముద్రను ఉపయోగించండి :"}
 {"en": "Unlock your phone", "t": "మీ ఫోన్‌ను అన్‌లాక్ చేయండి"}
@@ -1010,6 +1023,7 @@
 {"en": "Screen, Unlock", "t": "స్క్రీన్, అన్‌లాక్"}
 {"en": "Do it later", "t": "తర్వాత చేస్తాను"}
 {"en": "Skip fingerprint setup?", "t": "వేలిముద్ర సెటప్‌ను దాటవేయాలా?"}
+{"en": "You\\u2019ve chosen to use your fingerprint as one way to unlock your phone. If you skip now, you\\u2019ll need to set this up later. Setup takes only a minute or so.", "t": "మీరు మీ ఫోన్‌ను అన్‌లాక్ చేయడానికి మీ వేలిముద్రను ఒక మార్గంగా ఎంచుకున్నారు. ఇప్పుడు దాటవేసినా, దీన్ని తర్వాత సెటప్ చేయాల్సి ఉంటుంది. కేవలం ఒక నిమిషంలో సెటప్‌ను పూర్తి చేయవచ్చు."}
 {"en": "Skip PIN setup?", "t": "పిన్ సెటప్‌ను దాటవేయాలా?"}
 {"en": "Skip setup for PIN and face?", "t": "PIN, ముఖం కోసం సెటప్‌ను స్కిప్ చేయాలా?"}
 {"en": "Skip setup for PIN and fingerprint?", "t": "PIN, వేలిముద్ర కోసం సెటప్‌ను స్కిప్ చేయాలా?"}
@@ -1059,6 +1073,7 @@
 {"en": "Face Unlock for private space", "t": "ప్రైవేట్ స్పేస్ కోసం ఫేస్ అన్‌లాక్"}
 {"en": "Face & Fingerprint Unlock for private space", "t": "ప్రైవేట్ స్పేస్ కోసం ముఖం & వేలిముద్ర అన్‌లాక్"}
 {"en": "Set up Fingerprint Unlock for private space", "t": "ప్రైవేట్ స్పేస్ కోసం వేలిముద్ర అన్‌లాక్‌ను సెటప్ చేయండి"}
+{"en": "Use your fingerprint to unlock your private space or verify it\\u2019s you, like when you sign in to apps or approve a purchase", "t": "మీ ప్రైవేట్ స్పేస్‌ను అన్‌లాక్ చేయడానికి గానీ లేదా మీరు యాప్‌లకు సైన్ ఇన్ చేసినప్పుడు లేదా కొనుగోలును ఆమోదించినప్పుడు ఇది మీరేనని వెరిఫై చేయడానికి మీ వేలిముద్రను ఉపయోగించండి"}
 {"en": "Your private space can be unlocked when you don\\u2019t intend to, like if someone holds up your phone to your finger.", "t": "ఎవరైనా మీ ఫోన్‌ను మీ వేలితో పట్టుకున్నట్లయితే మీ ప్రైవేట్ స్పేస్ మీకు ఉద్దేశ్యం లేనప్పటికీ కూడా అన్‌లాక్ చేయబడుతుంది."}
 {"en": "Use your fingerprint to unlock your private space or to approve purchases", "t": "మీ ప్రైవేట్ స్పేస్‌ను అన్‌లాక్ చేయడానికి లేదా కొనుగోళ్లను ఆమోదించడానికి మీ వేలిముద్రను ఉపయోగించండి"}
 {"en": "Set up Face Unlock for private space", "t": "ప్రైవేట్ స్పేస్ కోసం ఫేస్ అన్‌లాక్‌ను సెటప్ చేయండి"}
@@ -1137,6 +1152,7 @@
 {"en": "If you forget this lock, ask your IT admin to reset it", "t": "మీరు ఈ లాక్‌ను మర్చిపోతే, రీసెట్ చేయడానికి మీ IT అడ్మిన్‌ను అడగండి"}
 {"en": "Screen lock options", "t": "స్క్రీన్ లాక్ ఆప్షన్‌లు"}
 {"en": "Auto-confirm unlock", "t": "అన్‌లాక్‌ను ఆటోమేటిక్‌గా నిర్ధారించండి"}
+{"en": "Unlock automatically if you input a correct PIN of 6 digits or more. This is slightly less secure than tapping Enter to confirm.", "t": "మీరు 6 అంకెలు లేదా అంతకంటే ఎక్కువ అంకెల సరైన PINను ఇన్‌పుట్‌గా ఉపయోగిస్తే ఆటోమేటిక్‌గా అన్‌లాక్ అవుతుంది. నిర్ధారించడానికి Enter కీని ట్యాప్ చేయడం కంటే ఇది కొంచెం తక్కువ సురక్షితమైనది."}
 {"en": "Confirming your PIN by tapping Enter is more secure than using auto-confirm", "t": "Enter కీని ట్యాప్ చేయడం ద్వారా మీ PINను నిర్ధారించడం ఆటోమేటిక్-నిర్ధారణను ఉపయోగించడం కంటే మరింత సురక్షితం"}
 {"en": "Enter device PIN to disable auto-confirm", "t": "ఆటోమేటిక్‌గా-నిర్ధారించడాన్ని డిజేబుల్ చేయడానికి పరికర PINను ఎంటర్ చేయండి"}
 {"en": "Screen lock", "t": "స్క్రీన్ లాక్"}
@@ -1190,6 +1206,7 @@
 {"en": "Disconnect", "t": "డిస్‌కనెక్ట్ చేయండి"}
 {"en": "Pair & connect", "t": "పెయిర్ చేసి, కనెక్ట్ చేయండి"}
 {"en": "When Bluetooth is turned on, your device can communicate with other nearby Bluetooth devices", "t": "బ్లూటూత్‌తో, బ్లూటూత్ పరికరాలకు మీది లింక్ కాగలదు"}
+{"en": "When Bluetooth is on, your device can communicate with other nearby Bluetooth devices. Features like Quick Share and Find My Device use Bluetooth.", "t": "బ్లూటూత్‌ను ఆన్ చేసినప్పుడు, సమీపంలోని ఇతర బ్లూటూత్ పరికరాలతో మీ పరికరం కమ్యూనికేట్ చేయగలదు. క్విక్ షేర్, Find My Device వంటి ఫీచర్‌లు బ్లూటూత్‌ను ఉపయోగిస్తాయి."}
 {"en": "For your security, forget this device, then pair it again", "t": "మీ భద్రత కోసం ఈ పరికరాన్ని మర్చిపోండి, ఆపై దీన్ని మళ్లీ పెయిర్ చేయండి"}
 {"en": "Forget device", "t": "పరికరాన్ని మర్చిపోండి"}
 {"en": "Device details", "t": "పరికర వివరాలు"}
@@ -1263,6 +1280,8 @@
 {"en": "To turn on Wi\\u2011Fi automatically, you first need to turn on Wi\\u2011Fi scanning.", "t": "Wi‑Fiని ఆటోమేటిక్‌గా ఆన్ చేయడానికి, మీరు ముందుగా Wi‑Fi స్కానింగ్‌ను ఆన్ చేయాలి."}
 {"en": "Wi\\u2011Fi scanning turned on", "t": "Wi-Fi స్కానింగ్ ఆన్ చేయబడింది"}
 {"en": "This network uses an older security protocol called WEP, which is less secure", "t": "ఈ నెట్‌వర్క్, తక్కువ సురక్షితంగా ఉన్న WEP అనే పాత సెక్యూరిటీ ప్రోటోకాల్‌ను ఉపయోగిస్తోంది"}
+{"en": "This network uses an older security protocol called WEP, which is less secure. To connect anyway, you can allow WEP networks.", "t": "ఈ నెట్‌వర్క్ WEP అనే పాత సెక్యూరిటీ ప్రోటోకాల్‌ను ఉపయోగిస్తుంది, ఇది తక్కువ సురక్షితమైనది. ఎలాగైనా సరే కనెక్ట్ చేయాలనుకుంటే, మీరు WEP నెట్‌వర్క్‌లను అనుమతించవచ్చు."}
+{"en": "Your carrier doesn\\u0027t allow you to connect to this network because it uses an older security protocol called WEP, which is less secure", "t": "ఈ నెట్‌వర్క్‌కు కనెక్ట్ అవ్వడానికి మీ క్యారియర్ మిమ్మల్ని అనుమతించదు ఎందుకంటే, ఇది తక్కువ సురక్షితంగా ఉన్న WEP అనే పాత సెక్యూరిటీ ప్రోటోకాల్‌ను ఉపయోగిస్తోంది"}
 {"en": "Allow WEP", "t": "WEPను అనుంతించండి"}
 {"en": "Close", "t": "మూసివేయండి"}
 {"en": "Stop allowing WEP networks?", "t": "WEP నెట్‌వర్క్‌లను అనుమతించడం ఆపివేయాలా?"}
@@ -1305,6 +1324,7 @@
 {"en": "Try again. If the issue continues, contact the device manufacturer", "t": "మళ్లీ ట్రై చేయండి. సమస్య ఇంకా కొనసాగితే, పరికరం తయారీదారుని సంప్రదించండి"}
 {"en": "Something went wrong", "t": "ఏదో తప్పు జరిగింది"}
 {"en": "Make sure the device has been plugged in, charged, and turned on", "t": "పరికరం ప్లగ్-ఇన్ చేసి ఉండి, అందులో ఛార్జింగ్ ఉండి, అది ఆన్‌లో ఉందని నిర్ధారించుకోండి"}
+{"en": "Make sure the device has been plugged in, charged, and turned on. If the issue continues, contact the device manufacturer", "t": "పరికరం ప్లగ్-ఇన్ చేయబడి, ఛార్జ్ చేయబడి మరియు ఆన్ చేయబడి ఉండేలా చూడండి. సమస్య ఇంకా కొనసాగితే, పరికరం తయారీదారుని సంప్రదించండి"}
 {"en": "Try moving the device closer to your Wi\\u2011Fi access point/router", "t": "పరికరాన్ని మీ Wi-Fi యాక్సెస్ పాయింట్/రూటర్ కు దగ్గరగా జరపడానికి ప్రయత్నించండి"}
 {"en": "Check the password and try again", "t": "మీ పాస్‌వర్డ్‌ని సరిచూసుకొని, మళ్లీ ట్రై చేయండి"}
 {"en": "Contact the device manufacturer", "t": "పరికరం తయారీదారుని సంప్రదించండి"}
@@ -1337,6 +1357,7 @@
 {"en": "Network name is too long.", "t": "నెట్‌వర్క్ పేరు చాలా పొడవుగా ఉంది."}
 {"en": "Must specify a domain.", "t": "తప్పనిసరిగా డొమైన్‌ను పేర్కొనాలి."}
 {"en": "Certificate required.", "t": "సర్టిఫికెట్ అవసరం."}
+{"en": "To improve location accuracy and for other purposes, an unknown app wants to turn on network scanning, even when Wi\\u2011Fi is off.\n\nAllow this for all apps that want to scan?", "t": "లొకేషన్ ఖచ్చితత్వం మెరుగుపరచడం, ఇతర ప్రయోజనాల దృష్ట్యా, ఒక తెలియని యాప్ Wi-Fi ఆఫ్‌లో ఉన్నప్పటికీ నెట్‌వర్క్‌ను స్కాన్ చేయడానికి అనుమతి కోరుతోంది.\n\nస్కాన్ చేయాలనుకునే అన్ని యాప్‌ల కోసం దీన్ని అనుమతించాలా?"}
 {"en": "This network has no internet access. Stay connected?", "t": "ఈ నెట్‌వర్క్‌కు ఇంటర్నెట్ యాక్సెస్ లేదు. కనెక్ట్ చేసి ఉంచాలా?"}
 {"en": "Some apps and services may not work due to limited connectivity. Use anyway?", "t": "పరిమిత కనెక్టివిటీ కారణంగా కొన్ని యాప్‌లు, సేవలు పని చేయకపోవచ్చు. ఏదేమైనా ఉపయోగించాలా?"}
 {"en": "Don\\u2019t ask again for this network", "t": "ఈ నెట్‌వర్క్ కోసం మళ్లీ అడగవద్దు"}
@@ -1401,12 +1422,14 @@
 {"en": "5 GHz / Compatible with many devices", "t": "5 GHz / అనేక పరికరాలతో అనుకూలమైనది"}
 {"en": "6 GHz / Compatible with few devices", "t": "6 GHz / కొన్ని పరికరాలతో అనుకూలమైనది"}
 {"en": "2.4 and 5 GHz / Compatible with most devices", "t": "2.4 ఇంకా 5 GHz / దాదాపు అన్ని పరికరాలకు అనుకూలమైనది"}
+{"en": "Choose a frequency for your hotspot. The frequency affects the connection speed and what types of devices can find your hotspot.", "t": "మీ హాట్‌స్పాట్ కోసం ఫ్రీక్వెన్సీని ఎంచుకోండి. కనెక్షన్ వేగాన్ని, మీ హాట్‌స్పాట్‌ను ఏ రకమైన పరికరాలు కనుగొనగలవు అనేది ఫ్రీక్వెన్సీ ప్రభావితం చేస్తుంది."}
 {"en": "Preferred frequency", "t": "ప్రాధాన్య ఫ్రీక్వెన్సీ"}
 {"en": "Slower speeds. Compatible with most devices.", "t": "తక్కువ వేగం గల Wi-Fi హాట్‌స్పాట్. చాలా పరికరాలతో అనుకూలమైనది."}
 {"en": "Fast speeds. Compatible with many devices.", "t": "వేగవంతమైన Wi-Fi హాట్‌స్పాట్. అనేక పరికరాలతో అనుకూలమైనది."}
 {"en": "Fast speeds. This dual-band hotspot is compatible with most devices.", "t": "వేగవంతమైన Wi-Fi హాట్‌స్పాట్. ఈ డ్యూయల్-బ్యాండ్ హాట్‌స్పాట్ చాలా పరికరాలకు అనుకూలంగా ఉంటుంది."}
 {"en": "Fastest speeds. Compatible with few devices.", "t": "అత్యంత వేగవంతమైన Wi-Fi హాట్‌స్పాట్. కొన్ని పరికరాలతో అనుకూలమైనది."}
 {"en": "Not available in your country or region", "t": "మీ దేశంలో లేదా ప్రాంతంలో అందుబాటులో లేదు"}
+{"en": "If your preferred frequency isn\\u0027t available, your hotspot may use a different one. Hotspot security settings may change if you change the frequency.", "t": "మీ ప్రాధాన్య ఫ్రీక్వెన్సీ అందుబాటులో లేకుంటే, మీ హాట్‌స్పాట్ వేరొక దానిని ఉపయోగించవచ్చు. మీరు ఫ్రీక్వెన్సీని మార్చినట్లయితే, హాట్‌స్పాట్ సెక్యూరిటీ సెట్టింగ్‌లు మారవచ్చు."}
 {"en": "Not available with 6 GHz", "t": "6 GHzతో అందుబాటులో లేదు"}
 {"en": "Security settings may change if you change the hotspot’s frequency", "t": "మీరు హాట్‌స్పాట్ ఫ్రీక్వెన్సీని మార్చినట్లయితే, సెక్యూరిటీ సెట్టింగ్‌లు మారవచ్చు"}
 {"en": "Instant hotspot", "t": "ఇన్‌స్టంట్ హాట్‌స్పాట్"}
@@ -1450,6 +1473,7 @@
 {"en": "Adaptive", "t": "అనుకూలం"}
 {"en": "Brightness level", "t": "ప్రకాశం స్థాయి"}
 {"en": "Adaptive brightness", "t": "పరిసర అనుకూల ప్రకాశం"}
+{"en": "Your screen brightness will automatically adjust to your environment and activities. You can move the slider manually to help adaptive brightness learn your preferences.", "t": "మీ స్క్రీన్ బ్రైట్‌నెస్, ఆటోమేటిక్‌గా మీ పరిసరాల‌కు, యాక్టివిటీలకు అనుగుణంగా అడ్జస్ట్ అవుతుంది. మీ ప్రాధాన్యతలను అర్థం చేసుకోవడంలో అనుకూల ప్రకాశానికి సహాయపడటం కోసం స్లయిడర్‌ను మీరు మాన్యువల్‌గా లాగవచ్చు."}
 {"en": "Display white balance", "t": "తెలుపు సమతుల్యతను ప్రదర్శించండి"}
 {"en": "Continue using apps on fold", "t": "ఫోల్డ్ చేసినప్పుడు యాప్స్ వాడటం కొనసాగించండి"}
 {"en": "Disable default frame rate for games", "t": "గేమ్‌ల కోసం ఆటోమేటిక్ సెట్టింగ్ ఫ్రేమ్ రేట్‌ను డిజేబుల్ చేయండి"}
@@ -1461,6 +1485,7 @@
 {"en": "Camera access is required for screen attention. Tap to manage permissions for Device Personalization Services", "t": "స్క్రీన్ అటెన్షన్ కోసం కెమెరా యాక్సెస్ అవసరం. 'పరికర వ్యక్తిగతీకరణ సర్వీసుల' కోసం అనుమతులను మేనేజ్ చేయడానికి ట్యాప్ చేయండి"}
 {"en": "Manage permissions", "t": "అనుమతులను మేనేజ్ చేయండి"}
 {"en": "Prevents your screen from turning off if you\\u2019re looking at it", "t": "మీరు స్క్రీన్ వైపు చూస్తున్నప్పుడు అది ఆఫ్ కాకుండా నివారిస్తుంది"}
+{"en": "Screen attention uses the front camera to see if someone is looking at the screen. It works on device, and images are never stored or sent to Google.", "t": "స్క్రీన్ వైపు ఎవరైనా చూస్తున్నారా అన్నది తెలుసుకునేందుకు స్క్రీన్ అటెన్ష‌న్,‌ ముందు వైపు ఉన్న కెమెరాను ఉపయోగిస్తుంది. ఇది పరికరంలో పని చేస్తుంది. ఇమేజ్‌లు స్టోర్‌ చేయబడవు లేదా Googleకు పంపబడవు."}
 {"en": "Keep screen on when looking at it", "t": "స్క్రీన్‌ను చూస్తున్నప్పుడు దానిని ఆన్‌లో ఉంచగలుగుతారు"}
 {"en": "Longer screen timeout will use more battery.", "t": "ఎక్కువ ఆటోమేటిక్ స్క్రీన్ గడువు ముగింపు వలన ఎక్కువ బ్యాటరీ ఉపయోగించబడుతుంది."}
 {"en": "Camera is locked", "t": "కెమెరా లాక్ చేయబడింది"}
@@ -1468,6 +1493,7 @@
 {"en": "Camera must be unlocked for Screen Attention", "t": "స్క్రీన్ అటెన్షన్ కోసం కెమెరాను అన్‌లాక్ చేయాలి"}
 {"en": "Camera access is required for Face Detection. Tap to manage permissions for Device Personalization Services", "t": "ముఖ గుర్తింపు కోసం కెమెరా యాక్సెస్ అవసరం. 'పరికర వ్యక్తిగతీకరణ సర్వీసుల' కోసం అనుమతులను మేనేజ్ చేయడానికి ట్యాప్ చేయండి"}
 {"en": "Night Light", "t": "రాత్రి కాంతి"}
+{"en": "Night Light tints your screen amber. This makes it easier to look at your screen or read in dim light, and may help you fall asleep more easily.", "t": "రాత్రి కాంతి మీ స్క్రీన్‌ను లేత కాషాయ రంగులోకి మారుస్తుంది. దీని వల్ల‌ తక్కువ కాంతి ఉన్నప్పుడు మీ స్క్రీన్‌ను చూడటం లేదా తక్కువ వెలుగులో చదవటం సులభం అవుతుంది. ఇది మీరు సులభంగా నిద్రలోకి జారుకోవడంలో కూడా సహాయప‌డొచ్చు."}
 {"en": "Schedule", "t": "షెడ్యూల్"}
 {"en": "Turns on at custom time", "t": "అనుకూల సమయంలో ఆన్ చేయబడుతుంది"}
 {"en": "Turns on from sunset to sunrise", "t": "సాయంత్రం నుండి తెల్లవారే వరకు"}
@@ -1488,6 +1514,7 @@
 {"en": "Dark Mode", "t": "డార్క్ మోడ్"}
 {"en": "Will turn on automatically at bedtime", "t": "నిద్రించే సమయానికి ఆటోమేటిక్‌గా ఆన్ అవుతుంది"}
 {"en": "Will turn off automatically after bedtime", "t": "నిద్రించే సమయం తర్వాత ఆటోమేటిక్‌గా ఆఫ్ అవుతుంది"}
+{"en": "Dark theme uses a black background to help keep battery alive longer on some screens. Dark theme schedules wait to turn on until your screen is off.", "t": "మీ బ్యాటరీ ఎక్కువ సేపు పని చేయడానికి సహాయపడేలా ముదురు రంగు థీమ్ అనేది కొన్ని స్క్రీన్‌ల మీద నలుపు బ్యాక్‌గ్రౌండ్‌ను ఉపయోగిస్తుంది. ఆన్ చేయాల్సిన నిరీక్షణ సమయాన్ని ముదురు రంగు థీమ్ అనేది మీ స్క్రీన్ ఆఫ్ అయ్యే వరకు షెడ్యూల్ చేస్తుంది."}
 {"en": "Dark theme is currently following your Bedtime mode schedule", "t": "డార్క్ థీమ్‌ ప్రస్తుతం మీ నిద్రించే సమయ మోడ్ షెడ్యూల్‌ను ఫాలో అవుతోంది"}
 {"en": "Bedtime mode settings", "t": "నిద్రించే సమయ మోడ్ సెట్టింగ్‌లు"}
 {"en": "Modes settings", "t": "మోడ్‌ల సెట్టింగ్‌లు"}
@@ -1577,6 +1604,8 @@
 {"en": "Go to Files app to manage and free up space", "t": "స్పేస్‌ను మేనేజ్ చేయడానికి, ఖాళీ చేయడానికి Files యాప్‌నకు వెళ్లండి"}
 {"en": "Other users", "t": "ఇతర యూజర్‌లు"}
 {"en": "Rename storage", "t": "స్టోరేజ్‌ పేరు మార్చండి"}
+{"en": "This includes your operating system and the files that are needed to keep your phone running smoothly. To protect their integrity, these files can\\u2019t be accessed.", "t": "ఇందులో మీ ఆపరేటింగ్ సిస్టమ్‌తో పాటు మీ ఫోన్‌ను సజావుగా రన్ చేయడానికి అవసరమైన ఫైల్స్ ఉంటాయి. ఒరిజినాలిటీని కాపాడటం కోసం ఈ ఫైల్స్‌కు యాక్సెస్‌ ఇవ్వబడదు."}
+{"en": "This includes cache and other temporary files that are needed by your operating system. You may notice changes to the amount of storage used over time.", "t": "ఇందులో మీ ఆపరేటింగ్ సిస్టమ్‌కు అవసరమైన కాష్‌, ఇతర టెంపరరీ ఫైల్స్‌ ఉంటాయి. కాలక్రమంలో ఎంత స్టోరేజ్‌ను ఉపయోగించారు అనే విషయంలో మార్పులను మీరు గమనించవచ్చు."}
 {"en": "Guest mode users cannot format SD cards", "t": "గెస్ట్ మోడ్ యూజర్స్ SD కార్డ్‌లను ఫార్మాట్ చేయలేరు"}
 {"en": "Or", "t": "లేదా"}
 {"en": "Set up later", "t": "తర్వాత సెటప్ చేయండి"}
@@ -1685,7 +1714,9 @@
 {"en": "High battery use", "t": "అధిక బ్యాటరీ వినియోగం"}
 {"en": "Low battery use", "t": "తక్కువ బ్యాటరీ వినియోగం"}
 {"en": "Wi\\u2011Fi scanning", "t": "Wi‑Fi స్కానింగ్"}
+{"en": "Allow apps and services to scan for Wi\\u2011Fi networks at any time, even when Wi\\u2011Fi is off. This can be used, for example, to improve location-based features and services.", "t": "Wi‑Fi ఆఫ్‌లో ఉన్నా కూడా, ఏ సమయంలోనైనా Wi‑Fi నెట్‌‍వర్క్‌లను స్కాన్ చేయడానికి యాప్‌లను, సర్వీస్‌లను అనుమతించండి. ఈ అనుమతి, లొకేషన్ ఆధారిత ఫీచర్‌లను, సర్వీస్‌లను మెరుగుపరచడానికి ఉపయోగించబడుతుంది. అనుమతి వల్ల కలిగే ప్రయోజనాలకు ఇది ఒక ఉదాహరణ మాత్రమే."}
 {"en": "Bluetooth scanning", "t": "బ్లూటూత్ స్కానింగ్"}
+{"en": "Allow apps and services to scan for nearby devices at any time, even when Bluetooth is off. This can be used, for example, to improve location-based features and services.", "t": "బ్లూటూత్ ఆఫ్‌లో ఉన్నప్పుడు కూడా, ఏ సమయంలోనైనా సమీపంలోని పరికరాలను స్కాన్ చేయడానికి యాప్‌లను, సర్వీస్‌లను అనుమతించండి. ఈ అనుమతి, లొకేషన్ ఆధారిత ఫీచర్‌లను, సర్వీస్‌లను మెరుగుపరచడానికి ఉపయోగించబడుతుంది. అనుమతి వల్ల కలిగే ప్రయోజనాలకు ఇది ఒక ఉదాహరణ మాత్రమే."}
 {"en": "Location services", "t": "లొకేషన్ సర్వీస్‌లు"}
 {"en": "Use location for time zone", "t": "టైమ్ జోన్ కోసం లొకేషన్‌ను ఉపయోగించండి"}
 {"en": "Cannot set the time zone automatically", "t": "టైమ్ జోన్‌ను ఆటోమేటిక్‌గా సెట్ చేయడం సాధ్యం కాదు"}
@@ -2088,6 +2119,7 @@
 {"en": "Magnifier stays on and zooms out when you switch apps", "t": "మీరు యాప్‌ల మధ్య మారినప్పుడు మ్యాగ్నిఫయర్ ఆన్‌లో ఉంటుంది, జూమ్-అవుట్ అవుతుంది"}
 {"en": "Unavailable while only magnifying part of the screen", "t": "స్క్రీన్‌లో కొంత భాగాన్ని మాత్రమే మాగ్నిఫై చేస్తున్నప్పుడు అందుబాటులో ఉండదు"}
 {"en": "Joystick", "t": "జాయ్‌స్టిక్"}
+{"en": "Activate and move the magnifier with an on-screen joystick. Tap and hold, then drag on the joystick to control the magnifier. Tap and drag to move the joystick itself.", "t": "స్క్రీన్‌పై ఉండే జాయ్‌స్టిక్‌తో మాగ్నిఫైయర్‌ను యాక్టివేట్ చేసి, తరలించండి. మాగ్నిఫైయర్‌ను కంట్రోల్ చేయడానికి, జాయ్‌స్టిక్‌ను ట్యాప్ చేసి ఉంచండి, ఆపై లాగండి. జాయ్‌స్టిక్‌ను తరలించడానికి, దాన్ని ట్యాప్ చేసి, లాగండి."}
 {"en": "About magnification", "t": "మ్యాగ్నిఫికేషన్ గురించి"}
 {"en": "Learn more about magnification", "t": "మ్యాగ్నిఫికేషన్ గురించి మరింత తెలుసుకోండి"}
 {"en": "Magnification type", "t": "మ్యాగ్నిఫికేషన్ రకం"}
@@ -2100,6 +2132,7 @@
 {"en": "Magnify part of screen", "t": "స్క్రీన్‌లో భాగాన్ని మ్యాగ్నిఫై చేయండి"}
 {"en": "Tap the switch button to move between both options", "t": "రెండు ఆప్షన్‌ల మధ్య మారడానికి స్విచ్ బటన్‌ను ట్యాప్ చేయండి"}
 {"en": "Switch to accessibility button?", "t": "యాక్సెసిబిలిటీ బటన్‌కు స్విచ్ చేయాలా?"}
+{"en": "Using triple-tap to magnify part of your screen causes typing and other delays.\n\nThe accessibility button floats on your screen over other apps. Tap it to magnify.", "t": "మీ స్క్రీన్‌లోని కొంత భాగాన్ని మ్యాగ్నిఫై చేయడానికి మూడు-సార్లు ట్యాప్ చేయడం వల్ల టైప్ చేయడం, అలాగే ఇతర చర్యలు ఆలస్యమవుతాయి.\n\nయాక్సెసిబిలిటీ బటన్ మీ స్క్రీన్ మీద యాప్‌ల మీదుగా తేలుతూ ఉంటుంది. మ్యాగ్నిఫై చేయడానికి దానిని ట్యాప్ చేయండి."}
 {"en": "Switch to accessibility button", "t": "యాక్సెసిబిలిటీ బటన్‌కు స్విచ్ చేయి"}
 {"en": "Use triple-tap", "t": "మూడు-సార్లు నొక్కే ఆప్షన్‌ను ఉపయోగించండి"}
 {"en": "This may slow down your keyboard", "t": "ఇది మీ కీబోర్డ్ వేగాన్ని తగ్గించవచ్చు"}
@@ -2114,6 +2147,7 @@
 {"en": "Display size and text", "t": "డిస్‌ప్లే సైజ్, టెక్స్ట్ ఎంపికలు"}
 {"en": "Subject: Hot air balloon designs", "t": "సబ్జెక్ట్: హాట్ ఎయిర్ బెలూన్ డిజైన్‌లు"}
 {"en": "From: Bill", "t": "వీరి నుండి: బిల్"}
+{"en": "Good morning!\n\nI just wanted to check how the designs are coming. Will they be ready before we start building the new balloons?", "t": "గుడ్ మార్నింగ్!\n\nనేను డిజైన్‌లు ఎలా వస్తున్నాయో చెక్ చేయాలనుకుంటున్నాను. మేము కొత్త బెలూన్‌ల నిర్మాణాన్ని ప్రారంభించడానికి ముందు అవి రెడీ అవుతాయా?"}
 {"en": "Display size and text settings have been reset", "t": "డిస్‌ప్లే సైజ్, టెక్స్ట్ సెట్టింగ్‌లు రీసెట్ చేయబడ్డాయి"}
 {"en": "Reset display size and text?", "t": "డిస్‌ప్లే సైజు, టెక్స్ట్‌ను రీసెట్ చేయాలా?"}
 {"en": "Any weekend plans?", "t": "వీకెండ్ ప్లాన్‌లు ఏమైనా ఉన్నాయా?"}
@@ -2132,6 +2166,9 @@
 {"en": "To start and stop magnification, quickly tap the screen %1$d times", "t": "మాగ్నిఫికేషన్‌ను ప్రారంభించడానికి, ఆపివేయడానికి, స్క్రీన్‌పై %1$d సార్లు వేగంగా ట్యాప్ చేయండి"}
 {"en": "To start and stop magnification, quickly tap the screen twice with %1$d fingers", "t": "మాగ్నిఫికేషన్ ప్రారంభించడానికి, ఆపివేయడానికి, %1$d వేళ్లతో స్క్రీన్‌పై వేగంగా డబుల్ ట్యాప్ చేయండి"}
 {"en": "This shortcut will be available after you finish device setup.", "t": "మీరు పరికర సెటప్‌ను పూర్తి చేసిన తర్వాత ఈ షార్ట్‌కట్ అందుబాటులో ఉంటుంది."}
+{"en": "To use this feature, swipe up from the bottom of the screen with 2 fingers.\n\nTo switch between features, swipe up with 2 fingers and hold.", "t": "ఈ ఫీచర్‌ను ఉపయోగించడానికి, స్క్రీన్ దిగువ నుండి 2 వేళ్లతో పైకి స్వైప్ చేయండి.\n\nఫీచర్‌ల మధ్య స్విచ్ అవడానికి, 2 వేళ్లతో పైకి స్వైప్ చేసి పట్టుకోండి."}
+{"en": "To use this feature, swipe up from the bottom of the screen with 3 fingers.\n\nTo switch between features, swipe up with 3 fingers and hold.", "t": "ఈ ఫీచర్‌ను ఉపయోగించడానికి, స్క్రీన్ దిగువ నుండి 3 వేళ్లతో పైకి స్వైప్ చేయండి.\n\nఫీచర్‌ల మధ్య స్విచ్ అవడానికి, 3 వేళ్లతో పైకి స్వైప్ చేసి పట్టుకోండి."}
+{"en": "To use an accessibility feature, swipe up from the bottom of the screen with 3 fingers.\n\nTo switch between features, swipe up with 3 fingers and hold.", "t": "యాక్సెస్ సౌలభ్య ఫీచర్‌లను ఉపయోగించడానికి, స్క్రీన్ దిగువ నుండి 3 వేళ్లతో పైకి స్వైప్ చేయండి.\n\nఫీచర్‌ల మధ్య స్విచ్ అవడానికి, 3 వేళ్లతో పైకి స్వైప్ చేసి పట్టుకోండి."}
 {"en": "Customize button", "t": "బటన్‌ను అనుకూలంగా మార్చండి"}
 {"en": "accessibility button", "t": "యాక్సెసిబిలిటీ బటన్"}
 {"en": "accessibility gesture", "t": "యాక్సెసిబిలిటీ సంజ్ఞ"}
@@ -2250,12 +2287,14 @@
 {"en": "No hearing devices connected", "t": "వినికిడి పరికరాలు కనెక్ట్ కాలేదు"}
 {"en": "Add hearing aids", "t": "వినికిడి మద్దతు ఉపకరణాలను జోడించండి"}
 {"en": "Pair hearing aids", "t": "వినికిడి పరికరాల పెయిర్"}
+{"en": "On the next screen, tap on your hearing aids. You may need to pair the left and right ears separately.\n\nMake sure your hearing aids are turned on and ready to pair.", "t": "తర్వాతి స్క్రీన్‌లో, మీ వినికిడి పరికరాలపై ట్యాప్ చేయండి. మీరు ఎడమ, కుడి చెవులను విడిగా పెయిర్ చేయాల్సి రావచ్చు.\n\nమీ వినికిడి పరికరాలు ఆన్ చేయబడి ఉన్నాయని, పెయిర్ చేయడానికి సిద్ధంగా ఉన్నాయని నిర్ధారించుకోండి."}
 {"en": "Hearing device controls", "t": "వినికిడి డివైజ్ కంట్రోల్స్"}
 {"en": "Hearing device shortcut", "t": "వినికిడి పరికరం షార్ట్‌కట్"}
 {"en": "Hearing aid compatibility", "t": "వినికిడి పరికరంతో అనుకూలత"}
 {"en": "Improves compatibility with telecoils and reduces unwanted noise", "t": "టెలికాయిల్స్‌తో అనుకూలతను మెరుగుపరుస్తుంది, అవాంఛిత శబ్దాన్ని తగ్గిస్తుంది"}
 {"en": "About hearing devices", "t": "వినికిడి పరికరాల గురించి పరిచయం"}
 {"en": "Pair hearing device", "t": "వినికిడి పరికరాన్ని పెయిర్ చేయండి"}
+{"en": "You can pair ASHA and LE Audio hearing devices on this page. Make sure your hearing device is turned on and ready to pair.", "t": "మీరు ఈ పేజీలో ASHA, LE ఆడియో వినికిడి పరికరాలను పెయిర్ చేయవచ్చు. మీ వినికిడి పరికరం ఆన్ చేయబడిందని, పెయిర్ చేయడానికి సిద్ధంగా ఉందని నిర్ధారించుకోండి."}
 {"en": "Available hearing devices", "t": "అందుబాటులోని వినికిడి పరికరాలు"}
 {"en": "Don\\u2019t see your hearing device?", "t": "మీ వినికిడి పరికరం కనిపించలేదా?"}
 {"en": "See more devices", "t": "మరిన్ని పరికరాలను చూడండి"}
@@ -2342,6 +2381,7 @@
 {"en": "Low battery", "t": "బ్యాటరీ తక్కువ ఉంది"}
 {"en": "Limit background activity?", "t": "నేపథ్య యాక్టివిటీని పరిమితం చేయాలా?"}
 {"en": "If you limit background activity for an app, it may misbehave", "t": "మీరు యాప్ నేపథ్య యాక్టివిటీని పరిమితం చేస్తే, అది సరిగ్గా పని చేయకపోవచ్చు."}
+{"en": "Since this app is not set to optimize battery, you can\\u2019t restrict it.\n\nTo restrict the app, first turn on battery optimization.", "t": "ఈ యాప్ బ్యాటరీని ఆప్టిమైజ్ చేయికి సెట్ చేయబడలేదు కనుక, దీన్ని మీరు పరిమితం చేయలేరు.\n\nయాప్‌ను పరిమితం చేయడానికి, మొదట బ్యాటరీ ఆప్టిమైజేషన్‌ను ఆన్ చేయండి."}
 {"en": "Manage battery usage", "t": "బ్యాటరీ వినియోగాన్ని మేనేజ్ చేయండి"}
 {"en": "Allow background usage", "t": "బ్యాక్‌గ్రౌండ్ వినియోగాన్ని అనుమతించండి"}
 {"en": "Enable for real-time updates, disable to save battery", "t": "రియల్-టైమ్ అప్‌డేట్‌ల కోసం ఎనేబుల్ చేయండి, బ్యాటరీని సేవ్ చేయడానికి డిజేబుల్ చేయండి"}
@@ -2382,6 +2422,7 @@
 {"en": "To help extend your battery's lifespan, charging is optimized", "t": "మీ బ్యాటరీ లైఫ్‌ను పొడిగించడంలో సహాయపడటానికి, ఛార్జింగ్ ఆప్టిమైజ్ చేయబడింది"}
 {"en": "Learn more about charging is paused", "t": "పాజ్ చేయబడిన ఛార్జింగ్ గురించి మరింత తెలుసుకోండి"}
 {"en": "Resume charging", "t": "ఛార్జింగ్‌ను కొనసాగించండి"}
+{"en": "To save battery, stop these apps from using battery in the background. Restricted apps may not work properly and notifications may be delayed.\n\nApps:", "t": "బ్యాటరీని ఆదా చేయడానికి, బ్యాక్‌గ్రౌండ్‌లో బ్యాటరీని వినియోగించుకుంటున్న ఈ యాప్‌లను ఆపివేయండి. పరిమితం చేయబడిన యాప్‌లు సరిగ్గా పనిచేయకపోవచ్చు మరియు నోటిఫికేషన్‌లు రావడానికి ఆలస్యం కావచ్చు.\n\nయాప్‌లు:"}
 {"en": "Restrict", "t": "పరిమితం చేేయి"}
 {"en": "Remove restriction?", "t": "పరిమితిని తీసివేయాలా?"}
 {"en": "This app will be able to use battery in the background. Your battery may run out sooner than expected.", "t": "ఈ యాప్ బ్యాక్‌గ్రౌండ్‌లో బ్యాటరీని ఉపయోగించగలదు. మీ బ్యాటరీ ఛార్జింగ్ త్వరగా ఖాళీ కావచ్చు."}
@@ -2391,6 +2432,7 @@
 {"en": "Battery Manager", "t": "బ్యాటరీ మేనేజర్"}
 {"en": "Manage apps automatically", "t": "యాప్‌లను ఆటోమేటిక్‌గా నిర్వహించండి"}
 {"en": "Restricted apps", "t": "నియంత్రించబడిన యాప్‌లు"}
+{"en": "These apps are restricted from background battery usage. They may not work as expected, and notifications may be delayed.", "t": "బ్యాక్‌గ్రౌండ్ బ్యాటరీ వినియోగం నుండి ఈ యాప్‌లు పరిమితం చేయబడ్డాయి. అవి అనుకున్న విధంగా పనిచేయకపోవచ్చు, అలాగే నోటిఫికేషన్‌లు ఆలస్యం కావచ్చు."}
 {"en": "Use Battery Manager", "t": "బ్యాటరీ మేనేజర్‌ను ఉపయోగించండి"}
 {"en": "Detect when apps drain battery", "t": "యాప్‌లు బ్యాటరీ శక్తిని హరిస్తున్నప్పుడు గుర్తించండి"}
 {"en": "Detecting when apps drain battery", "t": "యాప్‌లు బ్యాటరీని హరించేటప్పుడు గుర్తించడం"}
@@ -2496,6 +2538,7 @@
 {"en": "Use adaptive connectivity", "t": "అనుకూల కనెక్టివిటీని ఉపయోగించండి"}
 {"en": "Mobile network security", "t": "మొబైల్ నెట్‌వర్క్ సెక్యూరిటీ"}
 {"en": "Network type, encryption, notification controls", "t": "నెట్‌వర్క్ రకం, ఎన్‌క్రిప్షన్, నోటిఫికేషన్ కంట్రోల్స్"}
+{"en": "These settings help protect your calls, messages, and data from outdated or unencrypted networks that could expose you to data theft or surveillance", "t": "కాలం చెల్లిన లేదా ఎన్‌క్రిప్ట్ కాని నెట్‌వర్క్‌ల గుండా వెళ్లే మీ కాల్స్‌ను, మెసేజ్‌లను, డేటాను రక్షించడానికి ఈ సెట్టింగ్‌లు సహాయపడతాయి. తద్వారా, మీ డేటా చోరీ కాకుండా లేదా మానిటరింగ్‌లో బహిర్గతం కాకుండా రక్షింపబడుతుంది."}
 {"en": "Network notifications", "t": "నెట్‌వర్క్ నోటిఫికేషన్‌లు"}
 {"en": "Get notified when your device connects to an unencrypted network, or when a network records your unique device or SIM ID", "t": "మీ పరికరం ఎన్‌క్రిప్ట్ చేయని నెట్‌వర్క్‌కు కనెక్ట్ అయినప్పుడు, లేదా ఒక నెట్‌వర్క్, మీ యూనిక్ డివైజ్‌ను లేదా SIM IDని రికార్డ్ చేసినప్పుడు మీకు నోటిఫికేషన్ వస్తుంది"}
 {"en": "Network generations", "t": "నెట్‌వర్క్ జెనరేషన్‌లు"}
@@ -2528,6 +2571,7 @@
 {"en": "Uninstall certificates", "t": "సర్టిఫికెట్‌లను అన్‌ఇన్‌స్టాల్"}
 {"en": "Remove app", "t": "యాప్‌ను తీసివేయండి"}
 {"en": "Remove this app?", "t": "ఈ యాప్‌ను తీసివేయాలా?"}
+{"en": "This app won\\u2019t manage certificates, but it will stay on your device. Any certificates installed by the app will be uninstalled.", "t": "ఈ యాప్ సర్టిఫికెట్‌లను మేనేజ్ చేయదు, కానీ అది మీ పరికరంలో ఉంటుంది. యాప్ ద్వారా ఇన్‌స్టాల్ చేయబడిన సర్టిఫికెట్‌లు ఏవైనా అన్‌ఇన్‌స్టాల్ చేయబడతాయి."}
 {"en": "Emergency dialing signal", "t": "అత్యవసర డయలింగ్ సిగ్నల్"}
 {"en": "Set behavior when an emergency call is placed", "t": "అత్యవసర కాల్ వచ్చినప్పుడు చేయాల్సిన విధిని సెట్ చేయండి"}
 {"en": "Backup", "t": "బ్యాకప్"}
@@ -2541,6 +2585,8 @@
 {"en": "Automatic restore", "t": "ఆటోమేటిక్ పునరుద్ధరణ"}
 {"en": "When reinstalling an app, restore backed up settings and data", "t": "యాప్‌ను మళ్లీ ఇన్‌స్టాల్ చేస్తున్నప్పుడు, బ్యాకప్ చేయబడిన సెట్టింగ్‌లను మరియు డేటాను పునరుద్ధరించండి"}
 {"en": "Backup service isn't active", "t": "బ్యాకప్ సేవను సక్రియం చేయలేదు"}
+{"en": "Stop backing up your Wi\\u2011Fi passwords, bookmarks, other settings, and app data, plus erase all copies on Google servers?", "t": "Google సర్వర్‌ల్లో మీ Wi‑Fi పాస్‌వర్డ్‌లు, బుక్‌మార్క్‌లు, ఇతర సెట్టింగ్‌లు మరియు యాప్‌ డేటాను బ్యాకప్ చేయడాన్ని ఆపివేయడంతో పాటు అదనంగా అన్ని కాపీలను ఎరేజ్ చేయాలా?"}
+{"en": "Stop backing up device data (such as Wi-Fi passwords and call history) and app data (such as settings and files stored by apps), plus erase all copies on remote servers?", "t": "పరికర డేటా (Wi-Fi పాస్‌వర్డ్‌లు మరియు కాల్ హిస్టరీ వంటివి) మరియు యాప్‌ డేటాను (సెట్టింగ్‌లు మరియు యాప్‌ల ద్వారా స్టోరేజ్‌ చేయబడిన ఫైళ్లు వంటివి) బ్యాకప్ చేయడం ఆపివేసి, రిమోట్ సర్వర్‌ల్లోని అన్ని కాపీలను తీసివేయాలా?"}
 {"en": "Device admin settings", "t": "పరికర నిర్వాహకుల సెట్టింగ్‌లు"}
 {"en": "Device admin app", "t": "డివైజ్ అడ్మిన్ యాప్"}
 {"en": "Deactivate this device admin app", "t": "ఈ పరికర అడ్మిన్ యాప్‌ను డీయాక్టివేట్ చేయండి"}
@@ -2575,6 +2621,7 @@
 {"en": "Background data", "t": "బ్యాక్‌గ్రౌండ్ డేటా"}
 {"en": "Apps can sync, send, and receive data at any time", "t": "యాప్‌లు ఏ సమయంలోనైనా డేటాను సింక్ చేయవచ్చు, పంపవచ్చు మరియు స్వీకరించవచ్చు"}
 {"en": "Disable background data?", "t": "నేపథ్య డేటాను నిలిపివేయాలా?"}
+{"en": "Disabling background data extends battery life and lowers data use. Some apps may still use the background data connection.", "t": "నేపథ్య డేటాను నిలిపివేయడం వలన బ్యాటరీ జీవితకాలం పెరుగుతుంది మరియు డేటా వినియోగం తగ్గుతుంది. కొన్ని యాప్‌లు అప్పటికీ నేపథ్య డేటా కనెక్షన్‌ను ఉపయోగించవచ్చు."}
 {"en": "Sync is ON", "t": "సింక్‌ ఆన్‌లో ఉంది"}
 {"en": "Sync is OFF", "t": "సింక్‌ ఆఫ్‌లో ఉంది"}
 {"en": "Sync error", "t": "సింక్‌ ఎర్రర్"}
@@ -2593,6 +2640,7 @@
 {"en": "Remove account?", "t": "ఖాతాను తీసివేయాలా?"}
 {"en": "This change isn't allowed by your admin", "t": "ఈ మార్పును మీ నిర్వాహకులు అనుమతించలేదు"}
 {"en": "Can\\u2019t manually sync", "t": "మాన్యువల్‌గా సింక్ చేయడం సాధ్యపడదు"}
+{"en": "Sync for this item is currently disabled. To change this setting, temporarily turn on background data and automatic sync.", "t": "ఈ అంశం యొక్క సింక్‌ ప్రస్తుతం నిలిపివేయబడింది. ఈ సెట్టింగ్‌ను మార్చడానికి, నేపథ్య డేటాను మరియు ఆటోమేటిక్‌ సింక్‌ను తాత్కాలికంగా ప్రారంభించండి."}
 {"en": "Select all", "t": "అన్నీ ఎంచుకోండి"}
 {"en": "Data usage", "t": "డేటా వినియోగం"}
 {"en": "Mobile data & Wi\\u2011Fi", "t": "మొబైల్ డేటా & Wi‑Fi"}
@@ -2645,6 +2693,7 @@
 {"en": "Set always-on VPN?", "t": "ఎల్లప్పుడూ ఆన్‌లో ఉండే VPNని సెట్ చేయాలా?"}
 {"en": "When this setting is on, you won't have an internet connection until the VPN successfully connects", "t": "ఈ సెట్టింగ్ ఆన్‌లో ఉన్నప్పుడు, VPN విజయవంతంగా కనెక్ట్ అయ్యే వరకు మీకు ఇంటర్నెట్ కనెక్షన్ ఉండదు"}
 {"en": "Your existing VPN will be replaced, and you won't have an internet connection until the VPN successfully connects", "t": "ఇప్పటికే ఉన్న మీ VPN భర్తీ చేయబడుతుంది మరియు VPN విజయవంతంగా కనెక్ట్ అయ్యే వరకు మీకు ఇంటర్నెట్ కనెక్షన్ ఉండదు"}
+{"en": "You're already connected to an always-on VPN. If you connect to a different one, your existing VPN will be replaced, and always-on mode will turn off.", "t": "మీరు ఇప్పటికే ఎల్లప్పుడూ ఆన్‌లో ఉండే VPNకి కనెక్ట్ అయ్యారు. మీరు వేరొక దానికి కనెక్ట్ చేస్తే, ఇప్పటికే ఉన్న మీ VPN భర్తీ చేయబడుతుంది మరియు ఎల్లప్పుడూ ఆన్‌లో ఉంచే మోడ్ ఆఫ్ చేయబడుతుంది."}
 {"en": "You're already connected to a VPN. If you connect to a different one, your existing VPN will be replaced.", "t": "మీరు ఇప్పటికే VPNకి కనెక్ట్ అయ్యారు. మీరు వేరొక దానికి కనెక్ట్ చేస్తే, మీ ప్రస్తుత VPN భర్తీ చేయబడుతుంది."}
 {"en": "This app doesn't support always-on VPN", "t": "ఈ యాప్ ఎల్లప్పుడూ ఆన్‌లో ఉండే VPNకు మద్దతివ్వదు"}
 {"en": "Add VPN profile", "t": "VPN ప్రొపైల్‌ను జోడించండి"}
@@ -2684,6 +2733,7 @@
 {"en": "Set backup password", "t": "బ్యాకప్ పాస్‌వర్డ్‌ను సెట్ చేయి"}
 {"en": "Additional system updates", "t": "అదనపు సిస్టమ్ అప్‌డేట్‌లు"}
 {"en": "Network may be monitored", "t": "నెట్‌వర్క్ పర్యవేక్షించబడవచ్చు"}
+{"en": "A third party is capable of monitoring your network activity, including emails, apps, and secure websites.\n\nA trusted credential installed on your device is making this possible.", "t": "మూడవ పక్షం ఈమెయిళ్లు, యాప్‌లు మరియు సురక్షిత వెబ్‌సైట్‌లతో సహా మీ నెట్‌వర్క్ కార్యాచరణను పర్యవేక్షించగలిగే సామర్థ్యాన్ని కలిగి ఉంటారు.\n\nమీ పరికరంలో ఇన్‌స్టాల్ చేయబడిన విశ్వసనీయ ఆధారాల వలన ఇది సాధ్యపడుతుంది."}
 {"en": "Users", "t": "యూజర్‌లు"}
 {"en": "Users & profiles", "t": "వినియోగదారులు & ప్రొఫైళ్లు"}
 {"en": "Add user or profile", "t": "వినియోగదారు లేదా ప్రొఫైల్‌ను జోడించండి"}
@@ -2841,6 +2891,7 @@
 {"en": "battery saver, power saver, saver", "t": "బ్యాటరీ సేవర్, పవర్ సేవర్, సేవర్"}
 {"en": "adaptive preferences, adaptive battery", "t": "అనుకూల ప్రాధాన్యతలు , అనుకూల బ్యాటరీ"}
 {"en": "spelling, dictionary, spellcheck, auto-correct", "t": "అక్షరక్రమం, నిఘంటువు, స్పెల్ చెక్, స్వీయ-దిద్దుబాటు"}
+{"en": "recognizer, input, speech, speak, language, hands-free, hand free, recognition, offensive, word, audio, history, bluetooth headset", "t": "గుర్తింపు, ఇన్‌పుట్, ప్రసంగం, మాట్లాడటం, భాష, హ్యాండ్స్-ఫ్రీ, హ్యాండ్ ఫ్రీ, గుర్తింపు, అభ్యంతరకరం, పదం, ఆడియో, హిస్టరీ, బ్లూటూత్ హెడ్‌సెట్"}
 {"en": "rate, language, default, speak, speaking, tts, accessibility, screen reader, blind", "t": "రేటు, భాష, ఆటోమేటిక్, చదివి వినిపించు, చదివి వినిపించడం, tts, యాక్సెసిబిలిటీ, స్క్రీన్ రీడర్, అంధులు"}
 {"en": "clock, military", "t": "గడియారం, మిలిటరీ"}
 {"en": "reset, restore, factory", "t": "రీసెట్ చేయండి, పునరుద్ధరించు, ఫ్యాక్టరీ"}
@@ -2851,6 +2902,7 @@
 {"en": "nearby, location, history, reporting, GPS", "t": "సమీపంలోని, లొకేషన్, హిస్టరీ, రిపోర్టింగ్, GPS"}
 {"en": "account, add an account, work profile, add account, remove, delete", "t": "ఖాతా, ఖాతాను జోడించండి, వర్క్ ప్రొఫైల్, ఖాతాను జోడించండి, తీసివేయండి, తొలగించండి"}
 {"en": "restriction, restrict, restricted", "t": "పరిమితి, పరిమితం చేయి, పరిమితం చేయబడింది"}
+{"en": "text correction, correct, sound, vibrate, auto, language, gesture, suggest, suggestion, theme, offensive, word, type, emoji, international", "t": "వచన దిద్దుబాటు, దిద్దుబాటు చేయి, ధ్వని, వైబ్రేట్, ఆటోమేటిక్‌, భాష, సంజ్ఞ, సూచించు, సూచన, థీమ్, అభ్యంతరకరం, పదం, రకం, ఎమోజీ, అంతర్జాతీయం"}
 {"en": "reset, preferences, default", "t": "రీసెట్, ప్రాధాన్యతలు, ఆటోమేటిక్"}
 {"en": "apps, download, applications, system", "t": "యాప్‌లు, డౌన్‌లోడ్, యాప్‌లు, సిస్టమ్"}
 {"en": "apps, permissions, security", "t": "యాప్‌లు, అనుమతులు, సెక్యూరిటీ"}
@@ -2887,6 +2939,7 @@
 {"en": "dim screen, touchscreen, battery, smart brightness, dynamic brightness, Auto brightness", "t": "కాంతిహీన స్క్రీన్, టచ్‌స్క్రీన్, బ్యాటరీ, స్మార్ట్ ప్రకాశం, గతిశీల ప్రకాశం, స్వీయ ప్రకాశం"}
 {"en": "smart, dim screen, sleep, battery, timeout, attention, display, screen, inactivity", "t": "స్మార్ట్, మసక స్క్రీన్ స్లీప్, బ్యాటరీ, గడువు ముగింపు, అటెన్షన్, ప్రదర్శన, స్క్రీన్, ఇన్‌యాక్టివిటీ"}
 {"en": "camera, smart, auto rotate, auto-rotate, rotate, flip, rotation, portrait, landscape, orientation, vertical, horizontal", "t": "కెమెరా, స్మార్ట్, ఆటో రొటేట్, ఆటో-రొటేట్, రొటేట్, తిప్పండి, రొటేషన్, పోర్ట్రెయిట్, ల్యాండ్‌స్కేప్, ఓరియంటేషన్, వర్టికల్, హారిజాంటల్"}
+{"en": "dnd, schedule, notifications, block, silence, vibrate, sleep, work, focus, sound, mute, day, weekday, weekend, weeknight, event", "t": "dnd, షెడ్యూల్, నోటిఫికేషన్‌లు, బ్లాక్ చేయండి, నిశ్శబ్దం, వైబ్రేట్, స్లీప్, కార్యాలయం, దృష్టి సారించడం, ధ్వని, మ్యూట్, రోజు, వారంలో రోజు, వారాంతం, వారంలో రాత్రి, ఈవెంట్"}
 {"en": "screen, lock time, timeout, lockscreen", "t": "స్క్రీన్, లాక్ సమయం, గడువు ముగింపు, లాక్‌స్క్రీన్"}
 {"en": "memory, cache, data, delete, clear, free, space", "t": "మెమరీ, కాష్, డేటా, తొలగించండి, క్లియర్ చేయండి, ఖాళీ, స్థలం"}
 {"en": "connected, device, headphones, headset, speaker, wireless, pair, earbuds, music, media", "t": "కనెక్ట్ అయింది, పరికరం, హెడ్‌ఫోన్‌లు, హెడ్‌సెట్, స్పీకర్, వైర్‌లెస్, పెయిర్ చేయండి, ఇయర్‌బడ్‌లు, సంగీతం, మీడియా"}
@@ -2998,3 +3051,1354 @@
 {"en": "Notifications hidden", "t": "నోటిఫికేషన్‌లు దాచబడ్డాయి"}
 {"en": "Custom restrictions", "t": "అనుకూల పరిమితులు"}
 {"en": "When the screen is on", "t": "స్క్రీన్ ఆన్‌లో ఉన్నప్పుడు"}
+{"en": "When the screen is off", "t": "స్క్రీన్ ఆఫ్‌లో ఉన్నప్పుడు"}
+{"en": "Mute sound and vibration", "t": "ధ్వని మరియు వైబ్రేట్‌ను మ్యూట్ చేయి"}
+{"en": "Don't turn on screen", "t": "స్క్రీన్‌ను ఆన్ చేయవద్దు"}
+{"en": "Don't pop notifications on screen", "t": "స్క్రీన్‌పై నోటిఫికేషన్‌లను చూపవద్దు"}
+{"en": "Hide status bar icons at top of screen", "t": "స్క్రీన్ ఎగువున స్టేట‌స్ బార్ చిహ్నాలను దాచు"}
+{"en": "Hide notification dots on app icons", "t": "యాప్ చిహ్నాలలో నోటిఫికేషన్ డాట్‌లను దాచు"}
+{"en": "Don't wake for notifications", "t": "నోటిఫికేషన్‌ల కోసం యాక్టివేట్ చేయొద్దు"}
+{"en": "Hide from pull-down shade", "t": "కిందకు-లాగే షేడ్‌ నుండి దాచు"}
+{"en": "When screen is on", "t": "స్క్రీన్ ఆన్‌లో ఉన్నప్పుడు"}
+{"en": "Sound and vibration", "t": "ధ్వని మరియు వైబ్రేషన్"}
+{"en": "Sound, vibration, and some visual signs of notifications", "t": "ధ్వని, వైబ్రేషన్ మరియు కొన్ని నోటిఫికేషన్‌ల యొక్క దృశ్య లిస్ట్‌ చిహ్నాలు"}
+{"en": "Sound, vibration, and visual signs of notifications", "t": "ధ్వని, వైబ్రేషన్ మరియు నోటిఫికేషన్‌ల యొక్క దృశ్య లిస్ట్‌ చిహ్నాలు"}
+{"en": "Notifications needed for basic device activity and status will never be hidden.", "t": "ప్రాథమిక పరికర యాక్టివిటీకి, దాని స్టేటస్‌కు అవసరమైన నోటిఫికేషన్‌లు ఎప్పుడూ దాచబడవు."}
+{"en": "other options", "t": "ఇతర ఆప్షన్‌లు"}
+{"en": "Do Not Disturb will stay on until you turn it off", "t": "'అంతరాయం కలిగించవద్దు' మోడ్‌ను మీరు ఆఫ్ చేసేంత వరకు ఇది ఆన్‌లో ఉంటుంది"}
+{"en": "Priority only", "t": "ప్రాధాన్యత మాత్రమే"}
+{"en": "Until you turn off", "t": "మీరు ఆఫ్ చేసే వరకు"}
+{"en": "What can interrupt Do Not Disturb", "t": "'అంతరాయం కలిగించవద్దు'కు ఏది ఆటంకం కలిగించగలదు"}
+{"en": "People", "t": "వ్యక్తులు"}
+{"en": "Alarms & other interruptions", "t": "అలారాలు & ఇతర అంతరాయాలు"}
+{"en": "Duration for Quick Settings", "t": "క్విక్ సెట్టింగ్‌లకు వ్యవధి"}
+{"en": "When Do Not Disturb is on, sound and vibration will be muted, except for the items you allow above.", "t": "అంతరాయం కలిగించవద్దు ఆన్‌లో ఉన్నప్పుడు, పైన మీరు అనుమతించే అంశాల‌కు త‌ప్పించి మిగిలిన వాటికి శబ్దం, వైబ్రేషన్ మ్యూట్ చేయబడతాయి."}
+{"en": "Custom settings", "t": "అనుకూల సెట్టింగ్‌లు"}
+{"en": "Review schedule", "t": "షెడ్యూల్‌ను రివ్యూ చేయండి"}
+{"en": "Work profile sounds", "t": "వర్క్ ప్రొఫైల్ సౌండ్స్"}
+{"en": "Use personal profile sounds", "t": "వ్యక్తిగత ప్రొఫైల్ సౌండ్స్ ఉంచు"}
+{"en": "Use the same sounds as your personal profile", "t": "మీ వ్యక్తిగత ప్రొఫైల్‌లో ఉన్న సౌండ్స్‌నే ఉపయోగించండి"}
+{"en": "Default work notification sound", "t": "ఆటోమేటిక్‌ వర్క్ నోటిఫికేషన్ సౌండ్"}
+{"en": "Default work alarm sound", "t": "ఆటోమేటిక్‌ వర్క్ అలారం సౌండ్"}
+{"en": "Same as personal profile", "t": "వ్యక్తిగత ప్రొఫైల్‌లో లాగా ఉంచబడతాయి"}
+{"en": "Use personal profile sounds?", "t": "వ్యక్తిగత ప్రొఫైల్ సౌండ్స్ ఉపయోగించాలా?"}
+{"en": "Your work profile will use the same sounds as your personal profile", "t": "మీ వ్యక్తిగత ప్రొఫైల్‌లో ఉన్న సౌండ్స్‌నే మీ వర్క్ ప్రొఫైల్ ఉపయోగిస్తుంది"}
+{"en": "Conversation", "t": "సంభాషణ"}
+{"en": "Manage", "t": "మేనేజ్ చేయండి"}
+{"en": "App notifications", "t": "యాప్ నోటిఫికేషన్‌లు"}
+{"en": "Control notifications from individual apps", "t": "ఒక్కో యాప్ నుండి వచ్చే నోటిఫికేషన్‌లను వేర్వేరుగా కంట్రోల్ చేయండి"}
+{"en": "Work notifications", "t": "వర్క్ నోటిఫికేషన్‌లు"}
+{"en": "Adaptive notification priority", "t": "అనుకూల నోటిఫికేషన్ ప్రాధాన్యత"}
+{"en": "Automatically set lower priority notifications to Gentle", "t": "తక్కువ ప్రాధాన్యత నోటిఫికేషన్‌లను ఆటోమేటిక్‌గా సాధారణానికి సెట్ చేసి ఉంచుతుంది"}
+{"en": "Adaptive notification ranking", "t": "అనుకూల నోటిఫికేషన్ ర్యాంకింగ్"}
+{"en": "Automatically rank notifications by relevance", "t": "ఇది నోటిఫికేషన్‌లను ఔచిత్యాన్ని బట్టి ఆటోమేటిక్‌గా ర్యాంక్ చేస్తుంది"}
+{"en": "Adaptive notification feedback", "t": "అనుకూల నోటిఫికేషన్ ఫీడ్‌బ్యాక్"}
+{"en": "Indicate adjustments made to notifications and show the option to provide feedback to the system", "t": "నోటిఫికేషన్‌లకు చేసిన సర్దుబాట్లను సూచిస్తుంది, అలాగే సిస్టమ్‌కు ఫీడ్‌బ్యాక్‌ను అందించే ఆప్షన్‌ను చూపుతుంది"}
+{"en": "Reset notification importance", "t": "నోటిఫికేషన్ ప్రాముఖ్యతను రీసెట్ చేయండి"}
+{"en": "Reset user changed importance settings and allow notification assistant to prioritize", "t": "యూజర్ మార్చిన ప్రాముఖ్యత సెట్టింగ్‌లను రీసెట్ చేయండి, నోటిఫికేషన్ అసిస్టెంట్‌ను ప్రాధాన్యత ఇవ్వడానికి అనుమతించండి"}
+{"en": "Suggested actions and replies", "t": "సూచించబడిన చర్యలు, రిప్లయిలు"}
+{"en": "Automatically show suggested actions & replies", "t": "సూచనాత్మక చర్యలను & రిప్లయిలను ఆటోమేటిక్‌గా చూపుతుంది"}
+{"en": "Show recent and snoozed notifications", "t": "ఇటీవలి, అలాగే తాత్కాలికంగా వాయిదా వేసిన నోటిఫికేషన్‌లను చూడండి"}
+{"en": "Use notification history", "t": "నోటిఫికేషన్ హిస్టరీ ఉపయోగించండి"}
+{"en": "Notification history turned off", "t": "నోటిఫికేషన్ హిస్టరీ ఆఫ్ చేయబడింది"}
+{"en": "Turn on notification history to see recent notifications and snoozed notifications", "t": "ఇటీవలి నోటిఫికేషన్‌లను, తాత్కాలికంగా వాయిదా వేసిన నోటిఫికేషన్‌లను చూడటానికి నోటిఫికేషన్ హిస్టరీని ఆన్‌లో ఉంచండి"}
+{"en": "No recent notifications", "t": "ఇటీవలి నోటిఫికేషన్‌లు ఏవీ లేవు"}
+{"en": "Your recent and snoozed notifications will appear here", "t": "మీ నోటిఫికేషన్‌లలో ఇటీవలి వాటితో పాటు, తాత్కాలికంగా స్నూజ్ చేయబడినవి ఇక్కడ కనిపిస్తాయి"}
+{"en": "view notification settings", "t": "నోటిఫికేషన్ సెట్టింగ్‌లను చూడండి"}
+{"en": "open notification", "t": "నోటిఫికేషన్‌ను తెరువు"}
+{"en": "Allow notification snoozing", "t": "నోటిఫికేషన్‌లను తాత్కాలికంగా ఆపివేయడాన్ని అనుమతించండి"}
+{"en": "Notification dot on app icon", "t": "యాప్ చిహ్నంపై నోటిఫికేషన్ డాట్"}
+{"en": "Notification bundles", "t": "నోటిఫికేషన్ బండిల్స్"}
+{"en": "Bubbles", "t": "బబుల్స్"}
+{"en": "Bubble this conversation", "t": "ఈ సంభాషణను బబుల్ చేయండి"}
+{"en": "Turn on bubbles for device?", "t": "పరికరానికి బబుల్స్ ఆన్ చేయాలా?"}
+{"en": "Turning on bubbles for this app will also turn on bubbles for your device.\n\nThis affects other apps or conversations that are allowed to bubble.", "t": "ఈ యాప్‌నకు బబుల్స్ ఆన్ చేస్తే మీ పరికరానికి కూడా బబుల్స్ ఆన్ అవుతాయి.\n\nబబుల్ చేయడానికి అనుమతించబడిన ఇతర యాప్‌లు లేదా సంభాషణలను కూడా ఇది ప్రభావితం చేస్తుంది."}
+{"en": "On / Conversations can appear as floating icons", "t": "ఆన్ / సంభాషణలు తేలియాడే చిహ్నాలుగా కనిపించవచ్చు"}
+{"en": "Allow apps to show bubbles", "t": "బబుల్‌లను చూపించడానికి యాప్‌లను అనుమతించండి"}
+{"en": "Some conversations will appear as floating icons on top of other apps", "t": "కొన్ని సంభాషణలు ఇతర యాప్‌లపై తేలియాడే చిహ్నాలుగా కనిపిస్తాయి."}
+{"en": "All conversations can bubble", "t": "అన్ని సంభాషణలు బబుల్ కాగలవు"}
+{"en": "Selected conversations can bubble", "t": "ఎంపిక చేసిన సంభాషణలు బబుల్ కాగలవు"}
+{"en": "Nothing can bubble", "t": "ఏవీ బబుల్ కావు"}
+{"en": "Conversations", "t": "సంభాషణలు"}
+{"en": "Turn off bubbles for this conversation", "t": "ఈ సంభాషణ కోసం బబుల్స్‌ను ఆఫ్ చేయండి"}
+{"en": "Turn on bubbles for this conversation", "t": "ఈ సంభాషణ కోసం బబుల్స్‌ను ఆన్ చేయండి"}
+{"en": "Swipe right to dismiss, left to show menu", "t": "తీసివేయడానికి కుడికి, మెనూను చూపడానికి ఎడమకు స్వైప్ చేయండి"}
+{"en": "Swipe left to dismiss, right to show menu", "t": "తీసివేయడానికి ఎడమకు, మెనూను చూపడానికి కుడికి స్వైప్ చేయండి"}
+{"en": "Hide silent notifications in status bar", "t": "స్టేటస్ బార్‌లో సైలెంట్ నోటిఫికేషన్‌లను దాచండి"}
+{"en": "Blink light", "t": "కాంతి మిణుకుమిణుకు అనేలా ఉంచు"}
+{"en": "Skip lock screen", "t": "లాక్ స్క్రీన్‌ను స్కిప్ చేయండి"}
+{"en": "After unlocking, go directly to last used screen. Notifications won’t show on lock screen. Swipe down from top to see them.", "t": "అన్‌లాక్ చేశాక, చివరిగా ఉపయోగించిన స్క్రీన్‌కు వెళ్లండి. లాక్ స్క్రీన్‌లో నోటిఫికేషన్‌లు కనిపించవు. వాటిని చూడటానికి పై నుండి కిందికి స్వైప్ చేయండి."}
+{"en": "Lock screen, Lockscreen, Skip, Bypass", "t": "లాక్ స్క్రీన్, లాక్ స్క్రీన్, దాటవేయి, బైపాస్"}
+{"en": "When work profile is locked", "t": "వర్క్ ప్రొఫైల్ లాక్ అయినప్పుడు"}
+{"en": "Lock screen notification minimalism", "t": "లాక్ స్క్రీన్ నోటిఫికేషన్ మినిమలిజం"}
+{"en": "Show fewer notifications on lock screen", "t": "లాక్ స్క్రీన్‌పై కొన్ని నోటిఫికేషన్‌లను చూపండి"}
+{"en": "Show only new notifications on lock screen", "t": "లాక్ స్క్రీన్‌లో కొత్త నోటిఫికేషన్‌లను మాత్రమే చూడండి"}
+{"en": "Automatically remove previously viewed notifications from the lock screen", "t": "లాక్ స్క్రీన్ నుండి మునుపు చూసిన నోటిఫికేషన్‌లను ఆటోమేటిక్‌గా తీసివేయండి"}
+{"en": "Full list", "t": "పూర్తి లిస్ట్"}
+{"en": "The current default placement is a full shelf and notification stack.", "t": "ప్రస్తుత ఆటోమేటిక్ ప్లేస్‌మెంట్ పూర్తి షెల్ఫ్, నోటిఫికేషన్ స్ట్యాక్‌గా చూపబడుతుంది."}
+{"en": "Compact", "t": "సంక్షిప్తమైన"}
+{"en": "New notifications are collapsed into a shelf on your lockscreen.", "t": "కొత్త నోటిఫికేషన్‌లు లాక్ స్క్రీన్ షెల్ఫ్‌లో కుదించబడ్డాయి."}
+{"en": "Notifications on lock screen", "t": "లాక్‌స్క్రీన్‌లో నోటిఫికేషన్‌లు"}
+{"en": "Show conversations, default, and silent", "t": "సంభాషణలు, ఆటోమేటిక్, నిశ్శబ్దం - ఈ నోటిఫికేషన్‌లను చూపండి"}
+{"en": "Hide silent conversations and notifications", "t": "నిశ్శబ్ద సంభాషణలను, నోటిఫికేషన్‌లను దాచిపెట్టండి"}
+{"en": "Don\\u2019t show any notifications", "t": "ఏవిధమైన నోటిఫికేషన్‌లను చూపించవద్దు"}
+{"en": "Sensitive notifications", "t": "గోప్యమైన నోటిఫికేషన్‌లు"}
+{"en": "Sensitive work profile notifications", "t": "గోప్యమైన వర్క్ ప్రొఫైల్ నోటిఫికేషన్‌లు"}
+{"en": "Show sensitive work profile content when locked", "t": "లాక్ అయినప్పుడు గోప్యమైన వర్క్ ప్రొఫైల్ కంటెంట్‌ను చూపుతుంది"}
+{"en": "Show sensitive content only when unlocked", "t": "గోప్యమైన కంటెంట్‌ను అన్‌లాక్‌లో మాత్రమే చూపుతుంది"}
+{"en": "Don\\u2019t show notifications at all", "t": "ఎలాంటి నోటిఫికేషన్‌లను చూపవద్దు"}
+{"en": "What do you want your lock screen to show?", "t": "మీ లాక్ స్క్రీన్ ఏమి చూపాలని మీరు కోరుకుంటున్నారు?"}
+{"en": "Show all work notification content", "t": "మొత్తం వర్క్ నోటిఫికేషన్ కంటెంట్‌ను చూపు"}
+{"en": "Hide sensitive work content", "t": "గోప్యమైన వర్క్ ప్లేస్ కంటెంట్‌ను దాచండి"}
+{"en": "Hide seen notifications", "t": "చూసిన నోటిఫికేషన్‌లను దాచండి"}
+{"en": "Seen notifications are removed from the lock screen.", "t": "లాక్ స్క్రీన్‌లో చూసిన నోటిఫికేషన్లు తీసివేయబడ్డాయి."}
+{"en": "Hide silent notifications", "t": "నిశ్శబ్ద నోటిఫికేషన్‌లు దాచండి"}
+{"en": "Silent notifications and conversations are removed from the lock screen.", "t": "లాక్ స్క్రీన్‌లో నిశ్శబ్ద నోటిఫికేషన్‌లు, సంభాషణలు తీసివేయబడ్డాయి."}
+{"en": "Profile notifications", "t": "ప్రొఫైల్ నోటిఫికేషన్‌లు"}
+{"en": "Notification category", "t": "నోటిఫికేషన్ కేటగిరీ"}
+{"en": "Behavior", "t": "ప్రవర్తన"}
+{"en": "Conversation section", "t": "సంభాషణ విభాగం"}
+{"en": "Allow app to use conversation section", "t": "సంభాషణ విభాగంను ఉపయోగించడానికి యాప్‌ను అనుమతిస్తుంది"}
+{"en": "Not a conversation", "t": "సంభాషణ కాదు"}
+{"en": "Remove from the conversation section", "t": "సంభాషణ విభాగం నుండి తీసివేయండి"}
+{"en": "This is a conversation", "t": "ఇది ఒక సంభాషణ"}
+{"en": "Add to the conversation section", "t": "సంభాషణ విభాగానికి జోడించండి"}
+{"en": "No priority conversations", "t": "ప్రాధాన్య సంభాషణలు ఏవీ లేవు"}
+{"en": "Priority conversations", "t": "ప్రాధాన్య సంభాషణలు"}
+{"en": "Show at top of conversation section and appear as floating bubbles", "t": "సంభాషణల విభాగంలో ఎగువున తేలుతున్న బుబుల్స్‌లా కనిపిస్తాయి"}
+{"en": "Show at top of conversation section", "t": "సంభాషణ విభాగంలో ఎగువున చూపబడుతుంది"}
+{"en": "Non-priority conversations", "t": "ప్రాధాన్యత లేని సంభాషణలు"}
+{"en": "Recent conversations", "t": "ఇటీవలి సంభాషణలు"}
+{"en": "Clear recent conversations", "t": "ఇటీవలి సంభాషణలు క్లియర్ చేయండి"}
+{"en": "Recent conversations removed", "t": "ఇటీవలి సంభాషణలు తీసివేయబడ్డాయి"}
+{"en": "Conversation removed", "t": "సంభాషణ తీసివేయబడింది"}
+{"en": "Priority and modified conversations will appear here", "t": "ప్రాధాన్యతగల, అలాగే మార్పులు చేసిన సంభాషణలు ఇక్కడ కనిపిస్తాయి"}
+{"en": "Minimize", "t": "కుదించండి"}
+{"en": "Pop on screen", "t": "స్క్రీన్‌పై పాప్ అవుతుంది"}
+{"en": "Silent", "t": "నిశ్శబ్దం"}
+{"en": "Allow interruptions", "t": "అంతరాయాలను అనుమతించండి"}
+{"en": "Let the app make sound, vibrate, and/or pop notifications on screen", "t": "యాప్‌ను శబ్దం, వైబ్రేట్ చేయనివ్వండి మరియు/లేదా స్క్రీన్‌పై నోటిఫికేషన్‌లను చూపనివ్వండి"}
+{"en": "Priority", "t": "ప్రాధాన్యత"}
+{"en": "Shows at top of conversation section, appears as floating bubble, displays profile picture on lock screen", "t": "సంభాషణ విభాగం ఎగువన ఉంటుంది, తేలుతున్న బబుల్‌లాగా కనిపిస్తుంది, లాక్ స్క్రీన్‌పై ప్రొఫైల్ ఫోటోను ప్రదర్శిస్తుంది"}
+{"en": "In the pull-down shade, collapse notifications to one line", "t": "నోటిఫికేషన్ తెరలో, నోటిఫికేష‌న్‌ల‌ను ఒక లైన్‌కు కుదించ‌వ‌చ్చు"}
+{"en": "No sound or vibration", "t": "సౌండ్ లేదా వైబ్రేషన్‌లు ఏవీ ఉండవు"}
+{"en": "No sound or vibration and appears lower in conversation section", "t": "శబ్దం లేదా వైబ్రేషన్ లేదు, సంభాషణ విభాగం దిగువన కనిపిస్తుంది"}
+{"en": "May ring or vibrate based on device settings", "t": "పరికర సెట్టింగ్‌ల ఆధారంగా రింగ్ లేదా వైబ్రేట్ కావచ్చు"}
+{"en": "When device is unlocked, show notifications as a banner across the top of the screen", "t": "పరికరాన్ని అన్‌లాక్ చేసినప్పుడు స్క్రీన్ పైభాగంలో ఒక‌ బ్యానర్‌గా నోటిఫికేషన్‌లను చూపించండి"}
+{"en": "Notification read, reply & control", "t": "నోటిఫికేష‌న్‌ను చ‌ద‌వండి, రిప్ల‌యి ఇవ్వండి, కంట్రోల్ చేయండి"}
+{"en": "Control which apps and devices can read notifications", "t": "ఎటువంటి యాప్‌లు, పరికరాలు నోటిఫికేషన్‌లను చదవవచ్చో కంట్రోల్ చేయండి"}
+{"en": "Access to work profile notifications is blocked", "t": "కార్యాలయ ప్రొఫైల్‌ నోటిఫికేషన్‌లకు యాక్సెస్ బ్లాక్ చేయబడింది"}
+{"en": "Enhanced notifications", "t": "మెరుగైన నోటిఫికేషన్‌లు"}
+{"en": "Get suggested actions, replies, and more", "t": "సూచించిన చర్యలు, రిప్లయిలు, అలాగే మరిన్ని పొందండి"}
+{"en": "No installed apps have requested notification access.", "t": "ఇన్‌స్టాల్ చేసిన అనువర్తనాలేవీ నోటిఫికేషన్ యాక్సెస్‌ను రిక్వెస్ట్ చేయలేదు."}
+{"en": "Allow notification access", "t": "నోటిఫికేషన్ యాక్సెస్‌ను అనుమతించండి"}
+{"en": "Read your notifications", "t": "మీ నోటిఫికేషన్‌లను చదవగలదు"}
+{"en": "It can read your notifications, including personal information such as contacts, messages, and photos.", "t": "ఇది కాంటాక్ట్‌లు, మెసేజ్‌లు, ఇంకా ఫోటోల వంటి వ్యక్తిగత సమాచారంతో పాటు మీ నోటిఫికేషన్‌లను చదవగలదు."}
+{"en": "Reply to messages", "t": "మెసేజ్‌లకు రిప్లయి ఇవ్వగలదు"}
+{"en": "It can reply to messages and take action on buttons in notifications, including snoozing or dismissing notifications and answering calls.", "t": "ఇది మెసేజ్‌లకు రిప్లయి ఇవ్వగలదు, అలాగే నోటిఫికేషన్‌లను తాత్కాలికంగా వాయిదా వేయడం లేదా విస్మరించడం, ఇంకా కాల్స్‌కు సమాధానం ఇవ్వడంతో పాటు నోటిఫికేషన్‌లలోని బటన్‌లపై చర్య తీసుకోగలదు."}
+{"en": "Change settings", "t": "సెట్టింగ్‌లను మార్చడం"}
+{"en": "It can turn Do Not Disturb on or off and change related settings.", "t": "ఇది 'అంతరాయం కలిగించవద్దు'ను ఆన్ లేదా ఆఫ్ చేయగలదు, అలాగే సంబంధిత సెట్టింగ్‌లను మార్చగలదు."}
+{"en": "It can manage and activate Modes, and change related settings.", "t": "ఇది మోడ్‌లను మేనేజ్ చేయగలదు, యాక్టివేట్ చేయగలదు, ఇంకా సంబంధిత సెట్టింగ్‌లను మార్చగలదు."}
+{"en": "Real-time", "t": "రియల్-టైమ్"}
+{"en": "Ongoing communication from apps in use, navigation, phone calls, and more", "t": "ప్రస్తుతం వాడుతున్న యాప్‌లు, నావిగేషన్, ఫోన్ కాల్స్‌ మొదలైన వాటి నుండి కమ్యూనికేషన్"}
+{"en": "SMS, text messages, and other communications", "t": "SMSలు, టెక్స్ట్ మెసేజ్‌లు, ఇతర కమ్యూనికేషన్‌లు"}
+{"en": "May ring or vibrate based on settings", "t": "సెట్టింగ్‌ల ఆధారంగా రింగ్ అవచ్చు లేదా వైబ్రేట్ కావచ్చు"}
+{"en": "Notifications that never make sound or vibrations", "t": "నోటిఫికేషన్‌లు ఎప్పుడూ సౌండ్ చేయవు లేదా వైబ్రేషన్ కలిగించవు"}
+{"en": "Allowed", "t": "అనుమతించబడింది"}
+{"en": "Not allowed", "t": "అనుమతించబడలేదు"}
+{"en": "See all apps", "t": "అన్ని యాప్‌లను చూడండి"}
+{"en": "Change settings for each app that sends notifications", "t": "నోటిఫికేష‌న్‌ల‌ను పంపుతున్న‌ ప్ర‌తి యాప్‌న‌కు సంబంధించిన సెట్టింగ్‌ల‌ను మార్చండి"}
+{"en": "Apps shown on device", "t": "పరికరంలో కనిపించే యాప్‌లు"}
+{"en": "This app doesn\\u2019t support enhanced settings", "t": "మెరుగుపరిచిన సెట్టింగ్‌లను ఈ యాప్ సపోర్ట్ చేయదు"}
+{"en": "More settings are available inside this app", "t": "ఈ యాప్‌లో మరిన్ని సెట్టింగ్‌లు అందుబాటులో ఉన్నాయి"}
+{"en": "Notification cooldown", "t": "నోటిఫికేషన్ కూల్‌డౌన్"}
+{"en": "Use notification cooldown", "t": "నోటిఫికేషన్ కూల్‌డౌన్‌ను ఉపయోగించండి"}
+{"en": "Apply to work profiles", "t": "వర్క్ ప్రొఫైల్‌లకు వర్తింపజేయండి"}
+{"en": "Apply to work profile apps", "t": "వర్క్ ప్రొఫైల్ యాప్‌లకు వర్తింపజేయండి"}
+{"en": "Bundled notifications", "t": "బండిల్ చేసిన నోటిఫికేషన్‌లు"}
+{"en": "Use notification bundling", "t": "నోటిఫికేషన్‌లను బండిల్ చేయడాన్ని ఉపయోగించండి"}
+{"en": "Notifications with similar themes will be silenced and grouped together for a quieter experience. Bundling will override an app's own notification settings.", "t": "ఒకేరకమైన థీమ్‌లతో కూడిన నోటిఫికేషన్‌లు మ్యూట్ చేయబడతాయి, ఇంకా నిశ్శబ్ద ఎక్స్‌పీరియన్స్ కోసం గ్రూప్ చేయబడతాయి. బండిల్ చేయడం అనేది యాప్‌నకు సంబంధించిన నోటిఫికేషన్ సెట్టింగ్‌లను ఓవర్‌రైడ్ చేస్తుంది."}
+{"en": "VR helper services", "t": "VR సహాయక సర్వీసులు"}
+{"en": "No installed apps have requested to be run as VR helper services.", "t": "ఇన్‌స్టాల్ చేసిన యాప్‌లేవీ వాటిని VR సహాయక సర్వీసులుగా రన్ చేయాల్సిందిగా రిక్వెస్ట్ చేయలేదు."}
+{"en": "When device is in VR", "t": "పరికరం VRలో ఉన్నప్పుడు"}
+{"en": "Reduce blur (recommended)", "t": "బ్లర్ తగ్గించు (సిఫార్సు చేయబడింది)"}
+{"en": "Reduce flicker", "t": "ప్ర‌కాశంలో అస్థిర‌త‌ను త‌గ్గించు"}
+{"en": "Picture-in-picture", "t": "పిక్చర్-ఇన్-పిక్చర్"}
+{"en": "No installed apps support Picture-in-picture", "t": "చిత్రంలో చిత్రానికి మద్దతిచ్చే యాప్‌లు ఏవీ ఇన్‌స్టాల్ చేయబడలేదు"}
+{"en": "Allow picture-in-picture", "t": "పిక్చర్-ఇన్-పిక్చర్‌ను అనుమతించండి"}
+{"en": "Connected work & personal apps", "t": "కనెక్టెడ్ వర్క్ ప్లేస్ & పర్సనల్ యాప్స్"}
+{"en": "Not connected", "t": "కనెక్ట్ చేయబడలేదు"}
+{"en": "No connected apps", "t": "కనెక్ట్ చేసిన యాప్‌లు ఏవీ లేవు"}
+{"en": "cross profile connected app apps work and personal", "t": "కార్యాలయ మరియు వ్యక్తిగత ప్రొఫైళ్ల మధ్య క్రాస్ ప్రొఫైల్"}
+{"en": "Connect these apps", "t": "ఈ యాప్‌లను కనెక్ట్ చేయండి"}
+{"en": "Connected apps share permissions and can access each other\\u2019s data.", "t": "కనెక్ట్ చేయబడిన యాప్‌లకు అనుమతులు ఇవ్వబడతాయి. అలాగే అవి ఒక దాని డేటాను మ‌రొక‌టి యాక్సెస్ చేయగలుగుతాయి."}
+{"en": "Only connect apps if you trust them not to share personal data with your IT admin.", "t": "మీ IT అడ్మిన్‌తో వ్యక్తిగత డేటాను షేర్ చేయవు అని మీరు విశ్వసించే యాప్‌లను మాత్రమే కనెక్ట్ చేయండి."}
+{"en": "You can disconnect apps anytime in your device\\u2019s privacy settings.", "t": "మీ పరికర గోప్యతా సెట్టింగ్‌లలో మీరు ఎప్పుడైనా యాప్‌లను డిస్‌కనెక్ట్ చేయవచ్చు."}
+{"en": "App data", "t": "యాప్ డేటా"}
+{"en": "No apps connected", "t": "యాప్‌లు ఏవీ కనెక్ట్ కాలేదు"}
+{"en": "Tap to get the app", "t": "యాప్‌ను పొందడానికి ట్యాప్ చేయండి"}
+{"en": "Do Not Disturb access", "t": "అంతరాయం కలిగించవద్దు యాక్సెస్"}
+{"en": "Allow Do Not Disturb", "t": "'అంతరాయం కలిగించవద్దు' ఫీచర్‌ను అనుమతించండి"}
+{"en": "No installed apps have requested Do Not Disturb access", "t": "ఇన్‌స్టాల్ చేసిన యాప్‌లేవీ అంతరాయం కలిగించవద్దు యాక్సెస్ రిక్వెస్ట్ చేయలేదు"}
+{"en": "Modes access", "t": "మోడ్‌ల యాక్సెస్"}
+{"en": "Allow Modes access", "t": "మోడ్‌లకు యాక్సెస్‌ను అనుమతించండి"}
+{"en": "No installed apps have requested Modes access", "t": "ఇన్‌స్టాల్ చేసిన యాప్‌లేవీ మోడ్‌లకు యాక్సెస్‌ను రిక్వెస్ట్ చేయలేదు"}
+{"en": "You haven't allowed notifications from this app", "t": "మీరు ఈ యాప్ నుండి నోటిఫికేషన్‌లను అనుమతించలేదు"}
+{"en": "At your request, Android is blocking this category of notifications from appearing on this device", "t": "మీ రిక్వెస్ట్ మేరకు ఈ పరికరంలో ఈ కేటగిరీకి చెందిన నోటిఫికేషన్‌లు కనిపించకుండా Android బ్లాక్ చేస్తోంది"}
+{"en": "At your request, Android is blocking this group of notifications from appearing on this device", "t": "మీ అభ్యర్ధన మేరకు Android, ఈ పరికరంలో ఈ గ్రూప్‌ యొక్క నోటిఫికేషన్‌లను కనిపించకుండా బ్లాక్ చేస్తోంది"}
+{"en": "This app does not send notifications", "t": "ఈ యాప్ నోటిఫికేషన్‌లను పంపదు"}
+{"en": "Categories", "t": "కేటగిరీలు"}
+{"en": "Other", "t": "ఇతరం"}
+{"en": "This app has not posted any notifications", "t": "ఈ యాప్ ఏ నోటిఫికేషన్‌లను పోస్ట్ చేయలేదు"}
+{"en": "Show unused categories", "t": "ఉపయోగించని కేటగిరీలను చూడండి"}
+{"en": "Additional settings in the app", "t": "యాప్‌లోని అదనపు సెట్టింగ్‌లు"}
+{"en": "Hide unused categories", "t": "ఉపయోగించని కేటగిరీలను దాచండి"}
+{"en": "Block all", "t": "అన్నింటినీ బ్లాక్ చేయండి"}
+{"en": "Never show these notifications", "t": "ఈ నోటిఫికేషన్‌లను ఎప్పుడూ చూపవద్దు"}
+{"en": "Show notifications", "t": "నోటిఫికేషన్‌లను చూపండి"}
+{"en": "Never show notifications in the shade or on peripheral devices", "t": "నోటిఫికేషన్‌లను ఎన్నడూ షేడ్‌లో లేదా అనుబంధ పరికరాల్లో చూపవద్దు"}
+{"en": "Allow full-screen notifications", "t": "ఫుల్ స్క్రీన్ నోటిఫికేషన్‌లను అనుమతించండి"}
+{"en": "Allow notifications to take up the full screen when the device is locked", "t": "పరికరం లాక్ చేసినప్పుడు ఫుల్ స్క్రీన్‌ను ఉపయోగించడానికి, నోటిఫికేషన్‌లను అనుమతించండి"}
+{"en": "Allow notification dot", "t": "నోటిఫికేషన్ డాట్‌ను అనుమతించండి"}
+{"en": "Show notification dot", "t": "నోటిఫికేషన్ డాట్‌ చూపించండి"}
+{"en": "Override Do Not Disturb", "t": "'అంతరాయం కలిగించవద్దు'ను ఓవర్‌రైడ్ చేయండి"}
+{"en": "Let these notifications continue to interrupt when Do Not Disturb is on", "t": "అంతరాయం కలిగించవద్దు ఫీచర్‌ ఆన్‌లో ఉన్నా కూడా, నోటిఫికేషన్‌ వచ్చిన సంగతిని తెలియజెప్పడానికి ఈ నోటిఫికేషన్‌లను అనుమతిస్తుంది"}
+{"en": "Vibration", "t": "వైబ్రేషన్"}
+{"en": "Sound", "t": "సౌండ్"}
+{"en": "Schedule name", "t": "షెడ్యూల్ పేరు"}
+{"en": "Enter schedule name", "t": "షెడ్యూల్ పేరుని ఎంటర్ చేయండి"}
+{"en": "Schedule name already in use", "t": "ఈ షెడ్యూల్ పేరు ఇప్పటికే ఉపయోగంలో ఉంది"}
+{"en": "Add more", "t": "మరిన్ని జోడించండి"}
+{"en": "Add event schedule", "t": "ఈవెంట్ షెడ్యూల్ జోడించండి"}
+{"en": "Add time schedule", "t": "టైమ్‌ షెడ్యూల్‌ జోడించండి"}
+{"en": "Choose schedule type", "t": "షెడ్యూల్ రకాన్ని ఎంచుకోండి"}
+{"en": "These settings can't be changed right now. An app has automatically turned on Do Not Disturb with custom behavior.\"", "t": "ఈ సెట్టింగ్‌లు ప్రస్తుతం మార్చబడవు. ఒక యాప్ అనుకూల ప్రవర్తనతో ఆటోమేటిక్‌గా అంతరాయం కలిగించవద్దుని ఆన్ చేసింది."}
+{"en": "These settings can't be changed right now. Do Not Disturb was manually turned on with custom behavior.\"", "t": "ఈ సెట్టింగ్‌లు ప్రస్తుతం మార్చబడవు. అనుకూల ప్రవర్తనతో అంతరాయం కలిగించవద్దు మాన్యువల్‌గా ఆన్ చేయబడింది."}
+{"en": "Event", "t": "ఈవెంట్"}
+{"en": "During events for", "t": "వీటి సంబంధిత ఈవెంట్‌ల సమయంలో"}
+{"en": "Any calendar", "t": "ఏదైనా క్యాలెండర్"}
+{"en": "Where reply is", "t": "రిప్లయి ఇలా ఉంటే"}
+{"en": "Yes, Maybe, or Not replied", "t": "అవును, అవకాశం ఉంది, లేదా రిప్లయి లేదు"}
+{"en": "Yes or Maybe", "t": "అవును, అవకాశం ఉంది"}
+{"en": "Rule not found.", "t": "నిబంధన కనుగొనబడలేదు."}
+{"en": "Days", "t": "రోజులు"}
+{"en": "Alarm can override end time", "t": "ముగింపు సమయాన్ని అలారం ఓవర్‌రైడ్ చేయవచ్చు"}
+{"en": "Schedule turns off when an alarm rings", "t": "అలారం మోగగానే షెడ్యూల్ ఆఫ్ అవుతుంది"}
+{"en": "Do Not Disturb behavior", "t": "\"అంతరాయం కలిగించవద్దు\" మోడ్ సెట్టింగ్‌లు"}
+{"en": "Use default settings", "t": "ఆటోమేటిక్ సెట్టింగ్‌లను ఉపయోగించండి"}
+{"en": "Create custom settings for this schedule", "t": "ఈ షెడ్యూల్ కోసం అనుకూల సెట్టింగ్‌లను క్రియేట్ చేయండి"}
+{"en": ",\\u0020", "t": ","}
+{"en": "All conversations", "t": "అన్ని సంభాషణలు"}
+{"en": "all conversations", "t": "అన్ని సంభాషణలు"}
+{"en": "priority conversations", "t": "ప్రాధాన్య సంభాషణలు"}
+{"en": "Conversations settings", "t": "సంభాషణల సెట్టింగ్‌లు"}
+{"en": "Who can interrupt", "t": "ఎవరు అంతరాయం కలిగించగలరు"}
+{"en": "Even if messaging or calling apps can\\u0027t notify you, people you choose here can still reach you through those apps", "t": "మెసేజింగ్ లేదా కాలింగ్ యాప్‌లు మీకు నోటిఫై చేయకపోయినా, మీరు ఇక్కడ ఎంపిక చేసిన వ్యక్తులు ఇప్పటికీ ఆ యాప్‌ల ద్వారా మిమ్మల్ని చేరుకోగలరు"}
+{"en": "calls", "t": "కాల్స్‌"}
+{"en": "Calls that can interrupt", "t": "అంతరాయం కలిగించగల కాల్స్‌"}
+{"en": "To make sure allowed calls make sound, check that device is set to ring", "t": "అనుమతించిన కాల్స్‌ వచ్చినప్పుడు శబ్దం వస్తుందని నిర్ధారించుకోవడానికి, పరికరం రింగ్ మోడ్‌లో ఉందో లేదో చెక్ చేయండి"}
+{"en": "Starred contacts", "t": "స్టార్ గుర్తు ఉన్న కాంటాక్ట్‌లు"}
+{"en": "(No name)", "t": "(పేరు లేదు)"}
+{"en": "Messages", "t": "మెసేజ్‌లు"}
+{"en": "messages", "t": "మెసేజ్‌లు"}
+{"en": "To make sure allowed messages make sound, check that device is set to ring", "t": "అనుమతి ఉన్న మెసేజ్‌లు వచ్చినప్పుడు శబ్దం వస్తుందని నిర్ధారించుకోవడానికి, పరికరం రింగ్ మోడ్‌లో ఉందో లేదో చెక్ చేయండి"}
+{"en": "All messages can reach you", "t": "అన్ని మెసేజ్‌లు మిమ్మల్ని చేరుతాయి"}
+{"en": "All calls can reach you", "t": "అన్ని కాల్స్‌ మిమ్మల్ని చేరుతాయి"}
+{"en": "Anyone", "t": "ఎవరైనా"}
+{"en": "Contacts settings", "t": "కాంటాక్ట్‌ల సెట్టింగ్‌లు"}
+{"en": "Starred contacts settings", "t": "స్టార్ ఉన్న కాంటాక్ట్‌ల సెట్టింగ్‌లు"}
+{"en": "Alarms", "t": "అలారాలు"}
+{"en": "From timers, alarms, security systems, and other apps", "t": "టైమర్‌లు, అలారంలు, సెక్యూరిటీ సిస్టమ్‌లు, ఇతర యాప్‌ల నుంచి"}
+{"en": "alarms", "t": "అలారాలు"}
+{"en": "Media sounds", "t": "మీడియా సౌండ్స్"}
+{"en": "Sounds from videos, games, and other media", "t": "వీడియోలు, గేమ్‌లు, ఇతర మీడియా నుండి వచ్చే ధ్వనులు"}
+{"en": "media", "t": "మీడియా"}
+{"en": "Media", "t": "మీడియా"}
+{"en": "Touch sounds", "t": "టచ్ సౌండ్స్"}
+{"en": "Sounds from the keyboard and other buttons", "t": "కీబోర్డ్, ఇతర బటన్‌ల నుండి వచ్చే శబ్దాలు"}
+{"en": "touch sounds", "t": "టచ్ సౌండ్స్"}
+{"en": "Reminders", "t": "రిమైండర్‌లు"}
+{"en": "From tasks and reminders", "t": "టాస్క్‌లు, రిమైండర్‌ల నుంచి"}
+{"en": "reminders", "t": "రిమైండర్‌లు"}
+{"en": "From upcoming calendar events", "t": "రానున్న క్యాలెండర్ ఈవెంట్‌ల నుంచి"}
+{"en": "events", "t": "ఈవెంట్‌లు"}
+{"en": "Events", "t": "ఈవెంట్‌లు"}
+{"en": "Apps that can interrupt", "t": "అంతరాయం కలిగించగల యాప్‌లు"}
+{"en": "Selected apps", "t": "ఎంచుకున్న యాప్‌లు"}
+{"en": "Apps settings", "t": "యాప్‌ల సెట్టింగ్‌లు"}
+{"en": "Allow apps to override", "t": "భర్తీ చేయడానికి యాప్‌లను అనుమతించండి"}
+{"en": "Select more apps", "t": "మరిన్ని యాప్‌లను ఎంచుకోండి"}
+{"en": "No apps selected", "t": "యాప్‌లు ఏవీ ఎంచుకోబడలేదు"}
+{"en": "No apps can interrupt", "t": "యాప్‌లు ఏవీ అంతరాయాన్ని కలిగించలేవు"}
+{"en": "Add apps", "t": "యాప్‌లను జోడించండి"}
+{"en": "All notifications", "t": "అన్ని నోటిఫికేషన్‌లు"}
+{"en": "Some notifications", "t": "కొన్ని నోటిఫికేషన్‌లు"}
+{"en": "Selected people can still reach you, even if you don\\u2019t allow apps to interrupt", "t": "అంతరాయం కలిగించడానికి యాప్‌లను మీరు అనుమతించకపోయినప్పటికీ, ఎంచుకున్న వ్యక్తులు ఇప్పటికీ మిమ్మల్ని సంప్రదించగలరు"}
+{"en": "Notifications that can interrupt", "t": "అంతరాయం కలిగించ గల నోటిఫికేషన్‌లు"}
+{"en": "Nothing can interrupt", "t": "ఏదీ అంతరాయాన్ని కలిగించలేదు"}
+{"en": "No one can interrupt", "t": "ఎవ్వరూ అంతరాయాన్ని కలిగించలేరు"}
+{"en": "Some people can interrupt", "t": "కొంతమంది వ్యక్తులు అంతరాయాన్ని కలిగించగలరు"}
+{"en": "Repeat callers can interrupt", "t": "రిపీట్ కాలర్‌లు అంతరాయాన్ని కలిగించవచ్చు"}
+{"en": "All people can interrupt", "t": "వ్యక్తులందరూ అంతరాయం కలిగించగలరు"}
+{"en": "Repeat callers", "t": "రిపీట్ కాలర్‌లను అనుమతించండి"}
+{"en": "Allow repeat callers", "t": "రిపీట్ కాలర్స్‌ను అనుమతించండి"}
+{"en": "anyone", "t": "ఎవరైనా"}
+{"en": "contacts", "t": "కాంటాక్ట్‌లు"}
+{"en": "starred contacts", "t": "స్టార్ గుర్తు ఉన్న కాంటాక్ట్‌లు"}
+{"en": "repeat callers", "t": "రిపీట్ కాలర్‌లు"}
+{"en": "Change to alarms only indefinitely", "t": "నిరవధికంగా అలారాలు మాత్రమే ఎంపికకు మార్చుతుంది"}
+{"en": "Edit mode", "t": "ఎడిట్ మోడ్"}
+{"en": "Custom mode", "t": "అనుకూల మోడ్"}
+{"en": "Mode name", "t": "మోడ్ పేరు"}
+{"en": "Mode name cannot be empty", "t": "మోడ్ పేరు ఖాళీగా ఉండకూడదు"}
+{"en": "Choose an icon", "t": "చిహ్నాన్ని ఎంచుకోండి"}
+{"en": "Bedtime routine", "t": "నిద్రించే సమయ రొటీన్"}
+{"en": "While driving", "t": "డ్రైవింగ్‌లో ఉన్నప్పుడు"}
+{"en": "This mode will never turn on when disabled", "t": "డిజేబుల్ చేసినప్పుడు ఈ మోడ్ ఎప్పటికీ ఆన్ అవ్వదు"}
+{"en": "This mode may turn on automatically based on its settings", "t": "ఈ మోడ్ దాని సెట్టింగ్‌లను బట్టి ఆటోమేటిక్‌గా ఆన్ అవ్వవచ్చు"}
+{"en": "Set a mode to sync with calendar events and invite responses", "t": "క్యాలెండర్ ఈవెంట్‌లతో సింక్ చేయడానికి, సమాధానాలను ఆహ్వానించడానికి మోడ్‌ను సెట్ చేయండి"}
+{"en": "Design a calming sleep routine. Set alarms, dim the screen, and block notifications.", "t": "గాఢంగా నిద్రపోవడానికి దినచర్యను రూపొందించండి. అలారాలను సెట్ చేయండి, స్క్రీన్‌ను డిమ్‌గా చేయండి, నోటిఫికేషన్‌లను బ్లాక్ చేయండి."}
+{"en": "Prioritize safety on the road for a focused and distraction-free drive", "t": "రహదారిపై భద్రతకు ప్రాధాన్యత ఇవ్వడం ద్వారా దృష్టి పెట్టి, పరధ్యానం లేకుండా డ్రైవ్ చేయండి"}
+{"en": "Block distractions or interruptions from your device to gain focus", "t": "దృష్టి సారించేందుకు మీ పరికరం నుండి వచ్చే పరధ్యానాలను లేదా అంతరాయాలను బ్లాక్ చేయండి"}
+{"en": "Eliminate all distractions for a quiet environment", "t": "నిశ్శబ్ద వాతావరణం కోసం అన్ని పరధ్యానాలను తొలగించండి"}
+{"en": "Personalize device experiences and settings for different users", "t": "వేర్వేరు యూజర్‌ల కోసం పరికర ఎక్స్‌పీరియన్స్‌లను, సెట్టింగ్‌లను వ్యక్తిగతీకరించండి"}
+{"en": "Minimize interruptions by only allowing important people and apps to reach you", "t": "ముఖ్యమైన వ్యక్తులను, యాప్స్‌ను మాత్రమే మిమ్మల్ని సంప్రదించడానికి అనుమతించడం ద్వారా అంతరాయాలను తగ్గించండి"}
+{"en": "Keep your device in sync with your day’s events", "t": "రోజువారీ ఈవెంట్‌లతో మీ పరికరాన్ని సింక్‌లో ఉంచండి"}
+{"en": "Wake up feeling like 100%", "t": "తాజా అనుభూతితో మేల్కొనండి"}
+{"en": "Put safety first while on the road", "t": "రోడ్డుపై ఉన్నప్పుడు ముందు, భద్రతకు ప్రాధాన్యత ఇవ్వండి"}
+{"en": "For moments when courtesy counts", "t": "మీరు వ్యూహాత్మకంగా వ్యవహరించాల్సిన పరిస్థితుల కోసం"}
+{"en": "Guided usage to help you stay in good hands", "t": "మిమ్మల్ని సురక్షితంగా ఉంచడంలో సహాయపడటానికి సూచనలను అనుసరించండి"}
+{"en": "Take control of your attention", "t": "మీ దృష్టిని కంట్రోల్ చేయండి"}
+{"en": "Warning", "t": "హెచ్చరిక"}
+{"en": "Send feedback about this device", "t": "ఈ పరికరంపై ఫీడ్‌బ్యాక్‌ ఇవ్వండి"}
+{"en": "Enter admin PIN", "t": "నిర్వాహకుల పిన్‌ని నమోదు చేయండి"}
+{"en": "App pinning", "t": "యాప్‌ను పిన్ చేయడం"}
+{"en": "App pinning allows you to keep the current app in view until you unpin it. This feature can be used, for example, to let a trusted friend play a specific game.", "t": "యాప్‌ను పిన్ చేయడం వలన, ప్రస్తుతం ఉన్న యాప్‌ను మీరు మళ్లీ అన్‌పిన్ చేసేంత వరకూ అది వీక్షణలోనే ఉంటుంది. ఒక నిర్దిష్ట గేమ్‌ను ఆడటానికి నమ్మకమైన ఫ్రెండ్‌ను అనుమతించడం అనేది ఈ ఫీచర్ వినియోగానికి ఒక ఉదాహరణ."}
+{"en": "Ask for unlock pattern before unpinning", "t": "అన్‌పిన్ చేయడానికి ముందు అన్‌లాక్ ఆకృతి కోసం అడుగు"}
+{"en": "Ask for PIN before unpinning", "t": "అన్‌పిన్ చేయడానికి ముందు పిన్‌ను అడుగు"}
+{"en": "Ask for password before unpinning", "t": "అన్‌పిన్ చేయడానికి ముందు పాస్‌వర్డ్ కోసం అడుగు"}
+{"en": "Lock device when unpinning", "t": "అన్‌పిన్ చేస్తున్నప్పుడు పరికరాన్ని లాక్ చేయి"}
+{"en": "Confirm you want to erase your eSIM", "t": "మీరు మీ eSIMను తొలగించాలనుకుంటున్నారని నిర్ధారించండి"}
+{"en": "Verify it\\u0027s you before erasing an eSIM", "t": "eSIMను ఫ్యాక్టరీ రీసెట్ చేసే ముందు ఇది మీరేనని వెరిఫై చేయండి"}
+{"en": "Advanced memory protection beta", "t": "అధునాతన మెమరీ రక్షణ బీటా"}
+{"en": "Advanced memory protection", "t": "అధునాతన మెమరీ రక్షణ"}
+{"en": "This beta feature helps you protect your device from bugs that may put your security at risk.", "t": "ఈ బీటా ఫీచర్ మీ సెక్యూరిటకి ప్రమాదం కలిగించే బగ్‌ల నుండి మీ పరికరాన్ని రక్షించడంలో మీకు సహాయపడుతుంది."}
+{"en": "On after restart", "t": "రీస్టార్ట్ చేసిన తర్వాత ఆన్ చేయండి"}
+{"en": "Off after restart", "t": "రీస్టార్ట్ చేసిన తర్వాత ఆఫ్ చేయండి"}
+{"en": "Currently unavailable for your device", "t": "ఇప్పుడు మీ పరికరానికి అందుబాటులో లేదు"}
+{"en": "Always on for your device", "t": "మీ పరికరంకు ఎల్లప్పుడూ ఆన్‌లో ఉంచండి"}
+{"en": "You\\u0027ll have to restart your device to turn Advanced memory protection on or off. When it\\u0027s on, you may notice slower device performance.", "t": "అధునాతన మెమరీ ప్రొటెక్షన్ ఆన్ లేదా ఆఫ్ చేయడానికి మీరు మీ పరికరాన్ని రీస్టార్ట్ చేయవలసి ఉంటుంది. ఇది ఆన్‌లో ఉన్నప్పుడు, మీరు పరికరం పనితీరు మందగించడం గమనించవచ్చు."}
+{"en": "Restart device?", "t": "పరికరాన్ని రీస్టార్ట్ చేయాలా?"}
+{"en": "You\\u0027ll need to restart your device to turn on Advanced memory protection.", "t": "అధునాతన మెమరీ రక్షణను ఆన్ చేయడానికి మీరు మీ పరికరాన్ని రీస్టార్ట్ చేయవలసి ఉంటుంది."}
+{"en": "You\\u0027ll need to restart your device to turn off Advanced memory protection.", "t": "అధునాతన మెమరీ రక్షణను ఆఫ్ చేయడానికి మీరు మీ పరికరాన్ని రీస్టార్ట్ చేయవలసి ఉంటుంది."}
+{"en": "Learn more about Advanced memory protection.", "t": "అధునాతన మెమరీ రక్షణ గురించి మరింత తెలుసుకోండి."}
+{"en": "This work profile is managed by:", "t": "ఈ వర్క్ ప్రొఫైల్‌ను వీరు మేనేజ్ చేస్తున్నారు:"}
+{"en": "Open supported links", "t": "సపోర్ట్ చేసే లింక్‌లను తెరవడం"}
+{"en": "In your browser", "t": "మీ బ్రౌజర్‌లో"}
+{"en": "Choose how to open web links for this app", "t": "ఈ యాప్‌నకు సంబంధించిన వెబ్ లింక్‌లను ఎలా తెరవాలో ఎంచుకోండి"}
+{"en": "Links to open in this app", "t": "ఈ యాప్‌లో తెరవబడే లింక్‌లు"}
+{"en": "Supported links", "t": "సపోర్ట్ చేసే లింక్‌లు"}
+{"en": "Other default preferences", "t": "ఇతర ఆటోమేటిక్ సెట్టింగ్ ప్రాధాన్యతలు"}
+{"en": "Add link", "t": "లింక్‌ను యాడ్ చేయి"}
+{"en": "An app can verify links to automatically open in the app.", "t": "యాప్‌లో ఆటోమేటిక్‌గా తెరవబడే లింక్‌లను ఆ యాప్ వెరిఫై చేయగలదు."}
+{"en": "Show verified links list", "t": "వెరిఫై చేయబడిన లింక్‌ల లిస్ట్‌ను చూపించు"}
+{"en": "Checking for other supported links\\u2026", "t": "సపోర్ట్ చేయబడిన ఇతర లింక్‌ల కోసం చెక్ చేస్తోంది…"}
+{"en": "internal storage", "t": "అంతర్గత స్టోరేజ్‌"}
+{"en": "external storage", "t": "బాహ్య స్టోరేజ్‌"}
+{"en": "Storage used", "t": "వినియోగించిన స్టోరేజ్"}
+{"en": "Change storage", "t": "నిల్వను మార్చండి"}
+{"en": "No permissions granted", "t": "అనుమతులు మంజూరు కాలేదు"}
+{"en": "No permissions requested", "t": "అనుమతులేవీ రిక్వెస్ట్ చేయలేదు"}
+{"en": "Control app access to your data", "t": "మీ డేటాకు యాప్ యాక్సెస్‌ను నియంత్రించండి"}
+{"en": "Privacy dashboard", "t": "గోప్యతా డ్యాష్‌బోర్డ్"}
+{"en": "Show which apps recently used permissions", "t": "ఇటీవల ఏ యాప్‌లు అనుమతులను ఉపయోగించాయో చూపించు"}
+{"en": "Unused apps", "t": "ఉపయోగించని యాప్‌లు"}
+{"en": "Pause app activity if unused", "t": "యాప్‌ను ఉపయోగించకపోతే దాని యాక్టివిటీని పాజ్ చేయండి"}
+{"en": "Remove permissions, delete temporary files, and stop notifications", "t": "అనుమతులను తీసివేయండి, తాత్కాలిక ఫైళ్లను తొలగించండి, అలాగే నోటిఫికేషన్‌లను ఆపివేయండి"}
+{"en": "Manage app if unused", "t": "యాప్‌ను ఉపయోగించకపోతే, మేనేజ్ చేయండి"}
+{"en": "Installed apps", "t": "ఇన్‌స్టాల్ చేసిన యాప్‌లు"}
+{"en": "Instant apps", "t": "ఇన్‌స్టంట్ యాప్‌లు"}
+{"en": "Turned off", "t": "ఆఫ్ చేయబడింది"}
+{"en": "Permission manager", "t": "అనుమతి మేనేజర్"}
+{"en": "Data sharing updates for location", "t": "లొకేషన్ కోసం డేటా షేరింగ్ అప్‌డేట్‌లు"}
+{"en": "Review apps that changed the way they may share your location data", "t": "మీ లొకేషన్ డేటాను షేర్ చేసే విధానాన్ని మార్చిన యాప్‌లను రివ్యూ చేయండి"}
+{"en": "Tap to wake", "t": "సక్రియం చేయడానికి నొక్కండి"}
+{"en": "Double-tap anywhere on the screen to wake device", "t": "పరికరాన్ని సక్రియం చేయడానికి స్క్రీన్‌పై ఎక్కడైనా రెండుసార్లు నొక్కండి"}
+{"en": "Opening links", "t": "లింక్‌లను తెరవడం"}
+{"en": "Don\\u2019t open supported links", "t": "సపోర్ట్ చేసే లింక్‌లను తెరవదు"}
+{"en": "Allow app to open supported links", "t": "సపోర్ట్ చేసే లింక్‌లను తెరవడానికి యాప్‌ను అనుమతించండి"}
+{"en": "Don’t allow app to open links", "t": "లింక్‌లను తెరవడానికి యాప్‌ను అనుమతించవద్దు"}
+{"en": "App claims to handle following links:", "t": "యాప్ ఈ కింది లింక్‌లను నిర్వహించే క్లెయిమ్ చేస్తుంది:"}
+{"en": "Assist & voice input", "t": "సహాయకం & వాయిస్ ఇన్‌పుట్"}
+{"en": "Digital assistant app", "t": "డిజిటల్ అసిస్టెంట్ యాప్"}
+{"en": "Default digital assistant app", "t": "ఆటోమేటిక్ డిజిటల్ అసిస్టెంట్ యాప్"}
+{"en": "Agree", "t": "అంగీకరిస్తున్నాను"}
+{"en": "Browser app", "t": "బ్రౌజర్ యాప్"}
+{"en": "Phone app", "t": "ఫోన్ యాప్"}
+{"en": "(System)", "t": "(సిస్టమ్)"}
+{"en": "Apps storage", "t": "యాప్‌ల స్టోరేజ్"}
+{"en": "Usage access", "t": "వినియోగ యాక్సెస్"}
+{"en": "Permit usage access", "t": "వినియోగ యాక్సెస్‌ను అనుమతించండి"}
+{"en": "Usage access allows an app to track what other apps you\\u2019re using and how often, as well as your carrier, language settings, and other details.", "t": "'వినియోగ యాక్సెస్' ద్వారా యాప్, మీరు ఏయే ఇతర యాప్‌లను ఉపయోగిస్తున్నారో, వాటిని ఎంత తరచుగా ఉపయోగిస్తున్నారో, అలాగే మీ క్యారియర్, భాష సెట్టింగ్‌లు, ఇతర వివరాలను ట్రాక్ చేయగలదు."}
+{"en": "Memory", "t": "మెమరీ"}
+{"en": "Battery optimization", "t": "బ్యాట‌రీ ఆప్టిమైజేష‌న్‌"}
+{"en": "Not optimized", "t": "ఆప్టిమైజ్ చేయనివి"}
+{"en": "Optimizing battery use", "t": "బ్యాటరీ వినియోగాన్ని ఆప్టిమైజ్ చేస్తోంది"}
+{"en": "Battery optimization not available", "t": "బ్యాటరీ ఆప్టిమైజేషన్ అందుబాటులో లేదు"}
+{"en": "Let app always run in background?", "t": "యాప్‌ను ఎల్లప్పుడూ బ్యాక్‌గ్రౌండ్‌లో రన్ చేయాలా?"}
+{"en": "No battery use since last full charge", "t": "చివరిగా పూర్తి ఛార్జింగ్ చేేసినప్పటి నుండి బ్యాటరీని అసలు వినియోగించలేదు"}
+{"en": "Share bug report?", "t": "బగ్ రిపోర్ట్‌ను షేర్ చేయాలా?"}
+{"en": "Your IT admin requested a bug report to help troubleshoot this device. Apps and data may be shared.", "t": "మీ ఐటి అడ్మిన్ ఈ పరికరం సమస్యకు పరిష్కారాన్ని కనుగొనడంలో సహాయం కోసం బగ్ రిపోర్ట్‌ను రిక్వెస్ట్ చేశారు. యాప్‌లు మరియు డేటా షేర్ చేయబడవచ్చు."}
+{"en": "Your IT admin requested a bug report to help troubleshoot this device. Apps and data may be shared, and your device may temporarily slow down.", "t": "మీ IT అడ్మిన్ ఈ పరికరం సమస్యకు పరిష్కారాన్ని కనుగొనడంలో సహాయం కోసం బగ్ రిపోర్ట్‌ను రిక్వెస్ట్ చేశారు. యాప్‌లు మరియు డేటా షేర్ చేయబడవచ్చు మరియు మీ పరికరం పనితీరు తాత్కాలికంగా నెమ్మదించవచ్చు."}
+{"en": "This bug report is being shared with your IT admin. Contact them for more details.", "t": "ఈ బగ్ రిపోర్ట్‌ మీ IT అడ్మిన్‌తో షేర్ చేయబడుతోంది. మరిన్ని వివరాల కోసం వారిని సంప్రదించండి."}
+{"en": "Decline", "t": "తిరస్కరిస్తున్నాను"}
+{"en": "No data transfer", "t": "డేటా బదిలీ లేదు"}
+{"en": "Charge connected device", "t": "కనెక్ట్ చేసిన పరికరాన్ని ఛార్జ్ చేయండి"}
+{"en": "File Transfer", "t": "ఫైల్ బదిలీ"}
+{"en": "Webcam", "t": "వెబ్‌క్యామ్"}
+{"en": "Convert videos to AVC", "t": "వీడియోలను AVCగా మార్చండి"}
+{"en": "Videos will play on more media players, but quality may be reduced", "t": "వీడియోలు మరిన్ని మీడియా ప్లేయర్‌లలో ప్లే అవుతాయి కానీ క్వాలిటీ తగ్గవచ్చు"}
+{"en": "Use USB for", "t": "దీని కోసం USBని ఉపయోగించండి"}
+{"en": "Default USB configuration", "t": "USB ఆటోమేటిక్ కాన్ఫిగరేషన్"}
+{"en": "Power options", "t": "పవర్ ఆప్షన్‌లు"}
+{"en": "USB Preferences", "t": "USB ప్రాధాన్యతలు"}
+{"en": "USB controlled by", "t": "USBని ఏది నియంత్రించాలి"}
+{"en": "Connected device", "t": "కనెక్ట్ చేసిన పరికరం"}
+{"en": "This device", "t": "ఈ పరికరం"}
+{"en": "Switching\\u2026", "t": "స్విచ్ అవుతోంది…"}
+{"en": "Couldn't switch", "t": "మార్చడం సాధ్యపడలేదు"}
+{"en": "Charging this device", "t": "ఈ పరికరాన్ని ఛార్జ్ చేస్తోంది"}
+{"en": "Charging connected device", "t": "కనెక్ట్ చేయబడిన పరికరాన్ని ఛార్జ్ చేస్తోంది"}
+{"en": "File transfer", "t": "ఫైల్ బదిలీ"}
+{"en": "File transfer and supplying power", "t": "ఫైల్ బదిలీ మరియు విద్యుత్తు శక్తి సరఫరా"}
+{"en": "USB tethering and supplying power", "t": "USB టెథెరింగ్ మరియు విద్యుత్తు శక్తి సరఫరా"}
+{"en": "PTP and supplying power", "t": "PTP మరియు విద్యుత్తు శక్తి సరఫరా"}
+{"en": "MIDI and supplying power", "t": "MIDI మరియు విద్యుత్తు శక్తి సరఫరా"}
+{"en": "Webcam and supplying power", "t": "వెబ్‌క్యామ్, విద్యుత్తు సరఫరా"}
+{"en": "Background check", "t": "బ్యాక్‌గ్రౌండ్ చెక్"}
+{"en": "Use text from screen", "t": "స్క్రీన్‌పై ఉన్న టెక్స్ట్‌ను ఉపయోగించడం"}
+{"en": "Allow the assist app to access the screen contents as text", "t": "స్క్రీన్‌పై ఉన్న కంటెంట్‌ను టెక్స్ట్ రూపంలో యాక్సెస్ చేయడానికి సహాయక యాప్‌ను అనుమతిస్తుంది"}
+{"en": "Use screenshot", "t": "స్క్రీన్‌షాట్‌ను ఉపయోగించండి"}
+{"en": "Allow the assist app to access an image of the screen", "t": "స్క్రీన్ ఇమేజ్‌ను యాక్సెస్ చేయడానికి సహాయక యాప్‌ను అనుమతిస్తుంది"}
+{"en": "Flash screen", "t": "స్క్రీన్‌ను ఫ్లాష్ చేయడం"}
+{"en": "Flash edges of screen when assist app accesses text from screen or screenshot", "t": "స్క్రీన్‌పై ఉండే, లేదా ఏదైనా స్క్రీన్‌షాట్‌లో ఉండే టెక్స్ట్‌ను సహాయక యాప్ యాక్సెస్ చేసినప్పుడు, స్క్రీన్ అంచులను ఫ్లాష్ చేస్తుంది"}
+{"en": "Assist apps can help you based on information from the screen you\\u2019re viewing. Some apps support both launcher and voice input services to give you integrated assistance.", "t": "సహాయక యాప్‌లు మీరు వీక్షిస్తున్న స్క్రీన్‌లోని సమాచారం ఆధారంగా మీకు సహాయపడగలవు. కొన్ని యాప్‌లు మీకు సమగ్రమైన సహాయాన్ని అందించడానికి లాంచర్‌కు, వాయిస్ ఇన్‌పుట్ సర్వీసులకు రెండింటికీ సపోర్ట్‌ చేస్తాయి."}
+{"en": "Maximum memory use", "t": "గరిష్ట మెమరీ వినియోగం"}
+{"en": "Memory usage", "t": "మెమరీ వినియోగం"}
+{"en": "App usage", "t": "యాప్‌ వినియోగం"}
+{"en": "Details", "t": "వివరాలు"}
+{"en": "No memory used in last 3 hours", "t": "గత 3 గంటల్లో మెమరీ ఏదీ వినియోగించలేదు"}
+{"en": "Sort by avg use", "t": "సగటు వినియోగం ఆధారంగా క్రమబద్ధీకరించు"}
+{"en": "Sort by max use", "t": "గరిష్ట వినియోగం ఆధారంగా క్రమబద్ధీకరించు"}
+{"en": "Performance", "t": "పనితీరు"}
+{"en": "Total memory", "t": "మొత్తం మెమరీ"}
+{"en": "Average used (%)", "t": "సగటుగా ఉపయోగించినది (%)"}
+{"en": "Memory used by apps", "t": "యాప్‌ల ద్వారా ఉపయోగించబడిన మెమరీ"}
+{"en": "Enable memory usage profiling", "t": "మెమరీ వినియోగ ప్రొఫైలింగ్‌ను ఆన్ చేయండి"}
+{"en": "Memory usage profiling requires additional system resources.", "t": "మెమరీ వినియోగ ప్రొఫైలింగ్‌కు అదనపు సిస్టమ్ సోర్స్‌లు అవసరం."}
+{"en": "Memory profiling disabled", "t": "మెమరీ ప్రొఫైలింగ్ డిజేబుల్ చేయబడింది"}
+{"en": "Maximum usage", "t": "గరిష్ట వినియోగం"}
+{"en": "No data used", "t": "డేటాను వినియోగించలేదు"}
+{"en": "The app will be able to turn on/off Do Not Disturb and make changes to related settings.", "t": "యాప్ అంతరాయం కలిగించవద్దు ఎంపికను ఆన్/ఆఫ్ చేయగలదు మరియు సంబంధిత సెట్టింగ్‌లకు మార్పులు చేయగలదు."}
+{"en": "Must stay turned on because notification access is on", "t": "నోటిఫికేషన్ యాక్సెస్ ఆన్‌లో ఉన్నందున తప్పనిసరిగా ఇది ఆన్‌లో ఉండాలి"}
+{"en": "All Do Not Disturb rules created by this app will be removed.", "t": "ఈ యాప్ ద్వారా రూపొందించిన అన్ని అంతరాయం కలిగించవద్దు నియమాలు తీసివేయబడతాయి."}
+{"en": "The app will be able to turn on/off Do Not Disturb, manage and activate Modes, and make changes to related settings.", "t": "ఈ యాప్ అంతరాయం కలిగించవద్దు అనే ఆప్షన్‌ను ఆన్/ఆఫ్ చేయగలదు, మోడ్‌లను మేనేజ్ చేయగలదు, యాక్టివేట్ చేయగలదు, ఇంకా సంబంధిత సెట్టింగ్‌లకు మార్పులు చేయగలదు."}
+{"en": "All modes created by this app will be removed.", "t": "ఈ యాప్ ద్వారా క్రియేట్ చేయబడిన అన్ని మోడ్స్ తీసివేయబడతాయి."}
+{"en": "Don\\u2019t optimize", "t": "ఆప్టిమైజ్ చేయవద్దు"}
+{"en": "Optimize", "t": "ఆప్టిమైజ్ చేయి"}
+{"en": "Recommended for better battery life", "t": "మెరుగైన బ్యాటరీ సామర్థ్యం కోసం సిఫార్సు చేయబడింది"}
+{"en": "Display over other apps", "t": "ఇతర యాప్‌ల ఎగువున ప్రదర్శించండి"}
+{"en": "Allow this app to display on top of other apps you\\u2019re using. This app will be able to see where you tap or change what\\u2019s displayed on the screen.", "t": "ఈ యాప్‌ని మీరు ఉపయోగించే ఇతర యాప్‌ల ఎగువున ప్రదర్శించడానికి అనుమతించండి. ఈ యాప్ మీరు స్క్రీన్‌పై ఎక్కడ ట్యాప్ చేస్తున్నారు, ఏది మారుస్తున్నారు అనేది చూడగలుగుతుంది."}
+{"en": "Change media output", "t": "మీడియా అవుట్‌పుట్‌ను మార్చండి"}
+{"en": "Allow app to switch media output", "t": "యాప్‌నకు మీడియా అవుట్‌పుట్ మార్చే అనుమతివ్వు"}
+{"en": "All files access", "t": "అన్ని ఫైళ్లకు యాక్సెస్"}
+{"en": "Allow access to manage all files", "t": "అన్ని ఫైళ్లను మేనేజ్‌ చేయడానికి అనుమతించండి"}
+{"en": "Allow this app to read, modify and delete all files on this device or any connected storage volumes. If granted, app may access files without your explicit knowledge.", "t": "ఈ పరికరంలో, లేదా కనెక్ట్ చేయబడిన ఏవైనా స్టోరేజ్ వాల్యూమ్‌లలో, అన్ని ఫైళ్లను చదవడానికి, మార్చడానికి, తొలగించడానికి ఈ యాప్‌నకు అనుమతిని ఇవ్వండి. అటువంటి అనుమతిని మీరు మంజూరు చేస్తే, మీకు ప్రత్యేకంగా తెలియపరచకుండానే మీ ఫైళ్లను యాప్, యాక్సెస్ చేయవచ్చు."}
+{"en": "Can access all files", "t": "అన్ని ఫైళ్లను యాక్సెస్ చేయగలవు"}
+{"en": "Full-screen notifications", "t": "ఫుల్ స్క్రీన్ నోటిఫికేషన్‌లు"}
+{"en": "Allow full-screen notifications from this app", "t": "ఈ యాప్ నుండి ఫుల్ స్క్రీన్ నోటిఫికేషన్‌లను అనుమతించండి"}
+{"en": "Write system preferences", "t": "సిస్టమ్ ప్రాధాన్యతలను రాయండి"}
+{"en": "Allow this app to modify system preferences on your behalf", "t": "మీ తరపున సిస్టమ్ ప్రాధాన్యతలను ఎడిట్ చేయడానికి ఈ యాప్‌ను అనుమతించండి"}
+{"en": "This permission allows an app to modify core system preferences.", "t": "ఈ అనుమతి కోర్ సిస్టమ్ ప్రాధాన్యతలను ఎడిట్ చేయడానికి యాప్‌ను అనుమతిస్తుంది."}
+{"en": "Media management apps", "t": "మీడియా మేనేజ్‌మెంట్ యాప్‌లు"}
+{"en": "Allow app to manage media", "t": "మీడియాను మేనేజ్ చేయడానికి యాప్‌ను అనుమతించండి"}
+{"en": "If allowed, this app can modify or delete media files created with other apps without asking you. App must have permission to access files and media.", "t": "అనుమతిస్తే, ఈ యాప్ మిమ్మల్ని అడగకుండానే, ఇతర యాప్‌లను ఉపయోగించి క్రియేట్ చేసిన మీడియా ఫైళ్లను ఎడిట్ చేస్తుంది లేదా తొలగిస్తుంది. ఫైళ్లను, మీడియాను యాక్సెస్ చేయడానికి యాప్‌నకు అనుమతి ఉండాలి."}
+{"en": "Media, File, Management, Manager, Manage, Edit, Editor, App, Application, Program", "t": "మీడియా, ఫైల్, మేనేజ్‌మెంట్, మేనేజర్, మేనేజ్, ఎడిట్, ఎడిటర్, యాప్, అప్లికేషన్, ప్రోగ్రామ్"}
+{"en": "vr virtual reality listener stereo helper service", "t": "vr వర్చువల్ రియాలిటీ పరిశీలన స్టీరియో సహాయకం సేవ"}
+{"en": "Apps with permission", "t": "అనుమతి ఉన్న యాప్‌లు"}
+{"en": "install apps unknown sources", "t": "తెలియని యాప్‌లను ఇన్‌స్టాల్ చేయి"}
+{"en": "Modify system settings", "t": "సిస్టమ్ సెట్టింగ్‌లను మార్చడం"}
+{"en": "Can install other apps", "t": "ఇతర యాప్‌లను ఇన్‌స్టాల్ చేయవచ్చు"}
+{"en": "Can modify system settings", "t": "సిస్టమ్ సెట్టింగ్‌లు సవరించగలవు"}
+{"en": "Allow modifying system settings", "t": "సిస్టమ్ సెట్టింగ్‌ల ఎడిట్‌ను అనుమతించండి"}
+{"en": "This permission allows an app to modify system settings.", "t": "ఈ అనుమతి సిస్టమ్ సెట్టింగ్‌లను ఎడిట్ చేయడానికి యాప్‌ను అనుమతిస్తుంది."}
+{"en": "Allow from this source", "t": "ఈ సోర్స్ నుండి అనుమతించండి"}
+{"en": "Double twist for camera", "t": "కెమెరా కోసం రెండు సార్లు తిప్పడం"}
+{"en": "Open the camera app by twisting your wrist twice", "t": "మీ ఫోన్ పట్టుకున్న ముంజేతిని రెండు సార్లు తిప్పితే కెమెరా యాప్ తెరవబడుతుంది"}
+{"en": "Display size", "t": "డిస్‌ప్లే సైజ్‌"}
+{"en": "Make everything bigger or smaller", "t": "ప్రతి దాన్ని పెద్దగా లేదా చిన్నగా చేస్తుంది"}
+{"en": "display density, screen zoom, scale, scaling", "t": "డిస్‌ప్లే సాంద్రత, స్క్రీన్ జూమ్, ప్రమాణం, కొలమానం"}
+{"en": "Dark theme, font size, brightness", "t": "డార్క్ థీమ్‌, ఫాంట్ సైజ్, బ్రైట్‌నెస్"}
+{"en": "Update available", "t": "అప్‌డేట్ అందుబాటులో ఉంది"}
+{"en": "Blocked by work policy", "t": "వర్క్ ప్లేస్ పాలసీ ప్రకారం బ్లాక్ చేయబడింది"}
+{"en": "Can’t change volume", "t": "వాల్యూమ్‌ని మార్చలేరు"}
+{"en": "Can’t make calls", "t": "కాల్స్‌ను చేయడం సాధ్యం కాదు"}
+{"en": "Can’t send SMS messages", "t": "SMS మెసేజ్‌లను పంపడం సాధ్యం కాదు"}
+{"en": "Can’t use camera", "t": "కెమెరాను ఉపయోగించడం సాధ్యం కాదు"}
+{"en": "Can’t take screenshots", "t": "స్క్రీన్‌షాట్‌లను తీయడం సాధ్యపడదు"}
+{"en": "Can’t open this app", "t": "ఈ యాప్‌ని తెరవలేరు"}
+{"en": "Blocked by your credit provider", "t": "మీ క్రెడిట్ ప్రొవైడర్ ద్వారా బ్లాక్ చేయబడింది"}
+{"en": "Parent needed", "t": "తల్లి/తండ్రి అవసరం"}
+{"en": "Hand the phone to your parent to start setting this up", "t": "దీనిని సెటప్ చేయడం ప్రారంభించడానికి ఫోన్‌ను మీ తల్లి/తండ్రికి అప్పగించండి"}
+{"en": "Hand the phone to your parent to allow this setting to be changed.", "t": "ఈ సెట్టింగ్‌ని మార్చడాన్ని అనుమతించడానికి ఫోన్‌ను మీ పేరెంట్‌కు అప్పగించండి."}
+{"en": "For more info, contact your IT admin", "t": "మరింత సమాచారం కోసం, మీ IT అడ్మిన్‌ను కాంటాక్ట్ చేయండి"}
+{"en": "More details", "t": "మరిన్ని వివరాలు"}
+{"en": "Show", "t": "చూపుతుంది"}
+{"en": "Airplane mode is on", "t": "ఎయిర్‌ప్లేన్ మోడ్ ఆన్‌లో ఉంది"}
+{"en": "Networks unavailable", "t": "నెట్‌వర్క్‌లు అందుబాటులో లేవు"}
+{"en": "Do Not Disturb is on", "t": "అంతరాయం కలిగించవద్దు ఆన్‌లో ఉంది"}
+{"en": "Phone muted", "t": "ఫోన్ మ్యూట్ చేయబడింది"}
+{"en": "With exceptions", "t": "మినహాయింపులతో"}
+{"en": "Battery Saver is on", "t": "బ్యాటరీ సేవర్ ఆన్‌లో ఉంది"}
+{"en": "Features restricted", "t": "ఫీచర్‌లు పరిమితం చేయబడ్డాయి"}
+{"en": "Mobile data is off", "t": "మొబైల్ డేటా ఆఫ్ చేయబడింది"}
+{"en": "Internet only available via Wi\\u2011Fi", "t": "ఇంటర్నెట్‌ Wi‑Fi ద్వారా మాత్రమే అందుబాటులో ఉంటుంది"}
+{"en": "Data Saver", "t": "డేటా సేవర్"}
+{"en": "Work profile is off", "t": "కార్యాలయ ప్రొఫైల్ ఆఫ్‌లో ఉంది"}
+{"en": "For apps & notifications", "t": "యాప్‌లు & నోటిఫికేషన్‌లు కోసం"}
+{"en": "Turn on sound", "t": "ధ్వనిని ఆన్ చేయి"}
+{"en": "Ringer muted", "t": "రింగర్ మ్యూట్ చేయబడింది"}
+{"en": "For calls & notifications", "t": "కాల్స్‌ & నోటిఫికేషన్‌ల కోసం"}
+{"en": "Vibration only", "t": "వైబ్రేషన్ మాత్రమే"}
+{"en": "Set Night Light schedule", "t": "రాత్రి కాంతి షెడ్యూల్‌ని సెట్ చేయండి"}
+{"en": "Automatically tint screen every night", "t": "రాత్రిళ్లు స్క్రీన్‌లో ఆటోమేటిక్‌గా వర్ణభేదం చూపుతుంది"}
+{"en": "Night Light is on", "t": "రాత్రి కాంతి ఆన్‌లో ఉంది"}
+{"en": "Screen tinted amber", "t": "స్క్రీన్ లేత కాషాయ రంగులో ఉంది"}
+{"en": "Display only in gray color", "t": "బూడిద రంగులో మాత్రమే ప్రదర్శించు"}
+{"en": "Collapse", "t": "కుదించు"}
+{"en": "Cool color temperature", "t": "ప్రశాంత వర్ణము ఉష్ణోగ్రత"}
+{"en": "Use cooler display colors", "t": "ప్రశాంత భావనను కలిగించే ప్రదర్శన రంగులను ఉపయోగిస్తుంది"}
+{"en": "To apply color change, turn off screen", "t": "రంగు మార్పును వర్తింపజేయడానికి, స్క్రీన్‌ను ఆఫ్ చేయండి"}
+{"en": "Camera Laser Sensor", "t": "కెమెరా లేజర్ సెన్సార్"}
+{"en": "Automatic system updates", "t": "ఆటోమేటిక్ సిస్టమ్ అప్‌డేట్‌లు"}
+{"en": "Apply updates when device restarts", "t": "పరికరం పునఃప్రారంభమైనప్పుడు అప్‌డేట్‌లను వర్తింపజేయండి"}
+{"en": "Usage", "t": "వినియోగం"}
+{"en": "Mobile data usage", "t": "మొబైల్ డేటా వినియోగం"}
+{"en": "App data usage", "t": "యాప్ డేటా వినియోగం"}
+{"en": "Wi\\u2011Fi data usage", "t": "Wi-Fi డేటా వినియోగం"}
+{"en": "Non-carrier data usage", "t": "నాన్-క్యారియర్ డేటా వినియోగం"}
+{"en": "Ethernet data usage", "t": "ఈథర్‌నెట్ డేటా వినియోగం"}
+{"en": "Data warning & limit", "t": "డేటా హెచ్చరిక & పరిమితి"}
+{"en": "Mobile data usage cycle", "t": "మొబైల్ డేటా వినియోగ వ్యవధి"}
+{"en": "Carrier data accounting may differ from device accounting", "t": "క్యారియర్ డేటా అకౌంటింగ్‌కు, పరికర డేటా అకౌంటింగ్‌కు మధ్య తేడా ఉండవచ్చు"}
+{"en": "Excludes data used by carrier networks", "t": "క్యారియర్ నెట్‌వర్క్‌లు వినియోగించిన డేటా మినహాయించబడుతుంది"}
+{"en": "Set data warning", "t": "డేటా హెచ్చరికను సెట్ చేయండి"}
+{"en": "Data warning", "t": "డేటా హెచ్చరిక"}
+{"en": "Data warning and data limit are measured by your device. This may be different from carrier data.", "t": "డేటా హెచ్చరికను, డేటా పరిమితిని మీ పరికరం అంచనా వేస్తుంది. ఇది క్యారియర్ డేటాకు భిన్నంగా ఉండవచ్చు."}
+{"en": "Set data limit", "t": "డేటా పరిమితిని సెట్ చేయండి"}
+{"en": "Data limit", "t": "డేటా పరిమితి"}
+{"en": "Configure", "t": "కాన్ఫిగర్ చేయి"}
+{"en": "Other apps included in usage", "t": "వినియోగంలో చేర్చబడిన ఇతర యాప్‌లు"}
+{"en": "Primary data", "t": "ప్రాథమిక డేటా"}
+{"en": "No data in this date range", "t": "ఈ తేదీ పరిధిలో డేటా లేదు"}
+{"en": "No time remaining", "t": "సమయం మిగిలి లేదు"}
+{"en": "Less than 1 day left", "t": "1 రోజు కంటే తక్కువ సమయం మిగిలి ఉంది"}
+{"en": "Updated just now", "t": "ఇప్పుడే అప్‌డేట్ చేయబడింది"}
+{"en": "Unrestricted mobile data", "t": "అపరిమిత మొబైల్ డేటా"}
+{"en": "Background data is turned off", "t": "బ్యాక్‌గ్రౌండ్ డేటా ఆఫ్ చేయబడింది"}
+{"en": "Use Data Saver", "t": "డేటా సేవర్‌ని ఉపయోగించండి"}
+{"en": "Unrestricted mobile data usage", "t": "అపరిమిత మొబైల్ డేటా వినియోగం"}
+{"en": "Allow unrestricted mobile data access when Data Saver is on", "t": "డేటా సేవర్ ఆన్‌లో ఉన్నప్పుడు అపరిమిత మొబైల్ డేటా యాక్సెస్‌ను అనుమతించండి"}
+{"en": "Home app", "t": "మొదటి స్క్రీన్ యాప్"}
+{"en": "Add another fingerprint", "t": "మరొక వేలిముద్రను జోడించండి"}
+{"en": "Unlock with a different finger", "t": "వేరే వేలితో అన్‌లాక్ చేయండి"}
+{"en": "Set battery usage for apps", "t": "యాప్‌ల కోసం బ్యాటరీ వినియోగాన్ని సెట్ చేయండి"}
+{"en": "View Settings", "t": "సెట్టింగ్‌లను చూడండి"}
+{"en": "Check", "t": "చెక్ చేయండి"}
+{"en": "Is this message helpful?", "t": "ఈ మెసేజ్ సహాయకరంగా ఉందా?"}
+{"en": "Battery tips warning icon", "t": "బ్యాటరీ చిట్కాల హెచ్చరిక చిహ్నం"}
+{"en": "Turn on adaptive brightness to extend battery life", "t": "బ్యాటరీ లైఫ్‌ను పొడిగించడానికి పరిసర అనుకూల ప్రకాశం ఫీచర్‌ను ఆన్ చేయండి"}
+{"en": "Reduce screen timeout to extend battery life", "t": "బ్యాటరీ లైఫ్‌ను పొడిగించడానికి ఆటోమేటిక్ స్క్రీన్ గడువు ముగింపు సమయాన్ని తగ్గించండి"}
+{"en": "Battery usage anomaly", "t": "బ్యాటరీ వినియోగ అసాధారణత"}
+{"en": "High battery usage", "t": "అధిక బ్యాటరీ వినియోగం"}
+{"en": "High battery usage in the background", "t": "బ్యాక్‌గ్రౌండ్‌లో అధిక బ్యాటరీ వినియోగం"}
+{"en": "High battery usage in the foreground", "t": "ఫోర్‌గ్రౌండ్‌లో అధిక బ్యాటరీ వినియోగం"}
+{"en": "Default spell checker", "t": "ఆటోమేటిక్ స్పెల్‌ చెక‌ర్‌"}
+{"en": "Choose spell checker", "t": "స్పెల్‌ చెక‌ర్‌ను ఎంచుకోండి"}
+{"en": "Use spell checker", "t": "స్పెల్-చెకర్‌ను ఉపయోగించండి"}
+{"en": "Not selected", "t": "ఎంచుకోబడలేదు"}
+{"en": "pkg", "t": "ప్యాకేజీ"}
+{"en": "key", "t": "కీ"}
+{"en": "group", "t": "గ్రూప్‌"}
+{"en": "(summary)", "t": "(సారాంశం)"}
+{"en": "publicVersion", "t": "పబ్లిక్‌ వెర్షన్"}
+{"en": "importance", "t": "ప్రాముఖ్యత"}
+{"en": "explanation", "t": "వివరణ"}
+{"en": "can show badge", "t": "బ్యాడ్జ్‌ని చూపవచ్చు"}
+{"en": "intent", "t": "ఇంటెంట్"}
+{"en": "delete intent", "t": "తొలగింపు ఇంటెంట్"}
+{"en": "full screen intent", "t": "ఫుల్-స్క్రీన్‌ ఇంటెంట్"}
+{"en": "actions", "t": "చర్యలు"}
+{"en": "title", "t": "శీర్షిక"}
+{"en": "remote inputs", "t": "రిమోట్ ఇన్‌పుట్‌లు"}
+{"en": "custom view", "t": "అనుకూల వీక్షణ"}
+{"en": "extras", "t": "అదనాలు"}
+{"en": "icon", "t": "చిహ్నం"}
+{"en": "parcel size", "t": "పార్సిల్ సైజ్‌"}
+{"en": "ashmem", "t": "యాష్‌మెమ్"}
+{"en": "notification alerted", "t": "నోటిఫికేషన్ హెచ్చరించబడింది"}
+{"en": "channel", "t": "ఛానెల్"}
+{"en": "Ranking object is missing.", "t": "ర్యాంకింగ్ ఆబ్జెక్ట్ లేదు."}
+{"en": "Ranking object doesn't contain this key.", "t": "ర్యాంకింగ్ ఆబ్జెక్ట్‌లో ఈ కీ లేదు."}
+{"en": "Display cutout", "t": "డిస్‌ప్లే కట్అవుట్‌"}
+{"en": "display cutout, notch", "t": "ప్రదర్శన కట్అవుట్, నాచ్"}
+{"en": "Device default", "t": "పరికర ఆటోమేటిక్ సెట్టింగ్"}
+{"en": "Special app access", "t": "ప్రత్యేక యాప్ యాక్సెస్"}
+{"en": "See more", "t": "మరిన్ని చూడండి"}
+{"en": "Long background tasks", "t": "లాంగ్ బ్యాక్‌గ్రౌండ్ టాస్క్‌లు"}
+{"en": "Allow long-running background tasks", "t": "లాంగ్ రన్నింగ్ బ్యాక్‌గ్రౌండ్ టాస్క్స్ అనుమతించండి"}
+{"en": "long jobs, data transfer, background tasks", "t": "ఎక్కువ సేపు నడిచే పనులు, డేటా బదిలీ, బ్యాక్‌గ్రౌండ్ టాస్క్‌లు"}
+{"en": "Reset ShortcutManager rate-limiting", "t": "ShortcutManager రేట్-లిమిటింగ్ ప్రక్రియను రీసెట్ చేయండి"}
+{"en": "ShortcutManager rate-limiting has been reset", "t": "ShortcutManager రేట్-లిమిటింగ్ ప్రక్రియను రీసెట్ చేయబడింది"}
+{"en": "Control info on lock screen", "t": "లాక్ స్క్రీన్‌పై నియంత్రణ సమాచారం"}
+{"en": "Show or hide notification content", "t": "నోటిఫికేషన్ కంటెంట్‌ను చూపు లేదా దాచు"}
+{"en": "Smallest width", "t": "అతితక్కువ వెడల్పు"}
+{"en": "No installed apps have requested Premium SMS", "t": "ఇన్‌స్టాల్ చేసిన యాప్‌లు ఏవీ ప్రీమియం SMS యాక్సెస్‌ను రిక్వెస్ట్ చేయలేదు"}
+{"en": "Premium SMS may cost you money and will add up to your carrier bills. If you enable permission for an app, you will be able to send premium SMS using that app.", "t": "ప్రీమియం SMSతో మీకు డబ్బు ఖర్చు కావచ్చు, ఈ ఛార్జీ మీ క్యారియర్ బిల్లుల్లో విధించబడుతుంది. మీరు ఒక యాప్‌నకు అనుమతిని అందిస్తే, ఆ యాప్‌ను ఉపయోగించి ప్రీమియం SMSను పంపగలరు."}
+{"en": "Premium SMS", "t": "ప్రీమియం SMS"}
+{"en": "Connected to multiple devices", "t": "బహుళ పరికరాలకు కనెక్ట్ చేయబడింది"}
+{"en": "System UI demo mode", "t": "సిస్టమ్ UI డెమో మోడ్"}
+{"en": "Dark theme", "t": "డార్క్ థీమ్‌"}
+{"en": "Temporarily disabled due to Battery Saver", "t": "బ్యాటరీ సేవర్ కారణంగా తాత్కాలికంగా డిజేబుల్‌ చేయబడింది"}
+{"en": "Turn off battery saver", "t": "బ్యాటరీ సేవర్‌ను ఆఫ్ చేయి"}
+{"en": "Temporarily turned on due to Battery Saver", "t": "బ్యాటరీ సేవర్ కారణంగా తాత్కాలికంగా ఆన్ చేయబడింది"}
+{"en": "Try Dark theme", "t": "ముదురు రంగు థీమ్‌ ట్రై చేయండి"}
+{"en": "Helps extend battery life", "t": "బ్యాటరీ లైఫ్ పెంచడంలో సాయపడుతుంది"}
+{"en": "Quick settings developer tiles", "t": "క్విక్ సెట్టింగ్‌ల డెవలపర్ టైల్స్"}
+{"en": "Disable adb authorization timeout", "t": "adb ప్రామాణీకరణ గడువు ముగింపును డిజేబుల్ చేయండి"}
+{"en": "Disable automatic revocation of adb authorizations for systems that have not reconnected within the default (7 days) or user-configured (minimum 1 day) amount of time.", "t": "ఆటోమేటిక్ (7 రోజులు) లేదా యూజర్-కాన్ఫిగర్ చేసిన (కనీసం 1 రోజు) సమయం లోపల తిరిగి కనెక్ట్ చేయని వ్యవస్థల కోసం adb అధికారాల ఆటోమేటిక్ ఉపసంహరణను డిజేబుల్ చేయండి."}
+{"en": "Sensors Off", "t": "సెన్సార్‌లు ఆపివేయబడ్డాయి"}
+{"en": "Work profile settings", "t": "వర్క్ ప్రొఫైల్ సెట్టింగ్‌లు"}
+{"en": "Search for work directory contacts in personal apps", "t": "వ్యక్తిగత యాప్‌లలో వర్క్ డైరెక్టరీ కాంటాక్ట్‌ల కోసం సెర్చ్ చేయండి"}
+{"en": "Your searches and incoming calls may be visible to your IT admin", "t": "మీ సెర్చ్‌లు, ఇన్‌కమింగ్ కాల్స్ మీ IT అడ్మిన్‌కు కనిపించవచ్చు"}
+{"en": "Cross-profile calendar", "t": "క్యాలెండర్‌లో ఇతర-ప్రొఫైళ్లను కూడా చూపు"}
+{"en": "Show work events on your personal calendar", "t": "మీ వ్యక్తిగత క్యాలెండర్‌లో కార్యాలయానికి సంబంధించిన ఈవెంట్‌లను చూపుతుంది"}
+{"en": "When work apps are off, they’re paused and can’t be accessed or send you notifications", "t": "వర్క్ యాప్‌లు ఆఫ్‌లో ఉన్నప్పుడు, అవి పాజ్ అవుతాయి, వాటిని యాక్సెస్ చేయడం లేదా మీకు నోటిఫికేషన్‌లను పంపడం సాధ్యపడదు"}
+{"en": "To help free up storage space, storage manager removes backed up photos and videos from your device.", "t": "స్టోరేజ్ స్పేస్‌ను ఖాళీ చేయడంలో సహాయపడటానికి, స్టోరేజ్ మేనేజర్ మీ పరికరం నుండి బ్యాకప్ చేసిన ఫోటోలు, వీడియోలను తీసివేస్తుంది."}
+{"en": "Storage manager", "t": "స్టోరేజ్‌ నిర్వాహికి"}
+{"en": "Use Storage manager", "t": "స్టోరేజ్ మేనేజర్‌ను ఉపయోగించండి"}
+{"en": "Gestures", "t": "సంజ్ఞలు"}
+{"en": "Quickly open camera", "t": "కెమెరాను త్వరగా తెరవండి"}
+{"en": "To quickly open camera, press the power button twice. Works from any screen.", "t": "కెమెరాను త్వరగా తెరవడానికి, పవర్ బటన్‌ను రెండుసార్లు నొక్కండి. ఏ స్క్రీన్‌ నుండైనా పని చేస్తుంది."}
+{"en": "Double tap power button", "t": "పవర్ బటన్‌ను డబుల్ ట్యాప్ చేయండి"}
+{"en": "Use double tap", "t": "డబుల్ ట్యాప్‌ను ఉపయోగించండి"}
+{"en": "Double Tap Power Button", "t": "పవర్ బటన్‌ను డబుల్ ట్యాప్ చేయండి"}
+{"en": "Open Camera", "t": "కెమెరాను తెరవండి"}
+{"en": "Access Camera", "t": "కెమెరాను యాక్సెస్ చేయండి"}
+{"en": "Open Wallet", "t": "Walletను తెరవండి"}
+{"en": "Access Wallet", "t": "Walletను యాక్సెస్ చేయండి"}
+{"en": "Flip camera for selfie", "t": "సెల్ఫీ కోసం కెమెరాను తిప్పండి"}
+{"en": "Navigation mode", "t": "నావిగేషన్ మోడ్"}
+{"en": "2-button navigation", "t": "2-బటన్ నావిగేషన్‌"}
+{"en": "To switch apps, swipe up on the Home button. To see all apps, swipe up again. To go back, tap the back button.", "t": "యాప్‌ల మధ్యన మారడానికి, హోమ్ బటన్‌పై పైకి స్వైప్ చేయండి. అన్ని యాప్‌లను చూడటానికి, మళ్ళీ పైకి స్వైప్ చేయండి. వెనుకకు తిరిగి వెళ్ళడానికి, 'వెనుకకు' బటన్ నొక్కండి."}
+{"en": "Safety & emergency", "t": "భద్రత & ఎమర్జెన్సీ"}
+{"en": "Emergency SOS, medical info, alerts", "t": "ఎమర్జెన్సీ సహాయం, మెడికల్ సమాచారం, అలర్ట్‌లు"}
+{"en": "Gesture navigation", "t": "సంజ్ఞ నావిగేషన్"}
+{"en": "To go home, swipe up from the bottom of the screen. To switch apps, swipe up from the bottom, hold, then release. To go back, swipe from either the left or right edge.", "t": "మొదటి స్క్రీన్‌కు వెళ్లడానికి, స్క్రీన్ దిగువ నుండి పైకి స్వయిప్ చేయండి. యాప్‌ల మధ్యన మారడానికి, కింద నుండి పైకి స్వయిప్ చేసి, హోల్డ్ చేసి, ఆ తర్వాత వదలండి. వెనుకకు వెళ్లడానికి, స్క్రీన్ కుడి వైపు లేదా ఎడమ వైపు అంచు నుండి స్వయిప్ చేయండి."}
+{"en": "3-button navigation", "t": "3-బటన్‌ల నావిగేషన్‌"}
+{"en": "Go back, Home, and switch apps with buttons at the bottom of your screen.", "t": "మీ స్క్రీన్ దిగువున ఉన్న బటన్‌లతో వెనుకకు లేదా హోమ్ స్క్రీన్‌కు వెళ్లండి, లేదా ఒక యాప్ నుండి మరో యాప్‌కు మారండి."}
+{"en": "Start gesture navigation tutorial, button. Double tap to activate.", "t": "సంజ్ఞ నావిగేషన్ ట్యుటోరియల్‌ను ప్రారంభించే, బటన్. యాక్టివేట్ చేయడానికి డబుల్ ట్యాప్ చేయండి."}
+{"en": "system navigation, 2 button navigation, 3 button navigation, gesture navigation, swipe", "t": "సిస్టమ్ నావిగేషన్‌, 2 బటన్ నావిగేషన్‌, 3 బటన్ నావిగేషన్‌, సంజ్ఞ నావిగేషన్, స్వైప్"}
+{"en": "Digital assistant", "t": "డిజిటల్ అసిస్టెంట్"}
+{"en": "Swipe up from a bottom corner to invoke digital assistant app", "t": "డిజిటల్ అసిస్టెంట్ యాప్‌ను అమలు చేయడానికి దిగువున మూల నుండి పైకి స్వైప్ చేయండి"}
+{"en": "Hold Home for Assistant", "t": "Assistantను ప్రారంభించడం కోసం మొదటి ట్యాబ్‌ను నొక్కి పట్టుకోండి"}
+{"en": "Press and hold the Home button to invoke digital assistant app.", "t": "డిజిటల్ అసిస్టెంట్ యాప్‌ను ప్రారంభించడానికి హోమ్ బటన్‌ను నొక్కి, పట్టుకోండి."}
+{"en": "Low", "t": "తక్కువ"}
+{"en": "High", "t": "ఎక్కువ"}
+{"en": "Left edge", "t": "ఎడమ అంచు"}
+{"en": "Right edge", "t": "కుడి అంచు"}
+{"en": "Higher sensitivity may conflict with any app gestures along the edges of the screen.", "t": "సెన్సిటివిటీ ఎక్కువగా ఉంటే, అది అంచుల వెంబడి జరిగే ఏవైనా యాప్ సంజ్ఞలతో పరస్పరం విరుద్ధంగా వ్యవహరించే అవకాశం ఉంది."}
+{"en": "Back Sensitivity", "t": "వెనుకకు వెళ్లే సంజ్ఞ యొక్క సెన్సిటివిటీ"}
+{"en": "Gesture Navigation", "t": "సంజ్ఞ నావిగేషన్"}
+{"en": "Button navigation", "t": "బటన్ నావిగేషన్"}
+{"en": "gesture navigation, back sensitivity, back gesture", "t": "సంజ్ఞ నావిగేషన్, వెనుకకు వెళ్లే సంజ్ఞ సెన్సిటివిటీ, వెనుక సంజ్ఞ"}
+{"en": "navigation, home button", "t": "నావిగేషన్, హోమ్ బటన్"}
+{"en": "One-handed mode", "t": "వన్-హ్యాండెడ్ మోడ్"}
+{"en": "Use one-handed mode", "t": "వన్-హ్యాండెడ్ మోడ్‌ను ఉపయోగించండి"}
+{"en": "One-handed mode shortcut", "t": "వన్-హ్యాండెడ్ మోడ్ షార్ట్‌కట్"}
+{"en": "reachability", "t": "చేరుకోగలిగే బటన్"}
+{"en": "Swipe down to", "t": "ఈ కింది దాని కోసం స్వైప్ చేయండి"}
+{"en": "Use the shortcut to", "t": "దీని కోసం షార్ట్‌కట్‌ను ఉపయోగించండి"}
+{"en": "Pull screen into reach", "t": "బొటన వేలు చేరే వరకు స్క్రీన్‌ను లాగండి"}
+{"en": "The top of the screen will move into reach of your thumb.", "t": "స్క్రీన్ పైభాగం మీ బొటనవేలు పైభాగానికి చేరుకుంటుంది."}
+{"en": "Notifications and settings will appear.", "t": "నోటిఫికేషన్‌లు, సెట్టింగ్‌లు కనిపిస్తాయి."}
+{"en": "To check time, notifications, and other info, double-tap your screen.", "t": "సమయం, నోటిఫికేషన్‌లు మరియు ఇతర సమాచారాన్ని చెక్ చేయడం కోసం, మీ స్క్రీన్‌ని రెండుసార్లు నొక్కండి."}
+{"en": "Wake up display", "t": "డిస్‌ప్లేను సక్రియపరచండి"}
+{"en": "To check time, notifications, and other info, tap your screen.", "t": "టైమ్‌, నోటిఫికేషన్‌లతో పాటు ఇతర సమాచారాన్ని చెక్‌ చేయడానికి మీ స్క్రీన్‌ను ట్యాప్ చేయండి."}
+{"en": "Emergency SOS", "t": "ఎమర్జెన్సీ సహాయం"}
+{"en": "Use Emergency SOS", "t": "ఎమర్జెన్సీ సహాయాన్ని ఉపయోగించండి"}
+{"en": "Press the Power button quickly 5 times or more to start the actions below", "t": "కింది చర్యలను ప్రారంభించడానికి పవర్ బటన్‌ను 5 లేదా అంతకంటే ఎక్కువ సార్లు వేగంగా నొక్కండి"}
+{"en": "Play countdown alarm", "t": "కౌంట్‌డౌన్ అలారం ప్లే చేయి"}
+{"en": "Play a loud sound when Emergency SOS is starting", "t": "ఎమర్జెన్సీ సహాయం ప్రారంభమవుతున్నప్పుడు గట్టి శబ్దాన్ని ప్లే చేయి"}
+{"en": "Notify for help", "t": "సహాయం కోసం నోటిఫై చేయండి"}
+{"en": "Call for help", "t": "సహాయం కోసం కాల్ చేయండి"}
+{"en": "Number to call for help", "t": "సహాయం కోసం కాల్ చేయాల్సిన నంబర్"}
+{"en": "Swipe fingerprint for notifications", "t": "నోటిఫికేషన్‌ల కోసం వేలిముద్రతో స్వైప్ చేయండి"}
+{"en": "Swipe fingerprint", "t": "వేలిముద్రతో స్వైప్ చేయి"}
+{"en": "See notifications quickly", "t": "నోటిఫికేషన్‌లను త్వరగా చూడండి"}
+{"en": "Bootloader is already unlocked", "t": "బూట్‌లోడర్ ఇప్పటికే అన్‌లాక్ చేయబడింది"}
+{"en": "Connect to the internet or contact your carrier", "t": "ఇంటర్నెట్‌కి కనెక్ట్ చేయండి లేదా మీ క్యారియర్‌ని సంప్రదించండి"}
+{"en": "Unavailable on carrier-locked devices", "t": "క్యారియర్ ద్వారా లాక్ చేయబడిన పరికరాల్లో అందుబాటులో లేదు"}
+{"en": "Please restart the device to enable device protection feature.", "t": "దయచేసి పరికర రక్షణ ఫీచర్‌ని ప్రారంభించడానికి పరికరాన్ని మళ్లీ ప్రారంభించండి."}
+{"en": "Open links in apps, even if they’re not installed", "t": "ఏవైనా యాప్‌లను ఇన్‌స్టాల్ చేయకపోయినా, వాటిలోనే లింక్‌లను తెరుస్తుంది"}
+{"en": "Instant Apps preferences", "t": "ఇన్‌స్టంట్ యాప్‌ల ప్రాధాన్యతలు"}
+{"en": "Your storage is now being managed by the storage manager", "t": "మీ స్టోరేజ్‌ ఇప్పుడు స్టోరేజ్‌ నిర్వాహికి ద్వారా నిర్వహించబడుతోంది"}
+{"en": "Automatically sync app data", "t": "యాప్ డేటాను ఆటోమేటిక్‌గా సింక్ చేస్తుంది"}
+{"en": "Let apps refresh data automatically", "t": "డేటాను ఆటోమేటిక్‌గా రిఫ్రెష్ చేసేలా యాప్‌లు అనుమతించబడతాయి"}
+{"en": "Account sync", "t": "ఖాతా సింక్‌"}
+{"en": "Sync on for all items", "t": "అన్ని ఐటమ్‌లకు సింక్‌ ఆన్‌లో ఉంది"}
+{"en": "Sync off for all items", "t": "అన్ని అంశాలకు సింక్‌ ఆఫ్‌లో ఉంది"}
+{"en": "Managed device info", "t": "నిర్వహించబడిన పరికర సమాచారం"}
+{"en": "Changes & settings managed by your organization", "t": "మీ సంస్థ నిర్వహిస్తున్న మార్పులు & సెట్టింగ్‌లు"}
+{"en": "To provide access to your work data, your organization may change settings and install software on your device.\n\nFor more details, contact your organization's admin.", "t": "మీ కార్యాలయ డేటాకు యాక్సెస్‌ను అందించడం కోసం, మీ సంస్థ మీ పరికరంలో సెట్టింగ్‌లను మార్చవచ్చు మరియు సాఫ్ట్‌వేర్‌ని ఇన్‌స్టాల్ చేయవచ్చు.\n\nమరిన్ని వివరాలు కావాలంటే, మీ సంస్థ యొక్క నిర్వాహకులను సంప్రదించండి."}
+{"en": "Types of information your organization can see", "t": "మీ సంస్థ చూడగల సమాచార రకాలు"}
+{"en": "Changes made by your organization's admin", "t": "మీ సంస్థ యొక్క నిర్వాహకులు చేసిన మార్పులు"}
+{"en": "Data associated with your work account, such as email and calendar", "t": "మీ కార్యాలయ ఖాతాతో అనుబంధించబడిన డేటా, ఈమెయిల్‌ మరియు క్యాలెండర్ వంటివి"}
+{"en": "List of apps on your device", "t": "మీ పరికరంలో ఉన్న యాప్‌ల లిస్ట్"}
+{"en": "Amount of time and data spent in each app", "t": "ప్రతి యాప్‌లో గడిపిన సమయం మరియు ఉపయోగించిన డేటా"}
+{"en": "Most recent network traffic log", "t": "అత్యంత ఇటీవలి నెట్‌వర్క్ ట్రాఫిక్ లాగ్"}
+{"en": "Most recent bug report", "t": "అత్యంత ఇటీవలి బగ్ రిపోర్ట్‌"}
+{"en": "Most recent security log", "t": "అత్యంత ఇటీవలి సెక్యూరిటీ లాగ్"}
+{"en": "Apps installed", "t": "యాప్‌లు ఇన్‌స్టాల్ చేయబడ్డాయి"}
+{"en": "Number of apps is estimated. It may not include apps installed outside of the Play Store.", "t": "యాప్‌ల సంఖ్య అంచనా సమాచారం మాత్రమే. Play Store నుండి ఇన్‌స్టాల్ చేయని యాప్‌లను ఇందులో పరిగణనలోకి తీసుకుని ఉండకపోవచ్చు."}
+{"en": "Location permissions", "t": "లొకేషన్ అనుమతులు"}
+{"en": "Microphone permissions", "t": "మైక్రోఫోన్ అనుమతులు"}
+{"en": "Camera permissions", "t": "కెమెరా అనుమతులు"}
+{"en": "Default keyboard", "t": "ఆటోమేటిక్ కీబోర్డ్"}
+{"en": "Always-on VPN turned on", "t": "VPNని ఎల్లప్పుడూ-ఆన్ చేయి ఎంపిక ఆన్ చేయబడింది"}
+{"en": "Always-on VPN turned on in your personal profile", "t": "మీ వ్యక్తిగత ప్రొఫైల్‌లో VPNని ఎల్లప్పుడూ-ఆన్ చేయి ఎంపిక ఆన్ చేయబడింది"}
+{"en": "Always-on VPN turned on in your work profile", "t": "మీ కార్యాలయ ప్రొఫైల్‌లో VPNని ఎల్లప్పుడూ-ఆన్ చేయి ఎంపిక ఆన్ చేయబడింది"}
+{"en": "Global HTTP proxy set", "t": "గ్లోబల్ HTTP ప్రాక్సీ సెట్ చేయబడింది"}
+{"en": "Trusted credentials in your work profile", "t": "మీ కార్యాలయ ప్రొఫైల్‌‌లో విశ్వసనీయ ఆధారాలు"}
+{"en": "Admin can lock the device and reset password", "t": "నిర్వాహకులు పరికరాన్ని లాక్ చేయగలరు మరియు పాస్‌వర్డ్‌ని రీసెట్ చేయగలరు"}
+{"en": "Admin can delete all device data", "t": "పరికరంలో ఉన్న మొత్తం డేటాను నిర్వాహకులు తొలగించగలరు"}
+{"en": "Failed password attempts before deleting all device data", "t": "మొత్తం పరికర డేటాను తొలగించడానికి ముందు పాస్‌వర్డ్ విఫలయత్నాలు"}
+{"en": "Failed password attempts before deleting work profile data", "t": "కార్యాలయ ప్రొఫైల్ డేటాను తొలగించడానికి ముందు పాస్‌వర్డ్ విఫలయత్నాలు"}
+{"en": "This device is managed by your organization.", "t": "ఈ పరికరాన్ని మీ సంస్థ నిర్వహిస్తోంది."}
+{"en": "Restricted setting", "t": "పరిమితం చేయబడిన సెట్టింగ్"}
+{"en": "For your security, this setting is currently unavailable.", "t": "మీ సెక్యూరిటీ కోసం, ఈ సెట్టింగ్ ప్రస్తుతం అందుబాటులో లేదు."}
+{"en": "Financed device info", "t": "ఫైనాన్స్ చేయబడిన పరికర సమాచారం"}
+{"en": "If your device is financed, you can\\u2019t:", "t": "మీ పరికరానికి నిధులు సమకూర్చబడి ఉంటే, మీరు వీటిని చేయలేరు:"}
+{"en": "Install apps from outside the Play Store", "t": "Play Store వెలుపలి నుండి యాప్‌లను ఇన్‌స్టాల్ చేయండి"}
+{"en": "Reboot your device into safe mode", "t": "మీ పరికరాన్ని సురక్షిత మోడ్‌లోకి రీబూట్ చేయండి"}
+{"en": "Add multiple users to your device", "t": "మీ పరికరానికి మల్టిపుల్ యూజర్‌లను జోడించండి"}
+{"en": "Change date, time, and time zones", "t": "తేదీ, టైమ్, ఇంకా టైమ్ జోన్‌లను మార్చండి"}
+{"en": "Use developer options", "t": "డెవలపర్ ఆప్షన్‌లను ఉపయోగించండి"}
+{"en": "Your credit provider can:", "t": "మీ క్రెడిట్ ప్రొవైడర్ వీటిని చేయగలదు:"}
+{"en": "Access your IMEI number", "t": "మీ IMEI నంబర్‌ను యాక్సెస్ చేయండి"}
+{"en": "Factory reset your device if something goes wrong", "t": "ఏదైనా తప్పు జరిగితే మీ పరికరాన్ని ఫ్యాక్టరీ రీసెట్ చేయండి"}
+{"en": "If your device is locked, you can only use it to:", "t": "మీ పరికరం లాక్ చేయబడి ఉంటే, మీరు దీన్ని వీటికి మాత్రమే ఉపయోగించవచ్చు:"}
+{"en": "View system info like date, time, network status, and battery", "t": "తేదీ, టైమ్, నెట్‌వర్క్ స్టేటస్ ఇంకా బ్యాటరీ వంటి సిస్టమ్ సమాచారాన్ని చూడండి"}
+{"en": "Turn your device on or off", "t": "మీ పరికరాన్ని ఆన్ లేదా ఆఫ్ చేయండి"}
+{"en": "View notifications & text messages", "t": "నోటిఫికేషన్‌లు & టెక్స్ట్ మెసేజ్‌లను చూడండి"}
+{"en": "Access apps that are allowed by the credit provider", "t": "క్రెడిట్ ప్రొవైడర్ అనుమతించిన యాప్‌లను యాక్సెస్ చేయండి"}
+{"en": "Once you pay the full amount:", "t": "ఒక్కసారి మీరు పూర్తి మొత్తాన్ని చెల్లించిన తర్వాత:"}
+{"en": "All restrictions are removed from the device", "t": "పరికరం నుండి అన్ని పరిమితులు తీసివేయబడతాయి"}
+{"en": "You can uninstall the creditor app", "t": "మీరు క్రెడిటర్ యాప్‌ను అన్‌ఇన్‌స్టాల్ చేయవచ్చు"}
+{"en": "Calendar app", "t": "క్యాలెండర్ యాప్"}
+{"en": "Contacts app", "t": "కాంటాక్ట్‌ల యాప్"}
+{"en": "Map app", "t": "మ్యాప్ యాప్"}
+{"en": "Games", "t": "గేమ్‌లు"}
+{"en": "Files", "t": "ఫైళ్లు"}
+{"en": "Images", "t": "ఇమేజ్‌లు"}
+{"en": "Videos", "t": "వీడియోలు"}
+{"en": "Documents", "t": "డాక్యుమెంట్స్"}
+{"en": "Temporary system files", "t": "తాత్కాలిక సిస్టమ్ ఫైల్స్"}
+{"en": "Trash", "t": "ట్రాష్"}
+{"en": "Empty trash?", "t": "ట్రాష్‌ని ఖాళీ చేయాలా?"}
+{"en": "Trash is empty", "t": "ట్రాష్ ఖాళీగా ఉంది"}
+{"en": "Empty trash", "t": "ట్రాష్‌ని ఖాళీ చేయి"}
+{"en": "Clear app", "t": "యాప్‌ను క్లియర్ చేయండి"}
+{"en": "Do you want to remove this instant app?", "t": "మీరు ఈ తక్షణ యాప్‌ను తీసివేయాలనుకుంటున్నారా?"}
+{"en": "Open", "t": "తెరువు"}
+{"en": "Space used", "t": "ఉపయోగించిన స్పేస్"}
+{"en": "Autofill service", "t": "ఆటోఫిల్‌ సర్వీస్"}
+{"en": "Default autofill service", "t": "ఆటోమేటిక్ ఆటోఫిల్ సర్వీస్ సెట్టింగ్"}
+{"en": "Passwords", "t": "పాస్‌వర్డ్‌లు"}
+{"en": "Preferred service", "t": "ప్రాధాన్య సర్వీస్"}
+{"en": "Additional services", "t": "అదనపు సర్వీస్‌లు"}
+{"en": "auto, fill, autofill, password", "t": "ఆటో, పూరించు, ఆటోఫిల్, పాస్‌వర్డ్"}
+{"en": "data, passkey, password", "t": "డేటా, పాస్-కీ, పాస్‌వర్డ్"}
+{"en": "auto, fill, autofill, data, passkey, password", "t": "ఆటోమేటిక్, ఫిల్, ఆటోఫిల్, డేటా, పాస్-కీ, పాస్‌వర్డ్"}
+{"en": "None selected", "t": "ఏదీ ఎంచుకోలేదు"}
+{"en": "Preferred service for passwords, passkeys & autofill", "t": "పాస్‌వర్డ్‌లు, పాస్-కీలు, ఆటోఫిల్ కోసం ప్రాధాన్య సర్వీస్"}
+{"en": "Turn off %1$s?", "t": "%1$sను ఆఫ్ చేయాలా?"}
+{"en": "Passwords, passkeys & accounts", "t": "పాస్‌వర్డ్‌లు, పాస్-కీలు & ఖాతాలు"}
+{"en": "Use %1$s?", "t": "%1$sని ఉపయోగించాలా?"}
+{"en": "%1$s on/off", "t": "%1$s ఆన్/ఆఫ్"}
+{"en": "You can only have 5 services on", "t": "గరిష్ఠంగా 5 సర్వీస్‌లను మాత్రమే జోడించవచ్చు"}
+{"en": "Turn off at least 1 service to add another", "t": "మరొక సర్వీస్‌ను జోడించడానికి కనీసం 1 సర్వీస్‌ను ఆఫ్ చేయండి"}
+{"en": "Choose your preferred service to save data for sign-in and autofill suggestions. Turn on additional services if you'd like them to provide suggestions too.", "t": "సైన్-ఇన్, ఆటోఫిల్ సూచనల కోసం డేటాను సేవ్ చేయడానికి మీ ప్రాధాన్య సర్వీస్‌ను ఎంచుకోండి. సర్వీసులు సూచనలను కూడా అందించాలని మీరు కోరుకుంటే అదనపు సర్వీస్‌లను ఆన్ చేయండి."}
+{"en": "%1$s uses what's on your screen to determine what can be autofilled.", "t": "ఏది ఆటోఫిల్ చేయవచ్చో గుర్తించడానికి %1$s మీ స్క్రీన్‌పై ఉన్న వాటిని ఉపయోగిస్తుంది."}
+{"en": "Passwords, passkeys, and data services limit", "t": "పాస్‌వర్డ్‌లు, పాస్-కీలు, అలాగే డేటా సర్వీస్‌ల పరిమితి"}
+{"en": "You can have up to 5 passwords, passkeys, and data services active at the same time. Turn off a service to add more.", "t": "మీరు ఒకే సమయంలో గరిష్ఠంగా 5 పాస్‌వర్డ్‌లు, పాస్-కీలు, అలాగే డేటా సర్వీస్‌లను యాక్టివ్‌గా జోడించవచ్చు. మరిన్నింటిని జోడించడం కోసం ఇప్పటికే ఉన్న ఒక సర్వీస్‌ను ఆఫ్ చేయండి."}
+{"en": "Autofill", "t": "ఆటోఫిల్"}
+{"en": "Logging level", "t": "లాగింగ్ స్థాయి"}
+{"en": "Max requests per session", "t": "ఒక్కో సెషన్‌లో చేయగల గరిష్ఠ రిక్వెస్ట్‌లు"}
+{"en": "Max visible datasets", "t": "కనిపించగల గరిష్ఠ డేటాసెట్‌లు"}
+{"en": "Reset to default values", "t": "ఆటోమేటిక్ సెట్టింగ్ విలువలకు రీసెట్ చేయండి"}
+{"en": "Autofill developer options have been reset", "t": "స్వీయ పూరింపు డెవలపర్ ఎంపికలు రీసెట్ చేయబడ్డాయి"}
+{"en": "Status bar location indicator", "t": "స్టేటస్ బార్ లొకేషన్ సూచీ"}
+{"en": "Show for all locations, including network and connectivity", "t": "నెట్‌వర్క్, కనెక్టివిటీతో పాటు లొకేషన్‌లు అన్నింటినీ చూపిస్తుంది"}
+{"en": "Force full GNSS measurements", "t": "శక్తివంతమైన GNSS కొలతలు"}
+{"en": "Track all GNSS constellations and frequencies with no duty cycling", "t": "డ్యూటీ సైక్లింగ్ లేకుండా అన్ని GNSS నక్షత్రరాశులను మరియు ఫ్రీక్వెన్సీలను ట్రాక్ చేయండి"}
+{"en": "Input Method", "t": "ఇన్‌పుట్ విధానం"}
+{"en": "Stylus handwriting", "t": "స్టయిలస్ చేతిరాత"}
+{"en": "When enabled, current Input method receives stylus MotionEvent if an Editor is focused.", "t": "ఎనేబుల్ అయినప్పుడు, ఎడిటర్ ఫోకస్ చేస్తే, ప్రస్తుత ఇన్‌పుట్ విధానం స్టయిలస్ MotionEventను అందుకుంటుంది."}
+{"en": "Device theme", "t": "పరికర రూపం"}
+{"en": "Display network name in status bar", "t": "స్టేటస్‌ బార్‌లో నెట్‌వర్క్ పేరును ప్రదర్శిస్తుంది"}
+{"en": "Instant app", "t": "తక్షణ యాప్"}
+{"en": "Turn off the storage manager?", "t": "స్టోరేజ్‌ నిర్వాహికిని ఆఫ్ చేయాలా?"}
+{"en": "Update Do Not Disturb", "t": "అంతరాయం కలిగించవద్దును అప్‌డేట్ చేయి"}
+{"en": "Pause notifications to stay focused", "t": "ఇతర వ్యాపకాలపై దృష్టి మరలకుండా ఉండడానికి నోటిఫికేషన్‌లను పాజ్ చేయండి"}
+{"en": "Feature not available", "t": "ఫీచర్ అందుబాటులో లేదు"}
+{"en": "This feature has been turned off because it slows down your phone", "t": "మీ ఫోన్ పనితీరును నెమ్మ‌దించేలా చేస్తున్నందున ఈ ఫీచర్ ఆఫ్ చేయబడింది"}
+{"en": "Always show crash dialog", "t": "ఎల్లప్పుడూ క్రాష్ డైలాగ్‌ని చూపు"}
+{"en": "Show dialog every time an app crashes", "t": "యాప్ క్రాష్ అయిన ప్రతిసారి డైలాగ్‌ని చూపు"}
+{"en": "No ANGLE enabled application set", "t": "కోణం ప్రారంభించబడిన అప్లికేషన్ సెట్ ఏదీ లేదు"}
+{"en": "Graphics Driver Preferences", "t": "గ్రాఫిక్స్ డ్రైవర్ ప్రాధాన్యతలు"}
+{"en": "Modify graphics driver settings", "t": "గ్రాఫిక్స్ డ్రైవర్ సెట్టింగ్‌లను ఎడిట్ చేయండి"}
+{"en": "When there are multiple graphics drivers, you can pick to use the updated graphics driver for Apps installed on the device.", "t": "అనేక గ్రాఫిక్స్ డ్రైవర్‌లు ఉన్నప్పుడు, మీ పరికరంలో ఇన్‌స్టాల్ చేయబడి ఉన్న యాప్‌ల కోసం మీరు అప్‌డేట్ చేయబడిన గ్రాఫిక్స్ డ్రైవర్‌ను ఉపయోగించడాన్ని ఎంచుకోవచ్చు."}
+{"en": "Enable for all apps", "t": "అన్ని యాప్‌లకు ఎనేబుల్ చేయండి"}
+{"en": "Select Graphics Driver", "t": "గ్రాఫిక్స్ డ్రైవర్‌ను ఎంచుకోండి"}
+{"en": "Game Driver", "t": "గేమ్ డ్రైవర్"}
+{"en": "Developer Driver", "t": "డెవలపర్ డ్రైవర్"}
+{"en": "System Graphics Driver", "t": "సిస్టమ్ గ్రాఫిక్స్ డ్రైవర్"}
+{"en": "Warning: Enable ANGLE as default OpenGL ES driver. This feature is in experiment and may not be compatible with some camera and video apps.", "t": "హెచ్చరిక: ఆటోమేటిక్ సెట్టింగ్ OpenGL ES డ్రైవర్‌గా ANGLEను ఎనేబుల్ చేయండి. ఈ ఫీచర్ ప్రయోగ దశలో ఉంది, కొన్ని కెమెరా, వీడియో యాప్‌లకు అనుకూలంగా ఉండకపోవచ్చు."}
+{"en": "A reboot is required to change the system OpenGL ES driver", "t": "సిస్టమ్ OpenGL ES డ్రైవర్‌ను మార్చడానికి రీబూట్ చేయడం అవసరం"}
+{"en": "App Compatibility Changes", "t": "యాప్ అనుకూలత మార్పులు"}
+{"en": "Toggle app compatibility changes", "t": "యాప్ అనుకూలత మార్పులను టోగుల్ చేయడం"}
+{"en": "Default enabled changes", "t": "ఆటోమేటిక్‌గా ఎనేబుల్ చేయబడిన మార్పులు"}
+{"en": "Default disabled changes", "t": "ఆటోమేటిక్‌గా డిజేబుల్‌ చేయబడిన మార్పులు"}
+{"en": "App compatibility changes can only be modified for debuggable apps. Install a debuggable app and try again.", "t": "డీబగ్ చేయగల యాప్‌లకు మాత్రమే యాప్ అనుకూలత మార్పులు సవరించబడతాయి. డీబగ్ చేయగల యాప్‌ను ఇన్‌స్టాల్ చేసి మళ్లీ ట్రై చేయండి."}
+{"en": "Depends on another setting", "t": "మరో సెట్టింగ్‌పై ఆధారపడి ఉంటుంది"}
+{"en": "Account", "t": "ఖాతా"}
+{"en": "%d accounts", "t": "%d ఖాతాలు"}
+{"en": "Basic info", "t": "ప్రాథమిక సమాచారం"}
+{"en": "Legal & regulatory", "t": "చట్టపరమైన & రెగ్యులేటరీ సమాచారం"}
+{"en": "Device identifiers", "t": "పరికర ఐడెంటిఫయర్‌లు"}
+{"en": "Wi-Fi control", "t": "Wi-Fi కంట్రోల్‌"}
+{"en": "Allow app to control Wi-Fi", "t": "Wi-Fiని కంట్రోల్ చేయడానికి యాప్‌‌ను అనుమతించండి"}
+{"en": "Allow this app to turn Wi-Fi on or off, scan and connect to Wi-Fi networks, add or remove networks, or start a local-only hotspot", "t": "Wi-Fiని ఆన్ లేదా ఆఫ్ చేయడానికి; Wi-Fi నెట్‌వర్క్‌లను స్కాన్ చేసి, కనెక్ట్ కావడానికి; నెట్‌వర్క్‌లను జోడించడానికి లేదా తీసివేయడానికి; లేదా లోకల్-మాత్రమే హాట్‌స్పాట్‌ను ప్రారంభించడానికి ఈ యాప్‌ను అనుమతించండి"}
+{"en": "Launch via NFC", "t": "NFC ద్వారా లాంచ్ అవ్వడం"}
+{"en": "Allow launch on NFC scan", "t": "NFC స్కాన్ చేసినప్పుడు లాంచ్ అవ్వగలిగేలా అనుమతించండి"}
+{"en": "Allow this app to launch when an NFC tag is scanned.\nIf this permission is on, the app will be available as an option whenever a tag is detected.", "t": "NFC ట్యాగ్‌ను స్కాన్ చేసినప్పుడు ప్రారంభమవ్వడానికి ఈ యాప్‌ను అనుమతించండి.\nఈ అనుమతి ఆన్‌లో ఉన్నట్లయితే, ట్యాగ్ గుర్తించబడినప్పుడల్లా ఒక ఆప్షన్‌గా ఉపయోగించేందుకు ఈ యాప్ అందుబాటులో ఉంటుంది."}
+{"en": "Play media to", "t": "మీడియాను ప్లే చేయండి"}
+{"en": "Audio will play on", "t": "ఆడియో దీనిలో ప్లే అవుతుంది"}
+{"en": "Sharing audio", "t": "ఆడియోను షేర్ చేస్తున్నారు"}
+{"en": "Unavailable during calls", "t": "కాల్స్‌ల సమయంలో అందుబాటులో ఉండదు"}
+{"en": "Take call on", "t": "కాల్ తీసుకోండి"}
+{"en": "This APN cannot be changed.", "t": "ఈ APNని మార్చడానికి సాధ్యం కాదు."}
+{"en": "Prevent ringing", "t": "రింగ్ అవ్వడాన్ని నివారించు"}
+{"en": "Press Power & Volume Up together to", "t": "ఇందుకోసం పవర్, వాల్యూమ్ పెంపు బటన్‌లను ఒకేసారి నొక్కండి"}
+{"en": "Shortcut to prevent ringing", "t": "రింగ్ అవ్వడాన్ని నిరోధించడానికి షార్ట్‌కట్"}
+{"en": "Vibrate", "t": "వైబ్రేట్ చేయి"}
+{"en": "Mute", "t": "మ్యూట్ చేయి"}
+{"en": "To enable, first change \"Press & hold power button\" to the power menu.", "t": "ఎనేబుల్ చేయడానికి, మొదట \"పవర్ బటన్‌ను నొక్కి & పట్టుకోండి\" తర్వాత పవర్ మెనూకు మార్చండి."}
+{"en": "Devices", "t": "పరికరాలు"}
+{"en": "Couldn\\u2019t connect", "t": "కనెక్ట్ చేయడం సాధ్యపడలేదు"}
+{"en": "No networks found.", "t": "నెట్‌వర్క్‌లు కనుగొనబడలేదు."}
+{"en": "(forbidden)", "t": "(నిషేధించబడింది)"}
+{"en": "SIM", "t": "సిమ్"}
+{"en": "Requires SIM to connect", "t": "కనెక్ట్ కావడానికి సిమ్ కావాలి"}
+{"en": "Preferred network mode: GSM only", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: GSM మాత్రమే"}
+{"en": "Preferred network mode: WCDMA only", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: WCDMA మాత్రమే"}
+{"en": "Preferred network mode: GSM / WCDMA", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: GSM / WCDMA"}
+{"en": "Preferred network mode: CDMA", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: CDMA"}
+{"en": "Preferred network mode: CDMA / EvDo", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: CDMA / EvDo"}
+{"en": "Preferred network mode: CDMA only", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: CDMA మాత్రమే"}
+{"en": "Preferred network mode: EvDo only", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: EvDo మాత్రమే"}
+{"en": "Preferred network mode: LTE", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: LTE"}
+{"en": "Preferred network mode: GSM/WCDMA/LTE", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: GSM/WCDMA/LTE"}
+{"en": "Preferred network mode: CDMA+LTE/EVDO", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: CDMA+LTE/EVDO"}
+{"en": "Preferred network mode: Global", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: గ్లోబల్"}
+{"en": "Preferred network mode: LTE / WCDMA", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: LTE / WCDMA"}
+{"en": "Preferred network mode: LTE / CDMA", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: LTE / CDMA"}
+{"en": "Preferred network mode: TDSCDMA", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: TDSCDMA"}
+{"en": "Preferred network mode: TDSCDMA / WCDMA", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: TDSCDMA / WCDMA"}
+{"en": "Preferred network mode: LTE / TDSCDMA", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: LTE / TDSCDMA"}
+{"en": "Preferred network mode: TDSCDMA / GSM", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: TDSCDMA / GSM"}
+{"en": "Preferred network mode: LTE/GSM/TDSCDMA", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: LTE/GSM/TDSCDMA"}
+{"en": "Preferred network mode: TDSCDMA/GSM/WCDMA", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: TDSCDMA/GSM/WCDMA"}
+{"en": "Preferred network mode: NR only", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: NR మాత్రమే"}
+{"en": "Preferred network mode: NR / LTE", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: NR / LTE"}
+{"en": "Preferred network mode: NR/LTE/CDMA/EvDo", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: NR/LTE/CDMA/EvDo"}
+{"en": "Preferred network mode: NR/LTE/GSM/WCDMA", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: NR/LTE/GSM/WCDMA"}
+{"en": "Preferred network mode: NR/LTE/WCDMA", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: NR/LTE/WCDMA"}
+{"en": "Preferred network mode: NR/LTE/TDSCDMA", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: NR/LTE/TDSCDMA"}
+{"en": "Preferred network mode: NR/LTE/TDSCDMA/GSM", "t": "ప్రాధాన్యత గల నెట్‌వర్క్ మోడ్: NR/LTE/TDSCDMA/GSM"}
+{"en": "5G (recommended)", "t": "5G (సిఫార్సు చేయబడింది)"}
+{"en": "4G (recommended)", "t": "4G (సిఫార్సు చేయబడింది)"}
+{"en": "Automatically select network", "t": "నెట్‌వర్క్‌ను ఆటోమేటిక్‌గా ఎంచుకోండి"}
+{"en": "Carrier settings", "t": "క్యారియర్ సెట్టింగ్‌లు"}
+{"en": "Set up data service", "t": "డేటా సేవను సెటప్ చేయండి"}
+{"en": "Access data using mobile network", "t": "మొబైల్ నెట్‌వర్క్‌ను ఉపయోగించి డేటాను యాక్సెస్ చేయండి"}
+{"en": "Phone will automatically switch to this carrier when in range", "t": "ఈ కార్యియర్ పరిధిలోకి వచ్చినప్పుడు ఈ ఫోన్ ఆటోమేటిక్‌గా ఈ కార్యియర్ కనెక్షన్‌కు మారుతుంది"}
+{"en": "No SIM available", "t": "SIM ఏదీ అందుబాటులో లేదు"}
+{"en": "Calls preference", "t": "కాల్స్‌ ప్రాధాన్యత"}
+{"en": "SMS preference", "t": "SMS ప్రాధాన్యత"}
+{"en": "Add a network", "t": "నెట్‌వర్క్‌ను జోడించండి"}
+{"en": "Default for calls", "t": "కాల్స్‌కు ఆటోమేటిక్"}
+{"en": "Default for SMS", "t": "SMS కోసం ఆటోమేటిక్ SIM"}
+{"en": "Default for calls & SMS", "t": "కాల్స్‌ & SMSలకు ఆటోమేటిక్"}
+{"en": "Default for mobile data", "t": "మొబైల్ డేటాకు సంబంధించి ఆటోమేటిక్"}
+{"en": "Mobile data active", "t": "మొబైల్ డేటా యాక్టివ్‌గా ఉంది"}
+{"en": "Mobile data off", "t": "మొబైల్ డేటా ఆఫ్‌లో ఉంది"}
+{"en": "Available", "t": "అందుబాటులో ఉంది"}
+{"en": "Add SIM", "t": "SIMను జోడించండి"}
+{"en": "Inactive / SIM", "t": "ఇన్‌యాక్టివ్‌గా ఉంది / SIM"}
+{"en": "Active / eSIM", "t": "యాక్టివ్ / eSIM"}
+{"en": "Inactive / eSIM", "t": "యాక్టివ్‌గా లేని / eSIM"}
+{"en": "SIM name & color", "t": "సిమ్ పేరు & రంగు"}
+{"en": "Color (used by compatible apps)", "t": "రంగు (అనుకూల యాప్‌లు ఉపయోగిస్తాయి)"}
+{"en": "Use this SIM", "t": "ఈ SIMను ఉపయోగించండి"}
+{"en": "To turn off this SIM, remove the SIM card", "t": "ఈ SIMను ఆఫ్ చేయడానికి, SIM కార్డ్‌ను తీసివేయండి"}
+{"en": "Erase eSIM", "t": "eSIMను ఫ్యాక్టరీ రీసెట్ చేయండి"}
+{"en": "Change the network operating mode", "t": "నెట్‌వర్క్ ఆపరేటింగ్ మోడ్‌ను మార్చండి"}
+{"en": "Carrier settings version", "t": "క్యారియర్ సెట్టింగ్‌ల వెర్షన్"}
+{"en": "Calling", "t": "కాల్ చేయడం"}
+{"en": "Carrier video calling", "t": "క్యారియర్ వీడియో కాలింగ్"}
+{"en": "System select", "t": "సిస్టమ్ ఎంపిక"}
+{"en": "Change the CDMA roaming mode", "t": "CDMA రోమింగ్ మోడ్‌ను మార్చండి"}
+{"en": "CDMA subscription", "t": "CDMA సభ్యత్వం"}
+{"en": "Change between RUIM/SIM and NV", "t": "RUIM/SIM మరియు NV మధ్య మారండి"}
+{"en": "subscription", "t": "సభ్యత్వం"}
+{"en": "Automatic registration\\u2026", "t": "ఆటోమేటిక్ నమోదు…"}
+{"en": "Allow data roaming?", "t": "డేటా రోమింగ్‌ను అనుమతించాలా?"}
+{"en": "Check with your network provider for pricing.", "t": "ధరల కోసం మీ నెట్‌వర్క్ ప్రదాతను అడగండి."}
+{"en": "Send and receive text messages by satellite. Included with your account.", "t": "శాటిలైట్ ద్వారా టెక్స్ట్ మెసేజ్‌లను పంపండి, స్వీకరించండి. మీ ఖాతాతో చేర్చబడింది."}
+{"en": "Send and receive text messages by satellite. Not included with your account.", "t": "శాటిలైట్ ద్వారా టెక్స్ట్ మెసేజ్‌లను పంపండి, పొందండి. మీ ఖాతాతో చేర్చలేదు."}
+{"en": "Satellite messaging, satellite connectivity", "t": "శాటిలైట్ మెసేజింగ్, శాటిలైట్ కనెక్టివిటీ"}
+{"en": "Messaging is included with your account", "t": "మీ ఖాతాతో మెసేజింగ్ చేర్చబడింది"}
+{"en": "Satellite messaging isn\\u2019t included with your account", "t": "మీ ఖాతాతో శాటిలైట్ మెసేజింగ్ చేర్చబడలేదు"}
+{"en": "Learn More", "t": "మరింత తెలుసుకోండి"}
+{"en": "When you don\\u2019t have a mobile network", "t": "మీ మొబైల్‌లో నెట్‌వర్క్ లేనప్పుడు"}
+{"en": "After your phone connects to a satellite", "t": "మీ ఫోన్ శాటిలైట్‌కు కనెక్ట్ అయిన తర్వాత"}
+{"en": "You can text anyone, including emergency services. Your phone will reconnect to a mobile network when available.", "t": "మీరు ఎమర్జెన్సీ సర్వీసులతో సహా ఎవరికైనా టెక్స్ట్ మెసేజ్ పంపవచ్చు. అందుబాటులో ఉన్నప్పుడు మీ ఫోన్ మొబైల్ నెట్‌వర్క్‌కు మళ్లీ కనెక్ట్ అవుతుంది."}
+{"en": "Satellite connectivity", "t": "శాటిలైట్ కనెక్టివిటీ"}
+{"en": "satellite connectivity", "t": "శాటిలైట్ కనెక్టివిటీ"}
+{"en": "satellite messaging", "t": "శాటిలైట్ మెసేజింగ్"}
+{"en": "Use of data is included with your account", "t": "మీ ఖాతాతో డేటా వినియోగం చేర్చబడింది"}
+{"en": "Turn on SIM?", "t": "SIMను ఆన్ చేయాలా?"}
+{"en": "Switch to using SIM card?", "t": "సిమ్ కార్డ్‌ను ఉపయోగించడానికి స్విచ్‌ అవ్వాలని అనుకుంటున్నారా?"}
+{"en": "Activating your SIM…", "t": "SIM యాక్టివేట్ చేయబడుతోంది…"}
+{"en": "Can\\u2019t switch SIMs", "t": "SIMలను స్విచ్ చేయడం సాధ్యపడదు"}
+{"en": "Something went wrong. Can\\u2019t switch SIMs.", "t": "ఏదో పొరపాటు జరిగింది. SIMలను స్విచ్ చేయడం సాధ్యపడదు."}
+{"en": "Turn off SIM?", "t": "సిమ్‌ను ఆఫ్ చేయాలా?"}
+{"en": "Can\\u2019t turn off SIM", "t": "SIMను ఆఫ్ చేయడం సాధ్యపడదు"}
+{"en": "Something went wrong and your SIM could not be turned off.", "t": "ఏదో పొరపాటు జరిగింది, మీ SIM ఆఫ్ చేయడం సాధ్యపడలేదు."}
+{"en": "Use 2 SIMs?", "t": "2 SIMలు ఉపయోగిస్తారా?"}
+{"en": "This device can have 2 SIMs active at once. To continue using 1 SIM at a time, tap \"No thanks\".", "t": "ఈ పరికరంలో ఒకే సమయంలో 2 SIMలు యాక్టివ్‌గా ఉండే సౌకర్యం ఉంది. ఒక సమయంలో ఒక్క SIMనే ఉపయోగించాలనుకుంటే, \"వద్దు, ధన్యవాదాలు\"ను ట్యాప్ చేయండి."}
+{"en": "No thanks", "t": "వద్దు, ధన్యవాదాలు"}
+{"en": "Switch", "t": "స్విచ్ చేయి"}
+{"en": "Try turning on the SIM again. If the problem continues, restart your device.", "t": "SIMను తిరిగి ఆన్ చేయడానికి ట్రై చేయండి. సమస్య ఇంకా కొనసాగితే, మీ పరికరాన్ని రీస్టార్ట్ చేయండి."}
+{"en": "Set your SIM preferences", "t": "మీ SIM ప్రాధాన్యతలను సెట్ చేయండి"}
+{"en": "Set your mobile network preferences to use multiple SIMs on this device", "t": "ఈ పరికరంలో పలు SIMలను ఉపయోగించడానికి మీ మొబైల్ నెట్‌వర్క్ ప్రాధాన్యతలను సెట్ చేయండి"}
+{"en": "Label your SIMs", "t": "మీ SIMలను లేబుల్ చేయండి"}
+{"en": "You’ll see these labels when making calls, sending texts, and using data, and in Settings", "t": "కాల్స్ చేస్తున్నప్పుడు, టెక్స్ట్‌ మెసేజ్‌లను పంపేటప్పుడు, డేటాను ఉపయోగిస్తున్నప్పుడు, సెట్టింగ్‌లలో మీరు ఈ లేబుళ్లను చూస్తారు"}
+{"en": "SIM label", "t": "SIM లేబుల్"}
+{"en": "Label", "t": "లేబుల్"}
+{"en": "Select which SIMs to use", "t": "ఏ SIMలను ఉపయోగించాలో ఎంచుకోండి"}
+{"en": "You can use 2 SIMs at a time", "t": "మీరు ఒకేసారి 2 SIMలను ఉపయోగించవచ్చు"}
+{"en": "Choose which SIMs to use by default for calls, texts, and data", "t": "కాల్స్, టెక్స్ట్ మెసేజ్‌లు, ఇంకా డేటా కోసం ఏ SIMలను ఆటోమేటిక్‌గా ఉపయోగించాలో ఎంచుకోండి"}
+{"en": "Your primary SIMs", "t": "మీ ప్రధాన SIMలు"}
+{"en": "Texts", "t": "టెక్స్ట్ మెసేజ్‌లు"}
+{"en": "Automatic data switching", "t": "ఆటోమేటిక్‌గా డేటాను మార్చడం"}
+{"en": "Use data from either SIM depending on coverage and availability", "t": "ఉన్న SIMలలో దేని కవరేజీ, లభ్యత మెరుగ్గా ఉంటుందో దాని డేటాను ఉపయోగించండి"}
+{"en": "To use 2 SIMs at once, restart your device, then turn on both SIMs", "t": "ఒకేసారి 2 SIMలను ఉపయోగించడానికి, మీ పరికరాన్ని రీస్టార్ట్ చేసి, ఆపై రెండు SIMలను ఆన్ చేయండి"}
+{"en": "Data only", "t": "డేటా మాత్రమే"}
+{"en": "Get started", "t": "ప్రారంభించండి"}
+{"en": "IMEI (primary)", "t": "IMEI (ప్రైమరీ)"}
+{"en": "MEID (primary)", "t": "MEID (ప్రైమరీ)"}
+{"en": "Phone number", "t": "ఫోన్ నంబర్"}
+{"en": "SIM label and color", "t": "SIM లేబుల్, రంగు"}
+{"en": "Network activation", "t": "నెట్‌వర్క్ యాక్టివేషన్"}
+{"en": "Carrier switching", "t": "క్యారియర్‌ మారుతోంది"}
+{"en": "Tap to update SIM settings", "t": "SIM సెట్టింగ్‌లను అప్‌డేట్ చేయడానికి ట్యాప్ చేయండి"}
+{"en": "Switched to another carrier", "t": "మరొక క్యారియర్‌కి మార్చబడింది"}
+{"en": "Your mobile network has changed", "t": "మీ మొబైల్ నెట్‌వర్క్ మార్చబడింది"}
+{"en": "Set up your other SIM", "t": "మీ వేరే SIMను సెటప్ చేయండి"}
+{"en": "Choose your active SIM or use 2 SIMs at once", "t": "యాక్టివ్‌గా ఉన్న మీ SIMను ఎంచుకోండి లేదా 2 SIMలను ఒకేసారి ఉపయోగించండి"}
+{"en": "Choose a SIM to use", "t": "ఉపయోగించడానికి SIMను ఎంచుకోండి"}
+{"en": "Couldn\\u2019t turn on this SIM right now", "t": "ప్రస్తుతం ఈ SIMను ఆన్ చేయడం సాధ్యపడలేదు"}
+{"en": "No active SIMs available", "t": "యాక్టివ్‌గా ఉన్న SIMలు ఏవీ లేవు"}
+{"en": "To use mobile data, call features, and SMS at a later time, go to your network settings", "t": "తర్వాత ఎప్పుడైనా మీ మొబైల్ డేటా, కాల్ ఫీచర్‌లు, SMSలను ఉపయోగించడానికి, మీ నెట్‌వర్క్ సెట్టింగ్‌లకు వెళ్లండి"}
+{"en": "Erase this eSIM?", "t": "ఈ eSIMను ఫ్యాక్టరీ రీసెట్ చేయాలా?"}
+{"en": "Erase", "t": "తొలగించండి"}
+{"en": "Erasing eSIM…", "t": "eSIMను ఫ్యాక్టరీ రీసెట్ చేస్తోంది…"}
+{"en": "Can't erase eSIM", "t": "eSIMను తొలగించడం సాధ్యపడదు"}
+{"en": "Something went wrong and this eSIM wasn't erased.\n\nRestart your device and try again.", "t": "ఏదో పొరపాటు జరిగింది, ఈ eSIM ఫ్యాక్టరీ రీసెట్ చేయబడలేదు.\n\nమీ పరికరాన్ని రీస్టార్ట్ చేసి, మళ్లీ ట్రై చేయండి."}
+{"en": "Connect to Wi\\u2011Fi before erasing", "t": "తొలగించే ముందు Wi‑Fiకి కనెక్ట్ చేయండి"}
+{"en": "This makes it easier to use your eSIM again in the future without needing to contact your carrier", "t": "ఇది మీ eSIMను సులభంగా ఉపయోగించడానికి మీకు సహాయం చేస్తుంది, మీ క్యారియర్‌ను సంప్రదించాల్సిన అవసరం లేదు"}
+{"en": "Erase anyway", "t": "శాశ్వతంగా తొలగించండి"}
+{"en": "Connect to device", "t": "పరికరానికి కనెక్ట్ చేయండి"}
+{"en": "No devices found. Make sure devices are turned on and available to connect.", "t": "పరికరాలు ఏవీ కనుగొనబడలేదు. పరికరాలు ఆన్‌లో ఉన్నాయని మరియు కనెక్ట్ చేయడానికి అందుబాటులో ఉన్నాయని నిర్ధారించుకోండి."}
+{"en": "Something came up. The application has cancelled the request to choose a device.", "t": "ఏదో తప్పు జరిగింది. ఈ అప్లికేషన్ పరికరాన్ని ఎంచుకునే రిక్వెస్ట్‌ను రద్దు చేసింది."}
+{"en": "Connection successful", "t": "విజయవంతంగా కనెక్ట్ చేయబడింది"}
+{"en": "Connection failed", "t": "కనెక్షన్ విఫలమైంది"}
+{"en": "Show all", "t": "అన్నింటినీ చూపు"}
+{"en": "Connecting to device\\u2026", "t": "పరికరానికి కనెక్ట్ చేస్తోంది..."}
+{"en": "Case", "t": "కేస్"}
+{"en": "Settings Panel", "t": "సెట్టింగ్‌ల ప్యానెల్"}
+{"en": "Enable freeform windows on secondary display", "t": "2వ డిస్‌ప్లేలో ఫ్రీఫార్మ్ విండోలను ఎనేబుల్ చేయండి"}
+{"en": "Enable non-resizable in multi window", "t": "మల్టీ-విండోలో సైజ్ మార్చలేని వాటిని ఎనేబుల్ చేయండి"}
+{"en": "Allows non-resizable apps to be in multi window", "t": "సైజ్ మార్చలేని యాప్‌లను మల్టీ-విండోలో ఉండేందుకు అనుమతిస్తుంది"}
+{"en": "Override force-dark", "t": "ఫోర్స్‌-డార్క్‌ను ఓవర్‌రైడ్ చేయడం"}
+{"en": "Overrides the force-dark feature to be always-on", "t": "ఫోర్స్‌-డార్క్ ఫీచ‌ర్‌ను ఓవర్‌రైడ్ చేయడం ఎల్ల‌ప్పుడూ ఆన్‌లో ఉండాలి"}
+{"en": "Permissions, account activity, personal data", "t": "అనుమతులు, ఖాతా యాక్టివిటీ, వ్యక్తిగత డేటా"}
+{"en": "Remove this suggestion?", "t": "ఈ సూచనని తీసివేయలా?"}
+{"en": "Send feedback", "t": "ఫీడ్‌బ్యాక్‌ను పంపండి"}
+{"en": "Would you like to give us feedback on this suggestion?", "t": "ఈ సూచనపై మీ అభిప్రాయాన్ని మాతో పంచుకోవాలనుకుంటున్నారా?"}
+{"en": "Accessibility usage", "t": "యాక్సెసిబిలిటీ వినియోగం"}
+{"en": "Important information", "t": "ముఖ్య సమాచారం"}
+{"en": "CONTINUE", "t": "కొనసాగించండి"}
+{"en": "NO THANKS", "t": "వద్దు, ధన్యవాదాలు"}
+{"en": "Your carrier may collect your location when you use this service for emergency calls.\n\nVisit your carrier\\u2019s privacy policy for details.", "t": "మీరు ఈ సర్వీస్‌ను ఎమర్జెన్సీ కాల్స్ కోసం ఉపయోగించినప్పుడు మీ క్యారియర్ మీ లొకేషన్‌ను సేకరించే అవకాశం ఉంది.\n\nవివరాల కోసం మీ క్యారియర్ గోప్యతా పాలసీని సందర్శించండి."}
+{"en": "You may lose access to any remaining time or data. Check with your provider before removing.", "t": "మీరు ఏదైనా మిగిలిన సమయం లేదా డేటాకు యాక్సెస్‌ను కోల్పోవచ్చు. తీసివేసే ముందు మీ ప్రదాతతో చెక్ చేయండి."}
+{"en": "App content", "t": "యాప్ కంటెంట్"}
+{"en": "Capture system heap dump", "t": "సిస్టమ్ హీప్ డంప్‌ను క్యాప్చర్ చేయండి"}
+{"en": "Memory Tagging Extension", "t": "మెమరీ ట్యాగింగ్ ఎక్స్‌టెన్షన్"}
+{"en": "Turning on MTE might cause slower device performance.", "t": "MTEని ఆన్ చేయడం వలన పరికరం పనితీరు నెమ్మదిగా ఉండవచ్చు."}
+{"en": "Enable MTE until you turn it off", "t": "మీరు MTEని ఆఫ్‌ చేసేంత వరకు ఎనేబుల్ చేసి ఉంచండి"}
+{"en": "You\\u0027ll need to restart your device to turn on MTE.", "t": "MTEని ఆన్ చేయడానికి మీరు మీ పరికరాన్ని రీస్టార్ట్ చేయవలసి ఉంటుంది."}
+{"en": "You\\u0027ll need to restart your device to turn off MTE.", "t": "MTEని ఆఫ్ చేయడానికి మీరు మీ పరికరాన్ని రీస్టార్ట్ చేయవలసి ఉంటుంది."}
+{"en": "Enable MTE for a single session", "t": "సింగిల్ సెషన్ కోసం MTEని ఎనేబుల్ చేయండి"}
+{"en": "Restart for a single session with MTE enabled", "t": "MTE ఎనేబుల్ చేయబడిన ఒక సెషన్ కోసం రీస్టార్ట్ చేయండి"}
+{"en": "MTE is already enabled", "t": "MTE ఇప్పటికే ఎనేబుల్ చేయబడింది"}
+{"en": "Capturing system heap dump", "t": "సిస్టమ్ హీప్ డంప్‌ను క్యాప్చర్ చేస్తోంది"}
+{"en": "Couldn\\u2019t capture system heap dump", "t": "సిస్టమ్ హీప్ డంప్‌ను క్యాప్చర్ చేయలేకపోయింది"}
+{"en": "Automatically capture system heap dumps", "t": "సిస్టమ్ హీప్ డంప్‌లను ఆటోమేటిక్‌గా క్యాప్చర్ చేయి"}
+{"en": "Automatically capture a heap dump for Android System when it uses too much memory", "t": "Android సిస్టమ్ అధిక మెమెరీని వినియోగించినప్పుడు హీప్ డంప్‌ను ఆటోమేటిక్‌గా క్యాప్చర్ చేస్తుంది"}
+{"en": "Emergency calls", "t": "అత్యవసర కాల్స్‌"}
+{"en": "Use Wi\\u2011Fi for calls to improve quality", "t": "కాల్స్‌ల క్వాలిటీని మెరుగుపరచడానికి Wi‑Fiని ఉపయోగించండి"}
+{"en": "Incoming MMS message", "t": "ఇన్‌కమింగ్ MMS మెసేజ్‌"}
+{"en": "MMS message", "t": "MMS మెసేజ్‌"}
+{"en": "Issue with SIM combination", "t": "SIM కాంబినేషన్‌తో సమస్య"}
+{"en": "SIM combination", "t": "SIM కాంబినేషన్"}
+{"en": "Your work policy info", "t": "మీ వర్క్ పాలసీకి సంబంధించిన సమాచారం"}
+{"en": "Settings managed by your IT admin", "t": "మీ IT అడ్మిన్ ద్వారా సెట్టింగ్‌లు మేనేజ్ చేయబడతాయి."}
+{"en": "Boot with 16 KB page size", "t": "16KB పేజీ సైజ్‌తో బూట్ చేయండి"}
+{"en": "Boot device using 16 KB page size supported kernel", "t": "16KBపేజీ సైజ్ సపోర్ట్ చేసే కెర్నెల్‌తో పరికరం బూట్"}
+{"en": "Switch from 4 KB mode to 16 KB mode", "t": "4KB మోడ్ నుండి 16KB మోడ్‌కు మారండి"}
+{"en": "Switch from 16 KB mode to 4 KB mode", "t": "16KB మోడ్ నుండి 4KB మోడ్‌కు స్విచ్ అవ్వండి"}
+{"en": "Failed to update kernel to 16 KB pages compatible kernel.", "t": "కెర్నెల్‌ను 16KB పేజీల అనుకూల కెర్నెల్‌తో అప్‌డేట్ చేయడం విఫలమైంది."}
+{"en": "Applying change", "t": "మార్పు వర్తింపజేయబడుతోంది"}
+{"en": "Reformat device to ext4? (required for 16 KB mode)", "t": "పరికరాన్ని ext4కి రీఫార్మాట్ చేయాలా? (16KB మోడ్ కోసం ఇది అవసరం)"}
+{"en": "Erase all data", "t": "మొత్తం డేటాను ఫ్యాక్టరీ రీసెట్ చేయండి"}
+{"en": "Failed to reformat and wipe the data partition to ext4.", "t": "డేటా పార్టిషన్‌ను ext4కి రీఫార్మాట్ చేయడం, పూర్తిగా తొలగించడం విఫలమైంది."}
+{"en": "Bootloader Unlock Required", "t": "బూట్‌లోడర్ అన్‌లాక్ అవసరం"}
+{"en": "Using 4 KB page-agnostic mode", "t": "4KB పేజీ అగ్నోస్టిక్ మోడ్‌ను ఉపయోగించడం"}
+{"en": "Using 16 KB page-agnostic mode", "t": "16KB పేజీ అగ్నోస్టిక్ మోడ్‌ను ఉపయోగించడం"}
+{"en": "16 KB Page-agnostic Mode", "t": "16KB పేజీ అగ్నోస్టిక్ మోడ్"}
+{"en": "Read more", "t": "మరింత చదవండి"}
+{"en": "Run app with page size compat mode", "t": "పేజీ సైజ్ కంపాట్ మోడ్‌తో యాప్‌ను రన్ చేయండి"}
+{"en": "App will be run in page size compatibility mode on 16 KB device when toggled.", "t": "టోగుల్ చేసినప్పుడు, 16 KB డివైజ్‌లో పేజీ సైజ్ కంపాటిబిలిటీ (అనుకూలత) మోడ్‌లో యాప్‌ రన్ అవుతుంది."}
+{"en": "Bug report handler", "t": "బగ్ రిపోర్ట్‌ హ్యాండ్లర్"}
+{"en": "Determines which app handles the Bug Report shortcut on your device.", "t": "మీ డివైజ్‌లో బగ్ రిపోర్ట్ షార్ట్‌కట్‌ను ఏ యాప్ నిర్వహించాలో నిర్ణయిస్తుంది."}
+{"en": "Personal", "t": "వ్యక్తిగతం"}
+{"en": "This choice is no longer valid. Try again.", "t": "ఈ ఎంపిక ఇప్పుడు లేదు. మళ్లీ ట్రై చేయండి."}
+{"en": "Press & hold power button", "t": "పవర్ బటన్‌ను నొక్కి పట్టుకోండి"}
+{"en": "Press & hold power button to access", "t": "పవర్ బటన్‌ను నొక్కి పట్టుకుని దీన్ని యాక్సెస్ చేయండి"}
+{"en": "Power menu", "t": "పవర్ మెనూ"}
+{"en": "Access digital assistant", "t": "డిజిటల్ అసిస్టెంట్‌ను యాక్సెస్ చేయండి"}
+{"en": "Access power menu", "t": "పవర్ మెనూను యాక్సెస్ చేయండి"}
+{"en": "Power menu:\nPress the power button and the volume up button at the same time", "t": "పవర్ మెనూ:\nఒకేసారి పవర్ బటన్‌ను, వాల్యూమ్ పెంపు బటన్‌ను నొక్కండి"}
+{"en": "Prevent ringing:\nPress a volume button for the shortcut", "t": "రింగ్ చేయడాన్ని నివారించండి:\nషార్ట్‌కట్ కోసం వాల్యూమ్ బటన్‌ను నొక్కండి"}
+{"en": "Press & hold duration", "t": "నొక్కి ఉంచాల్సిన సమయం"}
+{"en": "Adjust sensitivity by choosing how long to press & hold the power button", "t": "పవర్ బటన్‌ను ఎంతసేపు నొక్కి ఉంచాలో ఎంచుకోవడం ద్వారా సెన్సిటివిటీని సర్దుబాటు చేయండి"}
+{"en": "Show wallet", "t": "వాలెట్‌ను చూపించండి"}
+{"en": "Allow access to wallet from lock screen", "t": "లాక్ స్క్రీన్ నుండి వాలెట్‌కు యాక్సెస్‌ను అనుమతించండి"}
+{"en": "Show QR code scanner", "t": "QR కోడ్ స్కానర్‌ను చూపించండి"}
+{"en": "Allow access to QR code scanner from lock screen", "t": "లాక్ స్క్రీన్ నుండి QR కోడ్ స్కానర్‌కు యాక్సెస్‌ను అనుమతించండి"}
+{"en": "Show device controls", "t": "డివైజ్ కంట్రోల్స్‌ను చూపించండి"}
+{"en": "From the lockscreen", "t": "లాక్‌స్క్రీన్ నుండి"}
+{"en": "Use device controls", "t": "డివైజ్ కంట్రోల్స్‌ను ఉపయోగించండి"}
+{"en": "To use, first turn on \\u0022Show device controls\\u0022", "t": "ఉపయోగించడానికి, ముందుగా \"డివైజ్ కంట్రోల్స్‌ను చూపించండి\" ఆప్షన్‌ను ఆన్ చేయండి"}
+{"en": "Clock size changes according to lock screen content", "t": "లాక్ స్క్రీన్ కంటెంట్ ప్రకారం గడియారం సైజ్ మారుతుంది"}
+{"en": "Dynamic clock", "t": "డైనమిక్ గడియారం"}
+{"en": "Shortcuts", "t": "షార్ట్‌కట్‌లు"}
+{"en": "Turn off VoLTE?", "t": "VoLTEను ఆఫ్ చేయాలా?"}
+{"en": "This also turns off your 5G connection.\nDuring a voice call, you can\\u2019t use the internet and some apps may not work.", "t": "ఇది మీ 5G కనెక్షన్‌ను కూడా ఆఫ్ చేస్తుంది.\nవాయిస్ కాల్‌లో ఉన్నప్పుడు ఇంటర్నెట్‌ను ఉపయోగించలేరు, కొన్ని యాప్‌లు పనిచేయకపోవచ్చు."}
+{"en": "Suspend execution for cached apps", "t": "కాష్ అయిన యాప్‌లకు ఎగ్జిక్యూషన్‌ను సస్పెండ్ చేయండి"}
+{"en": "Never expires.", "t": "ఎప్పటికీ గడువు ముగియదు."}
+{"en": "Lease never expires.", "t": "లీజు గడువు ఎప్పటికీ ముగియదు."}
+{"en": "Allow screen overlays on Settings", "t": "సెట్టింగ్‌లలో స్క్రీన్ ఓవర్‌లేలను అనుమతించండి"}
+{"en": "Allow apps that can display over other apps to overlay Settings screens", "t": "సెట్టింగ్‌లలోకి వెళ్లి, ఇతర యాప్‌లపై స్క్రీన్ ఓవర్‌లే పద్ధతిలో కనిపించదగ్గ యాప్‌లకు అనుమతినివ్వండి"}
+{"en": "Allow Mock Modem", "t": "డమ్మీ మోడెమ్ సర్వీస్‌ను అనుమతించండి"}
+{"en": "Allow this device to run Mock Modem service for instrumentation testing. Do not enable this during normal usage of the phone", "t": "ఇన్‌స్ట్రుమెంటేషన్ టెస్టింగ్ కోసం డమ్మీ మోడెమ్ సర్వీస్‌ను అమలు చేయడానికి ఈ పరికరాన్ని అనుమతించండి. ఫోన్ సాధారణ వినియోగ సమయంలో దీన్ని ఎనేబుల్ చేయవద్దు"}
+{"en": "Disable screen share protections", "t": "స్క్రీన్ షేర్ ప్రొటెక్షన్‌లను డిజేబుల్ చేయండి"}
+{"en": "Turn off system protections for sensitive app content for upcoming screen share sessions", "t": "రాబోయే స్క్రీన్ షేర్ సెషన్ కోసం గోప్యమైన యాప్ కంటెంట్ కోసం సిస్టమ్ రక్షణను ఆఫ్ చేయండి"}
+{"en": "Pin media player", "t": "మీడియా ప్లేయర్‌ను పిన్ చేయండి"}
+{"en": "To quickly resume playback, media player stays open in Quick Settings", "t": "ప్లేబ్యాక్‌ను త్వరగా కొనసాగించడానికి, క్విక్ సెట్టింగ్‌లలో మీడియా ప్లేయర్‌ను తెరిచి ఉంచండి"}
+{"en": "Show media on lock screen", "t": "లాక్ స్క్రీన్‌లో మీడియాను చూపండి"}
+{"en": "To quickly resume playback, media player stays open on lock screen", "t": "ప్లేబ్యాక్‌ను త్వరగా కొనసాగించడానికి, లాక్ స్క్రీన్‌లో మీడియా ప్లేయర్‌ను తెరిచి ఉంచండి"}
+{"en": "Show Assistant media recommendations", "t": "Assistant మీడియా సిఫార్సులను చూపించు"}
+{"en": "Based on your activity", "t": "మీ యాక్టివిటీ ఆధారంగా"}
+{"en": "Hide player", "t": "ప్లేయర్‌ను దాచు"}
+{"en": "Show player", "t": "ప్లేయర్‌ను చూపించు"}
+{"en": "Allow camera software extensions", "t": "కెమెరా సాఫ్ట్‌వేర్ ఎక్స్‌టెన్షన్‌లను అనుమతించండి"}
+{"en": "Enables the default software implementation of advanced camera features, such as HDR, Night or other camera extensions.", "t": "HDR, నైట్ విజన్, లేదా ఇతర కెమెరా ఎక్స్‌టెన్షన్‌ల వంటి అధునాతన కెమెరా ఫీచర్‌లకు చెందిన సాఫ్ట్‌వేర్ ఇంప్లిమెంటేషన్‌ను ఆటోమేటిక్‌గా ఎనేబుల్ చేస్తుంది."}
+{"en": "Bluetooth will turn on", "t": "బ్లూటూత్ ఆన్ చేయబడుతుంది"}
+{"en": "Internet", "t": "ఇంటర్నెట్"}
+{"en": "Calls & SMS", "t": "కాల్స్ & SMS"}
+{"en": "Wi\\u2011Fi calling", "t": "Wi‑Fi కాలింగ్"}
+{"en": "Make and receive calls over Wi\\u2011Fi", "t": "Wi-Fi ద్వారా కాల్స్ చేయండి, అందుకోండి"}
+{"en": "preferred", "t": "ప్రాధాన్యతనిస్తుంది"}
+{"en": "preferred for calls", "t": "కాల్స్‌కు ప్రాధాన్యతనిస్తుంది"}
+{"en": "unavailable", "t": "అందుబాటులో లేదు"}
+{"en": "Temporarily unavailable", "t": "తాత్కాలికంగా అందుబాటులో లేదు"}
+{"en": "Network preferences", "t": "నెట్‌వర్క్ ప్రాధాన్యతలు"}
+{"en": "network connection, internet, wireless, data, wifi, wi-fi, wi fi, cellular, mobile, cell carrier, 4g, 3g, 2g, lte", "t": "నెట్‌వర్క్ కనెక్షన్, ఇంటర్‌నెట్, వైర్‌లెస్, డేటా, Wi-Fi, Wi-Fi, Wi-Fi, సెల్యూలార్, మొబైల్, సెల్ క్యారియర్, 4g, 3g, 2g, lte"}
+{"en": "Reset your internet?", "t": "మీ ఇంటర్నెట్‌ను రీసెట్ చేయాలా?"}
+{"en": "Resetting your internet\\u2026", "t": "మీ ఇంటర్నెట్‌ను రీసెట్ చేస్తోంది…"}
+{"en": "Fix connectivity", "t": "కనెక్టివిటీని సరిచేయి"}
+{"en": "Networks available", "t": "అందుబాటులో ఉన్న నెట్‌వర్క్‌లు"}
+{"en": "To switch networks, disconnect ethernet", "t": "నెట్‌వర్క్‌లను మార్చడానికి, ఈథర్‌నెట్‌ను డిస్‌కనెక్ట్ చేయండి"}
+{"en": "W+ connections", "t": "W+ కనెక్షన్‌లు"}
+{"en": "Allow Google Fi to use W+ networks to improve speed and coverage", "t": "వేగం, కవరేజీని మెరుగుపరచడానికి W+నెట్‌వర్క్‌లను ఉపయోగించడానికి Google Fiను అనుమతించండి"}
+{"en": "W+ network", "t": "W+ నెట్‌వర్క్"}
+{"en": "mobile data", "t": "మొబైల్ డేటా"}
+{"en": "Temporarily connected", "t": "తాత్కాలికంగా కనెక్ట్ చేయబడింది"}
+{"en": "No connection", "t": "కనెక్షన్ లేదు"}
+{"en": "Mobile data won\\u0027t auto\\u2011connect", "t": "మొబైల్ డేటా ఆటోమెటిక్‌గా కనెక్ట్ అవ్వదు"}
+{"en": "your carrier", "t": "మీ క్యారియర్"}
+{"en": "Not allowed by your organization", "t": "మీ సంస్థచే అనుమతించబడదు"}
+{"en": "Reset notification importance completed.", "t": "రీసెట్ నోటిఫికేషన్ ప్రాముఖ్యత పూర్తయింది."}
+{"en": "A device wants to access your messages. Tap for details.", "t": "ఒక పరికరం మీ మెసేజ్‌లను యాక్సెస్ చేయాలనుకుంటోంది. వివరాల కోసం ట్యాప్ చేయండి."}
+{"en": "A device wants to access your contacts and call log. Tap for details.", "t": "పరికరం మీ కాంటాక్ట్‌లు, కాల్ లాగ్‌ను యాక్సెస్ చేయాలనుకుంటోంది. వివరాల కోసం ట్యాప్ చేయండి."}
+{"en": "Allow access to contacts and call log?", "t": "కాంటాక్ట్‌లకు, కాల్ లాగ్‌కు యాక్సెస్‌ను అనుమతించాలా?"}
+{"en": "Brightness", "t": "ప్రకాశం"}
+{"en": "Lock display", "t": "లాక్ డిస్‌ప్లే"}
+{"en": "Appearance", "t": "కనిపించే తీరు"}
+{"en": "Other display controls", "t": "ఇతర డిస్‌ప్లే కంట్రోల్స్"}
+{"en": "Use Dark theme", "t": "'డార్క్ థీమ్‌'ను ఉపయోగించండి"}
+{"en": "Use Bluetooth", "t": "బ్లూటూత్‌ను ఉపయోగించండి"}
+{"en": "Use prevent ringing", "t": "రింగ్ చేయడాన్ని నిరోధించే ఫీచర్‌ను ఉపయోగించండి"}
+{"en": "Use Wi\\u2011Fi hotspot", "t": "Wi‑Fi హాట్‌స్పాట్‌ను ఉపయోగించండి"}
+{"en": "Use app pinning", "t": "యాప్‌ను పిన్ చేయడాన్ని ఉపయోగించండి"}
+{"en": "Use print service", "t": "ప్రింట్ సర్వీస్‌ను ఉపయోగించండి"}
+{"en": "Allow user switch", "t": "యూజర్‌లు మారేందుకు అనుమతించండి"}
+{"en": "allow, multiple, user, permit, many", "t": "అనుమతించు, బహుళ, యూజర్, అనుమతి, అనేకం"}
+{"en": "multiple, users, profiles, people, accounts, switch, many", "t": "పలు, యూజర్‌లు, ప్రొఫైళ్లు, వ్యక్తులు, ఖాతాలు, మారడం, చాలా"}
+{"en": "Use graphics driver preferences", "t": "గ్రాఫిక్స్ డ్రైవర్ ప్రాధాన్యతలను ఉపయోగించండి"}
+{"en": "Use Night Light", "t": "'రాత్రి కాంతి' ఫీచర్‌ను ఉపయోగించండి"}
+{"en": "Use NFC", "t": "NFCని ఉపయోగించండి"}
+{"en": "Use adaptive brightness", "t": "పరిసర అనుకూల ప్రకాశాన్ని ఉపయోగించండి"}
+{"en": "Use Wi‑Fi calling", "t": "Wi‑Fi కాలింగ్ ఫీచర్‌ను ఉపయోగించండి"}
+{"en": "Smart Forwarding", "t": "స్మార్ట్ ఫార్వర్డింగ్"}
+{"en": "Smart Forwarding Enabled", "t": "స్మార్ట్ ఫార్వర్డింగ్ ఎనేబుల్ చేయబడింది"}
+{"en": "Smart Forwarding Disabled", "t": "స్మార్ట్ ఫార్వర్డింగ్ డిజేబుల్ చేయబడింది"}
+{"en": "Call Settings", "t": "కాల్ సెట్టింగ్‌లు"}
+{"en": "Updating Settings...", "t": "సెట్టింగ్‌లను అప్‌డేట్ చేస్తోంది..."}
+{"en": "Call Settings error", "t": "కాల్ సెట్టింగ్‌ల ఎర్రర్"}
+{"en": "Network or SIM error.", "t": "నెట్‌వర్క్ లేదా SIM ఎర్రర్."}
+{"en": "Sim is not activated.", "t": "SIM యాక్టివేట్ చేయబడలేదు."}
+{"en": "Enter Phone numbers", "t": "ఫోన్ నంబర్‌లను ఎంటర్ చేయండి"}
+{"en": "Enter Phone number", "t": "ఫోన్ నంబర్‌ను ఎంటర్ చేయండి"}
+{"en": "Phone number is missing.", "t": "ఫోన్ నంబర్ లేదు."}
+{"en": "Allow 2G", "t": "2Gని అనుమతించండి"}
+{"en": "2G is less secure, but may improve your connection in some locations. For emergency calls, 2G is always allowed.", "t": "2G తక్కువ సురక్షితమైనది, కానీ ఇది మీ కనెక్షన్‌ను కొన్ని లొకేషన్‌లలో మెరుగుపరచవచ్చు. ఎమర్జెన్సీ కాల్స్ కోసం, 2G ఎల్లప్పుడూ అనుమతించబడుతుంది."}
+{"en": "Allow only encrypted networks", "t": "ఎన్‌క్రిప్ట్ చేసిన నెట్‌వర్క్‌లు మాత్రమే"}
+{"en": "This is more secure but may limit your mobile network connection in some locations. Emergency calling is always allowed.", "t": "ఇది మరింత సురక్షితంగా ఉంటుంది, కానీ కొన్ని లొకేషన్‌లలో మీ మొబైల్ నెట్‌వర్క్ కనెక్షన్ పరిమితం చేయబడవచ్చు. ఎమర్జెన్సీ కాలింగ్ ఎల్లవేళలా అనుమతించబడుతుంది."}
+{"en": "All services", "t": "అన్ని సర్వీస్‌లు"}
+{"en": "Show clipboard access", "t": "క్లిప్‌బోర్డ్ యాక్సెస్‌ను చూపించు"}
+{"en": "Show a message when apps access text, images, or other content you\\u2019ve copied", "t": "మీరు కాపీ చేసిన టెక్స్ట్‌ను, ఇమేజ్‌లను లేదా ఇతర కంటెంట్‌ను యాప్‌లు యాక్సెస్ చేసినప్పుడు ఒక మెసేజ్‌ను చూపుతుంది"}
+{"en": "Ultra-Wideband (UWB)", "t": "అల్ట్రా-వైడ్‌బ్యాండ్ (UWB)"}
+{"en": "Helps identify the relative position of nearby devices that have UWB", "t": "UWBని కలిగి ఉన్న సమీపంలోని పరికరాల సంబంధిత పొజిషన్‌ను గుర్తించడంలో సహాయపడుతుంది"}
+{"en": "Turn off airplane mode to use UWB", "t": "UWBని ఉపయోగించడానికి విమానం మోడ్‌ను ఆఫ్ చేయండి"}
+{"en": "UWB is unavailable in the current location", "t": "ప్రస్తుత లొకేషన్‌లో UWB అందుబాటులో లేదు"}
+{"en": "Use Thread", "t": "Threadను ఉపయోగించండి"}
+{"en": "Learn more about Thread", "t": "Thread గురించి మరింత తెలుసుకోండి"}
+{"en": "Camera access", "t": "కెమెరా యాక్సెస్"}
+{"en": "Microphone access", "t": "మైక్రోఫోన్ యాక్సెస్"}
+{"en": "For apps and services", "t": "యాప్‌లు, సర్వీస్‌ల కోసం"}
+{"en": "For apps and services. If this setting is off, microphone data may still be shared when you call an emergency number.", "t": "యాప్‌లు, సర్వీస్‌ల కోసం. ఈ సెట్టింగ్ ఆఫ్ చేయబడితే, మీరు ఎమర్జెన్సీ నంబర్‌కు కాల్ చేసినప్పుడు మైక్రోఫోన్ డేటా ఇప్పటికీ షేర్ చేయబడవచ్చు."}
+{"en": "Previous", "t": "మునుపటి"}
+{"en": "Color preview", "t": "రంగు ప్రివ్యూ"}
+{"en": "SIM access request", "t": "SIM యాక్సెస్ రిక్వెస్ట్"}
+{"en": "A device wants to access your SIM. Tap for details.", "t": "పరికరం మీ SIMను యాక్సెస్ చేయాలనుకుంటోంది. వివరాల కోసం ట్యాప్ చేయండి."}
+{"en": "Allow access to SIM?", "t": "SIMకి యాక్సెస్‌ను అనుమతించాలా?"}
+{"en": "Bluetooth device available", "t": "బ్లూటూత్ పరికరం అందుబాటులో ఉంది"}
+{"en": "A device wants to connect. Tap for details.", "t": "పరికరం కనెక్ట్ చేయాలనుకుంటోంది. వివరాల కోసం ట్యాప్ చేయండి."}
+{"en": "Connect to Bluetooth device?", "t": "బ్లూటూత్ పరికరానికి కనెక్ట్ చేయాలా?"}
+{"en": "Don\\u2019t connect", "t": "కనెక్ట్ చేయవద్దు"}
+{"en": "Choose a screen saver", "t": "స్క్రీన్ సేవర్‌ను ఎంచుకోండి"}
+{"en": "Show additional information", "t": "అదనపు సమాచారాన్ని చూపించండి"}
+{"en": "Display things like the time, weather, or other information on the screen saver", "t": "స్క్రీన్ సేవర్‌లో టైమ్, వాతావరణం లేదా ఇతర సమాచారం వంటి అంశాలను ప్రదర్శించండి"}
+{"en": "Show home controls", "t": "హోమ్ కంట్రోల్స్‌ను చూపించండి"}
+{"en": "Show home controls button from the screen saver", "t": "స్క్రీన్ సేవర్ నుండి హోమ్ కంట్రోల్స్ బటన్‌ను చూపించండి"}
+{"en": "Choose your screen saver", "t": "మీ స్క్రీన్ సేవర్‌ను ఎంచుకోండి"}
+{"en": "Choose what you’ll see on your screen when your tablet is docked. Your device may use more energy when a screen saver is used.", "t": "మీ టాబ్లెట్ డాక్ చేయబడినప్పుడు మీ స్క్రీన్‌పై మీకు ఏమి కనిపించాలో ఎంచుకోండి. స్క్రీన్ సేవర్‌ను ఉపయోగించినప్పుడు మీ పరికరం మరింత పవర్‌ను ఉపయోగించవచ్చు."}
+{"en": "Customize", "t": "అనుకూలంగా మార్చండి"}
+{"en": "A reboot is required to enable freeform window support.", "t": "ఫ్రీఫారమ్ విండో సపోర్ట్‌ను ఎనేబుల్ చేయడానికి రీబూట్ చేయడం అవసరం."}
+{"en": "A reboot is required to update availability of freeform windows.", "t": "ఫ్రీఫార్మ్ విండోల లభ్యతను అప్‌డేట్ చేయడానికి రీబూట్ చేయడం అవసరం."}
+{"en": "A reboot is required to enable freeform windows on secondary displays.", "t": "ఫ్రీఫార్మ్ విండోలను ప్రత్యామ్నాయ డిస్‌ప్లేలలో ఎనేబుల్ చేయడానికి రీబూట్ చేయడం అవసరం."}
+{"en": "Reboot now", "t": "ఇప్పుడే రీబూట్ చేయండి"}
+{"en": "Reboot later", "t": "తర్వాత రీబూట్ చేయండి"}
+{"en": "Head tracking", "t": "హెడ్ ట్రాకింగ్"}
+{"en": "Audio changes as you move your head to sound more natural", "t": "మీరు మీ తలను మరింత సహజంగా వినిపించేలా కదిపేటప్పుడు ఆడియో మారుతుంది"}
+{"en": "Sync permissions from phone", "t": "ఫోన్ నుండి అనుమతులను సింక్ చేయండి"}
+{"en": "Give your watch the same app permissions that you’ve allowed on this phone", "t": "మీరు ఈ ఫోన్‌కు ఇచ్చిన యాప్ అనుమతులను మీ వాచ్‌కు కూడా ఇవ్వండి"}
+{"en": "Audio device type", "t": "ఆడియో పరికర రకం"}
+{"en": "Speaker", "t": "స్పీకర్"}
+{"en": "Headphones", "t": "హెడ్‌ఫోన్స్"}
+{"en": "Hearing device", "t": "వినికిడి పరికరం"}
+{"en": "Car", "t": "కారు"}
+{"en": "Network download rate limit", "t": "నెట్‌వర్క్ డౌన్‌లోడ్ రేట్ పరిమితి"}
+{"en": "Configure the network bandwidth ingress rate limit which is applied to all networks that provide internet connectivity.", "t": "ఇంటర్నెట్ కనెక్టివిటీని అందించే అన్ని నెట్‌వర్క్‌లకు వర్తించే నెట్‌వర్క్ బ్యాండ్‌విడ్త్ ఎంటర్‌ రేటు పరిమితిని కాన్ఫిగర్ చేయండి."}
+{"en": "Configure network download rate limit", "t": "నెట్‌వర్క్ డౌన్‌లోడ్ రేట్ పరిమితిని కాన్ఫిగర్ చేయండి"}
+{"en": "No limit", "t": "పరిమితి సెట్ చేసి లేదు"}
+{"en": "Disable child process restrictions", "t": "చైల్డ్ ప్రాసెస్ పరిమితులను డిజేబుల్ చేయండి"}
+{"en": "Disable restrictions on the system resource usage of the app child processes", "t": "యాప్ చైల్డ్ ప్రాసెస్‌ల సిస్టమ్ రిసోర్స్ వినియోగంపై పరిమితులను డిజేబుల్ చేయండి"}
+{"en": "Force enable Notes role", "t": "నోట్స్‌ రోల్‌ను ఫోర్స్ ఎనేబుల్ చేయండి"}
+{"en": "Enable note-taking system integrations via the Notes role. If the Notes role is already enabled, does nothing. Requires reboot.", "t": "నోట్స్‌ రోల్ ద్వారా నోట్-టేకింగ్ సిస్టమ్ ఇంటిగ్రేషన్‌లను ఎనేబుల్ చేయండి. నోట్స్‌ రోల్ ఇదివరకే ఎనేబుల్ అయ్యి ఉంటే, ఈ సెట్టింగ్ ఏమీ చేయదు. రీబూట్ చేయాల్సి ఉంటుంది."}
+{"en": "Broadcast", "t": "ప్రసారం"}
+{"en": "Listen to broadcasts that are playing near you", "t": "మీకు సమీపంలో ప్లే అవుతున్న ప్రసారాలను వినండి"}
+{"en": "Broadcast media to devices near you, or listen to someone else’s broadcast", "t": "మీకు సమీపంలోని పరికరాలకు మీడియాను ప్రసారం చేయండి లేదా వేరొకరి ప్రసారాన్ని వినండి"}
+{"en": "Broadcasts", "t": "ప్రసారాలు"}
+{"en": "Listening to", "t": "ఈ ప్రసారాన్ని వింటున్నాను"}
+{"en": "Find broadcasts", "t": "ప్రసారాలను కనుగొనండి"}
+{"en": "Leave broadcast", "t": "ప్రసారం నుండి నిష్క్రమించండి"}
+{"en": "Enter password", "t": "పాస్‌వర్డ్‌ను ఎంటర్ చేయండి"}
+{"en": "Can\\u2019t connect. Try again.", "t": "కనెక్ట్ చేయడం సాధ్యపడదు. మళ్లీ ట్రై చేయండి."}
+{"en": "Can\\u2019t join the broadcast", "t": "ప్రసారంలో చేరడం సాధ్యపడటం లేదు"}
+{"en": "To start listening, center the QR code below", "t": "వినడం ప్రారంభించడానికి, కింద ఉన్న QR కోడ్‌ను మధ్యలో ఉంచండి"}
+{"en": "Convert to eSIM", "t": "eSIMకు మార్చండి"}
+{"en": "Transfer eSIM to another device", "t": "eSIMను మరొక పరికరానికి బదిలీ చేయండి"}
+{"en": "Apps installed in the background", "t": "బ్యాక్‌గ్రౌండ్‌లో ఇన్‌స్టాల్ చేసిన యాప్‌లు"}
+{"en": "No apps installed in the background", "t": "యాప్‌లు ఏవీ బ్యాక్‌గ్రౌండ్‌లో ఇన్‌స్టాల్ చేయలేదు"}
+{"en": "Aspect ratio", "t": "ఆకార నిష్పత్తి"}
+{"en": "Suggested apps", "t": "సూచించిన యాప్‌లు"}
+{"en": "Changed apps", "t": "మారిన యాప్‌లు"}
+{"en": "App default", "t": "యాప్ ఆటోమేటిక్ సెట్టింగ్"}
+{"en": "Half screen", "t": "సగం స్క్రీన్"}
+{"en": "Device aspect ratio", "t": "పరికరం ఆకార నిష్పత్తి"}
+{"en": "The app will restart when you change aspect ratio. You may lose unsaved changes. Some apps may not be optimized for certain aspect ratios.", "t": "మీరు ఆకార నిష్పత్తిని మార్చినప్పుడు యాప్ రీస్టార్ట్ అవుతుంది. మీరు సేవ్ చేయని మార్పులను కోల్పోవచ్చు. కొన్ని యాప్‌లు నిర్దిష్ట ఆకార నిష్పత్తులకు ఆప్టిమైజ్ చేయబడకపోవచ్చు."}
+{"en": "Aspect ratio (experimental)", "t": "ఆకార నిష్పత్తి (ప్రయోగాత్మకం)"}
+{"en": "Aspect ratio (experiment)", "t": "ఆకార నిష్పత్తి (ప్రయోగం)"}
+{"en": "Aspect ratio (labs)", "t": "ఆకార నిష్పత్తి (ల్యాబ్స్)"}
+{"en": "Experiment", "t": "ప్రయోగం"}
+{"en": "Labs", "t": "ల్యాబ్స్"}
+{"en": "Fingerprint sensor", "t": "వేలిముద్ర సెన్సార్"}
+{"en": "Flash notifications", "t": "ఫ్లాష్ నోటిఫికేషన్‌లు"}
+{"en": "About flash notifications", "t": "ఫ్లాష్ నోటిఫికేషన్‌ల గురించి పరిచయం"}
+{"en": "On / Camera flash", "t": "ఆన్‌లో ఉంది / కెమెరా ఫ్లాష్"}
+{"en": "On / Screen flash", "t": "ఆన్‌లో ఉంది / స్క్రీన్ ఫ్లాష్"}
+{"en": "On / Camera and screen flash", "t": "ఆన్‌లో ఉంది / కెమెరా, స్క్రీన్ ఫ్లాష్"}
+{"en": "Flash the camera light or the screen when you receive notifications or when alarms sound", "t": "మీరు నోటిఫికేషన్‌లను అందుకున్నప్పుడు లేదా అలారాలు మోగినప్పుడు కెమెరా లైట్ లేదా స్క్రీన్‌ను ఫ్లాష్ చేస్తుంది"}
+{"en": "Flash the screen when you receive notifications or when alarms sound", "t": "మీరు నోటిఫికేషన్‌లను అందుకున్నప్పుడు లేదా అలారాలు మోగినప్పుడు స్క్రీన్‌ను ఫ్లాష్ చేయండి"}
+{"en": "Use flash notifications with caution if you\\u0027re light sensitive", "t": "మీకు లైట్ సెన్సిటివిటీ ఉంటే, ఫ్లాష్ నోటిఫికేషన్‌లను జాగ్రత్తగా ఉపయోగించండి"}
+{"en": "flash, light, hard of hearing, hearing loss", "t": "ఫ్లాష్, కాంతి, వినడంలో సమస్య, వినికిడి ఎర్రర్"}
+{"en": "Camera flash", "t": "కెమెరా ఫ్లాష్"}
+{"en": "Screen flash", "t": "స్క్రీన్ ఫ్లాష్"}
+{"en": "Screen flash color", "t": "స్క్రీన్ ఫ్లాష్ రంగు"}
+{"en": "Azure", "t": "అజూర్"}
+{"en": "Spring green", "t": "వసంత ఆకుపచ్చ రంగు"}
+{"en": "Chartreuse green", "t": "చార్ట్‌రెయూజ్ ఆకుపచ్చ రంగు"}
+{"en": "Rose", "t": "గులాబీ రంగు"}
+{"en": "Violet", "t": "ఊదా రంగు"}
+{"en": "This app can only be opened in 1 window", "t": "ఈ యాప్‌ను 1 విండోలో మాత్రమే తెరవవచ్చు"}
+{"en": "Turns light screens dark and dark screens light", "t": "లైట్ స్క్రీన్‌లను డార్క్‌గా, అలాగే డార్క్ స్క్రీన్‌లను లైట్‌గా మారుస్తుంది"}
+{"en": "Zoom in on the screen", "t": "స్క్రీన్‌పై జూమ్ - ఇన్ చేయండి"}
+{"en": "Your device name is visible to apps you installed. It may also be seen by other people when you connect to Bluetooth devices, connect to a Wi-Fi network or set up a Wi-Fi hotspot.", "t": "మీరు ఇన్‌స్టాల్ చేసిన యాప్‌లకు మీ పరికరం పేరు కనిపిస్తుంది. మీరు బ్లూటూత్ పరికరాలకు కనెక్ట్ చేసినప్పుడు, Wi-Fi నెట్‌వర్క్‌కు కనెక్ట్ చేసినప్పుడు లేదా Wi-Fi హాట్‌స్పాట్‌ను సెటప్ చేసినప్పుడు ఇతర వ్యక్తులకు కూడా కనబడవచ్చు."}
+{"en": "Grammatical gender", "t": "వ్యాకరణ లింగం"}
+{"en": "Select Grammatical gender", "t": "వ్యాకరణ లింగం ఎంచుకోండి"}
+{"en": "Scanning for deceptive apps", "t": "మోసపూరిత యాప్‌ల కోసం స్కాన్ చేయడం"}
+{"en": "Check app activity for phishing", "t": "ఫిషింగ్ కోసం యాప్ యాక్టివిటీని చెక్ చేయండి"}
+{"en": "Use scanning for deceptive apps", "t": "మోసపూరిత యాప్‌లను గుర్తించడానికి స్కానింగ్‌ను ఉపయోగించండి"}
+{"en": "Use scanning for deceptive apps for work", "t": "ఆఫీస్‌కు సంబంధించిన మోసపూరిత యాప్‌లను గుర్తించడానికి స్కానింగ్‌ను ఉపయోగించండి"}
+{"en": "Password is now set up", "t": "పాస్‌వర్డ్ ఇప్పుడు సెటప్ చేయబడింది"}
+{"en": "Show pointer while hovering", "t": "మౌస్ కర్సర్‌ను ఉంచేటప్పుడు పాయింటర్‌ను చూపండి"}
+{"en": "Media DRM settings", "t": "మీడియా DRM సెట్టింగ్‌లు"}
+{"en": "Force Software Secure Crypto", "t": "సాఫ్ట్‌వేర్ సెక్యూర్ క్రిప్టోను ఫోర్స్ చేయండి"}
+{"en": "Force DRM key management to use software-based whitebox crypto", "t": "సాఫ్ట్‌వేర్-ఆధారిత వైట్‌బాక్స్ క్రిప్టోను ఉపయోగించడానికి, DRM కీ మేనేజ్‌మెంట్‌ను ఫోర్స్ ఎనేబుల్ చేయండి"}
+{"en": "Clean your screen near the sensor and try again", "t": "సెన్సార్‌కు సమీపంలో ఉన్న మీ స్క్రీన్‌ను క్లీన్ చేసి, మళ్లీ ట్రై చేయండి"}
+{"en": "Converted to eSIM. Remove and discard.", "t": "eSIMకు మార్చడం జరిగింది. తీసివేసి, విస్మరించండి."}
+{"en": "Sync across devices", "t": "పరికరాల అంతటా సింక్ చేయండి"}
+{"en": "Device diagnostics", "t": "పరికర సమస్య విశ్లేషణ"}
+{"en": "Audio sharing", "t": "ఆడియో షేరింగ్"}
+{"en": "Share audio", "t": "ఆడియోను షేర్ చేయండి"}
+{"en": "Calls and alarms", "t": "కాల్స్, అలారాలు"}
+{"en": "Let people listen to your media along with you. Listeners need their own LE Audio headphones.", "t": "వ్యక్తులు మీతో పాటు మీ మీడియాను విననివ్వండి. లిజనర్స్‌కు వారి స్వంత LE ఆడియో హెడ్‌ఫోన్స్ అవసరం."}
+{"en": "Active media devices", "t": "యాక్టివ్ మీడియా పరికరాలు"}
+{"en": "Call audio", "t": "కాల్ ఆడియో"}
+{"en": "Play a test sound", "t": "టెస్ట్ సౌండ్‌ను ప్లే చేయండి"}
+{"en": "Everyone listening should hear it", "t": "ఆడియో వింటున్న అందరూ దీనిని వింటారు"}
+{"en": "Audio stream settings", "t": "ఆడియో స్ట్రీమ్ సెట్టింగ్‌లు"}
+{"en": "Improve compatibility", "t": "అనుకూలతను (కంపాటిబిలిటీని) మెరుగుపరచండి"}
+{"en": "Helps some devices, like hearing aids, connect by reducing audio quality", "t": "ఆడియో క్వాలిటీని తగ్గించడం ద్వారా వినికిడి పరికరాల వంటి కొన్ని పరికరాలను కనెక్ట్ చేయడంలో సహాయపడుతుంది"}
+{"en": "Turns off the audio sharing to config the compatibility", "t": "అనుకూలతను (కంపాటిబిలిటీని) కాన్ఫిగర్ చేయడానికి ఆడియో షేరింగ్‌ను ఆఫ్ చేస్తుంది"}
+{"en": "Listen to nearby audio", "t": "సమీపంలోని ఆడియోను వినండి"}
+{"en": "Audio sharing supports Auracast™", "t": "ఆడియో షేరింగ్ Auracast™కి సపోర్ట్ చేస్తుంది"}
+{"en": "Audio stream name", "t": "ఆడియో స్ట్రీమ్ పేరు"}
+{"en": "Audio stream password", "t": "ఆడియో స్ట్రీమ్ పాస్‌వర్డ్"}
+{"en": "Other media devices", "t": "ఇతర మీడియా పరికరాలు"}
+{"en": "Share your audio", "t": "మీ ఆడియోను షేర్ చేయండి"}
+{"en": "Share audio with another device", "t": "మరొక పరికరంతో ఆడియోను షేర్ చేయండి"}
+{"en": "Connect another pair of compatible headphones, or share your stream's name and password with the other person", "t": "అనుకూల (కంపాటిబుల్) హెడ్‌ఫోన్స్‌కు సంబంధించిన మరొక పెయిర్‌ను కనెక్ట్ చేయండి, లేదా మీ స్ట్రీమ్ పేరును, పాస్‌వర్డ్‌ను అవతలి వ్యక్తికి షేర్ చేయండి"}
+{"en": "Pair another set of compatible headphones, or share your audio stream QR code with the other person", "t": "మరొక అనుకూల హెడ్‌ఫోన్స్ సెట్‌ను పెయిర్ చేయండి లేదా మీ ఆడియో స్ట్రీమ్ QR కోడ్‌ను అవతలి వ్యక్తితో షేర్ చేయండి"}
+{"en": "Show QR code", "t": "QR కోడ్‌ను చూపండి"}
+{"en": "You're sharing audio", "t": "మీరు ఆడియోను షేర్ చేస్తున్నారు"}
+{"en": "People listening can hear your media. They won't hear calls.", "t": "వింటోన్న వ్యక్తులకు మీ మీడియా ఫైళ్లు వినిపిస్తాయి. వారికి మీ కాల్స్ వినిపించవు."}
+{"en": "Stop sharing", "t": "షేరింగ్ ఆపివేయండి"}
+{"en": "Choose a device to disconnect", "t": "డిస్‌కనెక్ట్ చేయడానికి పరికరాన్ని ఎంచుకోండి"}
+{"en": "You'll stop sharing audio with the connected headphones", "t": "మీరు కనెక్ట్ చేసిన హెడ్‌ఫోన్స్‌తో ఆడియోను షేర్ చేయడం ఆపివేస్తారు"}
+{"en": "Audio sharing stopped", "t": "ఆడియో షేరింగ్ నిలిపివేయడం జరిగింది"}
+{"en": "Connect a compatible device", "t": "అనుకూల పరికరాన్ని (కంపాటిబుల్ డివైజ్‌ను) కనెక్ట్ చేయండి"}
+{"en": "To start sharing audio, first connect LE Audio headphones to your phone", "t": "ఆడియోను షేర్ చేయడానికి, ముందుగా మీ ఫోన్‌కు LE ఆడియో హెడ్‌ఫోన్స్‌ను కనెక్ట్ చేయండి"}
+{"en": "Couldn't share audio", "t": "ఆడియోను షేర్ చేయడం సాధ్యపడలేదు"}
+{"en": "Something went wrong. Please try again.", "t": "ఏదో పొరపాటు జరిగింది. దయచేసి మళ్లీ ట్రై చేయండి."}
+{"en": "Audio sharing only works with headphones that support LE Audio", "t": "LE ఆడియోను సపోర్ట్ చేసే హెడ్‌ఫోన్స్‌తో మాత్రమే ఆడియో షేరింగ్ పని చేస్తుంది"}
+{"en": "Connect to a LE audio stream", "t": "LE ఆడియో స్ట్రీమ్‌కు కనెక్ట్ చేయండి"}
+{"en": "Nearby audio streams", "t": "సమీప ఆడియో స్ట్రీమ్‌లు"}
+{"en": "Audio streams", "t": "ఆడియో స్ట్రీమ్‌లు"}
+{"en": "Connect to an audio stream using QR code", "t": "QR కోడ్‌ను ఉపయోగించి ఆడియో స్ట్రీమ్‌కు కనెక్ట్ చేయండి"}
+{"en": "No nearby audio streams were found.", "t": "సమీప ఆడియో స్ట్రీమ్‌లు ఏవీ కనుగొనబడలేదు."}
+{"en": "Check password and try again", "t": "పాస్‌వర్డ్‌ను చెక్ చేసి, మళ్లీ ట్రై చేయండి"}
+{"en": "Can\\u0027t connect. Try again.", "t": "కనెక్ట్ చేయడం సాధ్యం కాదు. మళ్లీ ట్రై చేయండి."}
+{"en": "Audio stream isn\\u0027t available", "t": "ఆడియో స్ట్రీమ్ అందుబాటులో లేదు"}
+{"en": "This audio stream isn\\u0027t playing anything right now", "t": "ఈ ఆడియో స్ట్రీమ్ ప్రస్తుతం ఏదీ ప్లే చేయడం లేదు"}
+{"en": "Listen", "t": "వినండి"}
+{"en": "Listen to audio stream", "t": "ఆడియో స్ట్రీమ్‌ను వినండి"}
+{"en": "Can\\u0027t listen to audio stream", "t": "ఆడియో స్ట్రీమ్‌ను వినడం సాధ్యపడదు"}
+{"en": "connected compatible headphones", "t": "కనెక్ట్ చేయబడిన అనుకూల హెడ్‌ఫోన్స్"}
+{"en": "No password", "t": "పాస్‌వర్డ్ ఏదీ లేదు"}
+{"en": "Listening now", "t": "ఇప్పుడు వింటున్నారు"}
+{"en": "Paused by host", "t": "హోస్ట్ పాజ్ చేశారు"}
+{"en": "Stop listening", "t": "వినడాన్ని ఆపివేయండి"}
+{"en": "Connect compatible headphones", "t": "అనుకూల హెడ్‌ఫోన్స్‌ను కనెక్ట్ చేయండి"}
+{"en": "Connect a device", "t": "పరికరం కనెక్ట్ చేయండి"}
+{"en": "Audio stream details", "t": "ఆడియో స్ట్రీమ్ వివరాలు"}
+{"en": "Audio stream QR code", "t": "ఆడియో స్ట్రీమ్ QR కోడ్"}
+{"en": "Find an audio stream", "t": "ఆడియో స్ట్రీమ్‌ను కనుగొనండి"}
+{"en": "Listen to a device that\\u0027s sharing audio or to a nearby Auracast broadcast", "t": "ఆడియోను షేర్ చేస్తున్న పరికరాన్ని లేదా సమీపంలోని Auracast ప్రసారాన్ని వినండి"}
+{"en": "Your audio device", "t": "మీ ఆడియో పరికరం"}
+{"en": "Audio streams nearby", "t": "సమీపంలోని ఆడియో స్ట్రీమ్‌లు"}
+{"en": "Start listening by scanning a stream\\u0027s QR code", "t": "స్ట్రీమ్ QR కోడ్‌ను స్కాన్ చేయడం ద్వారా వినడం ప్రారంభించండి"}
+{"en": "Listen to stream", "t": "స్ట్రీమ్ వినండి"}
+{"en": "Can\\u0027t edit password while sharing. To change the password, first turn off audio sharing.", "t": "షేర్ చేస్తున్నప్పుడు పాస్‌వర్డ్‌ను ఎడిట్ చేయడం సాధ్యం కాదు. పాస్‌వర్డ్ మార్చడానికి, ముందుగా ఆడియో షేరింగ్‌ను ఆఫ్ చేయండి."}
+{"en": "Your password must contain 4-16 characters and use only letters, numbers and symbols", "t": "మీ పాస్‌వర్డ్ తప్పనిసరిగా 4-16 క్యారెక్టర్‌లను కలిగి ఉండాలి, ఇంకా అక్షరాలు, నంబర్‌లు, లేదా చిహ్నాలను మాత్రమే ఉపయోగించాలి"}
+{"en": "QR code scanner", "t": "QR కోడ్ స్కానర్"}
+{"en": "Search Settings", "t": "సెట్టింగ్‌లలో సెర్చ్ చేయండి"}
+{"en": "contacts, storage, account", "t": "కాంటాక్ట్‌లు, స్టోరేజ్, ఖాతా"}
+{"en": "Contacts storage", "t": "కాంటాక్ట్‌ల స్టోరేజ్"}
+{"en": "Device only", "t": "పరికరం మాత్రమే"}
+{"en": "New contacts won't be synced with an account", "t": "కొత్త కాంటాక్ట్‌లు ఖాతాతో సింక్ అవ్వవు"}
+{"en": "Contacts will be saved to your device and synced to your account by default", "t": "కాంటాక్ట్‌లు మీ పరికరంలో సేవ్ అయ్యి, ఆటోమేటిక్‌గా మీ ఖాతాకు సింక్ అవుతాయి"}
+{"en": "Error setting the default account", "t": "ఆటోమేటిక్ ఖాతాను సెట్ చేయడంలో ఎర్రర్ ఏర్పడింది"}
+{"en": "No default set", "t": "ఆటోమేటిక్ సెట్టింగ్ సెట్ చేయబడలేదు"}
+{"en": "Device and %1$s", "t": "పరికరం, %1$s"}
+{"en": "Add an account to get started", "t": "ప్రారంభించడానికి ఒక ఖాతాను జోడించండి"}
+{"en": "Where to save contacts", "t": "కాంటాక్ట్‌లను ఎక్కడ సేవ్ చేయాలి"}
+{"en": "Circle to Search", "t": "సెర్చ్ చేయడానికి సర్కిల్ గీయండి"}
+{"en": "Touch and hold the Home button or the navigation handle to search using the content on your screen.", "t": "మీ స్క్రీన్‌పై ఉన్న కంటెంట్‌ను ఉపయోగించి సెర్చ్ చేయడానికి హోమ్ బటన్ లేదా నావిగేషన్ హ్యాండిల్‌ను నొక్కి, పట్టుకోండి."}

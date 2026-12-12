@@ -69,10 +69,10 @@ def main() -> None:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     for lang in LANGUAGES:
-        lang_rows = [r for r in train_rows if r["lang"] == lang and len(r["en"]) <= 120]
+        lang_rows = [r for r in train_rows if r["lang"] == lang and len(r["en"]) <= 180]
         non_aosp = [r for r in lang_rows if "aosp-mirror" not in r["source"]]
         aosp = [r for r in lang_rows if "aosp-mirror" in r["source"]]
-        selected = (non_aosp + aosp)[:3000]
+        selected = non_aosp + aosp
         with (FEWSHOT_DIR / f"{lang}.jsonl").open("w", encoding="utf-8") as f:
             for r in selected:
                 f.write(json.dumps({"en": r["en"], "t": r["tgt"]}, ensure_ascii=False) + "\n")

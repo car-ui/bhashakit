@@ -29,6 +29,7 @@
 {"en": "Only games, videos, and more", "t": "ಕೇವಲ ಗೇಮ್‌ಗಳು, ವೀಡಿಯೊಗಳು ಮತ್ತು ಇನ್ನಷ್ಟು"}
 {"en": "Front display turns on for apps that stop your screen going idle", "t": "ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ನಿಷ್ಕ್ರಿಯವಾಗುವುದನ್ನು ತಡೆಯುವ ಆ್ಯಪ್‌ಗಳಿಗಾಗಿ ಫ್ರಂಟ್ ಡಿಸ್‌ಪ್ಲೇ ಆನ್ ಆಗುತ್ತದೆ"}
 {"en": "Swipe up to continue", "t": "ಮುಂದುವರಿಯಲು ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ"}
+{"en": "Fold your phone and swipe up on the front display to continue using the app, or wait a few seconds for the screen to lock. Games and video apps will continue automatically.", "t": "ಆ್ಯಪ್ ಬಳಸುವುದನ್ನು ಮುಂದುವರಿಸಲು ನಿಮ್ಮ ಫೋನ್ ಅನ್ನು ಫೋಲ್ಡ್ ಮಾಡಿ ಮತ್ತು ಫ್ರಂಟ್ ಡಿಸ್‌ಪ್ಲೇಯಲ್ಲಿ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ ಅಥವಾ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಆಗಲು ಕೆಲವು ಸೆಕಂಡ್‌ಗಳ ಕಾಲ ನಿರೀಕ್ಷಿಸಿ. ಆಟಗಳು ಮತ್ತು ವೀಡಿಯೊ ಆ್ಯಪ್‌ಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮುಂದುವರಿಯುತ್ತವೆ."}
 {"en": "Never", "t": "ಎಂದಿಗೂ ಬೇಡ"}
 {"en": "Front display turns off and locks when you fold your device", "t": "ನಿಮ್ಮ ಸಾಧನವನ್ನು ನೀವು ಪೋಲ್ಡ್ ಮಾಡಿದಾಗ ಫ್ರಂಟ್ ಡಿಸ್‌ಪ್ಲೇ ಆಫ್ ಆಗುತ್ತದೆ ಮತ್ತು ಲಾಕ್ ಆಗುತ್ತದೆ"}
 {"en": "Use auto-rotate", "t": "ಸ್ವಯಂ-ತಿರುಗುವಿಕೆ ಫೀಚರ್ ಅನ್ನು ಬಳಸಿ"}
@@ -261,6 +262,7 @@
 {"en": "More", "t": "ಇನ್ನಷ್ಟು"}
 {"en": "Unlock with your face", "t": "ನಿಮ್ಮ ಮುಖ ಬಳಸಿ ಅನ್‌ಲಾಕ್ ಮಾಡಿ"}
 {"en": "Allow face unlock", "t": "ಫೇಸ್ ಅನ್‌ಲಾಕ್ ಅನ್ನು ಅನುಮತಿಸಿ"}
+{"en": "Use your face to unlock your phone or approve purchases.\n\nNote: You can\\u2019t use your face to unlock this device. For more information, contact your organization\\u2019s admin.", "t": "ನಿಮ್ಮ ಫೋನ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಅಥವಾ ಖರೀದಿಗಳನ್ನು ಅನುಮೋದಿಸಲು ನಿಮ್ಮ ಮುಖವನ್ನು ಬಳಸಿ.\n\nಗಮನಿಸಿ: ಈ ಸಾಧನವನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ನಿಮ್ಮ ಮುಖವನ್ನು ನೀವು ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ, ನಿಮ್ಮ ಸಂಸ್ಥೆಯ ನಿರ್ವಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸಿ."}
 {"en": "Use your face to unlock your phone, authorize purchases, or sign in to apps", "t": "ನಿಮ್ಮ ಫೋನ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು, ಖರೀದಿಗಳನ್ನು ದೃಢೀಕರಿಸಲು ಅಥವಾ ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಲು ನಿಮ್ಮ ಮುಖವನ್ನು ಬಳಸಿ"}
 {"en": "Center your face in the circle", "t": "ವೃತ್ತದ ಮಧ್ಯದಲ್ಲಿ ನಿಮ್ಮ ಮುಖವನ್ನು ಇರಿಸಿ"}
 {"en": "Can\\u2019t add more faces", "t": "ಹೆಚ್ಚಿನ ಮುಖಗಳನ್ನು ಸೇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"}
@@ -278,6 +280,9 @@
 {"en": "When using Face Unlock in apps, always require confirmation step", "t": "ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಫೇಸ್ ಅನ್‌ಲಾಕ್ ಬಳಸುವಾಗ, ಯಾವಾಗಲೂ ದೃಢೀಕರಣ ಹಂತ ಅಗತ್ಯವಿರುತ್ತದೆ"}
 {"en": "Delete face model", "t": "ಫೇಸ್ ಮಾಡೆಲ್ ಅಳಿಸಿ"}
 {"en": "Delete face model?", "t": "ಫೇಸ್ ಮಾಡೆಲ್ ಅನ್ನು ಅಳಿಸಬೇಕೇ?"}
+{"en": "Your face model will be permanently and securely deleted.\n\nAfter deletion, you will need your PIN, pattern, or password to unlock your phone or for authentication in apps.", "t": "ನಿಮ್ಮ ಫೇಸ್ ಮಾಡೆಲ್ ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಮತ್ತು ಸುರಕ್ಷಿತವಾಗಿ ಅಳಿಸಲಾಗುತ್ತದೆ.\n\nಅಳಿಸಿದ ನಂತರ, ನಿಮ್ಮ ಫೋನ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಅಥವಾ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ದೃಢೀಕರಿಸಲು ನಿಮ್ಮ ಪಿನ್, ಪ್ಯಾಟರ್ನ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಬೇಕಾಗುತ್ತದೆ."}
+{"en": "Your face model will be permanently and securely deleted.\n\nAfter deletion, you will need your PIN, pattern, or password to unlock your phone.", "t": "ನಿಮ್ಮ ಫೇಸ್ ಮಾಡೆಲ್ ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಮತ್ತು ಸುರಕ್ಷಿತವಾಗಿ ಅಳಿಸಲಾಗುತ್ತದೆ.\n\nಅಳಿಸಿದ ನಂತರ, ನಿಮ್ಮ ಫೋನ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ನಿಮ್ಮ ಪಿನ್, ಪ್ಯಾಟರ್ನ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಬೇಕಾಗುತ್ತದೆ."}
+{"en": "Your face model will be permanently and securely deleted.\n\nAfter deletion, you will need your fingerprint, PIN, pattern, or password to unlock your phone.", "t": "ನಿಮ್ಮ ಫೇಸ್ ಮಾಡೆಲ್ ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಮತ್ತು ಸುರಕ್ಷಿತವಾಗಿ ಅಳಿಸಲಾಗುತ್ತದೆ.\n\nಅಳಿಸಿದ ನಂತರ, ನಿಮ್ಮ ಫೋನ್ ಅನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ನಿಮ್ಮ ಪಿನ್, ಪ್ಯಾಟರ್ನ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯವಿದೆ."}
 {"en": "Fingerprint", "t": "ಫಿಂಗರ್‌ಪ್ರಿಂಟ್"}
 {"en": "When using Fingerprint Unlock", "t": "ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅನ್‌ಲಾಕ್ ಬಳಸುವಾಗ"}
 {"en": "Fingerprint for work", "t": "ಕೆಲಸಕ್ಕಾಗಿ ಫಿಂಗರ್‌ ಪ್ರಿಂಟ್"}
@@ -292,6 +297,7 @@
 {"en": "Fingerprint setup only takes a minute or two. If you skip this, you can add your fingerprint later in settings.", "t": "ಫಿಂಗರ್‌ಪ್ರಿಂಟ್‌ ಸೆಟಪ್‌ ಮಾಡಲು ಕೇವಲ ಒಂದು ಅಥವಾ ಎರಡು ನಿಮಿಷ ಸಾಕು. ನೀವು ಇದನ್ನು ಸ್ಕಿಪ್‌ ಮಾಡಿದರೆ, ನಂತರ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನಿಮ್ಮ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್‌ ಸೇರಿಸಬಹುದು."}
 {"en": "When you see this icon, use your fingerprint for authentication, like when you sign in to apps or approve a purchase", "t": "ಈ ಐಕಾನ್‌ ನೋಡಿದ ನಂತರ ನೀವು ಆ್ಯಪ್‌ಗೆ ಸೈನ್ ಇನ್ ಆದಾಗ ಅಥವಾ ಖರೀದಿ ಅನುಮೋದಿಸಿದಾಗ, ದೃಢೀಕರಿಸಲು ನಿಮ್ಮ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಬಳಸಿ"}
 {"en": "How it works", "t": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ"}
+{"en": "For best results, use a screen protector that\\u2019s Made for Google certified. With other screen protectors, your fingerprint may not work.", "t": "ಉತ್ತಮ ಫಲಿತಾಂಶಗಳಿಗಾಗಿ, Google ಗಾಗಿ ತಯಾರಿಸಲಾಗಿದೆ ಎಂದು ಪ್ರಮಾಣೀಕರಿಸಿದ ಸ್ಕ್ರೀನ್ ಗಾರ್ಡ್ ಅನ್ನು ಬಳಸಿ. ಇತರ ಸ್ಕ್ರೀನ್ ಗಾರ್ಡ್‌ಗಳನ್ನು ಬಳಸಿದರೆ ನಿಮ್ಮ ಫಿಂಗರ್ ಪ್ರಿಂಟ್ ಸರಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸದೇ ಇರಬಹುದು."}
 {"en": "Watch Unlock", "t": "ವಾಚ್ ಅನ್‌ಲಾಕ್"}
 {"en": "Watch Unlock is another convenient way to unlock your phone, for example, when your fingerprint isn\\u2019t recognized.", "t": "ನಿಮ್ಮ ಫೋನ್ ಅನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ವಾಚ್ ಅನ್‌ಲಾಕ್ ಮತ್ತೊಂದು ಅನುಕೂಲಕರ ಮಾರ್ಗವಾಗಿದೆ, ಉದಾಹರಣೆಗೆ, ನಿಮ್ಮ ಫಿಂಗರ್‌ ಪ್ರಿಂಟ್ ಅನ್ನು ಗುರುತಿಸದಿದ್ದಾಗ."}
 {"en": "Watch Unlock is another convenient way to unlock your phone, for example, when your face isn\\u2019t recognized.", "t": "ನಿಮ್ಮ ಫೋನ್ ಅನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ವಾಚ್ ಅನ್‌ಲಾಕ್ ಮತ್ತೊಂದು ಅನುಕೂಲಕರ ಮಾರ್ಗವಾಗಿದೆ, ಉದಾಹರಣೆಗೆ, ನಿಮ್ಮ ಮುಖವನ್ನು ಗುರುತಿಸದಿದ್ದಾಗ."}
@@ -320,6 +326,7 @@
 {"en": "Watch added", "t": "ವಾಚ್ ಅನ್ನು ಸೇರಿಸಲಾಗಿದೆ"}
 {"en": "Set up your watch", "t": "ನಿಮ್ಮ ವಾಚ್ ಸೆಟಪ್ ಮಾಡಿ"}
 {"en": "Continue", "t": "ಮುಂದುವರಿಸಿ"}
+{"en": "Your watch must be unlocked, on your wrist, and within reach of this phone. You won\\u2019t need to unlock your watch again while it\\u2019s on your wrist.", "t": "ನಿಮ್ಮ ವಾಚ್ ಅನ್‌ಲಾಕ್ ಆಗಿರಬೇಕು, ನಿಮ್ಮ ಮಣಿಕಟ್ಟಿನಲ್ಲಿ ಧರಿಸಿರಬೇಕು ಹಾಗೂ ಈ ಫೋನ್‌ನ ಸಮೀಪದಲ್ಲಿರಬೇಕು. ನಿಮ್ಮ ವಾಚ್ ಅನ್ನು ಮಣಿಕಟ್ಟಿನಲ್ಲಿ ಧರಿಸಿರುವಾಗ ಅದನ್ನು ಪುನಃ ನೀವು ಅನ್‌ಲಾಕ್ ಮಾಡಬೇಕಾಗಿಲ್ಲ."}
 {"en": "You can remove your watch from Watch Unlock at any time in Settings", "t": "ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ನಿಮ್ಮ ವಾಚ್ ಅನ್ನು ವಾಚ್ ಅನ್‌ಲಾಕ್‌ನಿಂದ ನೀವು ತೆಗೆದುಹಾಕಬಹುದು"}
 {"en": "Tap a notification", "t": "ನೋಟಿಫಿಕೇಶನ್ ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ"}
 {"en": "Swipe up on the lock screen", "t": "ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ"}
@@ -336,6 +343,7 @@
 {"en": "Face & Fingerprint Unlock for work", "t": "ಕೆಲಸಕ್ಕಾಗಿ ಫೇಸ್ ಮತ್ತು ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅನ್‌ಲಾಕ್"}
 {"en": "Face and fingerprints added", "t": "ಫೇಸ್ ಮತ್ತು ಫಿಂಗರ್‌‍‍‍ಪ್ರಿಂಟ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ"}
 {"en": "Face and fingerprint added", "t": "ಫೇಸ್ ಮತ್ತು ಫಿಂಗರ್‌ ಪ್ರಿಂಟ್ ಅನ್ನು ಸೇರಿಸಲಾಗಿದೆ"}
+{"en": "When you set up Face Unlock and Fingerprint Unlock, your phone will ask for your fingerprint when you wear a mask or are in a dark area", "t": "ನೀವು ಫೇಸ್ ಅನ್‌ಲಾಕ್ ಮತ್ತು ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅನ್‌ಲಾಕ್ ಅನ್ನು ಸೆಟಪ್‌ ಮಾಡುವಾಗ, ನೀವು ಫೇಸ್ ಮಾಸ್ಕ್ ಧರಿಸಿಕೊಂಡಿರುವ ವೇಳೆಯಲ್ಲಿ ಅಥವಾ ಕತ್ತಲೆ ಜಾಗದಲ್ಲಿರುವ ವೇಳೆಯಲ್ಲಿ ನಿಮ್ಮ ಫೋನ್ ನಿಮ್ಮ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅನ್ನು ಕೇಳುತ್ತದೆ"}
 {"en": "Ways to unlock", "t": "ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಮಾರ್ಗಗಳು"}
 {"en": "Use face or fingerprint to", "t": "ಮುಖ ಅಥವಾ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಬಳಸಿ"}
 {"en": "Unlock your phone", "t": "ನಿಮ್ಮ ಫೋನ್ ಅನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಿ"}
@@ -380,6 +388,7 @@
 {"en": "Screen, Unlock", "t": "ಸ್ಕ್ರೀನ್, ಅನ್‌ಲಾಕ್‌"}
 {"en": "Do it later", "t": "ನಂತರ ಮಾಡಿ"}
 {"en": "Skip fingerprint setup?", "t": "ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಸೆಟಪ್ ಸ್ಕಿಪ್ ಮಾಡಬೇಕೆ?"}
+{"en": "You\\u2019ve chosen to use your fingerprint as one way to unlock your phone. If you skip now, you\\u2019ll need to set this up later. Setup takes only a minute or so.", "t": "ನಿಮ್ಮ ಫೋನ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಒಂದು ಮಾರ್ಗವಾಗಿ ನಿಮ್ಮ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅನ್ನು ಬಳಸಲು ನೀವು ಆಯ್ಕೆಮಾಡಿರುವಿರಿ. ನೀವು ಇದೀಗ ಸ್ಕಿಪ್ ಮಾಡಿದರೆ, ನೀವು ಇದನ್ನು ನಂತರ ಹೊಂದಿಸುವ ಅಗತ್ಯವಿರುತ್ತದೆ. ಸೆಟಪ್ ಕೇವಲ ನಿಮಿಷದಷ್ಟು ಸಮಯವನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ."}
 {"en": "Skip PIN setup?", "t": "ಪಿನ್ ಸೆಟಪ್ ಸ್ಕಿಪ್ ಮಾಡಬೇಕೇ?"}
 {"en": "Skip setup for PIN and face?", "t": "ಪಿನ್ ಮತ್ತು ಫೇಸ್‌ಗಾಗಿ ಸೆಟಪ್ ಅನ್ನು ಸ್ಕಿಪ್ ಮಾಡಬೇಕೆ?"}
 {"en": "Skip setup for PIN and fingerprint?", "t": "ಪಿನ್ ಮತ್ತು ಫಿಂಗರ್ ಪ್ರಿಂಟ್‌ಗಾಗಿ ಸೆಟಪ್ ಅನ್ನು ಸ್ಕಿಪ್ ಮಾಡಬೇಕೆ?"}
@@ -429,6 +438,7 @@
 {"en": "Face Unlock for private space", "t": "ಪ್ರೈವೆಟ್ ಸ್ಪೇಸ್‌ನ ಫೇಸ್ ಅನ್‌ಲಾಕ್"}
 {"en": "Face & Fingerprint Unlock for private space", "t": "ಪ್ರೈವೆಟ್ ಸ್ಪೇಸ್‌ಗೆ ಫೇಸ್ ಮತ್ತು ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅನ್‌ಲಾಕ್"}
 {"en": "Set up Fingerprint Unlock for private space", "t": "ಪ್ರೈವೆಟ್ ಸ್ಪೇಸ್‌ಗೆ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅನ್‌ಲಾಕ್ ಸೆಟಪ್‌ ಮಾಡಿ"}
+{"en": "Use your fingerprint to unlock your private space or verify it\\u2019s you, like when you sign in to apps or approve a purchase", "t": "ನೀವು ಆ್ಯಪ್‌ಗಳಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡುವಂತೆ ಅಥವಾ ಖರೀದಿಯನ್ನು ಅನುಮೋದಿಸುವಂತೆಯೇ, ನಿಮ್ಮ ಪ್ರೈವೆಟ್ ಸ್ಪೇಸ್ ಅನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಅಥವಾ ನಿಮ್ಮ ಗುರುತನ್ನು ದೃಢೀಕರಿಸಲು ನಿಮ್ಮ ಫಿಂಗರ್ ಪ್ರಿಂಟ್ ಅನ್ನು ಬಳಸಿ"}
 {"en": "Your private space can be unlocked when you don\\u2019t intend to, like if someone holds up your phone to your finger.", "t": "ನಿಮ್ಮ ಪ್ರೈವೆಟ್ ಸ್ಪೇಸ್ ಅನ್ನು ನೀವು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಬಯಸದಿದ್ದರೂ ಸಹ, ನಿಮ್ಮ ಫೋನ್‍ ಅನ್ನು ನಿಮ್ಮ ಬೆರಳಿಗೆ ಟಚ್ ಮಾಡುವ ಮೂಲಕ ಯಾರಾದರೂ ಅದನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಬಹುದು."}
 {"en": "Use your fingerprint to unlock your private space or to approve purchases", "t": "ನಿಮ್ಮ ಪ್ರೈವೆಟ್ ಸ್ಪೇಸ್ ಅನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಅಥವಾ ಖರೀದಿಗಳನ್ನು ಅನುಮೋದಿಸಲು ನಿಮ್ಮ ಫಿಂಗರ್‌ ಪ್ರಿಂಟ್ ಅನ್ನು ಬಳಸಿ"}
 {"en": "Set up Face Unlock for private space", "t": "ಪ್ರೈವೆಟ್ ಸ್ಪೇಸ್‌ಗೆ ಫೇಸ್ ಅನ್‌ಲಾಕ್ ಅನ್ನು ಸೆಟಪ್‌ ಮಾಡಿ"}
@@ -507,6 +517,7 @@
 {"en": "If you forget this lock, ask your IT admin to reset it", "t": "ಒಂದು ವೇಳೆ ನೀವು ಈ ಲಾಕ್ ಅನ್ನು ಮರೆತರೆ, ರೀಸೆಟ್ ಮಾಡಲು ನಿಮ್ಮ IT ನಿರ್ವಾಹಕರನ್ನು ಕೇಳಿ"}
 {"en": "Screen lock options", "t": "ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಆಯ್ಕೆಗಳು"}
 {"en": "Auto-confirm unlock", "t": "ಸ್ವಯಂ-ದೃಢೀಕರಣ ಅನ್‌ಲಾಕ್‌"}
+{"en": "Unlock automatically if you input a correct PIN of 6 digits or more. This is slightly less secure than tapping Enter to confirm.", "t": "ನೀವು 6 ಅಥವಾ ಹೆಚ್ಚಿನ ಅಂಕಿಗಳ ಸರಿಯಾದ ಪಿನ್ ಅನ್ನು ನಮೂದಿಸಿದರೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅನ್‌ಲಾಕ್ ಮಾಡಿ. ಖಚಿತಪಡಿಸಲು Enter ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡುವುದಕ್ಕಿಂತ ಇದು ಸ್ವಲ್ಪ ಹೆಚ್ಚು ಅಸುರಕ್ಷಿತ ಮಾರ್ಗವಾಗಿದೆ."}
 {"en": "Confirming your PIN by tapping Enter is more secure than using auto-confirm", "t": "Enter ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡುವ ಮೂಲಕ ಪಿನ್ ಅನ್ನು ದೃಢೀಕರಿಸುವುದು ಸ್ವಯಂಚಾಲಿತ ದೃಢೀಕರಣವನ್ನು ಬಳಸುವುದಕ್ಕಿಂತ ಹೆಚ್ಚು ಸುರಕ್ಷಿತವಾಗಿದೆ"}
 {"en": "Enter device PIN to disable auto-confirm", "t": "ಸ್ವಯಂ-ದೃಢೀಕರಣವನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು ಸಾಧನದ ಪಿನ್ ನಮೂದಿಸಿ"}
 {"en": "Screen lock", "t": "ಸ್ಕ್ರೀನ್ ಲಾಕ್"}
@@ -562,6 +573,7 @@
 {"en": "Disconnect", "t": "ಡಿಸ್‌ಕನೆಕ್ಟ್ ಮಾಡಿ"}
 {"en": "Pair & connect", "t": "ಜೋಡಿಸಿ ಮತ್ತು ಸಂಪರ್ಕಪಡಿಸಿ"}
 {"en": "When Bluetooth is turned on, your device can communicate with other nearby Bluetooth devices", "t": "ಬ್ಲೂಟೂತ್‌‌ ಆನ್‌ ಆಗಿರುವಾಗ, ನಿಮ್ಮ ಸಾಧನವು ಸಮೀಪದ ಇತರ ಬ್ಲೂಟೂತ್‌‌ ಸಾಧನಗಳ ಜೊತೆ ಸಂವಹನ ಮಾಡಬಹುದು"}
+{"en": "When Bluetooth is on, your device can communicate with other nearby Bluetooth devices. Features like Quick Share and Find My Device use Bluetooth.", "t": "ಬ್ಲೂಟೂತ್ ಆನ್ ಆಗಿರುವಾಗ, ನಿಮ್ಮ ಸಾಧನವು ಸಮೀಪದ ಇತರ ಬ್ಲೂಟೂತ್ ಸಾಧನಗಳ ಜೊತೆಗೆ ಸಂವಹನ ಮಾಡಬಹುದು. ಕ್ವಿಕ್ ಶೇರ್ ಮತ್ತು Find My Device ನಂತಹ ಫೀಚರ್‌ಗಳು ಬ್ಲೂಟೂತ್ ಅನ್ನು ಬಳಸುತ್ತವೆ."}
 {"en": "For your security, forget this device, then pair it again", "t": "ನಿಮ್ಮ ಭದ್ರತೆಗಾಗಿ, ಈ ಸಾಧನವನ್ನು ಮರೆತುಬಿಡಿ, ನಂತರ ಅದನ್ನು ಮತ್ತೆ ಪೇರ್ ಮಾಡಿ"}
 {"en": "Forget device", "t": "ಸಾಧನವನ್ನು ಮರೆತುಬಿಡಿ"}
 {"en": "Device details", "t": "ಸಾಧನದ ವಿವರಗಳು"}
@@ -636,6 +648,8 @@
 {"en": "To turn on Wi\\u2011Fi automatically, you first need to turn on Wi\\u2011Fi scanning.", "t": "ವೈ-ಫೈ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆನ್ ಮಾಡಲು, ನೀವು ಮೊದಲಿಗೆ ವೈ-ಫೈ ಸ್ಕ್ಯಾನಿಂಗ್ ಆನ್ ಮಾಡಬೇಕು."}
 {"en": "Wi\\u2011Fi scanning turned on", "t": "ವೈ-ಫೈ ಸ್ಕ್ಯಾನಿಂಗ್ ಆನ್ ಮಾಡಲಾಗಿದೆ"}
 {"en": "This network uses an older security protocol called WEP, which is less secure", "t": "ಈ ನೆಟ್‌ವರ್ಕ್ WEP ಎಂಬ ಹಳೆಯ ಭದ್ರತಾ ಪ್ರೊಟೊಕಾಲ್ ಅನ್ನು ಬಳಸುತ್ತದೆ, ಇದು ಕಡಿಮೆ ಸುರಕ್ಷಿತವಾಗಿದೆ"}
+{"en": "This network uses an older security protocol called WEP, which is less secure. To connect anyway, you can allow WEP networks.", "t": "ಈ ನೆಟ್‌ವರ್ಕ್ WEP ಎಂಬ ಹಳೆಯ ಭದ್ರತಾ ಪ್ರೊಟೊಕಾಲ್ ಅನ್ನು ಬಳಸುತ್ತದೆ, ಇದು ಕಡಿಮೆ ಸುರಕ್ಷಿತವಾಗಿದೆ. ಹೇಗಿದ್ದರೂ ಕನೆಕ್ಟ್ ಮಾಡಲು, ನೀವು WEP ನೆಟ್‌ವರ್ಕ್‌ಗಳಿಗೆ ಅನುಮತಿ ನೀಡಬಹುದು."}
+{"en": "Your carrier doesn\\u0027t allow you to connect to this network because it uses an older security protocol called WEP, which is less secure", "t": "ನಿಮ್ಮ ವಾಹಕವು ಈ ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಕನೆಕ್ಟ್ ಮಾಡಲು ನಿಮಗೆ ಅನುಮತಿಸುವುದಿಲ್ಲ ಏಕೆಂದರೆ ಅದು WEP ಎಂದು ಕರೆಯುವ ಕಡಿಮೆ ಸುರಕ್ಷಿತವಾಗಿರುವ ಹಳೆಯ ಭದ್ರತಾ ಪ್ರೊಟೊಕಾಲ್ ಅನ್ನು ಬಳಸುತ್ತದೆ"}
 {"en": "Allow WEP", "t": "WEP ಅನ್ನು ಅನುಮತಿಸಿ"}
 {"en": "Close", "t": "ಮುಚ್ಚಿರಿ"}
 {"en": "Stop allowing WEP networks?", "t": "WEP ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ಅನುಮತಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಬೇಕೇ?"}
@@ -678,6 +692,7 @@
 {"en": "Try again. If the issue continues, contact the device manufacturer", "t": "ಪುನಃ ಪ್ರಯತ್ನಿಸಿ. ಸಮಸ್ಯೆ ಮುಂದುವರಿದರೆ, ಸಾಧನ ತಯಾರಕರನ್ನು ಸಂಪರ್ಕಿಸಿ"}
 {"en": "Something went wrong", "t": "ಏನೋ ದೋಷ ಸಂಭವಿಸಿದೆ"}
 {"en": "Make sure the device has been plugged in, charged, and turned on", "t": "ಸಾಧನವನ್ನು ಪ್ಲಗಿನ್ ಮಾಡಲಾಗಿದೆ ಮತ್ತು ಆನ್ ಮಾಡಲಾಗಿದೆ ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ"}
+{"en": "Make sure the device has been plugged in, charged, and turned on. If the issue continues, contact the device manufacturer", "t": "ಸಾಧನವನ್ನು ಪ್ಲಗಿನ್ ಮಾಡಲಾಗಿದೆ ಮತ್ತು ಆನ್ ಮಾಡಲಾಗಿದೆ ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ. ಸಮಸ್ಯೆ ಮುಂದುವರಿದರೆ, ಸಾಧನ ತಯಾರಕರನ್ನು ಸಂಪರ್ಕಿಸಿ"}
 {"en": "Try moving the device closer to your Wi\\u2011Fi access point/router", "t": "ಸಾಧನವನ್ನು ನಿಮ್ಮ ವೈ-ಫೈ ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ಪಾಯಿಂಟ್/ರೂಟರ್ ಸಮೀಕ್ಕೆ ಸರಿಸಲು ಪ್ರಯತ್ನಿಸಿ"}
 {"en": "Check the password and try again", "t": "ಪಾಸ್‌ವರ್ಡ್ ಪರಿಶೀಲಿಸಿ, ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"}
 {"en": "Contact the device manufacturer", "t": "ಸಾಧನ ತಯಾರಕರನ್ನು ಸಂಪರ್ಕಿಸಿ"}
@@ -710,6 +725,7 @@
 {"en": "Network name is too long.", "t": "ನೆಟ್‌ವರ್ಕ್‌ ಹೆಸರು ತುಂಬಾ ಉದ್ದವಾಗಿದೆ."}
 {"en": "Must specify a domain.", "t": "ಡೊಮೇನ್ ನಿರ್ದಿಷ್ಟಪಡಿಸಬೇಕು."}
 {"en": "Certificate required.", "t": "ಪ್ರಮಾಣಪತ್ರ ಅಗತ್ಯವಿದೆ."}
+{"en": "To improve location accuracy and for other purposes, an unknown app wants to turn on network scanning, even when Wi\\u2011Fi is off.\n\nAllow this for all apps that want to scan?", "t": "ಸ್ಥಳ ನಿಖರತೆಯನ್ನು ಸುಧಾರಿಸಲು ಮತ್ತು ಇತರ ಉದ್ದೇಶಗಳಿಗಾಗಿ, ವೈ-ಫೈ ಆಫ್‌ ಇದ್ದಾಗಲೂ ಸಹ ನೆಟ್‌ವರ್ಕ್‌ ಸ್ಕ್ಯಾನಿಂಗ್‌ ಆನ್‌ ಮಾಡಲು ಒಂದು ಅಪರಿಚಿತ ಆ್ಯಪ್ ಬಯಸುತ್ತಿದೆ.\n\nಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಬಯಸುವ ಎಲ್ಲ ಆ್ಯಪ್‌ಗಳಿಗೆ ಇದಕ್ಕಾಗಿ ಅವಕಾಶ ನೀಡುವುದೇ?"}
 {"en": "This network has no internet access. Stay connected?", "t": "ಈ ನೆಟ್‌ವರ್ಕ್ ಯಾವುದೇ ಇಂಟರ್ನೆಟ್ ಪ್ರವೇಶವನ್ನು ಹೊಂದಿಲ್ಲ. ಸಂಪರ್ಕದಲ್ಲಿರುವುದೇ?"}
 {"en": "Some apps and services may not work due to limited connectivity. Use anyway?", "t": "ಸೀಮಿತ ಸಂಪರ್ಕ ಕಲ್ಪಿಸುವಿಕೆಯ ಕಾರಣದಿಂದಾಗಿ ಕೆಲವು ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ಸೇವೆಗಳು ಕಾರ್ಯನಿರ್ವಹಿಸದಿರಬಹುದು. ಬಳಸುವುದೇ?"}
 {"en": "Don\\u2019t ask again for this network", "t": "ಈ ನೆಟ್‌ವರ್ಕ್ ಮತ್ತೆ ಕೇಳಬೇಡ"}
@@ -775,6 +791,7 @@
 {"en": "5 GHz / Compatible with many devices", "t": "5 GHz / ಹಲವು ಸಾಧನಗಳೊಂದಿಗೆ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ"}
 {"en": "6 GHz / Compatible with few devices", "t": "6 GHz / ಕೆಲವು ಸಾಧನಗಳೊಂದಿಗೆ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ"}
 {"en": "2.4 and 5 GHz / Compatible with most devices", "t": "2.4 ಮತ್ತು 5 GHz / ಬಹುತೇಕ ಸಾಧನಗಳೊಂದಿಗೆ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ"}
+{"en": "Choose a frequency for your hotspot. The frequency affects the connection speed and what types of devices can find your hotspot.", "t": "ನಿಮ್ಮ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಾಗಿ ಆವರ್ತನವೊಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಆವರ್ತನವು ಸಂಪರ್ಕದ ವೇಗ ಮತ್ತು ಯಾವ ರೀತಿಯ ಸಾಧನಗಳು ನಿಮ್ಮ ಹಾಟ್‌ಸ್ಪಾಟ್ ಅನ್ನು ಕಂಡುಹಿಡಿಯಬಹುದು ಎಂಬುದರ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುತ್ತದೆ."}
 {"en": "Preferred frequency", "t": "ಆದ್ಯತೆಯ ಆವರ್ತನ"}
 {"en": "Slower speeds. Compatible with most devices.", "t": "ನಿಧಾನವಾದ ವೇಗ. ಬಹುತೇಕ ಸಾಧನಗಳೊಂದಿಗೆ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ."}
 {"en": "Fast speeds. Compatible with many devices.", "t": "ತ್ವರಿತವಾದ ವೇಗ. ಹಲವು ಸಾಧನಗಳೊಂದಿಗೆ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ."}
@@ -782,6 +799,7 @@
 {"en": "Fast speeds. This dual-band hotspot is compatible with most devices.", "t": "ತ್ವರಿತವಾದ ವೇಗ. ಈ ಡ್ಯುವಲ್-ಬ್ಯಾಂಡ್ ಹಾಟ್‌ಸ್ಪಾಟ್ ಬಹುತೇಕ ಸಾಧನಗಳೊಂದಿಗೆ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ."}
 {"en": "Fastest speeds. Compatible with few devices.", "t": "ಅತೀ ತ್ವರಿತವಾದ ವೇಗ. ಕೆಲವು ಸಾಧನಗಳೊಂದಿಗೆ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ."}
 {"en": "Not available in your country or region", "t": "ನಿಮ್ಮ ದೇಶ ಅಥವಾ ಪ್ರದೇಶದಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ"}
+{"en": "If your preferred frequency isn\\u0027t available, your hotspot may use a different one. Hotspot security settings may change if you change the frequency.", "t": "ನಿಮ್ಮ ಆದ್ಯತೆಯ ಆವರ್ತನ ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ, ನಿಮ್ಮ ಹಾಟ್‌ಸ್ಪಾಟ್ ಬೇರೆಯದೊಂದನ್ನು ಬಳಸಬಹುದು. ನೀವು ಆವರ್ತನವನ್ನು ಬದಲಾಯಿಸಿದರೆ ಹಾಟ್‌ಸ್ಪಾಟ್ ಭದ್ರತಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಬದಲಾಗಬಹುದು."}
 {"en": "Not available with 6 GHz", "t": "6 GHz ನೊಂದಿಗೆ ಲಭ್ಯವಿಲ್ಲ"}
 {"en": "Security settings may change if you change the hotspot’s frequency", "t": "ನೀವು ಹಾಟ್‌ಸ್ಪಾಟ್‌ನ ಫ್ರೀಕ್ವೆನ್ಸಿಯನ್ನು ಬದಲಾಯಿಸಿದರೆ ಭದ್ರತಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಬದಲಾಗಬಹುದು"}
 {"en": "Instant hotspot", "t": "ತತ್‌ಕ್ಷಣದ ಹಾಟ್‌ಸ್ಪಾಟ್"}
@@ -826,6 +844,7 @@
 {"en": "Adaptive", "t": "ಅಡಾಪ್ಟಿವ್"}
 {"en": "Brightness level", "t": "ಪ್ರಖರತೆಯ ಮಟ್ಟ"}
 {"en": "Adaptive brightness", "t": "ಅಡಾಪ್ಟಿವ್‌ ಪ್ರಖರತೆ"}
+{"en": "Your screen brightness will automatically adjust to your environment and activities. You can move the slider manually to help adaptive brightness learn your preferences.", "t": "ನಿಮ್ಮ ಸ್ಕ್ರೀನ್‌ನ ಪ್ರಖರತೆಯು ನಿಮ್ಮ ಪರಿಸರ ಮತ್ತು ಚಟುವಟಿಕೆಗಳಿಗೆ ಅನುಗುಣವಾಗಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಡ್ಜಸ್ಟ್ ಆಗುತ್ತದೆ. ನಿಮ್ಮ ಆದ್ಯತೆಗಳನ್ನು ತಿಳಿದುಕೊಳ್ಳಲು ಅಡಾಪ್ಟಿವ್ ಪ್ರಖರತೆಗೆ ಸಹಾಯ ಮಾಡಲು ನೀವು ಹಸ್ತಚಾಲಿತವಾಗಿ ಸ್ಲೈಡರ್ ಅನ್ನು ಸರಿಸಬಹುದು."}
 {"en": "Display white balance", "t": "ವೈಟ್ ಬ್ಯಾಲೆನ್ಸ್ ಪ್ರದರ್ಶಿಸಿ"}
 {"en": "Continue using apps on fold", "t": "ಫೋಲ್ಡ್‌ ಮಾಡಿದ ನಂತರ ಆ್ಯಪ್‌ಗಳ ಬಳಕೆಯನ್ನು ಮುಂದುವರಿಸಿ"}
 {"en": "Disable default frame rate for games", "t": "ಗೇಮ್‌ಗಳ ಡೀಫಾಲ್ಟ್ ಫ್ರೇಮ್ ರೇಟ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"}
@@ -837,6 +856,7 @@
 {"en": "Camera access is required for screen attention. Tap to manage permissions for Device Personalization Services", "t": "ಸ್ಕ್ರೀನ್ ಆನ್ ಆಗಿರುವಿಕೆಗೆ ಕ್ಯಾಮರಾ ಪ್ರವೇಶದ ಅಗತ್ಯವಿದೆ. ಸಾಧನ ವೈಯಕ್ತಿಕಗೊಳಿಸುವಿಕೆ ಸೇವೆಗಳಿಗಾಗಿ ಅನುಮತಿಗಳನ್ನು ನಿರ್ವಹಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ"}
 {"en": "Manage permissions", "t": "ಅನುಮತಿಗಳನ್ನು ನಿರ್ವಹಿಸಿ"}
 {"en": "Prevents your screen from turning off if you\\u2019re looking at it", "t": "ನೀವು ಸ್ಕ್ರೀನ್ ಅನ್ನು ನೋಡುತ್ತಿದ್ದರೆ, ಅದನ್ನು ಆಫ್ ಆಗದಂತೆ ತಡೆಯುತ್ತದೆ"}
+{"en": "Screen attention uses the front camera to see if someone is looking at the screen. It works on device, and images are never stored or sent to Google.", "t": "ಯಾರಾದರೂ ಸ್ಕ್ರೀನ್‌ ಕಡೆಗೆ ನೋಡುತ್ತಿದ್ದಾರೆಯೇ ಎಂಬುದನ್ನು ತಿಳಿದುಕೊಳ್ಳಲು, ಸ್ಕ್ರೀನ್ ಆನ್ ಆಗಿರುವಿಕೆ ಫೀಚರ್ ಮುಂಬದಿ ಕ್ಯಾಮರಾವನ್ನು ಬಳಸುತ್ತದೆ. ಈ ಫೀಚರ್ ಸಾಧನದಲ್ಲೇ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ಎಂದಿಗೂ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ ಅಥವಾ Google ಗೆ ಕಳುಹಿಸುವುದಿಲ್ಲ."}
 {"en": "Keep screen on when looking at it", "t": "ಅದನ್ನು ನೋಡುವಾಗ, ಪರದೆಯನ್ನು ಆನ್ ಆಗಿರಿಸಿ"}
 {"en": "Longer screen timeout will use more battery.", "t": "ದೀರ್ಘವಾದ ಸ್ಕ್ರೀನ್ ಟೈಮ್‌ಔಟ್ ಹೆಚ್ಚು ಬ್ಯಾಟರಿಯನ್ನು ಬಳಸುತ್ತದೆ."}
 {"en": "Camera is locked", "t": "ಕ್ಯಾಮರಾ ಲಾಕ್ ಆಗಿದೆ"}
@@ -844,6 +864,7 @@
 {"en": "Camera must be unlocked for Screen Attention", "t": "ಸ್ಕ್ರೀನ್ ಆನ್ ಆಗಿರುವಿಕೆಗಾಗಿ ಕ್ಯಾಮರಾವನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಬೇಕು"}
 {"en": "Camera access is required for Face Detection. Tap to manage permissions for Device Personalization Services", "t": "ಮುಖ ಪತ್ತೆಹಚ್ಚುವಿಕೆಗಾಗಿ ಕ್ಯಾಮರಾ ಪ್ರವೇಶದ ಅಗತ್ಯವಿದೆ. ಸಾಧನ ವೈಯಕ್ತೀಕರಣ ಸೇವೆಗಳ ಕುರಿತಾದ ಅನುಮತಿಗಳನ್ನು ನಿರ್ವಹಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ"}
 {"en": "Night Light", "t": "ನೈಟ್ ಲೈಟ್"}
+{"en": "Night Light tints your screen amber. This makes it easier to look at your screen or read in dim light, and may help you fall asleep more easily.", "t": "ನೈಟ್ ಲೈಟ್ ನಿಮ್ಮ ಸ್ಕ್ರೀನ್‌ಗೆ ಕಿತ್ತಳೆ ಹಳದಿ ಬಣ್ಣದ ಛಾಯೆ ನೀಡುತ್ತದೆ. ಇದರಿಂದಾಗಿ ಮಂದ ಬೆಳಕಿನಲ್ಲಿಯೂ ನಿಮ್ಮ ಸ್ಕ್ರೀನ್‌ ಅನ್ನು ನೋಡಲು ಅಥವಾ ಓದಲು ಸುಲಭವಾಗುತ್ತದೆ ಮತ್ತು ಸುಲಭವಾಗಿ ನಿದ್ರಿಸಲು ಇದು ನಿಮಗೆ ಸಹಾಯ ಮಾಡಬಹುದು."}
 {"en": "Schedule", "t": "ವೇಳಾಪಟ್ಟಿ"}
 {"en": "Turns on at custom time", "t": "ಕಸ್ಟಮ್ ಸಮಯಕ್ಕೆ ಆನ್ ಆಗುತ್ತದೆ"}
 {"en": "Turns on from sunset to sunrise", "t": "ಸೂರ್ಯಾಸ್ತದಿಂದ ಸೂರ್ಯೋದಯದವರೆಗೂ ಆನ್‌ ಆಗಿರುತ್ತದೆ"}
@@ -864,6 +885,7 @@
 {"en": "Dark Mode", "t": "ಕತ್ತಲೆ ಮೋಡ್"}
 {"en": "Will turn on automatically at bedtime", "t": "ಮಲಗುವ ಸಮಯದಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆನ್ ಆಗುತ್ತದೆ"}
 {"en": "Will turn off automatically after bedtime", "t": "ಮಲಗುವ ಸಮಯದ ನಂತರ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್ ಆಗುತ್ತದೆ"}
+{"en": "Dark theme uses a black background to help keep battery alive longer on some screens. Dark theme schedules wait to turn on until your screen is off.", "t": "ಡಾರ್ಕ್ ಥೀಮ್, ಕೆಲವು ಸ್ಕ್ರೀನ್‌ಗಳಲ್ಲಿ ಕಪ್ಪು ಹಿನ್ನೆಲೆಯನ್ನು ಬಳಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಬ್ಯಾಟರಿ ದೀರ್ಘ ಕಾಲ ಬಾಳಿಕೆ ಬರುತ್ತದೆ. ನೀವು ಸ್ಕ್ರೀನ್ ಆಫ್ ಮಾಡಿದ ನಂತರ, ಡಾರ್ಕ್‌ ಥೀಮ್ ವೇಳಾಪಟ್ಟಿಗಳು ಆನ್ ಆಗುತ್ತವೆ."}
 {"en": "Dark theme is currently following your Bedtime mode schedule", "t": "ಡಾರ್ಕ್ ಥೀಮ್ ಪ್ರಸ್ತುತ ನಿಮ್ಮ ಬೆಡ್‌ಟೈಮ್ ಮೋಡ್ ವೇಳಾಪಟ್ಟಿಯನ್ನು ಅನುಸರಿಸುತ್ತಿದೆ"}
 {"en": "Bedtime mode settings", "t": "ಬೆಡ್‌ಟೈಮ್ ಮೋಡ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"}
 {"en": "Modes settings", "t": "ಮೋಡ್‌ಗಳ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"}
@@ -953,6 +975,8 @@
 {"en": "Go to Files app to manage and free up space", "t": "ಸ್ಥಳಾವಕಾಶವನ್ನು ನಿರ್ವಹಿಸಲು ಮತ್ತು ಲಭ್ಯವಾಗಿಸಲು Files ಆ್ಯಪ್‌ಗೆ ಹೋಗಿ"}
 {"en": "Other users", "t": "ಇತರ ಬಳಕೆದಾರರು"}
 {"en": "Rename storage", "t": "ಸಂಗ್ರಹಣೆಯನ್ನು ಮರುಹೆಸರಿಸಿ"}
+{"en": "This includes your operating system and the files that are needed to keep your phone running smoothly. To protect their integrity, these files can\\u2019t be accessed.", "t": "ಇದು ನಿಮ್ಮ ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್ ಮತ್ತು ನಿಮ್ಮ ಫೋನ್ ಸರಾಗವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸಲು ಅಗತ್ಯವಿರುವ ಫೈಲ್‌ಗಳನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ. ಅವುಗಳ ಇಂಟಿಗ್ರಿಟಿಯನ್ನು ರಕ್ಷಿಸಲು, ಈ ಫೈಲ್‌ಗಳನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ."}
+{"en": "This includes cache and other temporary files that are needed by your operating system. You may notice changes to the amount of storage used over time.", "t": "ಇದು ನಿಮ್ಮ ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್‌ಗೆ ಅಗತ್ಯವಿರುವ ಕ್ಯಾಷ್ ಮತ್ತು ಇತರ ತಾತ್ಕಾಲಿಕ ಫೈಲ್‌ಗಳನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ. ಕಾಲಾನಂತರದಲ್ಲಿ ಬಳಸಿದ ಸಂಗ್ರಹಣೆಯ ಪ್ರಮಾಣಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ಆದ ಬದಲಾವಣೆಗಳನ್ನು ನೀವು ಗಮನಿಸಬಹುದು."}
 {"en": "Guest mode users cannot format SD cards", "t": "ಅತಿಥಿ ಮೋಡ್ ಬಳಕೆದಾರರು SD ಕಾರ್ಡ್‌ಗಳನ್ನು ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ"}
 {"en": "Or", "t": "ಅಥವಾ"}
 {"en": "Set up later", "t": "ನಂತರ ಸೆಟಪ್ ಮಾಡಿ"}
@@ -1063,7 +1087,9 @@
 {"en": "High battery use", "t": "ಹೆಚ್ಚು ಬ್ಯಾಟರಿಯ ಬಳಕೆ"}
 {"en": "Low battery use", "t": "ಕಡಿಮೆ ಬ್ಯಾಟರಿಯ ಬಳಕೆ"}
 {"en": "Wi\\u2011Fi scanning", "t": "ವೈ-ಫೈ ಸ್ಕ್ಯಾನಿಂಗ್"}
+{"en": "Allow apps and services to scan for Wi\\u2011Fi networks at any time, even when Wi\\u2011Fi is off. This can be used, for example, to improve location-based features and services.", "t": "ವೈ-ಫೈ ಆಫ್‌ ಆಗಿದ್ದರೂ ಸಹ, ಯಾವ ಸಮುಯದಲ್ಲಾದರೂ ವೈ-ಫೈಗೆ ಸ್ಕ್ಯಾನ್‌ ಮಾಡಲು ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಸೇವೆಗಳನ್ನು ಅನುಮತಿಸಿ. ಉದಾಹರಣೆಗೆ, ಸ್ಥಳ ಆಧಾರಿತ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಮತ್ತು ಸೇವೆಗಳನ್ನು ಸುಧಾರಿಸಲು ಇದನ್ನು ಬಳಸಬಹುದಾಗಿದೆ."}
 {"en": "Bluetooth scanning", "t": "ಬ್ಲೂಟೂತ್ ಸ್ಕ್ಯಾನಿಂಗ್"}
+{"en": "Allow apps and services to scan for nearby devices at any time, even when Bluetooth is off. This can be used, for example, to improve location-based features and services.", "t": "ಬ್ಲೂಟೂತ್‌ ಆಫ್‌ ಆಗಿದ್ದರೂ ಸಹ, ಯಾವ ಸಮಯದಲ್ಲಾದರೂ ಸಮೀಪದ ಸಾಧನಗಳಿಗೆ ಸ್ಕ್ಯಾನ್‌ ಮಾಡಲು ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಸೇವೆಗಳನ್ನು ಅನುಮತಿಸಿ. ಉದಾಹರಣೆಗೆ, ಸ್ಥಳ ಆಧಾರಿತ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಮತ್ತು ಸೇವೆಗಳನ್ನು ಸುಧಾರಿಸಲು ಇದನ್ನು ಬಳಸಬಹುದಾಗಿದೆ."}
 {"en": "Location services", "t": "ಸ್ಥಳ ಸೇವೆಗಳು"}
 {"en": "Use location for time zone", "t": "ಸಮಯವಲಯವನ್ನು ಸೆಟ್ ಮಾಡಲು ಸ್ಥಳವನ್ನು ಬಳಸಿ"}
 {"en": "Cannot set the time zone automatically", "t": "ಸಮಯ ವಲಯವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೆಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ"}
@@ -1466,6 +1492,7 @@
 {"en": "Magnifier stays on and zooms out when you switch apps", "t": "ನೀವು ಆ್ಯಪ್‌ಗಳನ್ನು ಬದಲಿಸಿದಾಗ ಮ್ಯಾಗ್ನಿಫೈಯರ್ ಆನ್ ಇರುತ್ತದೆ ಮತ್ತು ಝೂಮ್ ಔಟ್ ಮಾಡುತ್ತದೆ"}
 {"en": "Unavailable while only magnifying part of the screen", "t": "ಸ್ಕ್ರೀನ್‌ನ ಭಾಗವನ್ನು ಹಿಗ್ಗಿಸುವಾಗ ಮಾತ್ರ ಲಭ್ಯವಿರುವುದಿಲ್ಲ"}
 {"en": "Joystick", "t": "ಜಾಯ್‌ಸ್ಟಿಕ್‌"}
+{"en": "Activate and move the magnifier with an on-screen joystick. Tap and hold, then drag on the joystick to control the magnifier. Tap and drag to move the joystick itself.", "t": "ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿನ ಜಾಯ್‌ಸ್ಟಿಕ್ ಜೊತೆಗೆ ವರ್ಧಕವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ ಮತ್ತು ಸರಿಸಿ. ಒತ್ತಿಹಿಡಿದುಕೊಳ್ಳಿ, ನಂತರ ವರ್ಧಕವನ್ನು ನಿಯಂತ್ರಿಸಲು ಜಾಯ್‌ಸ್ಟಿಕ್ ಮೇಲೆ ಡ್ರ್ಯಾಗ್ ಮಾಡಿ. ಜಾಯ್‌ಸ್ಟಿಕ್ ಅನ್ನು ಸರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು ಡ್ರ್ಯಾಗ್ ಮಾಡಿ."}
 {"en": "About magnification", "t": "ಹಿಗ್ಗಿಸುವಿಕೆ ಕುರಿತು"}
 {"en": "Learn more about magnification", "t": "ಹಿಗ್ಗಿಸುವಿಕೆ ಕುರಿತು ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"}
 {"en": "Magnification type", "t": "ಹಿಗ್ಗಿಸುವಿಕೆಯ ವಿಧಾನ"}
@@ -1478,6 +1505,7 @@
 {"en": "Magnify part of screen", "t": "ಸ್ಕ್ರೀನ್‌ನ ಅರ್ಧಭಾಗವನ್ನು ಝೂಮ್ ಮಾಡಿ"}
 {"en": "Tap the switch button to move between both options", "t": "ಎರಡು ಆಯ್ಕೆಗಳಲ್ಲಿ ನಿಮಗೆ ಬೇಕಾಗಿರುವ ಆಯ್ಕೆಯನ್ನು ಆರಿಸುವುದಕ್ಕಾಗಿ ಸ್ವಿಚ್ ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡಿ"}
 {"en": "Switch to accessibility button?", "t": "ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ಬಟನ್‌ಗೆ ಬದಲಾಯಿಸಬೇಕೇ?"}
+{"en": "Using triple-tap to magnify part of your screen causes typing and other delays.\n\nThe accessibility button floats on your screen over other apps. Tap it to magnify.", "t": "ನಿಮ್ಮ ಸ್ಕ್ರೀನ್‌ನ‌ ಒಂದು ಭಾಗವನ್ನು ದೊಡ್ಡದಾಗಿಸಲು ಟ್ರಿಪಲ್ ಟ್ಯಾಪ್ ಅನ್ನು ಬಳಸುವುದರಿಂದ ಟೈಪಿಂಗ್ ಮತ್ತು ಇತರೆ ವಿಳಂಬಗಳಿಗೆ ಕಾರಣವಾಗಬಹುದು.\n\nಇತರೆ ಆ್ಯಪ್‌ಗಳಿಗಿಂತ ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ಬಟನ್ ಸರಿದಾಡುತ್ತದೆ. ಹಿಗ್ಗಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ."}
 {"en": "Switch to accessibility button", "t": "ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ಬಟನ್‌ಗೆ ಬದಲಾಯಿಸಿ"}
 {"en": "Use triple-tap", "t": "ಟ್ರಿಪಲ್ ಟ್ಯಾಪ್ ಬಳಸಿ"}
 {"en": "This may slow down your keyboard", "t": "ಇದು ನಿಮ್ಮ ಕೀಬೋರ್ಡ್ ಅನ್ನು ನಿಧಾನಗೊಳಿಸಬಹುದು"}
@@ -1492,6 +1520,7 @@
 {"en": "Display size and text", "t": "ಡಿಸ್‌ಪ್ಲೇ ಗಾತ್ರ ಮತ್ತು ಪಠ್ಯ"}
 {"en": "Subject: Hot air balloon designs", "t": "ವಿಷಯ: ಹಾಟ್ ಏರ್ ಬಲೂನ್ ವಿನ್ಯಾಸಗಳು"}
 {"en": "From: Bill", "t": "ಇವರಿಂದ: ಬಿಲ್"}
+{"en": "Good morning!\n\nI just wanted to check how the designs are coming. Will they be ready before we start building the new balloons?", "t": "ಗುಡ್ ಮಾರ್ನಿಂಗ್!\n\nಡಿಸೈನ್‌ಗಳ ರಚನೆಯ ಕಾರ್ಯ ಹೇಗೆ ಸಾಗುತ್ತಿದೆ ಎಂದು ನಾನು ತಿಳಿದುಕೊಳ್ಳಲು ಬಯಸುತ್ತೇನೆ. ನಾವು ಹೊಸ ಬಲೂನ್‌ಗಳ ನಿರ್ಮಾಣವನ್ನು ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು ಅವು ಸಿದ್ಧವಾಗಿರುತ್ತವೆಯೇ?"}
 {"en": "Display size and text settings have been reset", "t": "ಡಿಸ್‌ಪ್ಲೇ ಗಾತ್ರ ಮತ್ತು ಪಠ್ಯದ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ರೀಸೆಟ್ ಮಾಡಲಾಗಿದೆ"}
 {"en": "Reset display size and text?", "t": "ಡಿಸ್‌ಪ್ಲೇ ಗಾತ್ರ ಮತ್ತು ಪಠ್ಯವನ್ನು ರೀಸೆಟ್ ಮಾಡಬೇಕೆ?"}
 {"en": "Any weekend plans?", "t": "ವಾರಾಂತ್ಯಕ್ಕೆ ಯಾವುದಾದರೂ ಪ್ಲಾನ್ ಇದೆಯೇ?"}
@@ -1510,6 +1539,9 @@
 {"en": "To start and stop magnification, quickly tap the screen %1$d times", "t": "ಹಿಗ್ಗಿಸುವಿಕೆಯನ್ನು ಪ್ರಾರಂಭಿಸಲು ಮತ್ತು ನಿಲ್ಲಿಸಲು, ಸ್ಕ್ರೀನ್ ಅನ್ನು ತ್ವರಿತವಾಗಿ %1$d ಬಾರಿ ಟ್ಯಾಪ್ ಮಾಡಿ"}
 {"en": "To start and stop magnification, quickly tap the screen twice with %1$d fingers", "t": "ಹಿಗ್ಗಿಸುವಿಕೆ ಪ್ರಾರಂಭಿಸಲು ಮತ್ತು ನಿಲ್ಲಿಸಲು, %1$d ಬೆರಳುಗಳಿಂದ ಸ್ಕ್ರೀನ್ ಅನ್ನು ತ್ವರಿತವಾಗಿ ಡಬಲ್ ಟ್ಯಾಪ್ ಮಾಡಿ"}
 {"en": "This shortcut will be available after you finish device setup.", "t": "ನೀವು ಸಾಧನದ ಸೆಟಪ್ ಅನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದ ನಂತರ ಈ ಶಾರ್ಟ್‌ಕಟ್ ಲಭ್ಯವಾಗುತ್ತದೆ."}
+{"en": "To use this feature, swipe up from the bottom of the screen with 2 fingers.\n\nTo switch between features, swipe up with 2 fingers and hold.", "t": "ಈ ಫೀಚರ್ ಬಳಸಲು, 2 ಬೆರಳುಗಳನ್ನು ಬಳಸಿ ಸ್ಕ್ರೀನ್ ಕೆಳಭಾಗದಿಂದ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ.\n\nವೈಶಿಷ್ಟ್ಯಗಳ ನಡುವೆ ಬದಲಿಸಲು, 2 ಬೆರಳುಗಳನ್ನು ಬಳಸಿ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ ಮತ್ತು ಹೋಲ್ಡ್‌ ಮಾಡಿ."}
+{"en": "To use this feature, swipe up from the bottom of the screen with 3 fingers.\n\nTo switch between features, swipe up with 3 fingers and hold.", "t": "ಈ ಫೀಚರ್ ಬಳಸಲು, 3 ಬೆರಳುಗಳನ್ನು ಬಳಸಿ ಸ್ಕ್ರೀನ್ ಕೆಳಭಾಗದಿಂದ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ.\n\nವೈಶಿಷ್ಟ್ಯಗಳ ನಡುವೆ ಬದಲಿಸಲು, 3 ಬೆರಳುಗಳನ್ನು ಬಳಸಿ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ ಮತ್ತು ಹೋಲ್ಡ್‌ ಮಾಡಿ."}
+{"en": "To use an accessibility feature, swipe up from the bottom of the screen with 3 fingers.\n\nTo switch between features, swipe up with 3 fingers and hold.", "t": "ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ಫೀಚರ್ ಬಳಸಲು, 3 ಬೆರಳುಗಳನ್ನು ಬಳಸಿ ಸ್ಕ್ರೀನ್ ಕೆಳಭಾಗದಿಂದ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ.\n\nವೈಶಿಷ್ಟ್ಯಗಳ ನಡುವೆ ಬದಲಿಸಲು, 3 ಬೆರಳುಗಳನ್ನು ಬಳಸಿ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ ಮತ್ತು ಹೋಲ್ಡ್‌ ಮಾಡಿ."}
 {"en": "Customize button", "t": "ಕಸ್ಟಮೈಸ್ ಬಟನ್"}
 {"en": "accessibility button", "t": "ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ಬಟನ್"}
 {"en": "accessibility gesture", "t": "ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ಗೆಸ್ಚರ್"}
@@ -1628,12 +1660,14 @@
 {"en": "No hearing devices connected", "t": "ಯಾವುದೇ ಶ್ರವಣ ಸಾಧನಗಳು ಕನೆಕ್ಟ್ ಆಗಿಲ್ಲ"}
 {"en": "Add hearing aids", "t": "ಶ್ರವಣ ಸಾಧನಗಳನ್ನು ಸೇರಿಸಿ"}
 {"en": "Pair hearing aids", "t": "ಶ್ರವಣ ಸಾಧನಗಳನ್ನು ಜೋಡಿಸಿ"}
+{"en": "On the next screen, tap on your hearing aids. You may need to pair the left and right ears separately.\n\nMake sure your hearing aids are turned on and ready to pair.", "t": "ಮುಂದಿನ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಶ್ರವಣ ಸಾಧನದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ. ಎಡ ಮತ್ತು ಬಲಕಿವಿಯ ಶ್ರವಣ ಸಾಧನಗಳನ್ನು ನೀವು ಪ್ರತ್ಯೇಕವಾಗಿ ಜೋಡಿಸಬೇಕಾಗುತ್ತದೆ .\n\nನಿಮ್ಮ ಶ್ರವಣ ಸಾಧನಗಳು ಆನ್ ಆಗಿವೆ ಮತ್ತು ಜೋಡಿಸುವಿಕೆಗೆ ಸಿದ್ಧವಾಗಿವೆ ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."}
 {"en": "Hearing device controls", "t": "ಶ್ರವಣ ಸಾಧನ ನಿಯಂತ್ರಣಗಳು"}
 {"en": "Hearing device shortcut", "t": "ಶ್ರವಣ ಸಾಧನದ ಶಾರ್ಟ್‌ಕಟ್"}
 {"en": "Hearing aid compatibility", "t": "ಶ್ರವಣ ಸಾಧನ ಹೊಂದಾಣಿಕೆ"}
 {"en": "Improves compatibility with telecoils and reduces unwanted noise", "t": "ಟೆಲಿಕಾಯಿಲ್ ಮೂಲಕ ಹೊಂದಾಣಿಕೆಯನ್ನು ಸುಧಾರಿಸುತ್ತದೆ ಮತ್ತು ಅನಗತ್ಯ ಶಬ್ದಗಳನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ"}
 {"en": "About hearing devices", "t": "ಶ್ರವಣ ಸಾಧನಗಳ ಕುರಿತು"}
 {"en": "Pair hearing device", "t": "ಶ್ರವಣ ಸಾಧನವನ್ನು ಪೇರ್ ಮಾಡಿ"}
+{"en": "You can pair ASHA and LE Audio hearing devices on this page. Make sure your hearing device is turned on and ready to pair.", "t": "ನೀವು ಈ ಪುಟದಲ್ಲಿ ASHA ಮತ್ತು LE ಆಡಿಯೋ ಶ್ರವಣ ಸಾಧನಗಳನ್ನು ಪೇರ್ ಮಾಡಬಹುದು. ನಿಮ್ಮ ಶ್ರವಣ ಸಾಧನವನ್ನು ಆನ್ ಮಾಡಲಾಗಿದೆ ಮತ್ತು ಅದು ಪೇರ್ ಮಾಡಲು ಸಿದ್ಧವಾಗಿದೆ ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."}
 {"en": "Available hearing devices", "t": "ಲಭ್ಯವಿರುವ ಶ್ರವಣ ಸಾಧನಗಳು"}
 {"en": "Don\\u2019t see your hearing device?", "t": "ನಿಮ್ಮ ಶ್ರವಣ ಸಾಧನ ಕಾಣಿಸುತ್ತಿಲ್ಲವೇ?"}
 {"en": "See more devices", "t": "ಹೆಚ್ಚಿನ ಸಾಧನಗಳನ್ನು ನೋಡಿ"}
@@ -1720,6 +1754,7 @@
 {"en": "Low battery", "t": "ಬ್ಯಾಟರಿ ಕಡಿಮೆಯಿದೆ"}
 {"en": "Limit background activity?", "t": "ಹಿನ್ನೆಲೆ ಚಟುವಟಿಕೆಯನ್ನು ಸೀಮಿತಗೊಳಿಸುವುದೇ?"}
 {"en": "If you limit background activity for an app, it may misbehave", "t": "ಒಂದು ಅಪ್ಲಿಕೇಶನ್‌ನ ಹಿನ್ನೆಲೆ ಚಟುವಟಿಕೆಯನ್ನು ನೀವು ಸೀಮಿತಗೊಳಿಸಿದರೆ, ಅದು ಸರಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸದಿರಬಹುದು"}
+{"en": "Since this app is not set to optimize battery, you can\\u2019t restrict it.\n\nTo restrict the app, first turn on battery optimization.", "t": "ಬ್ಯಾಟರಿ ಅನ್ನು ಆಪ್ಟಿಮೈಜ್ ಮಾಡಲು ಈ ಆ್ಯಪ್ ಹೊಂದಿಸದ ಕಾರಣ, ನೀವು ಇದನ್ನು ನಿರ್ಬಂಧಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.\n\nಆ್ಯಪ್ ಅನ್ನು ನಿರ್ಬಂಧಿಸಲು, ಮೊದಲು ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಷನ್ ಅನ್ನು ಆನ್ ಮಾಡಿ."}
 {"en": "Manage battery usage", "t": "ಬ್ಯಾಟರಿ ಬಳಕೆಯನ್ನು ನಿರ್ವಹಿಸಿ"}
 {"en": "Allow background usage", "t": "ಹಿನ್ನೆಲೆ ಬಳಕೆಯನ್ನು ಅನುಮತಿಸಿ"}
 {"en": "Enable for real-time updates, disable to save battery", "t": "ನೈಜ-ಸಮಯದ ಅಪ್‌ಡೇಟ್‌ಗಳಿಗಾಗಿ ಸಕ್ರಿಯಗೊಳಿಸಿ, ಬ್ಯಾಟರಿ ಸೇವ್ ಮಾಡಲು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"}
@@ -1760,6 +1795,7 @@
 {"en": "To help extend your battery's lifespan, charging is optimized", "t": "ನಿಮ್ಮ ಬ್ಯಾಟರಿ ಬಾಳಿಕೆಯನ್ನು ಹೆಚ್ಚಿಸುವುದಕ್ಕೆ ಸಹಾಯ ಮಾಡಲು, ಚಾರ್ಜಿಂಗ್ ಅನ್ನು ಆಪ್ಟಿಮೈಸ್ ಮಾಡಲಾಗಿದೆ"}
 {"en": "Learn more about charging is paused", "t": "ಚಾರ್ಜಿಂಗ್ ಅನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ ಎಂಬುದರ ಕುರಿತು ಕುರಿತು ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"}
 {"en": "Resume charging", "t": "ಚಾರ್ಜಿಂಗ್ ಪುನರಾರಂಭಿಸಿ"}
+{"en": "To save battery, stop these apps from using battery in the background. Restricted apps may not work properly and notifications may be delayed.\n\nApps:", "t": "ಬ್ಯಾಟರಿ ಉಳಿಸಲು, ಈ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಬ್ಯಾಟರಿ ಬಳಸುವುದನ್ನು ನಿಲ್ಲಿಸಿ. ನಿರ್ಬಂಧಿತ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡದಿರಬಹುದು ಮತ್ತು ಅಧಿಸೂಚನೆಗಳು ವಿಳಂಬವಾಗಬಹುದು.\n\nಅಪ್ಲಿಕೇಶನ್‌ಗಳು:"}
 {"en": "Restrict", "t": "ನಿರ್ಬಂಧಿಸಿ"}
 {"en": "Remove restriction?", "t": "ನಿರ್ಬಂಧವನ್ನು ತೆಗೆದುಹಾಕುವುದೇ?"}
 {"en": "This app will be able to use battery in the background. Your battery may run out sooner than expected.", "t": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಬ್ಯಾಟರಿ ಬಾಳಿಕೆಯನ್ನು ಬಳಸಲು ಈ ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಸಾಧ್ಯವಾಗುತ್ತದೆ. ನಿಮ್ಮ ಬ್ಯಾಟರಿ ನಿರೀಕ್ಷಿಸಿದ ಅವಧಿಗಿಂತ ಮುನ್ನವೇ ಮುಕ್ತಾಯವಾಗಬಹುದು."}
@@ -1769,6 +1805,7 @@
 {"en": "Battery Manager", "t": "ಬ್ಯಾಟರಿ ನಿರ್ವಾಹಕ"}
 {"en": "Manage apps automatically", "t": "ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಿ"}
 {"en": "Restricted apps", "t": "ನಿರ್ಬಂಧಿತ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು"}
+{"en": "These apps are restricted from background battery usage. They may not work as expected, and notifications may be delayed.", "t": "ಹಿನ್ನೆಲೆ ಬ್ಯಾಟರಿ ಬಳಸದಂತೆ ಈ ಆ್ಯಪ್‌ಗಳನ್ನು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ಈ ಆ್ಯಪ್‌ಗಳು ನಿರೀಕ್ಷೆಯಂತೆ ಕಾರ್ಯನಿರ್ವಹಿಸದೆ ಇರಬಹುದು ಮತ್ತು ಅಧಿಸೂಚನೆಗಳು ವಿಳಂಬವಾಗಬಹುದು."}
 {"en": "Use Battery Manager", "t": "ಬ್ಯಾಟರಿ ನಿರ್ವಾಹಕವನ್ನು ಬಳಸಿ"}
 {"en": "Detect when apps drain battery", "t": "ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಯಾವಾಗ ಬ್ಯಾಟರಿಯನ್ನು ಬರಿದಾಗಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ಪತ್ತೆ ಮಾಡಿ"}
 {"en": "Detecting when apps drain battery", "t": "ಆ್ಯಪ್‌ಗಳು ಬ್ಯಾಟರಿಯನ್ನು ವೇಗವಾಗಿ ಕಡಿಮೆಗೊಳಿಸುವುದನ್ನು ಪತ್ತೆಹಚ್ಚುತ್ತದೆ"}
@@ -1872,6 +1909,7 @@
 {"en": "Use adaptive connectivity", "t": "ಅಡಾಪ್ಟಿವ್ ಕನೆಕ್ಟಿವಿಟಿ ಬಳಸಿ"}
 {"en": "Mobile network security", "t": "ಮೊಬೈಲ್‌ ನೆಟ್‌ವರ್ಕ್‌ ಭದ್ರತೆ"}
 {"en": "Network type, encryption, notification controls", "t": "ನೆಟ್‌ವರ್ಕ್ ಪ್ರಕಾರ, ಎನ್‌ಕ್ರಿಪ್ಶನ್, ನೋಟಿಫಿಕೇಶನ್ ಕಂಟ್ರೋಲ್‌ಗಳು"}
+{"en": "These settings help protect your calls, messages, and data from outdated or unencrypted networks that could expose you to data theft or surveillance", "t": "ಈ ಸೆಟ್ಟಿಂಗ್ ನಿಮ್ಮ ಕರೆಗಳು, ಸಂದೇಶಗಳು ಮತ್ತು ಡೇಟಾವನ್ನು ಹಳೆಯದಾದ ಅಥವಾ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡದ ನೆಟ್‌ವರ್ಕ್‌ಗಳಿಂದ ರಕ್ಷಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ ಅದು ನಿಮ್ಮನ್ನು ಡೇಟಾ ಕಳ್ಳತನ ಅಥವಾ ಕಣ್ಗಾವಲಿಗೆ ಒಡ್ಡಬಹುದು."}
 {"en": "Network notifications", "t": "ನೆಟ್‍ವರ್ಕ್ ನೋಟಿಫಿಕೇಶನ್‌ಗಳು"}
 {"en": "Get notified when your device connects to an unencrypted network, or when a network records your unique device or SIM ID", "t": "ನಿಮ್ಮ ಸಾಧನವು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡದ ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಕನೆಕ್ಟ್ ಆದಾಗ ಅಥವಾ ನೆಟ್‌ವರ್ಕ್ ನಿಮ್ಮ ಅನನ್ಯ ಸಾಧನ ಅಥವಾ SIM ID ಅನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿದಾಗ ಸೂಚನೆ ಪಡೆಯಿರಿ"}
 {"en": "Network generations", "t": "ನೆಟ್‌ವರ್ಕ್ ಜನರೇಶನ್‌ಗಳು"}
@@ -1904,6 +1942,7 @@
 {"en": "Uninstall certificates", "t": "ಪ್ರಮಾಣಪತ್ರ ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ"}
 {"en": "Remove app", "t": "ಆ್ಯಪ್ ತೆಗೆದುಹಾಕಿ"}
 {"en": "Remove this app?", "t": "ಈ ಆ್ಯಪ್ ತೆಗೆದುಹಾಕಬೇಕೇ?"}
+{"en": "This app won\\u2019t manage certificates, but it will stay on your device. Any certificates installed by the app will be uninstalled.", "t": "ಈ ಆ್ಯಪ್ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ನಿರ್ವಹಿಸುವುದಿಲ್ಲ, ಆದರೆ ಅದು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿಯೇ ಉಳಿಯುತ್ತದೆ. ಆ್ಯಪ್ ಮೂಲಕ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾದ ಯಾವುದೇ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾಗುತ್ತದೆ."}
 {"en": "Emergency dialing signal", "t": "ತುರ್ತು ಡೈಯಲಿಂಗ್ ಸಿಗ್ನಲ್"}
 {"en": "Set behavior when an emergency call is placed", "t": "ತುರ್ತು ಕರೆ ಮಾಡಿದಾಗ ಕಾರ್ಯ ರೀತಿಯನ್ನು ಸೆಟ್ ಮಾಡಿ"}
 {"en": "Backup", "t": "ಬ್ಯಾಕಪ್"}
@@ -1917,6 +1956,8 @@
 {"en": "Automatic restore", "t": "ಸ್ವಯಂಚಾಲಿತ ಮರುಸ್ಥಾಪನೆ"}
 {"en": "When reinstalling an app, restore backed up settings and data", "t": "ಆ್ಯಪ್‌ ಅನ್ನು ಮರುಸ್ಥಾಪಿಸುವಾಗ, ಬ್ಯಾಕಪ್‌‌ ಮಾಡಲಾದ ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಡೇಟಾವನ್ನು ಮರುಸ್ಥಾಪಿಸು"}
 {"en": "Backup service isn't active", "t": "ಬ್ಯಾಕ್‌ಅಪ್ ಸೇವೆ ಸಕ್ರಿಯವಾಗಿಲ್ಲ"}
+{"en": "Stop backing up your Wi\\u2011Fi passwords, bookmarks, other settings, and app data, plus erase all copies on Google servers?", "t": "ನಿಮ್ಮ Wi‑Fi ಪಾಸ್‌ವರ್ಡ್‌ಗಳು, ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು ಇತರ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಹಾಗೂ ಆ್ಯಪ್‌‌ ಡೇಟಾವನ್ನು ಬ್ಯಾಕಪ್‌‌‌ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸುವುದರ ಜೊತೆಗೆ Google ಸರ್ವರ್‌ಗಳಲ್ಲಿನ ಎಲ್ಲ ಪ್ರತಿಗಳನ್ನು ಅಳಿಸಬೇಕೆ?"}
+{"en": "Stop backing up device data (such as Wi-Fi passwords and call history) and app data (such as settings and files stored by apps), plus erase all copies on remote servers?", "t": "ಸಾಧನ ಡೇಟಾ (ವೈ-ಫೈ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಮತ್ತು ಕರೆ ಇತಿಹಾಸದಂತಹ) ಮತ್ತು ಆ್ಯಪ್‌ ಡೇಟಾವನ್ನು (ಆ್ಯಪ್‌ಗಳ ಮೂಲಕ ಸಂಗ್ರಹಿಸಲಾದ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಫೈಲ್‌ಗಳಂತಹ) ಬ್ಯಾಕಪ್ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸುವುದೇ ಹಾಗೂ ರಿಮೋಟ್ ಸರ್ವರ್‌ಗಳಲ್ಲಿರುವ ಎಲ್ಲಾ ನಕಲುಗಳನ್ನು ಅಳಿಸಬೇಕೆ?"}
 {"en": "Device admin settings", "t": "ಸಾಧನದ ನಿರ್ವಾಹಕರ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"}
 {"en": "Device admin app", "t": "ಸಾಧನ ನಿರ್ವಹಣೆ ಆ್ಯಪ್"}
 {"en": "Deactivate this device admin app", "t": "ಈ ಸಾಧನ ನಿರ್ವಹಣಾ ಆ್ಯಪ್‌ ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"}
@@ -1951,6 +1992,7 @@
 {"en": "Background data", "t": "ಹಿನ್ನೆಲೆ ಡೇಟಾ"}
 {"en": "Apps can sync, send, and receive data at any time", "t": "ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ಡೇಟಾವನ್ನು ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಸಿಂಕ್ ಮಾಡಬಹುದು, ಕಳುಹಿಸಬಹುದು ಮತ್ತು ಸ್ವೀಕರಿಸಬಹುದು."}
 {"en": "Disable background data?", "t": "ಹಿನ್ನೆಲೆ ಡೇಟಾವನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸುವುದೇ?"}
+{"en": "Disabling background data extends battery life and lowers data use. Some apps may still use the background data connection.", "t": "ಹಿನ್ನೆಲೆ ಡೇಟಾವನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸುವುದರಿಂದ ಬ್ಯಾಟರಿ ಜೀವಿತಾವಧಿಯು ಹೆಚ್ಚುತ್ತದೆ ಮತ್ತು ಡೇಟಾ ಬಳಕೆಯನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ. ಕೆಲವು ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಇನ್ನೂ ಹಿನ್ನೆಲೆ ಡೇಟಾ ಸಂಪರ್ಕವನ್ನು ಬಳಸಿಕೊಳ್ಳಬಹುದು."}
 {"en": "Sync is ON", "t": "ಸಿಂಕ್ ಆನ್ ಆಗಿದೆ"}
 {"en": "Sync is OFF", "t": "ಸಿಂಕ್‌ ಆಫ್ ಆಗಿದೆ"}
 {"en": "Sync error", "t": "ಸಿಂಕ್ ದೋಷ"}
@@ -1969,6 +2011,7 @@
 {"en": "Remove account?", "t": "ಖಾತೆಯನ್ನು ತೆಗೆದುಹಾಕುವುದೇ?"}
 {"en": "This change isn't allowed by your admin", "t": "ಈ ಬದಲಾವಣೆಗೆ ನಿಮ್ಮ ನಿರ್ವಾಹಕರು ಅನುಮತಿಸುವುದಿಲ್ಲ"}
 {"en": "Can\\u2019t manually sync", "t": "ಹಸ್ತಚಾಲಿತವಾಗಿ ಸಿಂಕ್‌ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ"}
+{"en": "Sync for this item is currently disabled. To change this setting, temporarily turn on background data and automatic sync.", "t": "ಸಿಂಕ್‌ ಮಾಡುವುದನ್ನು ಈ ಐಟಮ್‌ಗೆ ಪ್ರಸ್ತುತ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ. ಈ ಸೆಟ್ಟಿಂಗ್‌ ಅನ್ನು ಬದಲಾಯಿಸಲು, ಹಿನ್ನೆಲೆ ಡೇಟಾ ಮತ್ತು ಸ್ವಯಂಚಾಲಿತ ಸಿಂಕ್ ಅನ್ನು ತಾತ್ಕಾಲಿಕವಾಗಿ ಆನ್ ಮಾಡಿ."}
 {"en": "Select all", "t": "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ"}
 {"en": "Data usage", "t": "ಡೇಟಾ ಬಳಕೆ"}
 {"en": "Mobile data & Wi\\u2011Fi", "t": "ಮೊಬೈಲ್ ಡೇಟಾ ಮತ್ತು ವೈ-ಫೈ"}
@@ -2020,6 +2063,7 @@
 {"en": "Set always-on VPN?", "t": "VPN ಯಾವಾಗಲೂ ಆನ್ ಆಗಿರುವಂತೆ ಹೊಂದಿಸುವುದೇ?"}
 {"en": "When this setting is on, you won't have an internet connection until the VPN successfully connects", "t": "ಈ ಸೆಟ್ಟಿಂಗ್ ಆನ್ ಆಗಿರುವಾಗ, VPN ಯಶಸ್ವಿಯಾಗಿ ಸಂಪರ್ಕಗೊಳ್ಳುವವರೆಗೆ ನೀವು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಹೊಂದಿರುವುದಿಲ್ಲ"}
 {"en": "Your existing VPN will be replaced, and you won't have an internet connection until the VPN successfully connects", "t": "ನಿಮ್ಮ ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ VPN ಅನ್ನು ಸ್ಥಾನಾಂತರಿಸಲಾಗುವುದು ಮತ್ತು VPN ಯಶಸ್ವಿಯಾಗಿ ಸಂಪರ್ಕವಾಗುವವರೆಗೆ ನೀವು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಹೊಂದುವುದಿಲ್ಲ"}
+{"en": "You're already connected to an always-on VPN. If you connect to a different one, your existing VPN will be replaced, and always-on mode will turn off.", "t": "ಯಾವಾಗಲೂ ಆನ್ ಆಗಿರುವ VPN ಗೆ ನೀವು ಈಗಾಗಲೇ ಸಂಪರ್ಕಗೊಂಡಿರುವಿರಿ. ನೀವು ಬೇರೊಂದಕ್ಕೆ ಸಂಪರ್ಕಗೊಂಡಲ್ಲಿ, ನಿಮ್ಮ ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ VPN ಅನ್ನು ಸ್ಥಾನಾಂತರಿಸಲಾಗುವುದು ಮತ್ತು ಯಾವಾಗಲೂ ಆನ್ ಮೋಡ್‌ನಲ್ಲಿರುವುದನ್ನು ಆಫ್ ಮಾಡಲಾಗುತ್ತದೆ."}
 {"en": "You're already connected to a VPN. If you connect to a different one, your existing VPN will be replaced.", "t": "ನೀವು ಈಗಾಗಲೇ VPN ಗೆ ಸಂಪರ್ಕ ಹೊಂದಿರುವಿರಿ. ಒಂದು ವೇಳೆ ನೀವು ಬೇರೊಂದಕ್ಕೆ ಸಂಪರ್ಕಗೊಂಡಲ್ಲಿ, ನಿಮ್ಮ ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ VPN ಅನ್ನು ಸ್ಥಾನಾಂತರಿಸಲಾಗುವುದು."}
 {"en": "This app doesn't support always-on VPN", "t": "ಈ ಆ್ಯಪ್‌ ಯಾವಾಗಲೂ-ಆನ್ VPN ಅನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ."}
 {"en": "Add VPN profile", "t": "VPN ಪ್ರೊಫೈಲ್ ಸೇರಿಸಿ"}
@@ -2059,6 +2103,7 @@
 {"en": "Set backup password", "t": "ಬ್ಯಾಕಪ್ ಪಾಸ್‌ವರ್ಡ್‌ ಸೆಟ್ ಮಾಡಿ"}
 {"en": "Additional system updates", "t": "ಹೆಚ್ಚುವರಿ ಸಿಸ್ಟಂ ಅಪ್‌ಡೇಟ್‌ಗಳು"}
 {"en": "Network may be monitored", "t": "ನೆಟ್‌ವರ್ಕ್‌ ಪರಿವೀಕ್ಷಿಸಬಹುದಾಗಿದೆ"}
+{"en": "A third party is capable of monitoring your network activity, including emails, apps, and secure websites.\n\nA trusted credential installed on your device is making this possible.", "t": "ಮೂರನೇ ವ್ಯಕ್ತಿಯು ಇಮೇಲ್‌ಗಳು, ಅಪ್ಲಿಕೇಶನ್‌ಗಳು, ಸುರಕ್ಷಿತ ವೆಬ್‌ಸೈಟ್‌ಗಳನ್ನು ಒಳಗೊಂಡಂತೆ ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್‌ ಚಟುವಟಿಕೆಯನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡುವ ಸಾಮರ್ಥ್ಯವನ್ನು ಹೊಂದಿದ್ದಾರೆ.\n\nನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಸ್ಥಾಪಿಸಲಾದ ವಿಶ್ವಾಸಾರ್ಹ ರುಜುವಾತು ಇದನ್ನು ಸಾಧ್ಯವಾಗುವಂತೆ ಮಾಡುತ್ತಿದೆ."}
 {"en": "Users", "t": "ಬಳಕೆದಾರರು"}
 {"en": "Users & profiles", "t": "ಬಳಕೆದಾರರು & ಪ್ರೊಫೈಲ್‌ಗಳು"}
 {"en": "Add user or profile", "t": "ಬಳಕೆದಾರ ಅಥವಾ ಪ್ರೊಫೈಲ್ ಸೇರಿಸಿ"}
@@ -2217,6 +2262,7 @@
 {"en": "battery saver, power saver, saver", "t": "ಬ್ಯಾಟರಿ ಸೇವರ್, ಪವರ್ ಸೇವರ್, ಸೇವರ್"}
 {"en": "adaptive preferences, adaptive battery", "t": "ಅಡಾಪ್ಟಿವ್ ಆದ್ಯತೆಗಳು, ಅಡಾಪ್ಟಿವ್‌ ಬ್ಯಾಟರಿ"}
 {"en": "spelling, dictionary, spellcheck, auto-correct", "t": "ಕಾಗುಣಿತ, ನಿಘಂಟು, ಕಾಗುಣಿತ ಪರಿಶೀಲನೆ, ಸ್ವಯಂ-ಸರಿಪಡಿಸುವಿಕೆ"}
+{"en": "recognizer, input, speech, speak, language, hands-free, hand free, recognition, offensive, word, audio, history, bluetooth headset", "t": "ಗುರುತಿಸುವಿಕೆ, ಇನ್‌ಪುಟ್‌, ಧ್ವನಿ, ಮಾತನಾಡಿ, ಭಾಷೆ, ಹ್ಯಾಂಡ್ಸ್‌-ಫ್ರೀ, ಹ್ಯಾಂಡ್‌ ಫ್ರೀ, ಗುರುತಿಸುವಿಕೆ, ಆಕ್ಷೇಪಾರ್ಹ, ಪದ, ಆಡಿಯೋ, ಇತಿಹಾಸ, ಬ್ಲೂಟೂತ್ ಹೆಡ್‌ಸೆಟ್‌"}
 {"en": "rate, language, default, speak, speaking, tts, accessibility, screen reader, blind", "t": "ರೇಟ್ ಮಾಡು, ಭಾಷೆ, ಡಿಫಾಲ್ಟ್, ಮಾತನಾಡಿ, ಮಾತನಾಡುವಿಕೆ, ಟಿಟಿಎಸ್, ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ, ಸ್ಕ್ರೀನ್ ರೀಡರ್, ಅಂಧರು"}
 {"en": "clock, military", "t": "ಕ್ಲಾಕ್‌, ಮಿಲಿಟರಿ"}
 {"en": "reset, restore, factory", "t": "ಮರುಹೊಂದಿಸಿ, ಮರುಸ್ಥಾಪಿಸಿ, ಫ್ಯಾಕ್ಟರಿ"}
@@ -2227,6 +2273,7 @@
 {"en": "nearby, location, history, reporting, GPS", "t": "ಸಮೀಪದ, ಸ್ಥಳ, ಇತಿಹಾಸ, ವರದಿ ಮಾಡುವಿಕೆ, GPS"}
 {"en": "account, add an account, work profile, add account, remove, delete", "t": "ಖಾತೆ, ಖಾತೆಯನ್ನು ಸೇರಿಸಿ, ಉದ್ಯೋಗ ಪ್ರೊಫೈಲ್, ಖಾತೆಯನ್ನು ಸೇರಿಸಿ, ತೆಗೆದುಹಾಕಿ, ಅಳಿಸಿ"}
 {"en": "restriction, restrict, restricted", "t": "ನಿರ್ಬಂಧ, ನಿರ್ಬಂಧಿಸು, ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ"}
+{"en": "text correction, correct, sound, vibrate, auto, language, gesture, suggest, suggestion, theme, offensive, word, type, emoji, international", "t": "ಪಠ್ಯ ತಿದ್ದುಪಡಿ, ಸರಿಪಡಿಸು, ಶಬ್ದ, ವೈಬ್ರೇಟ್, ಸ್ವಯಂ, ಭಾಷೆ, ಗೆಸ್ಚರ್, ಸಲಹೆ ನೀಡಿ, ಸಲಹೆ, ಥೀಮ್, ಆಕ್ಷೇಪಾರ್ಹ, ಪದ, ಪ್ರಕಾರ, ಎಮೊಜಿ, ಅಂತರರಾಷ್ಟ್ರೀಯ"}
 {"en": "reset, preferences, default", "t": "ಮರುಹೊಂದಿಸಿ, ಪ್ರಾಶಸ್ತ್ಯಗಳು, ಡಿಫಾಲ್ಟ್"}
 {"en": "apps, download, applications, system", "t": "ಅಪ್ಲಿಕೇಶನ್‌ಗಳು, ಡೌನ್‌ಲೋಡ್, ಅಪ್ಲಿಕೇಶನ್‌ಗಳು, ಸಿಸ್ಟಂ"}
 {"en": "apps, permissions, security", "t": "ಅಪ್ಲಿಕೇಶನ್‌ಗಳು, ಅನುಮತಿಗಳು, ಭದ್ರತೆ"}
@@ -2265,6 +2312,7 @@
 {"en": "smart, dim screen, sleep, battery, timeout, attention, display, screen, inactivity", "t": "ಸ್ಮಾರ್ಟ್, ಮಂದ ಸ್ಕ್ರೀನ್, ಸ್ಲೀಪ್, ಬ್ಯಾಟರಿ, ಟೈಮ್‌ಔಟ್, ಆನ್ ಆಗಿರುವಿಕೆ, ಡಿಸ್‌ಪ್ಲೇ, ಸ್ಕ್ರೀನ್, ನಿಷ್ಕ್ರಿಯತೆ"}
 {"en": "camera, smart, auto rotate, auto-rotate, rotate, flip, rotation, portrait, landscape, orientation, vertical, horizontal", "t": "ಕ್ಯಾಮರಾ, ಸ್ಮಾರ್ಟ್, ಸ್ವಯಂ-ತಿರುಗುವಿಕೆ, ಸ್ವಯಂ-ತಿರುಗುವಿಕೆ, ತಿರುಗಿಸುವಿಕೆ, ಫ್ಲಿಪ್, ತಿರುಗಿಸುವಿಕೆ, ಪೋರ್ಟ್ರೇಟ್, ಲ್ಯಾಂಡ್‌ಸ್ಕೇಪ್, ಓರಿಯಂಟೇಶನ್, ಲಂಬ, ಅಡ್ಡ"}
 {"en": "upgrade, android", "t": "ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿ, android"}
+{"en": "dnd, schedule, notifications, block, silence, vibrate, sleep, work, focus, sound, mute, day, weekday, weekend, weeknight, event", "t": "dnd, ನಿಗದಿಗೊಳಿಸಿ, ಅಧಿಸೂಚನೆಗಳು, ನಿರ್ಬಂಧಿಸಿ, ನಿಶ್ಯಬ್ಧಗೊಳಿಸಿ, ವೈಬ್ರೇಟ್, ನಿದ್ರಾವಸ್ಥೆ, ಕೆಲಸ, ಫೋಕಸ್, ಧ್ವನಿ, ಮ್ಯೂಟ್, ದಿನ, ವಾರದದಿನ, ವಾರಾಂತ್ಯ, ವಾರದ ರಾತ್ರಿ, ಈವೆಂಟ್"}
 {"en": "screen, lock time, timeout, lockscreen", "t": "ಸ್ಕ್ರೀನ್, ಲಾಕ್ ಸಮಯ, ಸ್ಕ್ರೀನ್ ಟೈಮ್‌ಔಟ್, ಲಾಕ್‌ಸ್ಕ್ರೀನ್"}
 {"en": "memory, cache, data, delete, clear, free, space", "t": "ಮೆಮೊರಿ, ಕ್ಯಾಷ್, ಡೇಟಾ, ಅಳಿಸಿ, ತೆರವುಗೊಳಿಸಿ, ಮುಕ್ತಗೊಳಿಸಿ, ಸ್ಥಳಾವಕಾಶ"}
 {"en": "connected, device, headphones, headset, speaker, wireless, pair, earbuds, music, media", "t": "ಸಂಪರ್ಕಿತ, ಸಾಧನ, ಹೆಡ್‌ಫೋನ್‌ಗಳು, ಹೆಡ್‌ಸೆಟ್, ಸ್ಪೀಕರ್, ವಯರ್‌ಲೆಸ್, ಜೋಡಿಸಿ, ಇಯರ್‌ಬಡ್ಸ್‌, ಸಂಗೀತ, ಮಾಧ್ಯಮ"}
@@ -2437,6 +2485,7 @@
 {"en": "Bubbles", "t": "ಬಬಲ್ಸ್"}
 {"en": "Bubble this conversation", "t": "ಈ ಸಂಭಾಷಣೆಗೆ ಬಬಲ್ ಗುರುತು ಮಾಡಿ"}
 {"en": "Turn on bubbles for device?", "t": "ಸಾಧನಕ್ಕೆ ಬಬಲ್ಸ್ ಆನ್ ಮಾಡಬೇಕೆ?"}
+{"en": "Turning on bubbles for this app will also turn on bubbles for your device.\n\nThis affects other apps or conversations that are allowed to bubble.", "t": "ಈ ಆ್ಯಪ್‌ಗೆ ಬಬಲ್ಸ್ ಆನ್ ಮಾಡುವುದರಿಂದ, ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಕೂಡಾ ಬಬಲ್ಸ್ ಆನ್ ಆಗುತ್ತದೆ.\n\nಇದು ಬಬಲ್‌ನ ಹಾಗೆ ಗೋಚರಿಸುವ, ಅನುಮತಿಯಿರುವ ಇತರ ಆ್ಯಪ್‌ಗಳು ಅಥವಾ ಸಂಭಾಷಣೆಗಳ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುತ್ತದೆ."}
 {"en": "On / Conversations can appear as floating icons", "t": "ಆನ್ / ಸಂಭಾಷಣೆಗಳು ತೇಲುವ ಐಕಾನ್‌ಗಳಾಗಿ ಗೋಚರಿಸಬಹುದು"}
 {"en": "Allow apps to show bubbles", "t": "ಬಬಲ್ಸ್ ತೋರಿಸಲು ಆ್ಯಪ್‌ಗಳಿಗೆ ಅನುಮತಿಸಿ"}
 {"en": "Some conversations will appear as floating icons on top of other apps", "t": "ಕೆಲವು ಸಂಭಾಷಣೆಗಳು ಇತರ ಆ್ಯಪ್‌ಗಳ ಮೇಲೆ ತೇಲುವ ಐಕಾನ್‌ಗಳಾಗಿ ಗೋಚರಿಸುತ್ತವೆ"}
@@ -2451,6 +2500,7 @@
 {"en": "Hide silent notifications in status bar", "t": "ಸ್ಥಿತಿ ಪಟ್ಟಿಯಲ್ಲಿ ನಿಶ್ಶಬ್ಧ ನೋಟಿಫಿಕೇಶನ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ"}
 {"en": "Blink light", "t": "ಮಿನುಗುವ ಲೈಟ್‌"}
 {"en": "Skip lock screen", "t": "ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ ಸ್ಕಿಪ್ ಮಾಡಿ"}
+{"en": "After unlocking, go directly to last used screen. Notifications won’t show on lock screen. Swipe down from top to see them.", "t": "ಅನ್‌ಲಾಕ್‌ನ ಬಳಿಕ, ನೇರವಾಗಿ ಕೊನೆಯದಾಗಿ ಬಳಸಿದ ಸ್ಕ್ರೀನ್‌ಗೆ ಹೋಗಿ. ಲಾಕ್‌ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ನೋಟಿಫಿಕೇಶನ್‌ಗಳು ಕಾಣುವುದಿಲ್ಲ. ಅವನ್ನು ನೋಡಲು ಮೇಲಿನಿಂದ ಕೆಳಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ."}
 {"en": "Lock screen, Lockscreen, Skip, Bypass", "t": "ಲಾಕ್ ಸ್ಕ್ರೀನ್, ಲಾಕ್‌ಸ್ಕ್ರೀನ್, ಸ್ಕಿಪ್ ಮಾಡಿ, ಬೈಪಾಸ್"}
 {"en": "When work profile is locked", "t": "ಉದ್ಯೋಗ ಪ್ರೊಫೈಲ್ ಅನ್ನು ಲಾಕ್ ಮಾಡಿದಾಗ"}
 {"en": "Lock screen notification minimalism", "t": "ಲಾಕ್ ಸ್ಕ್ರೀನ್ ನೋಟಿಫಿಕೇಶನ್ ಮಿನಿಮಲಿಸಂ"}
@@ -2518,6 +2568,7 @@
 {"en": "Read your notifications", "t": "ನಿಮ್ಮ ಅಧಿಸೂಚನೆಗಳನ್ನು ಓದಿ"}
 {"en": "It can read your notifications, including personal information such as contacts, messages, and photos.", "t": "ಇದು ಸಂಪರ್ಕಗಳು, ಸಂದೇಶಗಳು ಮತ್ತು ಫೋಟೋಗಳಂತಹ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಒಳಗೊಂಡಂತೆ ನಿಮ್ಮ ಅಧಿಸೂಚನೆಗಳನ್ನು ಓದಬಹುದು."}
 {"en": "Reply to messages", "t": "ಸಂದೇಶಗಳಿಗೆ ಪ್ರತ್ಯುತ್ತರ ನೀಡಿ"}
+{"en": "It can reply to messages and take action on buttons in notifications, including snoozing or dismissing notifications and answering calls.", "t": "ಇದು ಸಂದೇಶಗಳಿಗೆ ಪ್ರತ್ಯುತ್ತರ ನೀಡಬಹುದು ಮತ್ತು ಅಧಿಸೂಚನೆಗಳನ್ನು ಸ್ನೂಜ್ ಮಾಡುವುದು ಅಥವಾ ವಜಾಗೊಳಿಸುವುದು ಮತ್ತು ಕರೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು ಸೇರಿದಂತೆ ಅಧಿಸೂಚನೆಗಳಲ್ಲಿನ ಬಟನ್‌ಗಳ ಮೇಲೆ ಕ್ರಮ ತೆಗೆದುಕೊಳ್ಳಬಹುದು."}
 {"en": "Change settings", "t": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಿ"}
 {"en": "It can turn Do Not Disturb on or off and change related settings.", "t": "ಇದು, ಅಡಚಣೆ ಮಾಡಬೇಡಿ ಫೀಚರ್ ಅನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡುವ ಮತ್ತು ಸಂಬಂಧಿತ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸುವ ಸಾಮರ್ಥ್ಯವನ್ನು ಹೊಂದಿದೆ."}
 {"en": "It can manage and activate Modes, and change related settings.", "t": "ಇದು ಮೋಡ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಬಹುದು ಮತ್ತು ಸಕ್ರಿಯಗೊಳಿಸಬಹುದು ಹಾಗೂ ಸಂಬಂಧಿತ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಬಹುದು."}
@@ -2539,6 +2590,7 @@
 {"en": "Apply to work profile apps", "t": "ಉದ್ಯೋಗ ಪ್ರೊಫೈಲ್‌ ಆ್ಯಪ್‌ಗಳಿಗೆ ಅನ್ವಯಿಸಿ"}
 {"en": "Bundled notifications", "t": "ಬಂಡಲ್ ಮಾಡಲಾದ ನೋಟಿಫಿಕೇಶನ್‌ಗಳು"}
 {"en": "Use notification bundling", "t": "ನೋಟಿಫಿಕೇಶನ್ ಬಂಡಲ್ ಮಾಡುವಿಕೆಯನ್ನು ಬಳಸಿ"}
+{"en": "Notifications with similar themes will be silenced and grouped together for a quieter experience. Bundling will override an app's own notification settings.", "t": "ನಿಶ್ಯಬ್ದವಾದ ಅನುಭವಕ್ಕಾಗಿ ಸಮಾನವಾದ ಥೀಮ್‌ಗಳನ್ನು ಹೊಂದಿರುವ ನೋಟಿಫಿಕೇಶನ್‌ಗಳನ್ನು ನಿಶ್ಯಬ್ದಗೊಳಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಒಟ್ಟಿಗೆ ಗುಂಪು ಮಾಡಲಾಗುತ್ತದೆ. ಬಂಡಲ್ ಮಾಡುವುದರಿಂದ ಆ್ಯಪ್‌ನ ಸ್ವಂತ ನೋಟಿಫಿಕೇಶನ್‌ಗಳು ಅತಿಕ್ರಮಣಗೊಳ್ಳುತ್ತವೆ."}
 {"en": "VR helper services", "t": "VR ಸಹಾಯ ಸೇವೆಗಳು"}
 {"en": "No installed apps have requested to be run as VR helper services.", "t": "ಯಾವುದೇ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಆ್ಯಪ್‌ಗಳು VR ಅಸಿಸ್ಟೆಂಟ್ ಸೇವೆಗಳ ರೀತಿಯಲ್ಲಿ ರನ್ ಮಾಡಲು ವಿನಂತಿಸಿಲ್ಲ."}
 {"en": "When device is in VR", "t": "ಸಾಧನವು VR ನಲ್ಲಿದ್ದಾಗ"}
@@ -2695,6 +2747,7 @@
 {"en": "Send feedback about this device", "t": "ಈ ಸಾಧನದ ಕುರಿತು ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಕಳುಹಿಸಿ"}
 {"en": "Enter admin PIN", "t": "ನಿರ್ವಾಹಕರ ಪಿನ್ ನಮೂದಿಸಿ"}
 {"en": "App pinning", "t": "ಆ್ಯಪ್ ಪಿನ್ನಿಂಗ್"}
+{"en": "App pinning allows you to keep the current app in view until you unpin it. This feature can be used, for example, to let a trusted friend play a specific game.", "t": "ನೀವು ಆ್ಯಪ್ ಅನ್ನು ಅನ್‌ಪಿನ್ ಮಾಡುವವರೆಗೆ ಪ್ರಸ್ತುತ ಆ್ಯಪ್ ಅನ್ನು ನೋಡುತ್ತಿರಲು ಆ್ಯಪ್ ಪಿನ್ನಿಂಗ್ ನಿಮಗೆ ಅನುಮತಿಸುತ್ತದೆ. ಉದಾಹರಣೆಗೆ, ವಿಶ್ವಾಸಾರ್ಹ ಸ್ನೇಹಿತರೊಂದಿಗೆ ನಿರ್ದಿಷ್ಟ ಆಟವನ್ನು ಆಡಲು ನೀವು ಈ ಫೀಚರ್ ಬಳಸಬಹುದು."}
 {"en": "Ask for unlock pattern before unpinning", "t": "ಅನ್‌ಪಿನ್ ಮಾಡಲು ಅನ್‌ಲಾಕ್ ಪ್ಯಾಟರ್ನ್ ಕೇಳಿ"}
 {"en": "Ask for PIN before unpinning", "t": "ಅನ್‌ಪಿನ್‌ ಮಾಡಲು ಪಿನ್‌ ಕೇಳಿ"}
 {"en": "Ask for password before unpinning", "t": "ಅನ್‌ಪಿನ್ ಮಾಡಲು ಪಾಸ್‌ವರ್ಡ್ ಕೇಳು"}
@@ -2708,6 +2761,7 @@
 {"en": "Off after restart", "t": "ಮರುಪ್ರಾರಂಭಿಸಿದ ನಂತರ ಆಫ್ ಆಗುತ್ತದೆ"}
 {"en": "Currently unavailable for your device", "t": "ನಿಮ್ಮ ಸಾಧನಕ್ಕೆ ಪ್ರಸ್ತುತ ಲಭ್ಯವಿಲ್ಲ"}
 {"en": "Always on for your device", "t": "ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಯಾವಾಗಲೂ ಆನ್ ಇರುತ್ತದೆ"}
+{"en": "You\\u0027ll have to restart your device to turn Advanced memory protection on or off. When it\\u0027s on, you may notice slower device performance.", "t": "ಸುಧಾರಿತ ಮೆಮೊರಿ ರಕ್ಷಣೆಯನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಲು ನಿಮ್ಮ ಸಾಧನವನ್ನು ನೀವು ಮರುಪ್ರಾರಂಭಿಸಬೇಕಾಗುತ್ತದೆ. ಅದು ಆನ್ ಆಗಿರುವಾಗ, ನಿಮ್ಮ ಸಾಧನದ ಕಾರ್ಯಕ್ಷಮತೆ ಕಡಿಮೆಯಾಗುವುದನ್ನು ನೀವು ಗಮನಿಸಬಹುದು."}
 {"en": "Restart device?", "t": "ಸಾಧನವನ್ನು ಮರುಪ್ರಾರಂಭಿಸಬೇಕೆ?"}
 {"en": "You\\u0027ll need to restart your device to turn on Advanced memory protection.", "t": "ಸುಧಾರಿತ ಮೆಮೊರಿ ರಕ್ಷಣೆಯನ್ನು ಆನ್ ಮಾಡಲು ನಿಮ್ಮ ಸಾಧನವನ್ನು ನೀವು ಮರುಪ್ರಾರಂಭಿಸಬೇಕಾಗುತ್ತದೆ."}
 {"en": "You\\u0027ll need to restart your device to turn off Advanced memory protection.", "t": "ಸುಧಾರಿತ ಮೆಮೊರಿ ರಕ್ಷಣೆಯನ್ನು ಆಫ್ ಮಾಡಲು ನಿಮ್ಮ ಸಾಧನವನ್ನು ನೀವು ಮರುಪ್ರಾರಂಭಿಸಬೇಕಾಗುತ್ತದೆ."}
@@ -2759,6 +2813,7 @@
 {"en": "Apps storage", "t": "ಆ್ಯಪ್‍‍ಗಳ ಸಂಗ್ರಹ"}
 {"en": "Usage access", "t": "ಬಳಕೆ ಆ್ಯಕ್ಸೆಸ್"}
 {"en": "Permit usage access", "t": "ಬಳಕೆ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಿ"}
+{"en": "Usage access allows an app to track what other apps you\\u2019re using and how often, as well as your carrier, language settings, and other details.", "t": "ಬಳಕೆ ಪ್ರವೇಶವು ನೀವು ಇತರ ಯಾವ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಬಳಸುತ್ತಿರುವಿರಿ ಮತ್ತು ಎಷ್ಟು ಬಾರಿ ಎಂಬುದನ್ನು ಅಲ್ಲದೆ ನಿಮ್ಮ ವಾಹಕ, ಭಾಷೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಹಾಗೂ ಇತರ ವಿವರಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಲು ಅನುಮತಿಸುತ್ತದೆ."}
 {"en": "Memory", "t": "ಮೆಮೊರಿ"}
 {"en": "Battery optimization", "t": "ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಷನ್‌"}
 {"en": "Not optimized", "t": "ಆಪ್ಟಿಮೈಸ್ ಮಾಡಲಾಗಿಲ್ಲ"}
@@ -2768,6 +2823,7 @@
 {"en": "No battery use since last full charge", "t": "ಪೂರ್ಣ ಚಾರ್ಜ್ ಮಾಡಿದಾಗಿನಿಂದ ಬ್ಯಾಟರಿ ಬಳಕೆ ಇಲ್ಲ"}
 {"en": "Share bug report?", "t": "ಬಗ್ ವರದಿಯನ್ನು ಹಂಚುವುದೇ?"}
 {"en": "Your IT admin requested a bug report to help troubleshoot this device. Apps and data may be shared.", "t": "ಈ ಸಾಧನದ ಸಮಸ್ಯೆ ನಿವಾರಿಸಲು ಸಹಾಯ ಮಾಡಲು ನಿಮ್ಮ IT ನಿರ್ವಾಹಕರು ಬಗ್ ವರದಿಯನ್ನು ವಿನಂತಿಸಿದ್ದಾರೆ. ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಡೇಟಾವನ್ನು ಹಂಚಿಕೊಳ್ಳಬಹುದು."}
+{"en": "Your IT admin requested a bug report to help troubleshoot this device. Apps and data may be shared, and your device may temporarily slow down.", "t": "ಈ ಸಾಧನದ ಸಮಸ್ಯೆ ನಿವಾರಿಸುವುದಕ್ಕೆ ಸಹಾಯ ಮಾಡಲು ನಿಮ್ಮ IT ನಿರ್ವಾಹಕರು ಬಗ್‌ ವರದಿಯನ್ನು ವಿನಂತಿಸಿದ್ದಾರೆ. ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಡೇಟಾವನ್ನು ಹಂಚಿಕೊಳ್ಳಬಹುದು ಹಾಗೂ ನಿಮ್ಮ ಸಾಧನವು ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಧಾನಗೊಳ್ಳಬಹುದು."}
 {"en": "This bug report is being shared with your IT admin. Contact them for more details.", "t": "ಈ ಬಗ್‌ ವರದಿಯನ್ನು ನಿಮ್ಮ IT ನಿರ್ವಾಹಕರ ಜೊತೆಗೆ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತಿದೆ. ಹೆಚ್ಚಿನ ವಿವರಗಳಿಗಾಗಿ ಅವರನ್ನು ಸಂಪರ್ಕಿಸಿ."}
 {"en": "Decline", "t": "ನಿರಾಕರಿಸಿ"}
 {"en": "No data transfer", "t": "ಯಾವುದೇ ಡೇಟಾ ವರ್ಗಾವಣೆ ಇಲ್ಲ"}
@@ -2800,6 +2856,7 @@
 {"en": "Allow the assist app to access an image of the screen", "t": "ಅಸಿಸ್ಟ್ ಆ್ಯಪ್‌ಗೆ ಸ್ಕ್ರೀನ್‌ನ ಚಿತ್ರವನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಅನುಮತಿಸಿ"}
 {"en": "Flash screen", "t": "ಸ್ಕ್ರೀನ್ ಫ್ಲ್ಯಾಶ್‌ ಮಾಡಿ"}
 {"en": "Flash edges of screen when assist app accesses text from screen or screenshot", "t": "ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿನ ಪಠ್ಯ ಅಥವಾ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ ಅನ್ನು ಅಸಿಸ್ಟ್ ಆ್ಯಪ್ ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಿದಾಗ ಸ್ಕ್ರೀನ್‌ನ ಅಂಚುಗಳನ್ನು ಫ್ಲ್ಯಾಶ್‌ ಮಾಡಿ"}
+{"en": "Assist apps can help you based on information from the screen you\\u2019re viewing. Some apps support both launcher and voice input services to give you integrated assistance.", "t": "ಅಸಿಸ್ಟ್ ಆ್ಯಪ್‌ಗಳು ನೀವು ವೀಕ್ಷಿಸುತ್ತಿರುವ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿನ ಮಾಹಿತಿಯನ್ನು ಆಧರಿಸಿ ನಿಮಗೆ ಸಹಾಯ ಮಾಡಬಲ್ಲವು. ನಿಮಗೆ ಸಂಪೂರ್ಣ ಸಹಾಯ ನೀಡಲು ಕೆಲವು ಆ್ಯಪ್‌ಗಳು ಲಾಂಚರ್ ಮತ್ತು ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಸೇವೆ ಎರಡನ್ನೂ ಬೆಂಬಲಿಸುತ್ತವೆ."}
 {"en": "Maximum memory use", "t": "ಗರಿಷ್ಠ ಮೆಮೊರಿ ಬಳಕೆ"}
 {"en": "Memory usage", "t": "ಮೆಮೊರಿ ಬಳಕೆ"}
 {"en": "App usage", "t": "ಆ್ಯಪ್‌ ಬಳಕೆ"}
@@ -2824,10 +2881,12 @@
 {"en": "Don\\u2019t optimize", "t": "ಆಪ್ಟಿಮೈಸ್ ಮಾಡಬೇಡಿ"}
 {"en": "Recommended for better battery life", "t": "ಉತ್ತಮ ಬ್ಯಾಟರಿ ಬಾಳಿಕೆಗೆ ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ"}
 {"en": "Display over other apps", "t": "‍ಇತರ ಆ್ಯಪ್‍ಗಳ ಮೇಲೆ ಪ್ರದರ್ಶಿಸುವಿಕೆ"}
+{"en": "Allow this app to display on top of other apps you\\u2019re using. This app will be able to see where you tap or change what\\u2019s displayed on the screen.", "t": "ನೀವು ಬಳಸುತ್ತಿರುವ ಇತರ ಆ್ಯಪ್‌ಗಳ ಮೇಲೆ ಈ ಆ್ಯಪ್ ಅನ್ನು ಪ್ರದರ್ಶಿಸಲು ಅನುಮತಿ ನೀಡಿ. ಪರದೆಯಲ್ಲಿ ನೀವು ಎಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡುತ್ತೀರಿ ಎಂಬುದನ್ನು ಅಥವಾ ಏನನ್ನು ಪ್ರದರ್ಶಿಸಲಾಗುತ್ತಿದೆ ಎಂಬುದನ್ನು ನೋಡಲು ಈ ಆ್ಯಪ್‌ಗೆ ಸಾಧ್ಯವಾಗುತ್ತದೆ."}
 {"en": "Change media output", "t": "ಮೀಡಿಯಾ ಔಟ್‌‌ಪುಟ್ ಬದಲಾಯಿಸಿ"}
 {"en": "Allow app to switch media output", "t": "ಮೀಡಿಯಾ ಔಟ್‌ಪುಟ್ ಬದಲಿಸಲು ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿಸಿ"}
 {"en": "All files access", "t": "ಎಲ್ಲಾ ಫೈಲ್‌ಗಳ ಆ್ಯಕ್ಸೆಸ್"}
 {"en": "Allow access to manage all files", "t": "ಎಲ್ಲಾ ಫೈಲ್‌ ನಿರ್ವಹಿಸಲು, ಪ್ರವೇಶಕ್ಕೆ ಅನುಮತಿಸಿ"}
+{"en": "Allow this app to read, modify and delete all files on this device or any connected storage volumes. If granted, app may access files without your explicit knowledge.", "t": "ಈ ಸಾಧನ ಅಥವಾ ಕನೆಕ್ಟ್ ಮಾಡಿದ ಶೇಖರಣಾ ವಾಲ್ಯೂಮ್‌ಗಳಲ್ಲಿ ಎಲ್ಲಾ ಫೈಲ್‌ಗಳನ್ನು ಓದಲು, ಮಾರ್ಪಡಿಸಲು ಮತ್ತು ಅಳಿಸಲು ಈ ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿಸಿ. ಅನುಮತಿಸಿದರೆ, ಬಳಕೆದಾರರ ಪೂರ್ವಾನುಮತಿ ಇಲ್ಲದೆ ಆ್ಯಪ್‌ಗಳು ಫೈಲ್‌ಗಳನ್ನು ಪ್ರವೇಶಿಸಬಹುದು."}
 {"en": "Can access all files", "t": "ಎಲ್ಲಾ ಫೈಲ್‌ಗಳನ್ನು ಪ್ರವೇಶಿಸಬಹುದು"}
 {"en": "Full-screen notifications", "t": "ಫುಲ್ ಸ್ಕ್ರೀನ್ ನೋಟಿಫಿಕೇಶನ್‌ಗಳು"}
 {"en": "Allow full-screen notifications from this app", "t": "ಈ ಆ್ಯಪ್‌ನಿಂದ ಫುಲ್-ಸ್ಕ್ರೀನ್ ನೋಟಿಫಿಕೇಶನ್‌ಗಳನ್ನು ಅನುಮತಿಸಿ"}
@@ -2836,6 +2895,7 @@
 {"en": "This permission allows an app to modify core system preferences.", "t": "ಈ ಅನುಮತಿಯು ಕೋರ್ ಸಿಸ್ಟಂ ಆದ್ಯತೆಗಳನ್ನು ಮಾರ್ಪಡಿಸಲು ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿಸುತ್ತದೆ."}
 {"en": "Media management apps", "t": "ಮಾಧ್ಯಮ ನಿರ್ವಹಣೆಯ ಆ್ಯಪ್‌ಗಳು"}
 {"en": "Allow app to manage media", "t": "ಮೀಡಿಯಾ ನಿರ್ವಹಿಸಲು ಆ್ಯಪ್ ಅನ್ನು ಅನುಮತಿಸಿ"}
+{"en": "If allowed, this app can modify or delete media files created with other apps without asking you. App must have permission to access files and media.", "t": "ಅನುಮತಿಸಿದರೆ, ಈ ಆ್ಯಪ್ ನಿಮ್ಮನ್ನು ಕೇಳದೆಯೇ ಇತರ ಆ್ಯಪ್‌ಗಳ ಮೂಲಕ ರಚಿಸಲಾದ ಮೀಡಿಯಾ ಫೈಲ್‌ಗಳನ್ನು ಮಾರ್ಪಡಿಸಬಹುದು ಅಥವಾ ಅಳಿಸಬಹುದು. ಮೀಡಿಯಾ ಮತ್ತು ಫೈಲ್‌ಗಳನ್ನು ಪ್ರವೇಶಿಸಲು ಆ್ಯಪ್ ಅನುಮತಿಯನ್ನು ಹೊಂದಿರಬೇಕು."}
 {"en": "Media, File, Management, Manager, Manage, Edit, Editor, App, Application, Program", "t": "ಮಾಧ್ಯಮ, ಫೈಲ್, ನಿರ್ವಹಣೆ, ನಿರ್ವಾಹಕ, ಎಡಿಟ್, ಎಡಿಟರ್, ಆ್ಯಪ್, ಅಪ್ಲಿಕೇಶನ್, ಪ್ರೋಗ್ರಾಂ"}
 {"en": "vr virtual reality listener stereo helper service", "t": "ವಿಆರ್ ವರ್ಚುವಲ್ ರಿಯಾಲಿಟಿ ಕೇಳುವಿಕೆ ಸ್ಟೀರಿಯೊ ಸಹಾಯ ಸೇವೆ"}
 {"en": "Apps with permission", "t": "ಅನುಮತಿಯೊಂದಿಗೆ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು"}
@@ -2977,6 +3037,7 @@
 {"en": "Show or hide notification content", "t": "ಅಧಿಸೂಚನೆಯ ವಿಷಯವನ್ನು ತೋರಿಸು ಅಥವಾ ಮರೆಮಾಡು"}
 {"en": "Smallest width", "t": "ಚಿಕ್ಕದಾದ ಅಗಲ"}
 {"en": "No installed apps have requested Premium SMS", "t": "ಯಾವುದೇ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಆ್ಯಪ್‌ಗಳು ಪ್ರೀಮಿಯಂ SMS ವಿನಂತಿಸಿಲ್ಲ"}
+{"en": "Premium SMS may cost you money and will add up to your carrier bills. If you enable permission for an app, you will be able to send premium SMS using that app.", "t": "ಪ್ರೀಮಿಯಂ SMS ನಿಮ್ಮ ವೆಚ್ಚಗಳಿಗೆ ಕಾರಣವಾಗಬಹುದು ಮತ್ತು ಇದನ್ನು ನಿಮ್ಮ ವಾಹಕ ಬಿಲ್‌ಗಳಿಗೆ ಸೇರಿಸಲಾಗುತ್ತದೆ. ನೀವು ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿಯನ್ನು ಸಕ್ರೀಯಗೊಳಿಸಿದರೆ, ನೀವು ಆ ಆ್ಯಪ್‌ ಬಳಸಿಕೊಂಡು ಪ್ರೀಮಿಯಂ SMS ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ."}
 {"en": "Connected to multiple devices", "t": "ಹಲವು ಸಾಧನಗಳಿಗೆ ಸಂಪರ್ಕಿಸಲಾಗಿದೆ"}
 {"en": "System UI demo mode", "t": "ಸಿಸ್ಟಂ UI ಡೆಮೋ ಮೋಡ್"}
 {"en": "Dark theme", "t": "ಡಾರ್ಕ್ ಥೀಮ್"}
@@ -2987,6 +3048,7 @@
 {"en": "Helps extend battery life", "t": "ಬ್ಯಾಟರಿ ಅವಧಿ ವಿಸ್ತರಿಸಲು ನೆರವಾಗುತ್ತದೆ"}
 {"en": "Quick settings developer tiles", "t": "ಡೆವಲಪರ್ ಟೈಲ್ಸ್‌ನ ತ್ವರಿತ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"}
 {"en": "Disable adb authorization timeout", "t": "adb ದೃಢೀಕರಣ ಅವಧಿ ಮೀರುವಿಕೆಯನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"}
+{"en": "Disable automatic revocation of adb authorizations for systems that have not reconnected within the default (7 days) or user-configured (minimum 1 day) amount of time.", "t": "ಡೀಫಾಲ್ಟ್ (7 ದಿನಗಳು) ಅಥವಾ ಬಳಕೆದಾರ-ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ (ಕನಿಷ್ಠ 1 ದಿನ) ಅವಧಿಯಲ್ಲಿ ಮರುಸಂಪರ್ಕಿಸದಿರುವ ಸಿಸ್ಟಮ್‌ಗಳಿಗೆ adb ದೃಢೀಕರಣಗಳ ಸ್ವಯಂಚಾಲಿತ ಹಿಂತೆಗೆದುಕೊಳ್ಳುವಿಕೆಯನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ."}
 {"en": "Sensors Off", "t": "ಸೆನ್ಸರ್‌ಗಳು ಆಫ್"}
 {"en": "Work profile settings", "t": "ಕೆಲಸದ ಪ್ರೊಫೈಲ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"}
 {"en": "Search for work directory contacts in personal apps", "t": "ವೈಯಕ್ತಿಕ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಕೆಲಸದ ಡೈರೆಕ್ಟರಿಯನ್ನು ಬಳಸಿ ಸಂಪರ್ಕಗಳನ್ನು ಹುಡುಕಿ"}
@@ -2998,3 +3060,718 @@
 {"en": "Storage manager", "t": "ಸಂಗ್ರಹಣೆ ನಿರ್ವಾಹಕ"}
 {"en": "Use Storage manager", "t": "ಸಂಗ್ರಹಣೆ ನಿರ್ವಾಹಕವನ್ನು ಬಳಸಿ"}
 {"en": "Gestures", "t": "ಜೆಸ್ಚರ್‌ಗಳು"}
+{"en": "Quickly open camera", "t": "ತ್ವರಿತವಾಗಿ ಕ್ಯಾಮರಾ ತೆರೆಯಿರಿ"}
+{"en": "To quickly open camera, press the power button twice. Works from any screen.", "t": "ಕ್ಯಾಮರಾವನ್ನು ತ್ವರಿತವಾಗಿ ತೆರೆಯಲು, ಎರಡು ಬಾರಿ ಪವರ್ ಬಟನ್ ಒತ್ತಿ. ಯಾವುದೇ ಸ್ಕ್ರೀನ್‍ನಿಂದ ಕೆಲಸ ಮಾಡುತ್ತದೆ."}
+{"en": "Double tap power button", "t": "ಪವರ್ ಬಟನ್ ಅನ್ನು ಡಬಲ್ ಟ್ಯಾಪ್ ಮಾಡಿ"}
+{"en": "Use double tap", "t": "ಡಬಲ್ ಟ್ಯಾಪ್ ಅನ್ನು ಬಳಸಿ"}
+{"en": "Double Tap Power Button", "t": "ಪವರ್ ಬಟನ್ ಅನ್ನು ಡಬಲ್ ಟ್ಯಾಪ್ ಮಾಡಿ"}
+{"en": "Open Camera", "t": "ಕ್ಯಾಮರಾ ತೆರೆಯಿರಿ"}
+{"en": "Access Camera", "t": "ಕ್ಯಾಮರಾವನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಿ"}
+{"en": "Open Wallet", "t": "Wallet ಅನ್ನು ತೆರೆಯಿರಿ"}
+{"en": "Access Wallet", "t": "Wallet ಅನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಿ"}
+{"en": "Flip camera for selfie", "t": "ಸೆಲ್ಫೀ ತೆಗೆಯಲು ಕ್ಯಾಮರಾ ತಿರುಗಿಸಿ"}
+{"en": "Navigation mode", "t": "ನ್ಯಾವಿಗೇಶನ್ ಮೋಡ್"}
+{"en": "2-button navigation", "t": "2-ಬಟನ್ ನ್ಯಾವಿಗೇಶನ್"}
+{"en": "To switch apps, swipe up on the Home button. To see all apps, swipe up again. To go back, tap the back button.", "t": "ಆ್ಯಪ್‌ಗಳನ್ನು ಸ್ವಿಚ್ ಮಾಡಲು, ಹೋಮ್ ಬಟನ್ ಮೇಲೆ ಸ್ವೈಪ್ ಅಪ್ ಮಾಡಿ. ಎಲ್ಲಾ ಆ್ಯಪ್‌ಗಳನ್ನು ವೀಕ್ಷಿಸಲು, ಇನ್ನೊಮ್ಮೆ ಸ್ವೈಪ್ ಅಪ್ ಮಾಡಿ. ಹಿಂದಕ್ಕೆ ಹೋಗಲು, ಹಿಂದೆ ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡಿ."}
+{"en": "Safety & emergency", "t": "ಸುರಕ್ಷತೆ ಮತ್ತು ತುರ್ತು ಪರಿಸ್ಥಿತಿ"}
+{"en": "Emergency SOS, medical info, alerts", "t": "ತುರ್ತು SOS, ವೈದ್ಯಕೀಯ ಮಾಹಿತಿ, ಎಚ್ಚರಿಕೆಗಳು"}
+{"en": "Gesture navigation", "t": "ಗೆಸ್ಚರ್ ನ್ಯಾವಿಗೇಶನ್"}
+{"en": "To go home, swipe up from the bottom of the screen. To switch apps, swipe up from the bottom, hold, then release. To go back, swipe from either the left or right edge.", "t": "ಹೋಮ್‌ಗೆ ಹೋಗಲು, ಸ್ಕ್ರೀನ್‌ನ ಕೆಳಭಾಗದಿಂದ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ. ಆ್ಯಪ್‌ಗಳನ್ನು ಬದಲಿಸಲು, ಕೆಳಭಾಗದಿಂದ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ, ಹಿಡಿದುಕೊಳ್ಳಿ, ನಂತರ ಬಿಟ್ಟುಬಿಡಿ. ಹಿಂದಕ್ಕೆ ಹೋಗಲು, ಎಡ ಅಥವಾ ಬಲ ಅಂಚಿನಿಂದ ಸ್ವೈಪ್ ಮಾಡಿ."}
+{"en": "3-button navigation", "t": "3-ಬಟನ್ ನ್ಯಾವಿಗೇಶನ್"}
+{"en": "Go back, Home, and switch apps with buttons at the bottom of your screen.", "t": "ನಿಮ್ಮ ಸ್ಕ್ರೀನ್‌ನ ಕೆಳಭಾಗದಲ್ಲಿನ ಬಟನ್‌ಗಳೊಂದಿಗೆ ಹಿಂದಕ್ಕೆ, ಹೋಮ್‌ಗೆ ಹೋಗಿ ಮತ್ತು ಆ್ಯಪ್‌ಗಳನ್ನು ಬದಲಿಸಿ."}
+{"en": "Start gesture navigation tutorial, button. Double tap to activate.", "t": "ಗೆಸ್ಚರ್ ನ್ಯಾವಿಗೇಶನ್ ಟುಟೋರಿಯಲ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ, ಬಟನ್. ಸಕ್ರಿಯಗೊಳಿಸಲು ಡಬಲ್ ಟ್ಯಾಪ್ ಮಾಡಿ."}
+{"en": "system navigation, 2 button navigation, 3 button navigation, gesture navigation, swipe", "t": "ಸಿಸ್ಟಂ ನ್ಯಾವಿಗೇಶನ್, 2 ಬಟನ್ ನ್ಯಾವಿಗೇಶನ್, 3 ಬಟನ್ ನ್ಯಾವಿಗೇಶನ್, ಗೆಸ್ಚರ್ ನ್ಯಾವಿಗೇಶನ್, ಸ್ವೈಪ್"}
+{"en": "Digital assistant", "t": "ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್"}
+{"en": "Swipe up from a bottom corner to invoke digital assistant app", "t": "ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್ ಆ್ಯಪ್ ಅನ್ನು ಶುರು ಮಾಡಲು ಕೆಳಭಾಗದ ಮೂಲೆಯಿಂದ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ"}
+{"en": "Hold Home for Assistant", "t": "Assistant ಗಾಗಿ ಹೋಮ್ ಅನ್ನು ಒತ್ತಿ ಹಿಡಿದುಕೊಳ್ಳಿ"}
+{"en": "Press and hold the Home button to invoke digital assistant app.", "t": "ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್ ಆ್ಯಪ್ ಅನ್ನು ಶುರು ಮಾಡಲು ಹೋಮ್ ಬಟನ್ ಅನ್ನು ಒತ್ತಿ ಹಿಡಿದುಕೊಳ್ಳಿ."}
+{"en": "Low", "t": "ಕಡಿಮೆ"}
+{"en": "High", "t": "ಅಧಿಕ"}
+{"en": "Left edge", "t": "ಎಡ ತುದಿ"}
+{"en": "Right edge", "t": "ಬಲ ತುದಿ"}
+{"en": "Higher sensitivity may conflict with any app gestures along the edges of the screen.", "t": "ಅಧಿಕ ಸೆನ್ಸಿಟಿವಿಟಿಯು ಸ್ಕ್ರೀನ್‌ನ ತುದಿಗಳುದ್ದಕ್ಕೂ ಬಳಸಲಾಗುವ ಯಾವುದೇ ಆ್ಯಪ್‌ ಗೆಸ್ಚರ್‌ಗಳ ಜೊತೆಗೆ ಸಂಘರ್ಷವನ್ನು ಉಂಟುಮಾಡಬಹುದು."}
+{"en": "Back Sensitivity", "t": "ಬ್ಯಾಕ್ ಸೆನ್ಸಿಟಿವಿಟಿ"}
+{"en": "Gesture Navigation", "t": "ಗೆಸ್ಚರ್ ನ್ಯಾವಿಗೇಶನ್"}
+{"en": "Button navigation", "t": "ಬಟನ್ ನ್ಯಾವಿಗೇಶನ್"}
+{"en": "gesture navigation, back sensitivity, back gesture", "t": "ಗೆಸ್ಚರ್ ನ್ಯಾವಿಗೇಶನ್, ಹಿಂಬದಿ ಸೂಕ್ಷ್ಮತೆ, ಹಿಂಬದಿ ಗೆಸ್ಚರ್"}
+{"en": "navigation, home button", "t": "ನ್ಯಾವಿಗೇಶನ್, ಹೋಮ್ ಬಟನ್"}
+{"en": "One-handed mode", "t": "ಒಂದು ಕೈ ಮೋಡ್‌"}
+{"en": "Use one-handed mode", "t": "ಒಂದು ಕೈ ಮೋಡ್ ಬಳಸಿ"}
+{"en": "One-handed mode shortcut", "t": "ಒಂದು ಕೈ ಮೋಡ್ ಶಾರ್ಟ್‌ಕಟ್"}
+{"en": "reachability", "t": "ಒಂದೇ ಕೈಯಲ್ಲಿ ಆ್ಯಕ್ಸೆಸ್"}
+{"en": "Swipe down to", "t": "ಕೆಳಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿದಾಗ"}
+{"en": "Use the shortcut to", "t": "ಇವುಗಳಿಗಾಗಿ ಶಾರ್ಟ್‌ಕಟ್ ಅನ್ನು ಬಳಸಿ"}
+{"en": "Pull screen into reach", "t": "ಸ್ಕ್ರೀನ್ ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗುವಷ್ಟು ಎಳೆಯಿರಿ"}
+{"en": "The top of the screen will move into reach of your thumb.", "t": "ಸ್ಕ್ರೀನ್‌ನ ಮೇಲ್ಭಾಗವು ನಿಮ್ಮ ಹೆಬ್ಬೆರಳು ತಲುಪಲು ಸಾಧ್ಯವಾಗುವಷ್ಟು ಸರಿಯುತ್ತದೆ."}
+{"en": "Notifications and settings will appear.", "t": "ನೋಟಿಫಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಗೋಚರಿಸುತ್ತವೆ."}
+{"en": "To check time, notifications, and other info, double-tap your screen.", "t": "ಸಮಯ, ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಇತರ ಮಾಹಿತಿಯನ್ನು ವೀಕ್ಷಿಸಲು, ನಿಮ್ಮ ಪರದೆಯನ್ನು ಡಬಲ್-ಟ್ಯಾಪ್ ಮಾಡಿ."}
+{"en": "Wake up display", "t": "ಎಚ್ಚರಿಸುವ ಡಿಸ್‌ಪ್ಲೇ"}
+{"en": "To check time, notifications, and other info, tap your screen.", "t": "ಸಮಯ, ನೋಟಿಫಿಕೇಶನ್‍ಗಳು ಮತ್ತು ಇತರ ಮಾಹಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಲು, ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ."}
+{"en": "Emergency SOS", "t": "ತುರ್ತು SOS"}
+{"en": "Use Emergency SOS", "t": "ತುರ್ತು SOS ಬಳಸಿ"}
+{"en": "Press the Power button quickly 5 times or more to start the actions below", "t": "ಈ ಕೆಳಗಿನ ಕ್ರಿಯೆಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲು ಪವರ್ ಬಟನ್ ಅನ್ನು 5 ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಬಾರಿ ತ್ವರಿತವಾಗಿ ಒತ್ತಿರಿ"}
+{"en": "Play countdown alarm", "t": "ಕೌಂಟ್‌ಡೌನ್ ಅಲಾರಾಂ ಪ್ಲೇ ಮಾಡಿ"}
+{"en": "Play a loud sound when Emergency SOS is starting", "t": "Emergency SOS ಆರಂಭವಾಗುವಾಗ ದೊಡ್ಡ ಧ್ವನಿಯನ್ನು ಪ್ಲೇ ಮಾಡಿ"}
+{"en": "Notify for help", "t": "ಸಹಾಯಕ್ಕಾಗಿ ಸೂಚಿಸಿ"}
+{"en": "Call for help", "t": "ಸಹಾಯಕ್ಕಾಗಿ ಕರೆಮಾಡಿ"}
+{"en": "Number to call for help", "t": "ಸಹಾಯಕ್ಕಾಗಿ ಕರೆ ಮಾಡಬೇಕಾದ ಸಂಖ್ಯೆ"}
+{"en": "Swipe fingerprint for notifications", "t": "ಅಧಿಸೂಚನೆಗಳಿಗಾಗಿ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಸ್ವೈಪ್ ಮಾಡಿ"}
+{"en": "Swipe fingerprint", "t": "ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅನ್ನು ಸ್ವೈಪ್ ಮಾಡಿ"}
+{"en": "See notifications quickly", "t": "ತ್ವರಿತವಾಗಿ ಅಧಿಸೂಚನೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ"}
+{"en": "Bootloader is already unlocked", "t": "ಬೂಟ್‌ಲೋಡರ್ ಅನ್ನು ಈಗಾಗಲೇ ಅನ್‌ಲಾಕ್ ಮಾಡಲಾಗಿದೆ"}
+{"en": "Connect to the internet or contact your carrier", "t": "ಇಂಟರ್ನೆಟ್‌ಗೆ ಸಂಪರ್ಕಿಸಿ ಅಥವಾ ನಿಮ್ಮ ವಾಹಕವನ್ನು ಸಂಪರ್ಕಿಸಿ"}
+{"en": "Unavailable on carrier-locked devices", "t": "ವಾಹಕ-ಲಾಕ್‌ಮಾಡಲಾಗಿರುವ ಸಾಧನಗಳಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ"}
+{"en": "Please restart the device to enable device protection feature.", "t": "ಸಾಧನದ ಸುರಕ್ಷತೆ ವೈಶಿಷ್ಟ್ಯವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ದಯವಿಟ್ಟು ಸಾಧನವನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ."}
+{"en": "Open links in apps, even if they’re not installed", "t": "ಆ್ಯಪ್‍ಗಳನ್ನು ಇನ್‍ಸ್ಟಾಲ್ ಮಾಡಿಲ್ಲದಿದ್ದರೂ, ಆ್ಯಪ್‍ಗಳಲ್ಲಿ ಲಿಂಕ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ"}
+{"en": "Instant Apps preferences", "t": "ತ್ವರಿತ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಆದ್ಯತೆಗಳು"}
+{"en": "Your storage is now being managed by the storage manager", "t": "ನಿಮ್ಮ ಸಂಗ್ರಹಣೆಯು ಈಗ ಸಂಗ್ರಹಣೆ ನಿರ್ವಾಹಕರಿಂದ ನಿರ್ವಹಿಸಿಲಾಗುತ್ತಿದೆ"}
+{"en": "Automatically sync app data", "t": "ಆ್ಯಪ್ ಡೇಟಾವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸಿಂಕ್ ಮಾಡಿ"}
+{"en": "Let apps refresh data automatically", "t": "ಆ್ಯಪ್‌ಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಡೇಟಾವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಲು ಬಿಡಿ"}
+{"en": "Account sync", "t": "ಖಾತೆ ಸಿಂಕ್"}
+{"en": "Sync on for all items", "t": "ಎಲ್ಲಾ ಐಟಂಗಳಿಗಾಗಿ ಸಿಂಕ್ ಆನ್ ಇದೆ"}
+{"en": "Sync off for all items", "t": "ಎಲ್ಲಾ ಐಟಂಗಳಿಗಾಗಿ ಸಿಂಕ್ ಆಫ್ ಮಾಡಿ"}
+{"en": "Managed device info", "t": "ನಿರ್ವಹಿಸುವ ಸಾಧನದ ಮಾಹಿತಿ"}
+{"en": "Changes & settings managed by your organization", "t": "ನಿಮ್ಮ ಸಂಸ್ಥೆಯು ನಿರ್ವಹಿಸುವ ಬದಲಾವಣೆಗಳು ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು"}
+{"en": "To provide access to your work data, your organization may change settings and install software on your device.\n\nFor more details, contact your organization's admin.", "t": "ನಿಮ್ಮ ಕೆಲಸದ ಡೇಟಾಗೆ ಆ್ಯಕ್ಸೆಸ್ ಒದಗಿಸಲು, ನಿಮ್ಮ ಸಂಸ್ಥೆಯು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಬಹುದು ಮತ್ತು ಸಾಫ್ಟ್‌ವೇರ್ ಸ್ಥಾಪಿಸಬಹುದು.\n\nಹೆಚ್ಚಿನ ವಿವರಗಳಿಗಾಗಿ, ನಿಮ್ಮ ಸಂಸ್ಥೆಯ ನಿರ್ವಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸಿ."}
+{"en": "Types of information your organization can see", "t": "ನಿಮ್ಮ ಸಂಸ್ಥೆಯು ನೋಡಬಹುದಾದ ಮಾಹಿತಿಯ ವಿಧಗಳು"}
+{"en": "Changes made by your organization's admin", "t": "ನಿಮ್ಮ ಸಂಸ್ಥೆಯ ನಿರ್ವಾಹಕರು ಮಾಡಿರುವ ಬದಲಾವಣೆಗಳು"}
+{"en": "Data associated with your work account, such as email and calendar", "t": "ಇಮೇಲ್‌ ಮತ್ತು ಕ್ಯಾಲೆಂಡರ್‌‌ನಂತಹ ನಿಮ್ಮ ಕೆಲಸದ ಖಾತೆ ಜೊತೆಗೆ ಸಂಯೋಜಿತವಾಗಿರುವ ಡೇಟಾ"}
+{"en": "List of apps on your device", "t": "ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿರುವ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಪಟ್ಟಿ"}
+{"en": "Amount of time and data spent in each app", "t": "ಪ್ರತಿ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ವ್ಯಯಿಸಿದ ಸಮಯ ಮತ್ತು ದಿನಾಂಕ"}
+{"en": "Most recent network traffic log", "t": "ಅತ್ಯಂತ ಇತ್ತೀಚಿನ ನೆಟ್‌ವರ್ಕ್ ಟ್ರಾಫಿಕ್ ಲಾಗ್"}
+{"en": "Most recent bug report", "t": "ಅತ್ಯಂತ ಇತ್ತೀಚಿನ ಬಗ್ ವರದಿ"}
+{"en": "Most recent security log", "t": "ಅತ್ಯಂತ ಇತ್ತೀಚಿನ ಭದ್ರತಾ ಲಾಗ್"}
+{"en": "Apps installed", "t": "ಆ್ಯಪ್‌ಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾಗಿದೆ"}
+{"en": "Number of apps is estimated. It may not include apps installed outside of the Play Store.", "t": "ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಸಂಖ್ಯೆ ಅಂದಾಜು ಮಾತ್ರ. Play ಸ್ಟೋರ್‌ನಲ್ಲಿರುವುದನ್ನು ಹೊರತುಪಡಿಸಿ ಸ್ಥಾಪಿಸಿರುವ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಇದರಲ್ಲಿ ಒಳಗೊಂಡಿಲ್ಲದೇ ಇರಬಹುದು."}
+{"en": "Location permissions", "t": "ಸ್ಥಳದ ಅನುಮತಿಗಳು"}
+{"en": "Microphone permissions", "t": "ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿಗಳು"}
+{"en": "Camera permissions", "t": "ಕ್ಯಾಮರಾ ಅನುಮತಿಗಳು"}
+{"en": "Default keyboard", "t": "ಡಿಫಾಲ್ಟ್ ಕೀಬೋರ್ಡ್"}
+{"en": "Always-on VPN turned on", "t": "VPN ನಲ್ಲಿ ಯಾವಾಗಲೂ ಆನ್‌ ಆಗಿರಿ ಎಂಬುದನ್ನು ಆನ್ ಮಾಡಿ"}
+{"en": "Always-on VPN turned on in your personal profile", "t": "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ VPN ನಲ್ಲಿ ಯಾವಾಗಲೂ ಆನ್‌ ಆಗಿರಿ ಎಂಬುದನ್ನು ಆನ್ ಮಾಡಿ"}
+{"en": "Always-on VPN turned on in your work profile", "t": "ನಿಮ್ಮ ಕೆಲಸದ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ VPN ನಲ್ಲಿ ಯಾವಾಗಲೂ ಆನ್‌ ಆಗಿರಿ ಎಂಬುದನ್ನು ಆನ್ ಮಾಡಿ"}
+{"en": "Global HTTP proxy set", "t": "ಜಾಗತಿಕ HTTP ಪ್ರಾಕ್ಸಿ ಸೆಟ್"}
+{"en": "Trusted credentials in your work profile", "t": "ನಿಮ್ಮ ಕಚೇರಿ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿರುವ ವಿಶ್ವಾಸಾರ್ಹ ರುಜುವಾತುಗಳು"}
+{"en": "Admin can lock the device and reset password", "t": "ನಿರ್ವಾಹಕರು ಸಾಧನವನ್ನು ಲಾಕ್ ಮಾಡಬಹುದು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಬಹುದು"}
+{"en": "Admin can delete all device data", "t": "ನಿರ್ವಾಹಕರು ಸಾಧನದ ಡೇಟಾವನ್ನು ಅಳಿಸಬಹುದು"}
+{"en": "Failed password attempts before deleting all device data", "t": "ಸಾಧನದ ಎಲ್ಲ ಡೇಟಾವನ್ನು ಅಳಿಸುವ ಮುನ್ನ, ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸುವಿಕೆಯ ವಿಫಲ ಪ್ರಯತ್ನಗಳು"}
+{"en": "Failed password attempts before deleting work profile data", "t": "ಕೆಲಸದ ಪ್ರೊಫೈಲ್‌ನ ಡೇಟಾವನ್ನು ಅಳಿಸುವ ಮುನ್ನ, ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸುವಿಕೆಯ ವಿಫಲ ಪ್ರಯತ್ನಗಳು"}
+{"en": "This device is managed by your organization.", "t": "ಈ ಸಾಧನವನ್ನು ನಿಮ್ಮ ಸಂಸ್ಥೆ ನಿರ್ವಹಿಸುತ್ತಿದೆ."}
+{"en": "Restricted setting", "t": "ನಿರ್ಬಂಧಿಸಲಾದ ಸೆಟ್ಟಿಂಗ್"}
+{"en": "For your security, this setting is currently unavailable.", "t": "ನಿಮ್ಮ ಸುರಕ್ಷತೆಗಾಗಿ ಈ ಸೆಟ್ಟಿಂಗ್ ಪ್ರಸ್ತುತ ಲಭ್ಯವಿಲ್ಲ."}
+{"en": "Financed device info", "t": "ಸಾಲ ಪಡೆದು ಖರೀದಿಸಿದ ಸಾಧನದ ಮಾಹಿತಿ"}
+{"en": "If your device is financed, you can\\u2019t:", "t": "ನೀವು ಸಾಲ ಪಡೆದು ಸಾಧನ ಖರೀದಿಸಿದ್ದರೆ, ನೀವು ಇದನ್ನು ಮಾಡುವಂತಿಲ್ಲ:"}
+{"en": "Install apps from outside the Play Store", "t": "Play Store ನ ಹೊರಗಿನಿಂದ ಆ್ಯಪ್‌ಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ"}
+{"en": "Reboot your device into safe mode", "t": "ನಿಮ್ಮ ಸಾಧನವನ್ನು ಸುರಕ್ಷಿತ ಮೋಡ್‌ಗೆ ರೀಬೂಟ್ ಮಾಡಿ"}
+{"en": "Add multiple users to your device", "t": "ನಿಮ್ಮ ಸಾಧನಕ್ಕೆ ಅನೇಕ ಬಳಕೆದಾರರನ್ನು ಸೇರಿಸಿ"}
+{"en": "Change date, time, and time zones", "t": "ದಿನಾಂಕ, ಸಮಯ ಮತ್ತು ಸಮಯ ವಲಯಗಳನ್ನು ಬದಲಾಯಿಸಿ"}
+{"en": "Use developer options", "t": "ಡೆವಲಪರ್ ಆಯ್ಕೆಗಳನ್ನು ಬಳಸಿ"}
+{"en": "Your credit provider can:", "t": "ನಿಮ್ಮ ಕ್ರೆಡಿಟ್ ಒದಗಿಸುವವರು ಹೀಗೆ ಮಾಡಬಹುದು:"}
+{"en": "Access your IMEI number", "t": "ನಿಮ್ಮ IMEI ಸಂಖ್ಯೆಯನ್ನು ಪಡೆಯಿರಿ"}
+{"en": "Factory reset your device if something goes wrong", "t": "ಏನಾದರೂ ಸಮಸ್ಯೆಯಾದರೆ ನಿಮ್ಮ ಸಾಧನವನ್ನು ಫ್ಯಾಕ್ಟರಿ ರೀಸೆಟ್ ಮಾಡಿ"}
+{"en": "If your device is locked, you can only use it to:", "t": "ನಿಮ್ಮ ಸಾಧನ ಲಾಕ್ ಆಗಿದ್ದರೆ, ನೀವು ಅದನ್ನು ಇದಕ್ಕಾಗಿ ಮಾತ್ರ ಬಳಸಬಹುದು:"}
+{"en": "View system info like date, time, network status, and battery", "t": "ದಿನಾಂಕ, ಸಮಯ, ನೆಟ್‌ವರ್ಕ್‌ನ ಸ್ಥಿತಿ ಮತ್ತು ಬ್ಯಾಟರಿಯಂತಹ ಸಿಸ್ಟಂ ಮಾಹಿತಿಯನ್ನು ವೀಕ್ಷಿಸಿ"}
+{"en": "Turn your device on or off", "t": "ನಿಮ್ಮ ಸಾಧನವನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ"}
+{"en": "View notifications & text messages", "t": "ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಪಠ್ಯ ಸಂದೇಶಗಳನ್ನು ವೀಕ್ಷಿಸಿ"}
+{"en": "Access apps that are allowed by the credit provider", "t": "ಕ್ರೆಡಿಟ್ ಒದಗಿಸುವವರು ಅನುಮತಿಸಿರುವ ಆ್ಯಪ್‌ಗಳನ್ನು ಪ್ರವೇಶಿಸಿ"}
+{"en": "Once you pay the full amount:", "t": "ನೀವು ಪೂರ್ಣ ಮೊತ್ತವನ್ನು ಪಾವತಿಸಿದ ನಂತರ:"}
+{"en": "All restrictions are removed from the device", "t": "ಈ ಸಾಧನದಿಂದ ಎಲ್ಲಾ ನಿರ್ಬಂಧಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ"}
+{"en": "You can uninstall the creditor app", "t": "ನೀವು ಕ್ರೆಡಿಟರ್ ಆ್ಯಪ್ ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬಹುದು"}
+{"en": "Contacts app", "t": "ಸಂಪರ್ಕಗಳ ಆ್ಯಪ್‌"}
+{"en": "Map app", "t": "ನಕ್ಷೆಯ ಆ್ಯಪ್‌"}
+{"en": "Games", "t": "ಗೇಮ್‌ಗಳು"}
+{"en": "Files", "t": "ಫೈಲ್‌ಗಳು"}
+{"en": "Images", "t": "ಚಿತ್ರಗಳು"}
+{"en": "Videos", "t": "ವೀಡಿಯೊಗಳು"}
+{"en": "Documents", "t": "ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು"}
+{"en": "Temporary system files", "t": "ತಾತ್ಕಾಲಿಕ ಸಿಸ್ಟಮ್ ಫೈಲ್‌ಗಳು"}
+{"en": "Trash", "t": "ಟ್ರ್ಯಾಶ್"}
+{"en": "Empty trash?", "t": "ಅನುಪಯುಕ್ತವನ್ನು ಖಾಲಿ ಮಾಡಬೇಕೇ?"}
+{"en": "Trash is empty", "t": "ಟ್ರ್ಯಾಶ್ ಖಾಲಿಯಾಗಿದೆ"}
+{"en": "Empty trash", "t": "ಅನುಪಯುಕ್ತವನ್ನು ಖಾಲಿ ಮಾಡಿ"}
+{"en": "Clear app", "t": "ಆ್ಯಪ್ ತೆರವುಗೊಳಿಸಿ"}
+{"en": "Do you want to remove this instant app?", "t": "ಈ ತತ್‌ಕ್ಷಣ ಆ್ಯಪ್ ತೆಗೆದುಹಾಕಲು ಬಯಸುವಿರಾ?"}
+{"en": "Open", "t": "ತೆರೆಯಿರಿ"}
+{"en": "Space used", "t": "ಬಳಸಿರುವ ಸ್ಥಳ"}
+{"en": "Autofill service", "t": "ಸ್ವಯಂತುಂಬುವಿಕೆ ಸೇವೆ"}
+{"en": "Default autofill service", "t": "ಡೀಫಾಲ್ಟ್ ಆಟೋಫಿಲ್ ಸೇವೆ"}
+{"en": "Passwords", "t": "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು"}
+{"en": "Preferred service", "t": "ಆದ್ಯತೆಯ ಸೇವೆ"}
+{"en": "Additional services", "t": "ಹೆಚ್ಚುವರಿ ಸೇವೆಗಳು"}
+{"en": "auto, fill, autofill, password", "t": "ಸ್ವಯಂಚಾಲಿತ, ಭರ್ತಿ ಮಾಡುವಿಕೆ, ಸ್ವಯಂ-ಭರ್ತಿಮಾಡುವಿಕೆ, ಪಾಸ್‌ವರ್ಡ್"}
+{"en": "data, passkey, password", "t": "ಡೇಟಾ, ಪಾಸ್‌ಕೀ, ಪಾಸ್‌ವರ್ಡ್"}
+{"en": "auto, fill, autofill, data, passkey, password", "t": "ಆಟೋ, ಫಿಲ್, ಆಟೋಫಿಲ್, ಡೇಟಾ, ಪಾಸ್‌ಕೀ, ಪಾಸ್‌ವರ್ಡ್"}
+{"en": "None selected", "t": "ಯಾವುದನ್ನೂ ಆಯ್ಕೆಮಾಡಿಲ್ಲ"}
+{"en": "Preferred service for passwords, passkeys & autofill", "t": "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು, ಪಾಸ್‌ಕೀಗಳು ಮತ್ತು ಆಟೋಫಿಲ್‌ಗಾಗಿ ಆದ್ಯತೆಯ ಸೇವೆಗಳು"}
+{"en": "Passwords, passkeys & accounts", "t": "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು, ಪಾಸ್‌ಕೀಗಳು & ಖಾತೆಗಳು"}
+{"en": "Use %1$s?", "t": "%1$s ಬಳಸಬೇಕೇ?"}
+{"en": "%1$s on/off", "t": "%1$s ಆನ್/ಆಫ್"}
+{"en": "You can only have 5 services on", "t": "ನೀವು ಕೇವಲ 5 ಸೇವೆಗಳನ್ನು ಮಾತ್ರ ಹೊಂದಬಹುದು"}
+{"en": "Turn off at least 1 service to add another", "t": "ಮತ್ತೊಂದು ಸೇವೆಯನ್ನು ಸೇರಿಸಲು ಕನಿಷ್ಠ 1 ಸೇವೆಯನ್ನು ಆಫ್ ಮಾಡಿ"}
+{"en": "Choose your preferred service to save data for sign-in and autofill suggestions. Turn on additional services if you'd like them to provide suggestions too.", "t": "ಸೈನ್-ಇನ್ ಮತ್ತು ಆಟೋಫಿಲ್ ಸಲಹೆಗಳಿಗಾಗಿ ಡೇಟಾವನ್ನು ಸೇವ್ ಮಾಡಲು ನಿಮ್ಮ ಆದ್ಯತೆಯ ಸೇವೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಹೆಚ್ಚುವರಿ ಸೇವೆಗಳು ಸಹ ಸಲಹೆಗಳನ್ನು ನೀಡಬೇಕೆಂದು ನೀವು ಬಯಸಿದರೆ ಅವುಗಳನ್ನು ಆನ್ ಮಾಡಿ."}
+{"en": "%1$s uses what's on your screen to determine what can be autofilled.", "t": "ಯಾವುದನ್ನು ಆಟೋಫಿಲ್ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು ನಿರ್ಧರಿಸಲು %1$s ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ಮೇಲಿರುವುದನ್ನು ಬಳಸುತ್ತದೆ."}
+{"en": "Passwords, passkeys, and data services limit", "t": "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು, ಪಾಸ್‌ಕೀಗಳು ಮತ್ತು ಡೇಟಾ ಸೇವೆಗಳ ಮಿತಿ"}
+{"en": "You can have up to 5 passwords, passkeys, and data services active at the same time. Turn off a service to add more.", "t": "ನೀವು ಒಂದೇ ಸಮಯದಲ್ಲಿ 5 ಪಾಸ್‌ವರ್ಡ್‌ಗಳು, ಪಾಸ್‌ಕೀಗಳು ಮತ್ತು ಡೇಟಾ ಸೇವೆಗಳನ್ನು ಸಕ್ರಿಯವಾಗಿ ಇರಿಸಿಕೊಳ್ಳಬಹುದು. ಇನ್ನಷ್ಟು ಸೇರಿಸಲು ಸೇವೆಯನ್ನು ಆಫ್ ಮಾಡಿ."}
+{"en": "Autofill", "t": "ಸ್ವಯಂ ಭರ್ತಿ"}
+{"en": "Logging level", "t": "ಲಾಗಿಂಗ್ ಮಟ್ಟ"}
+{"en": "Max requests per session", "t": "ಪ್ರತಿ ಸೆಶನ್‌ಗೆ ಗರಿಷ್ಠ ವಿನಂತಿಗಳು"}
+{"en": "Max visible datasets", "t": "ಗರಿಷ್ಠ ಗೋಚರಿಸುವ ಡೇಟಾ ಸೆಟ್‌ಗಳು"}
+{"en": "Reset to default values", "t": "ಡಿಫಾಲ್ಟ್ ಮೌಲ್ಯಗಳಿಗೆ ಮರುಹೊಂದಿಸಿ"}
+{"en": "Autofill developer options have been reset", "t": "ಸ್ವಯಂ ಭರ್ತಿ ಡೆವಲಪರ್ ಆಯ್ಕೆಗಳನ್ನು ಮರುಹೊಂದಿಸಲಾಗಿದೆ"}
+{"en": "Status bar location indicator", "t": "ಸ್ಥಿತಿ ಪಟ್ಟಿ ಸ್ಥಳ ಸೂಚಕ"}
+{"en": "Show for all locations, including network and connectivity", "t": "ನೆಟ್‌ವರ್ಕ್ ಮತ್ತು ಸಂಪರ್ಕ ಕಲ್ಪಿಸುವಿಕೆಯನ್ನು ಒಳಗೊಂಡಂತೆ ಎಲ್ಲಾ ಸ್ಥಳಗಳನ್ನು ತೋರಿಸಿ"}
+{"en": "Force full GNSS measurements", "t": "ಫೋರ್ಸ್‌ ಫುಲ್ GNSS ಅಳತೆಗಳು"}
+{"en": "Track all GNSS constellations and frequencies with no duty cycling", "t": "ಯಾವುದೇ ಡ್ಯೂಟಿ ಸೈಕ್ಲಿಂಗ್ ಇಲ್ಲದೆ ಎಲ್ಲಾ GNSS ಕಾನ್ಸ್ಟಲೇಶನ್‌ಗಳು ಮತ್ತು ಆವರ್ತನೆಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ"}
+{"en": "Input Method", "t": "ಇನ್‌ಪುಟ್ ವಿಧಾನ"}
+{"en": "Stylus handwriting", "t": "ಸ್ಟೈಲಸ್ ಕೈಬರಹ"}
+{"en": "When enabled, current Input method receives stylus MotionEvent if an Editor is focused.", "t": "ಅದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ, ಎಡಿಟರ್ ಫೋಕಸ್‌ನಲ್ಲಿರುವಾಗ ಪ್ರಸ್ತುತ ಇನ್‌ಪುಟ್ ವಿಧಾನವು ಸ್ಟೈಲಸ್ MotionEvent ಅನ್ನು ಪಡೆಯುತ್ತದೆ."}
+{"en": "Device theme", "t": "ಸಾಧನದ ಥೀಮ್‌"}
+{"en": "Display network name in status bar", "t": "ಸ್ಥಿತಿ ಬಾರ್‌ನಲ್ಲಿ ನೆಟ್‌ವರ್ಕ್‌ ಹೆಸರನ್ನು ಪ್ರದರ್ಶಿಸಿ"}
+{"en": "Instant app", "t": "ತತ್‌ಕ್ಷಣದ ಆ್ಯಪ್‌"}
+{"en": "Turn off the storage manager?", "t": "ಸಂಗ್ರಹಣೆ ನಿರ್ವಾಹಕವನ್ನು ಆಫ್ ಮಾಡಬೇಕೆ?"}
+{"en": "Update Do Not Disturb", "t": "ಅಡಚಣೆ ಮಾಡಬೇಡಿ ಅನ್ನು ಅಪ್‌ಡೇಟ್‌ ಮಾಡಿ"}
+{"en": "Pause notifications to stay focused", "t": "ಫೋಕಸ್‌ ಆಗಿ ಇರಲು ನೋಟಿಫಿಕೇಶನ್‌ಗಳನ್ನು ವಿರಾಮಗೊಳಿಸಿ"}
+{"en": "Feature not available", "t": "ಫೀಚರ್ ಲಭ್ಯವಿಲ್ಲ"}
+{"en": "This feature has been turned off because it slows down your phone", "t": "ಈ ವೈಶಿಷ್ಟ್ಯವನ್ನು ಆಫ್ ಮಾಡಲಾಗಿದೆ ಏಕೆಂದರೆ ಇದು ನಿಮ್ಮ ಫೋನ್‌ನ ಕಾರ್ಯಾಚರಣೆಯನ್ನು ನಿಧಾನಗೊಳಿಸುತ್ತದೆ"}
+{"en": "Always show crash dialog", "t": "ಯಾವಾಗಲೂ ಕ್ರ್ಯಾಶ್ ಸಂವಾದವನ್ನು ತೋರಿಸಿ"}
+{"en": "Show dialog every time an app crashes", "t": "ಆ್ಯಪ್‌ ಕ್ರ್ಯಾಶ್ ಆಗುವಾಗ ಪ್ರತಿ ಬಾರಿ ಸಂವಾದವನ್ನು ತೋರಿಸಿ"}
+{"en": "No ANGLE enabled application set", "t": "ಯಾವುದೇ ANGLE ಸಕ್ರಿಯಗೊಳಿಸದ ಆ್ಯಪ್‌ ಅನ್ನು ಸೆಟ್ ಮಾಡಿ"}
+{"en": "Graphics Driver Preferences", "t": "ಗ್ರಾಫಿಕ್ಸ್ ಡ್ರೈವರ್ ಪ್ರಾಶಸ್ತ್ಯಗಳು"}
+{"en": "Modify graphics driver settings", "t": "ಗ್ರಾಫಿಕ್ಸ್ ಡ್ರೈವರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮಾರ್ಪಡಿಸಿ"}
+{"en": "When there are multiple graphics drivers, you can pick to use the updated graphics driver for Apps installed on the device.", "t": "ಬಹು ಗ್ರಾಫಿಕ್ಸ್ ಡ್ರೈವರ್‌ಗಳು ಇದ್ದಾಗ, ಸಾಧನದಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾದ ಆ್ಯಪ್‌ಗಳಿಗಾಗಿ ಅಪ್‌ಡೇಟ್‌ ಮಾಡಲಾದ ಗ್ರಾಫಿಕ್ಸ್ ಡ್ರೈವರ್‌ ಅನ್ನು ಬಳಸಿಕೊಳ್ಳಲು ನೀವು ಆಯ್ಕೆಮಾಡಬಹುದು."}
+{"en": "Enable for all apps", "t": "ಎಲ್ಲಾ ಆ್ಯಪ್‌ಗಳಿಗಾಗಿ ಸಕ್ರಿಯಗೊಳಿಸಿ"}
+{"en": "Select Graphics Driver", "t": "ಗ್ರಾಫಿಕ್ಸ್ ಡ್ರೈವರ್ ಆಯ್ಕೆ ಮಾಡಿ"}
+{"en": "Game Driver", "t": "ಗೇಮ್ ಡ್ರೈವರ್"}
+{"en": "Developer Driver", "t": "ಡೆವಲಪರ್ ಡ್ರೈವರ್‌"}
+{"en": "System Graphics Driver", "t": "ಸಿಸ್ಟಂ ಗ್ರಾಫಿಕ್ಸ್ ಡ್ರೈವರ್"}
+{"en": "Warning: Enable ANGLE as default OpenGL ES driver. This feature is in experiment and may not be compatible with some camera and video apps.", "t": "ಎಚ್ಚರಿಕೆ: ANGLE ಅನ್ನು ಡೀಫಾಲ್ಟ್ OpenGL ES ಡ್ರೈವರ್ ಆಗಿ ಸಕ್ರಿಯಗೊಳಿಸಿ. ಈ ಫೀಚರ್ ಪ್ರಯೋಗದಲ್ಲಿದೆ ಮತ್ತು ಇದು ಕೆಲವು ಕ್ಯಾಮರಾ ಹಾಗೂ ವೀಡಿಯೊ ಆ್ಯಪ್‌ಗಳ ಜೊತೆ ಹೊಂದಾಣಿಕೆಯಾಗದಿರಬಹುದು."}
+{"en": "A reboot is required to change the system OpenGL ES driver", "t": "ಸಿಸ್ಟಂ OpenGL ES ಡ್ರೈವರ್ ಅನ್ನು ಬದಲಾಯಿಸಲು ರೀಬೂಟ್ ಅಗತ್ಯವಿದೆ"}
+{"en": "App Compatibility Changes", "t": "ಆ್ಯಪ್‌ ಹೊಂದಾಣಿಕೆಗೆ ಬದಲಾವಣೆಗಳು"}
+{"en": "Toggle app compatibility changes", "t": "ಆ್ಯಪ್ ಹೊಂದಾಣಿಕೆ ಬದಲಾವಣೆಗಳನ್ನು ಟಾಗಲ್ ಮಾಡಿ"}
+{"en": "Default enabled changes", "t": "ಸಕ್ರಿಯಗೊಳಿಸಲಾದ ಬದಲಾವಣೆಗಳ ಡೀಫಾಲ್ಟ್"}
+{"en": "Default disabled changes", "t": "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾದ ಬದಲಾವಣೆಗಳ ಡೀಫಾಲ್ಟ್"}
+{"en": "App compatibility changes can only be modified for debuggable apps. Install a debuggable app and try again.", "t": "ಆ್ಯಪ್ ಹೊಂದಾಣಿಕೆ ಬದಲಾವಣೆಗಳನ್ನು, ಡೀಬಗ್ ಮಾಡಬಹುದಾದ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಮಾರ್ಪಡಿಸಬಹುದು. ಡೀಬಗ್ ಮಾಡಬಹುದಾದ ಆ್ಯಪ್ ಅನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಮತ್ತು ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"}
+{"en": "Depends on another setting", "t": "ಇನ್ನೊಂದು ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ"}
+{"en": "Account", "t": "ಖಾತೆ"}
+{"en": "%d accounts", "t": "%d ಖಾತೆಗಳು"}
+{"en": "Basic info", "t": "ಸಾಮಾನ್ಯ ಮಾಹಿತಿ"}
+{"en": "Legal & regulatory", "t": "ಕಾನೂನು ಮತ್ತು ನಿಯಂತ್ರಣ"}
+{"en": "Device identifiers", "t": "ಸಾಧನ ಗುರುತಿಸುವಿಕೆಗಳು"}
+{"en": "Wi-Fi control", "t": "ವೈ-ಫೈ ನಿಯಂತ್ರಣ"}
+{"en": "Allow app to control Wi-Fi", "t": "ವೈ-ಫೈ ನಿಯಂತ್ರಿಸಲು ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿಸಿ"}
+{"en": "Allow this app to turn Wi-Fi on or off, scan and connect to Wi-Fi networks, add or remove networks, or start a local-only hotspot", "t": "ವೈ-ಫೈ ಅನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಲು, ವೈ-ಫೈ ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಮತ್ತು ಕನೆಕ್ಟ್ ಮಾಡಲು, ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ಸೇರಿಸಲು ಅಥವಾ ತೆಗೆದುಹಾಕಲು, ಅಥವಾ ಸ್ಥಳೀಯ-ಮಾತ್ರ ಹಾಟ್‌ಸ್ಪಾಟ್‌ ಅನ್ನು ಪ್ರಾರಂಭಿಸಲು ಈ ಆ್ಯಪ್‍ಗೆ ಅನುಮತಿ ನೀಡಿ"}
+{"en": "Launch via NFC", "t": "NFC ಮೂಲಕ ಲಾಂಚ್ ಮಾಡಿ"}
+{"en": "Allow launch on NFC scan", "t": "NFC ಸ್ಕ್ಯಾನ್‌ ಮೂಲಕ ಪ್ರಾರಂಭವಾಗಲು ಅನುಮತಿಸಿ"}
+{"en": "Allow this app to launch when an NFC tag is scanned.\nIf this permission is on, the app will be available as an option whenever a tag is detected.", "t": "NFC ಟ್ಯಾಗ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿದಾಗ ಪ್ರಾರಂಭಿಸಲು ಈ ಆ್ಯಪ್ ಅನ್ನು ಅನುಮತಿಸಿ.\nಈ ಅನುಮತಿಯು ಆನ್ ಆಗಿದ್ದರೆ, ಟ್ಯಾಗ್ ಪತ್ತೆಯಾದಾಗಲೆಲ್ಲಾ ಆ್ಯಪ್ ಆಯ್ಕೆಯಾಗಿ ಲಭ್ಯವಿರುತ್ತದೆ."}
+{"en": "Play media to", "t": "ಮಾಧ್ಯಮವನ್ನು ಇದರಲ್ಲಿ ಪ್ಲೇ ಮಾಡಿ"}
+{"en": "Audio will play on", "t": "ಆಡಿಯೋ ಈ ಸಾಧನಗಳಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತದೆ"}
+{"en": "Sharing audio", "t": "ಆಡಿಯೋವನ್ನು ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತಿದೆ"}
+{"en": "Unavailable during calls", "t": "ಕರೆಗಳ ಸಮಯಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ"}
+{"en": "Take call on", "t": "ಕರೆ ಮಾಡಿ"}
+{"en": "This APN cannot be changed.", "t": "ಈ APN ಅನ್ನು ಬದಲಾಯಿಸಲಾಗುವುದಿಲ್ಲ."}
+{"en": "Prevent ringing", "t": "ರಿಂಗ್‌ ಆಗುವುದನ್ನು ತಡೆಯಿರಿ"}
+{"en": "Press Power & Volume Up together to", "t": "ಪವರ್‌ ಮತ್ತು ವಾಲ್ಯೂಮ್‌ ಬಟನ್‌ ಅನ್ನು ಒಟ್ಟಿಗೆ ಒತ್ತಿರಿ"}
+{"en": "Shortcut to prevent ringing", "t": "ರಿಂಗ್ ಆಗುವುದನ್ನು ತಡೆಯಲು ಶಾರ್ಟ್‌ಕಟ್"}
+{"en": "Vibrate", "t": "ವೈಬ್ರೇಟ್‌"}
+{"en": "Mute", "t": "ಮ್ಯೂಟ್"}
+{"en": "To enable, first change \"Press & hold power button\" to the power menu.", "t": "ಸಕ್ರಿಯಗೊಳಿಸಲು, ಮೊದಲು ಪವರ್ ಮೆನುಗೆ \"ಪವರ್ ಬಟನ್ ಒತ್ತಿ ಹಿಡಿದುಕೊಳ್ಳಿ\" ಅನ್ನು ಬದಲಾಯಿಸಿ."}
+{"en": "Devices", "t": "ಸಾಧನಗಳು"}
+{"en": "Couldn\\u2019t connect", "t": "ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"}
+{"en": "No networks found.", "t": "ಯಾವುದೇ ನೆಟ್‌ವರ್ಕ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ."}
+{"en": "(forbidden)", "t": "(ನಿಷೇಧಿತ)"}
+{"en": "SIM", "t": "ಸಿಮ್"}
+{"en": "No SIM", "t": "ಯಾವುದೇ ಸಿಮ್‌ ಇಲ್ಲ"}
+{"en": "Requires SIM to connect", "t": "ಕನೆಕ್ಟ್ ಮಾಡಲು ಸಿಮ್‌ನ ಅಗತ್ಯವಿದೆ"}
+{"en": "Preferred network mode: GSM only", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌‌: GSM ಮಾತ್ರ"}
+{"en": "Preferred network mode: WCDMA only", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌: WCDMA ಮಾತ್ರ"}
+{"en": "Preferred network mode: GSM / WCDMA", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್ ಮೋಡ್‌: GSM / WCDMA"}
+{"en": "Preferred network mode: CDMA", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌‌: CDMA"}
+{"en": "Preferred network mode: CDMA / EvDo", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌: CDMA / EvDo"}
+{"en": "Preferred network mode: CDMA only", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌: CDMA ಮಾತ್ರ"}
+{"en": "Preferred network mode: EvDo only", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌: EvDo ಮಾತ್ರ"}
+{"en": "Preferred network mode: CDMA/EvDo/GSM/WCDMA", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌‌: CDMA/EvDo/GSM/WCDMA"}
+{"en": "Preferred network mode: LTE", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌: LTE"}
+{"en": "Preferred network mode: GSM/WCDMA/LTE", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌: GSM/WCDMA/LTE"}
+{"en": "Preferred network mode: CDMA+LTE/EVDO", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌: CDMA+LTE/EVDO"}
+{"en": "Preferred network mode: Global", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌: ಜಾಗತಿಕ"}
+{"en": "Preferred network mode: LTE / WCDMA", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌‌: LTE / WCDMA"}
+{"en": "Preferred network mode: LTE / CDMA", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌‌: LTE / CDMA"}
+{"en": "Preferred network mode: TDSCDMA", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌: TDSCDMA"}
+{"en": "Preferred network mode: TDSCDMA / WCDMA", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌‌: TDSCDMA / WCDMA"}
+{"en": "Preferred network mode: LTE / TDSCDMA", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌‌: LTE / TDSCDMA"}
+{"en": "Preferred network mode: TDSCDMA / GSM", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌‌: TDSCDMA / GSM"}
+{"en": "Preferred network mode: LTE/GSM/TDSCDMA", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌‌: LTE/GSM/TDSCDMA"}
+{"en": "Preferred network mode: TDSCDMA/GSM/WCDMA", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌‌: TDSCDMA/GSM/WCDMA"}
+{"en": "Preferred network mode: LTE/TDSCDMA/GSM/WCDMA", "t": "ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಿದ ನೆಟ್‌ವರ್ಕ್‌ ಮೋಡ್‌‌: LTE/TDSCDMA/GSM/WCDMA"}
+{"en": "Preferred network mode: NR only", "t": "ಆದ್ಯತೆಯ ನೆಟ್‌ವರ್ಕ್ ಮೋಡ್: NR ಮಾತ್ರ"}
+{"en": "Preferred network mode: NR / LTE", "t": "ಆದ್ಯತೆಯ ನೆಟ್‌ವರ್ಕ್ ಮೋಡ್: NR / LTE"}
+{"en": "Preferred network mode: NR/LTE/CDMA/EvDo", "t": "ಆದ್ಯತೆಯ ನೆಟ್‌ವರ್ಕ್ ಮೋಡ್: NR/LTE/CDMA/EvDo"}
+{"en": "Preferred network mode: NR/LTE/GSM/WCDMA", "t": "ಆದ್ಯತೆಯ ನೆಟ್‌ವರ್ಕ್ ಮೋಡ್: NR/LTE/GSM/WCDMA"}
+{"en": "Preferred network mode: NR/LTE/WCDMA", "t": "ಆದ್ಯತೆಯ ನೆಟ್‌ವರ್ಕ್ ಮೋಡ್: NR/LTE/WCDMA"}
+{"en": "Preferred network mode: NR/LTE/TDSCDMA", "t": "ಆದ್ಯತೆಯ ನೆಟ್‌ವರ್ಕ್ ಮೋಡ್: NR/LTE/TDSCDMA"}
+{"en": "5G (recommended)", "t": "5G (ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ)"}
+{"en": "4G (recommended)", "t": "4G (ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ)"}
+{"en": "Automatically select network", "t": "ನೆಟ್‌ವರ್ಕ್‌ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಯ್ಕೆಮಾಡಿ"}
+{"en": "Carrier settings", "t": "ಕ್ಯಾರಿಯರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"}
+{"en": "Set up data service", "t": "ಡೇಟಾ ಸೇವೆಯನ್ನು ಸೆಟಪ್ ಮಾಡಿ"}
+{"en": "Access data using mobile network", "t": "ಮೊಬೈಲ್ ನೆಟ್‌ವರ್ಕ್‌ ಬಳಸಿ ಡೇಟಾ ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಿ"}
+{"en": "Phone will automatically switch to this carrier when in range", "t": "ಫೋನ್ ಈ ವಾಹಕದ ವ್ಯಾಪ್ತಿಯಲ್ಲಿದ್ದಾಗ, ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಈ ವಾಹಕಕ್ಕೆ ಬದಲಾಗುತ್ತದೆ"}
+{"en": "No SIM available", "t": "ಯಾವುದೇ SIM ಲಭ್ಯವಿಲ್ಲ"}
+{"en": "Calls preference", "t": "ಕರೆಗಳಿಗಾಗಿ ಆದ್ಯತೆ"}
+{"en": "SMS preference", "t": "SMS ಗಾಗಿ ಆದ್ಯತೆ"}
+{"en": "Add a network", "t": "ನೆಟ್‌ವರ್ಕ್‌ವೊಂದನ್ನು ಸೇರಿಸಿ"}
+{"en": "Default for calls", "t": "ಕರೆಗಳಿಗಾಗಿ ಡೀಫಾಲ್ಟ್"}
+{"en": "Default for SMS", "t": "ಎಸ್‌ಎಂಎಸ್‌ಗಾಗಿ ಡೀಫಾಲ್ಟ್"}
+{"en": "Default for calls & SMS", "t": "ಕರೆಗಳು & ಎಸ್‌ಎಂಎಸ್‌ಗಾಗಿ ಡೀಫಾಲ್ಟ್"}
+{"en": "Default for mobile data", "t": "ಮೊಬೈಲ್ ಡೇಟಾಗಾಗಿ ಡೀಫಾಲ್ಟ್"}
+{"en": "Mobile data active", "t": "ಮೊಬೈಲ್ ಡೇಟಾ ಸಕ್ರಿಯವಾಗಿದೆ"}
+{"en": "Mobile data off", "t": "ಮೊಬೈಲ್ ಡೇಟಾ ಆಫ್ ಆಗಿದೆ"}
+{"en": "Available", "t": "ಲಭ್ಯತೆ"}
+{"en": "Add SIM", "t": "SIM ಅನ್ನು ಸೇರಿಸಿ"}
+{"en": "Inactive / SIM", "t": "ಸಕ್ರಿಯವಾಗಿರದ / SIM"}
+{"en": "Active / eSIM", "t": "ಸಕ್ರಿಯ / eSIM"}
+{"en": "Inactive / eSIM", "t": "ನಿಷ್ಕ್ರಿಯ / eSIM"}
+{"en": "SIM name & color", "t": "ಸಿಮ್ ಹೆಸರು & ಬಣ್ಣ"}
+{"en": "Color (used by compatible apps)", "t": "ಬಣ್ಣ (ಇದು ಹೊಂದಾಣಿಕೆಯಾಗುವ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ)"}
+{"en": "Use this SIM", "t": "ಈ SIM ಅನ್ನು ಬಳಸಿ"}
+{"en": "To turn off this SIM, remove the SIM card", "t": "ಈ SIM ಅನ್ನು ಆಫ್ ಮಾಡಲು, SIM ಕಾರ್ಡ್ ತೆಗೆದುಹಾಕಿ"}
+{"en": "Change the network operating mode", "t": "ನೆಟ್‌ವರ್ಕ್‌ ಕಾರ್ಯಾಚರಣೆ ಮೋಡ್‌ ಬದಲಾಯಿಸಿ"}
+{"en": "Carrier settings version", "t": "ವಾಹಕ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಆವೃತ್ತಿ"}
+{"en": "Calling", "t": "ಕರೆಮಾಡಲಾಗುತ್ತಿದೆ"}
+{"en": "Carrier video calling", "t": "ವಾಹಕ ವೀಡಿಯೊ ಕರೆ ಮಾಡುವಿಕೆ"}
+{"en": "System select", "t": "ಸಿಸ್ಟಂ ಆಯ್ಕೆ"}
+{"en": "Change the CDMA roaming mode", "t": "CDMA ರೋಮಿಂಗ್ ಮೋಡ್ ಬದಲಾಯಿಸಿ"}
+{"en": "CDMA subscription", "t": "CDMA ಸಬ್‌ಸ್ಕ್ರಿಪ್ಶನ್"}
+{"en": "Change between RUIM/SIM and NV", "t": "RUIM/ಸಿಮ್‌ ಮತ್ತು NV ನಡುವೆ ಬದಲಾಯಿಸಿ"}
+{"en": "subscription", "t": "ಸಬ್‌ಸ್ಕ್ರಿಪ್ಶನ್"}
+{"en": "Automatic registration\\u2026", "t": "ಸ್ವಯಂಚಾಲಿತ ನೋಂದಣಿ…"}
+{"en": "Allow data roaming?", "t": "ಡೇಟಾ ರೋಮಿಂಗ್ ಅನುಮತಿಸುವುದೇ?"}
+{"en": "Check with your network provider for pricing.", "t": "ಬೆಲೆ ನಿಗದಿಗಾಗಿ ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್ ಪೂರೈಕೆದಾರರೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿ."}
+{"en": "Send and receive text messages by satellite. Included with your account.", "t": "ಸ್ಯಾಟಲೈಟ್ ಮೂಲಕ ಪಠ್ಯ ಸಂದೇಶಗಳನ್ನು ಕಳುಹಿಸಿ ಮತ್ತು ಸ್ವೀಕರಿಸಿ. ನಿಮ್ಮ ಖಾತೆಯ ಜೊತೆಗೆ ಸೇರಿಸಲಾಗಿದೆ."}
+{"en": "Send and receive text messages by satellite. Not included with your account.", "t": "ಸ್ಯಾಟಲೈಟ್ ಮೂಲಕ ಪಠ್ಯ ಸಂದೇಶಗಳನ್ನು ಕಳುಹಿಸಿ ಮತ್ತು ಸ್ವೀಕರಿಸಿ. ನಿಮ್ಮ ಖಾತೆಯೊಂದಿಗೆ ಸೇರಿಸಲಾಗಿಲ್ಲ."}
+{"en": "Satellite messaging, satellite connectivity", "t": "ಸ್ಯಾಟಲೈಟ್ ಮೆಸೇಜಿಂಗ್, ಸ್ಯಾಟಲೈಟ್ ಕನೆಕ್ಟಿವಿಟಿ"}
+{"en": "Messaging is included with your account", "t": "ನಿಮ್ಮ ಖಾತೆಯೊಂದಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸುವಿಕೆಯನ್ನು ಸೇರಿಸಲಾಗಿದೆ"}
+{"en": "Satellite messaging isn\\u2019t included with your account", "t": "ಸ್ಯಾಟಲೈಟ್ ಸಂದೇಶ ಕಳುಹಿಸುವಿಕೆಯು ನಿಮ್ಮ ಖಾತೆಯ ಜೊತೆಯಲ್ಲಿ ಸೇರಿಲ್ಲ"}
+{"en": "Learn More", "t": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"}
+{"en": "When you don\\u2019t have a mobile network", "t": "ನೀವು ಮೊಬೈಲ್ ನೆಟ್‌ವರ್ಕ್ ಅನ್ನು ಹೊಂದಿಲ್ಲದಿದ್ದಾಗ"}
+{"en": "After your phone connects to a satellite", "t": "ನಿಮ್ಮ ಫೋನ್ ಸ್ಯಾಟಲೈ‌ಟ್‌ಗೆ ಕನೆಕ್ಟ್ ಆದ ನಂತರ"}
+{"en": "You can text anyone, including emergency services. Your phone will reconnect to a mobile network when available.", "t": "ತುರ್ತು ಸೇವೆಗಳಿಗೂ ಸಹಿತ, ನೀವು ಯಾರಿಗಾದರೂ ಸಂದೇಶ ಕಳುಹಿಸಬಹುದು. ಲಭ್ಯವಿರುವಾಗ ನಿಮ್ಮ ಫೋನ್ ಮೊಬೈಲ್ ನೆಟ್‌ವರ್ಕ್‌ಗೆ ರೀಕನೆಕ್ಟ್ ಆಗುತ್ತದೆ."}
+{"en": "Satellite connectivity", "t": "ಸ್ಯಾಟಲೈಟ್ ಕನೆಕ್ಟಿವಿಟಿ"}
+{"en": "satellite connectivity", "t": "ಸ್ಯಾಟಲೈಟ್‌ ಕನೆಕ್ಟಿವಿಟಿ"}
+{"en": "satellite messaging", "t": "ಸ್ಯಾಟಲೈಟ್ ಮೆಸೇಜಿಂಗ್"}
+{"en": "Use of data is included with your account", "t": "ಡೇಟಾದ ಬಳಕೆಯನ್ನು ನಿಮ್ಮ ಖಾತೆಯೊಂದಿಗೆ ಸೇರಿಸಲಾಗಿದೆ"}
+{"en": "Turn on SIM?", "t": "SIM ಅನ್ನು ಆನ್ ಮಾಡಬೇಕೇ?"}
+{"en": "Switch to using SIM card?", "t": "ಬಳಸುತ್ತಿರುವ ಸಿಮ್‌ ಕಾರ್ಡ್‌ಗೆ ಬದಲಿಸಬೇಕೇ?"}
+{"en": "Activating your SIM…", "t": "ನಿಮ್ಮ SIM ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗುತ್ತಿದೆ…"}
+{"en": "Can\\u2019t switch SIMs", "t": "SIM ಗಳನ್ನು ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"}
+{"en": "Something went wrong. Can\\u2019t switch SIMs.", "t": "ಏನೋ ತಪ್ಪಾಗಿದೆ. SIM ಗಳನ್ನು ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."}
+{"en": "Turn off SIM?", "t": "ಸಿಮ್ ಅನ್ನು ಆಫ್ ಮಾಡಬೇಕೇ?"}
+{"en": "Can\\u2019t turn off SIM", "t": "SIM ಅನ್ನು ಆಫ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ"}
+{"en": "Something went wrong and your SIM could not be turned off.", "t": "ಏನೋ ತಪ್ಪಾಗಿದೆ ಮತ್ತು ನಿಮ್ಮ SIM ಅನ್ನು ಆಫ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."}
+{"en": "Use 2 SIMs?", "t": "2 ಸಿಮ್‌ಗಳನ್ನು ಬಳಸಬೇಕೇ?"}
+{"en": "This device can have 2 SIMs active at once. To continue using 1 SIM at a time, tap \"No thanks\".", "t": "ಈ ಸಾಧನವು ಒಂದೇ ಬಾರಿಗೆ 2 ಸಕ್ರಿಯ ಸಿಮ್‌ಗಳನ್ನು ಹೊಂದಿರಬಹುದು. ಒಂದು ಬಾರಿಗೆ 1 ಸಿಮ್ ಬಳಸುವುದನ್ನು ಮುಂದುವರಿಸಲು \"ಬೇಡ\" ಎಂಬುದನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ."}
+{"en": "No thanks", "t": "ಬೇಡ"}
+{"en": "Switch", "t": "ಬದಲಿಸಿ"}
+{"en": "Try turning on the SIM again. If the problem continues, restart your device.", "t": "ಸಿಮ್ ಅನ್ನು ಮತ್ತೆ ಆನ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸಿ. ಸಮಸ್ಯೆ ಮುಂದುವರಿದರೆ, ನಿಮ್ಮ ಸಾಧನವನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ."}
+{"en": "Set your SIM preferences", "t": "SIM ಪ್ರಾಶಸ್ತ್ಯಗಳನ್ನು ಸೆಟ್ ಮಾಡಿ"}
+{"en": "Set your mobile network preferences to use multiple SIMs on this device", "t": "ಈ ಸಾಧನದಲ್ಲಿ ಹಲವು SIM ಗಳನ್ನು ಬಳಸಲು ನಿಮ್ಮ ಮೊಬೈಲ್ ನೆಟ್‌ವರ್ಕ್ ಪ್ರಾಶಸ್ತ್ಯಗಳನ್ನು ಸೆಟ್ ಮಾಡಿ"}
+{"en": "Label your SIMs", "t": "ನಿಮ್ಮ SIM ಗಳನ್ನು ಲೇಬಲ್ ಮಾಡಿ"}
+{"en": "You’ll see these labels when making calls, sending texts, and using data, and in Settings", "t": "ಕರೆಗಳನ್ನು ಮಾಡುವಾಗ, ಪಠ್ಯ ಸಂದೇಶಗಳನ್ನು ಕಳುಹಿಸುವಾಗ ಮತ್ತು ಡೇಟಾ ಬಳಸುವಾಗ ಹಾಗೂ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನೀವು ಈ ಲೇಬಲ್‌ಗಳನ್ನು ನೋಡುತ್ತೀರಿ"}
+{"en": "SIM label", "t": "SIM ಲೇಬಲ್"}
+{"en": "Label", "t": "ಲೇಬಲ್"}
+{"en": "Select which SIMs to use", "t": "ಯಾವ SIM ಬಳಸಬೇಕು ಎಂದು ಆರಿಸಿ"}
+{"en": "You can use 2 SIMs at a time", "t": "ನೀವು ಒಂದೇ ಬಾರಿಗೆ 2 SIM ಗಳನ್ನು ಬಳಸಬಹುದು"}
+{"en": "Choose which SIMs to use by default for calls, texts, and data", "t": "ಕರೆಗಳು, ಪಠ್ಯ ಸಂದೇಶಗಳು ಮತ್ತು ಡೇಟಾಗಾಗಿ ಡೀಫಾಲ್ಟ್ ಆಗಿ ಯಾವ SIM ಗಳನ್ನು ಬಳಸಬೇಕು ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ"}
+{"en": "Your primary SIMs", "t": "ನಿಮ್ಮ ಪ್ರಾಥಮಿಕ SIM ಗಳು"}
+{"en": "Texts", "t": "ಪಠ್ಯ ಸಂದೇಶಗಳು"}
+{"en": "Automatic data switching", "t": "ಸ್ವಯಂಚಾಲಿತ ಡೇಟಾ ಬದಲಿಸುವಿಕೆ"}
+{"en": "Use data from either SIM depending on coverage and availability", "t": "ಕವರೇಜ್ ಮತ್ತು ಲಭ್ಯತೆಯನ್ನು ಆಧರಿಸಿ ಎರಡರಲ್ಲಿ ಒಂದು SIM ನಲ್ಲಿನ ಡೇಟಾ ಬಳಸಿ"}
+{"en": "To use 2 SIMs at once, restart your device, then turn on both SIMs", "t": "ಒಂದೇ ಬಾರಿಗೆ 2 SIM ಗಳನ್ನು ಬಳಸಲು, ನಿಮ್ಮ ಸಾಧನವನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ, ನಂತರ ಎರಡೂ SIM ಗಳನ್ನು ಆನ್ ಮಾಡಿ"}
+{"en": "Data only", "t": "ಡೇಟಾ ಮಾತ್ರ"}
+{"en": "Get started", "t": "ಪ್ರಾರಂಭಿಸಿ"}
+{"en": "IMEI (primary)", "t": "IMEI (ಪ್ರಾಥಮಿಕ)"}
+{"en": "MEID (primary)", "t": "MEID (ಪ್ರಾಥಮಿಕ)"}
+{"en": "Phone number", "t": "ಫೋನ್ ಸಂಖ್ಯೆ"}
+{"en": "SIM label and color", "t": "SIM ಲೇಬಲ್ ಮತ್ತು ಬಣ್ಣ"}
+{"en": "Network activation", "t": "ನೆಟ್‌ವರ್ಕ್ ಸಕ್ರಿಯಗೊಳಿಸುವಿಕೆ"}
+{"en": "Carrier switching", "t": "ವಾಹಕ ಬದಲಾಯಿಸಲಾಗುತ್ತಿದೆ"}
+{"en": "Tap to update SIM settings", "t": "SIM ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅಪ್‌ಡೇಟ್‌ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ"}
+{"en": "Switched to another carrier", "t": "ಬೇರೊಂದು ವಾಹಕಕ್ಕೆ ಬದಲಿಸಲಾಗಿದೆ"}
+{"en": "Your mobile network has changed", "t": "ನಿಮ್ಮ ಮೊಬೈಲ್ ನೆಟ್‌ವರ್ಕ್‌ ಬದಲಾಗಿದೆ"}
+{"en": "Set up your other SIM", "t": "ನಿಮ್ಮ ಮತ್ತೊಂದು ಸಿಮ್ ಅನ್ನು ಸೆಟಪ್ ಮಾಡಿ"}
+{"en": "Choose your active SIM or use 2 SIMs at once", "t": "ನಿಮ್ಮ ಸಕ್ರಿಯ ಸಿಮ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಒಟ್ಟಿಗೆ 2 ಸಿಮ್‌ಗಳನ್ನು ಬಳಸಿ"}
+{"en": "Choose a SIM to use", "t": "ಬಳಸಲು SIM ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ"}
+{"en": "Couldn\\u2019t turn on this SIM right now", "t": "ಈಗ ಈ SIM ಅನ್ನು ಆನ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"}
+{"en": "No active SIMs available", "t": "ಸಕ್ರಿಯವಾಗಿರುವ ಸಿಮ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ"}
+{"en": "To use mobile data, call features, and SMS at a later time, go to your network settings", "t": "ಮೊಬೈಲ್ ಡೇಟಾ, ಕರೆಯ ವೈಶಿಷ್ಟ್ಯಗಳು ಮತ್ತು SMS ಅನ್ನು ಆನಂತರ ಬಳಸಲು, ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಗೆ ಹೋಗಿ"}
+{"en": "Erase this eSIM?", "t": "ಈ eSIM ಅನ್ನು ಅಳಿಸಬೇಕೆ?"}
+{"en": "Erase", "t": "ಅಳಿಸಿ"}
+{"en": "Erasing eSIM…", "t": "eSIM ಅನ್ನು ಅಳಿಸಲಾಗುತ್ತಿದೆ…"}
+{"en": "Can't erase eSIM", "t": "eSIM ಅನ್ನು ಅಳಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"}
+{"en": "Something went wrong and this eSIM wasn't erased.\n\nRestart your device and try again.", "t": "ಏನೋ ತಪ್ಪಾಗಿದೆ ಹಾಗೂ ಈ eSIM ಅನ್ನು ಅಳಿಸಲಾಗಿಲ್ಲ.\n\nನಿಮ್ಮ ಸಾಧನವನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."}
+{"en": "Connect to Wi\\u2011Fi before erasing", "t": "ಅಳಿಸುವ ಮುನ್ನ ವೈ-ಫೈಗೆ ಕನೆಕ್ಟ್‌ ಮಾಡಿ"}
+{"en": "This makes it easier to use your eSIM again in the future without needing to contact your carrier", "t": "ನಿಮ್ಮ ವಾಹಕವನ್ನು ಸಂಪರ್ಕಿಸುವ ಅಗತ್ಯವಿಲ್ಲದೇ ಭವಿಷ್ಯದಲ್ಲಿ ಮತ್ತೊಮ್ಮೆ ನಿಮ್ಮ eSIM ಅನ್ನು ಬಳಸುವುದನ್ನು ಇದು ಸುಲಭವಾಗಿಸುತ್ತದೆ"}
+{"en": "Erase anyway", "t": "ಹೇಗಾದರೂ ಅಳಿಸಿ"}
+{"en": "Connect to device", "t": "ಸಾಧನಕ್ಕೆ ಸಂಪರ್ಕಿಸಿ"}
+{"en": "No devices found. Make sure devices are turned on and available to connect.", "t": "ಯಾವುದೇ ಸಾಧನಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಸಾಧನಗಳನ್ನು ಆನ್ ಮಾಡಲಾಗಿದೆ ಮತ್ತು ಸಂಪರ್ಕಿಸಲು ಲಭ್ಯವಿದೆ ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."}
+{"en": "Something came up. The application has cancelled the request to choose a device.", "t": "ಏನೋ ಬಂದಿದೆ. ಸಾಧನವನ್ನು ಆರಿಸಲು ಆ್ಯಪ್‌ ವಿನಂತಿಯನ್ನು ರದ್ದುಗೊಳಿಸಿದೆ."}
+{"en": "Connection successful", "t": "ಸಂಪರ್ಕ ಯಶಸ್ವಿಯಾಗಿದೆ"}
+{"en": "Connection failed", "t": "ಕನೆಕ್ಷನ್ ವಿಫಲವಾಗಿದೆ"}
+{"en": "Show all", "t": "ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ"}
+{"en": "Connecting to device\\u2026", "t": "ಸಾಧನವನ್ನು ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…"}
+{"en": "Case", "t": "ಕೇಸ್"}
+{"en": "Settings Panel", "t": "ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಪ್ಯಾನಲ್"}
+{"en": "Enable freeform windows on secondary display", "t": "ಎರಡನೇ ಡಿಸ್‌ಪ್ಲೇಯಲ್ಲಿ ಫ್ರೀಫಾರ್ಮ್ ವಿಂಡೋ ಸಕ್ರಿಯ ಮಾಡಿ."}
+{"en": "Enable non-resizable in multi window", "t": "ಬಹು-ವಿಂಡೋದಲ್ಲಿ ಮರುಗಾತ್ರಗೊಳಿಸಲು ಆಗದಿರುವುದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"}
+{"en": "Allows non-resizable apps to be in multi window", "t": "ಮರುಗಾತ್ರಗೊಳಿಸಲು ಆಗದ ಆ್ಯಪ್‌ಗಳನ್ನು ಬಹು-ವಿಂಡೋದಲ್ಲಿ ಇರಲು ಅನುಮತಿಸುತ್ತದೆ"}
+{"en": "Override force-dark", "t": "ಫೋರ್ಸ್-ಡಾರ್ಕ್ ಅನ್ನು ಓವರ್‌ರೈಡ್ ಮಾಡಿ"}
+{"en": "Overrides the force-dark feature to be always-on", "t": "ಫೋರ್ಸ್-ಡಾರ್ಕ್ ವೈಶಿಷ್ಟ್ಯವು ಆನ್ ಆಗಿರುವಂತೆ ಒತ್ತಾಯಿಸುತ್ತದೆ"}
+{"en": "Permissions, account activity, personal data", "t": "ಅನುಮತಿಗಳು, ಖಾತೆ ಚಟುವಟಿಕೆ, ವೈಯಕ್ತಿಕ ಡೇಟಾ"}
+{"en": "Keep", "t": "ಇರಿಸಿಕೊಳ್ಳಿ"}
+{"en": "Remove this suggestion?", "t": "ಈ ಸಲಹೆಯನ್ನು ತೆಗೆದುಹಾಕಬೇಕೇ?"}
+{"en": "Send feedback", "t": "ಫೀಡ್‌ಬ್ಯಾಕ್ ಕಳುಹಿಸಿ"}
+{"en": "Would you like to give us feedback on this suggestion?", "t": "ಈ ಸಲಹೆಯನ್ನು ಆಧರಿಸಿ ನೀವು ನಮಗೆ ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಲು ಬಯಸುವಿರಾ?"}
+{"en": "Accessibility usage", "t": "ಪ್ರವೇಶಿಸುವಿಕೆಯ ಬಳಕೆ"}
+{"en": "Important information", "t": "ಪ್ರಮುಖ ಮಾಹಿತಿ"}
+{"en": "CONTINUE", "t": "ಮುಂದುವರಿಸಿ"}
+{"en": "NO THANKS", "t": "ಬೇಡ"}
+{"en": "Your carrier may collect your location when you use this service for emergency calls.\n\nVisit your carrier\\u2019s privacy policy for details.", "t": "ನೀವು ಈ ಸೇವೆಯನ್ನು ತುರ್ತು ಕರೆಗಳಿಗಾಗಿ ಬಳಸುವಾಗ ನಿಮ್ಮ ವಾಹಕವು ನಿಮ್ಮ ಸ್ಥಳದ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಬಹುದು.\n\nವಿವರಗಳಿಗಾಗಿ ನಿಮ್ಮ ವಾಹಕದ ಗೌಪ್ಯತೆ ನೀತಿಗೆ ಭೇಟಿ ನೀಡಿ."}
+{"en": "You may lose access to any remaining time or data. Check with your provider before removing.", "t": "ನೀವು ಯಾವುದೇ ಬಾಕಿಯಿರುವ ಸಮಯ ಅಥವಾ ಡೇಟಾಗೆ ಪ್ರವೇಶವನ್ನು ಕಳೆದುಕೊಳ್ಳಬಹುದು. ತೆಗೆದುಹಾಕುವ ಮೊದಲು ನಿಮ್ಮ ಪೂರೈಕೆದಾರರನ್ನು ಪರಿಶೀಲಿಸಿ."}
+{"en": "App content", "t": "ಆ್ಯಪ್ ಕಂಟೆಂಟ್‍"}
+{"en": "Capture system heap dump", "t": "ಸಿಸ್ಟಂ ಹೀಪ್ ಡಂಪ್ ಅನ್ನು ಕ್ಯಾಪ್ಚರ್ ಮಾಡಿ"}
+{"en": "Memory Tagging Extension", "t": "ಮೆಮೊರಿ ಟ್ಯಾಗಿಂಗ್ ಎಕ್ಸ್‌ಟೆನ್ಶನ್‌"}
+{"en": "Turning on MTE might cause slower device performance.", "t": "MTE ಅನ್ನು ಆನ್ ಮಾಡುವುದರಿಂದ ಸಾಧನದ ಕಾರ್ಯಕ್ಷಮತೆ ನಿಧಾನವಾಗಬಹುದು."}
+{"en": "Enable MTE until you turn it off", "t": "ನೀವು MTE ಅನ್ನು ಆಫ್ ಮಾಡುವವರೆಗೆ ಅದನ್ನು ಸಕ್ರಿಯವಾಗಿರಿಸಿ"}
+{"en": "You\\u0027ll need to restart your device to turn on MTE.", "t": "MTE ಅನ್ನು ಆನ್ ಮಾಡಲು ನಿಮ್ಮ ಸಾಧನವನ್ನು ನೀವು ಮರುಪ್ರಾರಂಭಿಸಬೇಕಾಗುತ್ತದೆ."}
+{"en": "You\\u0027ll need to restart your device to turn off MTE.", "t": "MTE ಅನ್ನು ಆಫ್ ಮಾಡಲು ನಿಮ್ಮ ಸಾಧನವನ್ನು ನೀವು ಮರುಪ್ರಾರಂಭಿಸಬೇಕಾಗುತ್ತದೆ."}
+{"en": "Enable MTE for a single session", "t": "ಒಂದು ಬಾರಿಯ ಸೆಷನ್‌ಗಾಗಿ MTE ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"}
+{"en": "Restart for a single session with MTE enabled", "t": "MTE ಸಕ್ರಿಯ ಒಂದು ಬಾರಿಯ ಸೆಷನ್‌ಗಾಗಿ ಮರುಪ್ರಾರಂಭಿಸಿ"}
+{"en": "MTE is already enabled", "t": "ಈಗಾಗಲೇ MTE ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"}
+{"en": "Capturing system heap dump", "t": "ಸಿಸ್ಟ್ಂ ಹೀಪ್ ಡಂಪ್ ಅನ್ನು ಕ್ಯಾಪ್ಚರ್ ಮಾಡಲಾಗುತ್ತಿದೆ"}
+{"en": "Couldn\\u2019t capture system heap dump", "t": "ಸಿಸ್ಟಂ ಹೀಪ್ ಡಂಪ್ ಕ್ಯಾಪ್ಚರ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"}
+{"en": "Automatically capture system heap dumps", "t": "ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸಿಸ್ಟ್ಂ ಹೀಪ್ ಡಂಪ್‌ಗಳನ್ನು ಕ್ಯಾಪ್ಚರ್ ಮಾಡಿ"}
+{"en": "Automatically capture a heap dump for Android System when it uses too much memory", "t": "Android ಸಿಸ್ಟ್ಂ ಅತಿ ಹೆಚ್ಚು ಮೆಮೊರಿಯನ್ನು ಬಳಸಿದಾಗ, ಆ Android ಸಿಸ್ಟ್ಂಗಾಗಿ ಒಂದು ಹೀಪ್ ಡಂಪ್ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕ್ಯಾಪ್ಚರ್ ಮಾಡಿ"}
+{"en": "Emergency calls", "t": "ತುರ್ತು ಕರೆಗಳು"}
+{"en": "Use Wi\\u2011Fi for calls to improve quality", "t": "ಗುಣಮಟ್ಟವನ್ನು ಹೆಚ್ಚಿಸಲು ಕರೆಗಳನ್ನು ಮಾಡಲು ವೈ-ಫೈ ಬಳಸಿ"}
+{"en": "Incoming MMS message", "t": "ಒಳಬರುವ MMS ಸಂದೇಶ"}
+{"en": "MMS message", "t": "MMS ಸಂದೇಶ"}
+{"en": "Issue with SIM combination", "t": "SIM ನ ಸಂಯೋಜನೆಯಲ್ಲಿ ಸಮಸ್ಯೆಯಿದೆ"}
+{"en": "SIM combination", "t": "SIM ನ ಸಂಯೋಜನೆ"}
+{"en": "Your work policy info", "t": "ನಿಮ್ಮ ಕೆಲಸದ ನೀತಿಯ ಮಾಹಿತಿ"}
+{"en": "Settings managed by your IT admin", "t": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ನಿಮ್ಮ IT ನಿರ್ವಾಹಕರಿಂದ ನಿರ್ವಹಿಸುತ್ತಾರೆ"}
+{"en": "Boot with 16 KB page size", "t": "16KB ಪುಟದ ಗಾತ್ರದೊಂದಿಗೆ ಬೂಟ್ ಮಾಡಿ"}
+{"en": "Boot device using 16 KB page size supported kernel", "t": "16KB ಪುಟ ಗಾತ್ರದ ಬೆಂಬಲಿತ ಕರ್ನಲ್ ಬಳಸಿ ಸಾಧನ ಬೂಟ್ ಮಾಡಿ"}
+{"en": "Switch from 4 KB mode to 16 KB mode", "t": "4KB ಮೋಡ್‌ನಿಂದ 16KB ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ"}
+{"en": "Switch from 16 KB mode to 4 KB mode", "t": "16KB ಮೋಡ್‌ನಿಂದ 4KB ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ"}
+{"en": "Failed to update kernel to 16 KB pages compatible kernel.", "t": "ಕೆರ್ನಲ್ ಅನ್ನು 16KB ಪುಟಗಳ ಹೊಂದಾಣಿಕೆಯ ಕೆರ್ನಲ್‌ಗೆ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ."}
+{"en": "Applying change", "t": "ಬದಲಾವಣೆಯನ್ನು ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ"}
+{"en": "Reformat device to ext4? (required for 16 KB mode)", "t": "ಸಾಧನವನ್ನು ext4 ಗೆ ಮರು ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಬೇಕೇ? (16KB ಮೋಡ್‌ಗೆ ಅಗತ್ಯವಿದೆ)"}
+{"en": "Erase all data", "t": "ಎಲ್ಲಾ ಡೇಟಾವನ್ನು ಅಳಿಸಿ"}
+{"en": "Failed to reformat and wipe the data partition to ext4.", "t": "ಡೇಟಾ ವಿಭಾಗವನ್ನು ext4 ಗೆ ಮರು ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಲು ಮತ್ತು ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ."}
+{"en": "Bootloader Unlock Required", "t": "ಬೂಟ್‌ಲೋಡರ್ ಅನ್‌ಲಾಕ್ ಮಾಡುವ ಅಗತ್ಯವಿದೆ"}
+{"en": "Using 4 KB page-agnostic mode", "t": "4KB ಪೇಜ್-ಅಗ್ನೋಸ್ಟಿಕ್ ಮೋಡ್ ಅನ್ನು ಬಳಸಲಾಗುತ್ತಿದೆ"}
+{"en": "Using 16 KB page-agnostic mode", "t": "16KB ಪೇಜ್-ಅಗ್ನೋಸ್ಟಿಕ್ ಮೋಡ್ ಅನ್ನು ಬಳಸಲಾಗುತ್ತಿದೆ"}
+{"en": "16 KB Page-agnostic Mode", "t": "16KB ಪೇಜ್-ಅಗ್ನೋಸ್ಟಿಕ್ ಮೋಡ್"}
+{"en": "Read more", "t": "ಇನ್ನಷ್ಟು ಓದಿ"}
+{"en": "Run app with page size compat mode", "t": "ಪುಟ ಗಾತ್ರದ ಹೊಂದಾಣಿಕೆ ಮೋಡ್‌ನೊಂದಿಗೆ ಆ್ಯಪ್ ಅನ್ನು ರನ್ ಮಾಡಿ"}
+{"en": "App will be run in page size compatibility mode on 16 KB device when toggled.", "t": "ಟಾಗಲ್ ಮಾಡಿದ 16 KB ಸಾಧನದಲ್ಲಿ ಆ್ಯಪ್ ಅನ್ನು ಪುಟ ಗಾತ್ರದ ಹೊಂದಾಣಿಕೆ ಮೋಡ್‌ನಲ್ಲಿ ರನ್ ಮಾಡಲಾಗುತ್ತದೆ."}
+{"en": "Bug report handler", "t": "ಬಗ್ ವರದಿ ಹ್ಯಾಂಡ್‌ಲರ್"}
+{"en": "Determines which app handles the Bug Report shortcut on your device.", "t": "ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಬಗ್ ವರದಿ ಮಾಡುವಿಕೆ ಶಾರ್ಟ್‌ಕಟ್ ಅನ್ನು ಯಾವ ಆ್ಯಪ್ ಹ್ಯಾಂಡಲ್ ಮಾಡುತ್ತದೆ ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ."}
+{"en": "Personal", "t": "ವೈಯಕ್ತಿಕ"}
+{"en": "This choice is no longer valid. Try again.", "t": "ಈ ಆಯ್ಕೆಯು ಇನ್ನು ಮುಂದೆ ಮಾನ್ಯವಾಗಿರುವುದಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."}
+{"en": "Press & hold power button", "t": "ಪವರ್ ಬಟನ್ ಅನ್ನು ಒತ್ತಿ ಹಿಡಿದುಕೊಳ್ಳಿ"}
+{"en": "Press & hold power button to access", "t": "ಇದನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಪವರ್ ಬಟನ್ ಅನ್ನು ಒತ್ತಿ ಹಿಡಿದುಕೊಳ್ಳಿ"}
+{"en": "Power menu", "t": "ಪವರ್ ಮೆನು"}
+{"en": "Access digital assistant", "t": "ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್ ಅನ್ನು ಪ್ರವೇಶಿಸಿ"}
+{"en": "Access power menu", "t": "ಪವರ್ ಮೆನು ಅನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಿ"}
+{"en": "Power menu:\nPress the power button and the volume up button at the same time", "t": "ಪವರ್ ಮೆನು:\nಪವರ್ ಬಟನ್ ಹಾಗೂ ವಾಲ್ಯೂಮ್ ಹೆಚ್ಚು ಮಾಡುವ ಬಟನ್ ಅನ್ನು ಒಂದೇ ಸಮಯದಲ್ಲಿ ಒತ್ತಿರಿ"}
+{"en": "Prevent ringing:\nPress a volume button for the shortcut", "t": "ರಿಂಗ್‌ ಆಗುವುದನ್ನು ತಡೆಯಿರಿ:\nಶಾರ್ಟ್‌ಕಟ್‌ಗಾಗಿ ವಾಲ್ಯೂಮ್ ಬಟನ್ ಅನ್ನು ಒತ್ತಿರಿ"}
+{"en": "Press & hold duration", "t": "ಒತ್ತಿ ಹಿಡಿಯುವಿಕೆ ಅವಧಿ"}
+{"en": "Adjust sensitivity by choosing how long to press & hold the power button", "t": "ಪವರ್ ಬಟನ್ ಅನ್ನು ಎಷ್ಟು ಹೊತ್ತು ಒತ್ತಿ ಹಿಡಿಯಬೇಕು ಎಂಬುದನ್ನು ಆಯ್ಕೆ ಮಾಡುವ ಮೂಲಕ ಸಂವೇದನೆಯನ್ನು ಅಡ್ಜಸ್ಟ್ ಮಾಡಿ"}
+{"en": "Show wallet", "t": "ವಾಲೆಟ್ ತೋರಿಸಿ"}
+{"en": "Allow access to wallet from lock screen", "t": "ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ ವಾಲೆಟ್‌ಗೆ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಿ"}
+{"en": "Show QR code scanner", "t": "QR ಕೋಡ್ ಸ್ಕ್ಯಾನರ್ ಅನ್ನು ತೋರಿಸಿ"}
+{"en": "Allow access to QR code scanner from lock screen", "t": "ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ QR ಕೋಡ್ ಸ್ಕ್ಯಾನರ್‌ಗೆ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಿ"}
+{"en": "Show device controls", "t": "ಸಾಧನ ನಿಯಂತ್ರಣಗಳನ್ನು ತೋರಿಸಿ"}
+{"en": "From the lockscreen", "t": "ಲಾಕ್‌ಸ್ಕ್ರೀನ್‌ನಿಂದ"}
+{"en": "Use device controls", "t": "ಸಾಧನ ನಿಯಂತ್ರಣಗಳನ್ನು ಬಳಸಿ"}
+{"en": "To use, first turn on \\u0022Show device controls\\u0022", "t": "ಅದನ್ನು ಬಳಸಲು, \"ಸಾಧನ ನಿಯಂತ್ರಣಗಳನ್ನು ತೋರಿಸಿ\" ಎಂಬುದನ್ನು ಮೊದಲು ಆನ್ ಮಾಡಿ"}
+{"en": "Clock size changes according to lock screen content", "t": "ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನ ಕಂಟೆಂಟ್‌ಗೆ ಅನುಗುಣವಾಗಿ ಗಡಿಯಾರದ ಗಾತ್ರ ಬದಲಾಗುತ್ತದೆ"}
+{"en": "Dynamic clock", "t": "ಡೈನಾಮಿಕ್ ಗಡಿಯಾರ"}
+{"en": "Shortcuts", "t": "ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು"}
+{"en": "Turn off VoLTE?", "t": "VoLTE ಅನ್ನು ಆಫ್ ಮಾಡಬೇಕೇ?"}
+{"en": "This also turns off your 5G connection.\nDuring a voice call, you can\\u2019t use the internet and some apps may not work.", "t": "ಇದು ನಿಮ್ಮ 5G ಸಂಪರ್ಕವನ್ನು ಸಹ ಆಫ್ ಮಾಡುತ್ತದೆ.\nಧ್ವನಿ ಕರೆಯ ಸಂದರ್ಭದಲ್ಲಿ, ನೀವು ಇಂಟರ್ನೆಟ್ ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ ಮತ್ತು ಕೆಲವು ಆ್ಯಪ್‌ಗಳು ಕೆಲಸ ಮಾಡದಿರಬಹುದು."}
+{"en": "Suspend execution for cached apps", "t": "ಕ್ಯಾಶ್ ಮಾಡಿದ ಆ್ಯಪ್‌ನ ಕಾರ್ಯಗತಗೊಳಿಸುವಿಕೆ ಅಮಾನತು ಮಾಡಿ"}
+{"en": "Never expires.", "t": "ಎಂದಿಗೂ ಅಂತ್ಯಗೊಳ್ಳುವುದಿಲ್ಲ."}
+{"en": "Lease never expires.", "t": "ಲೀಸ್ ಎಂದಿಗೂ ಅಂತ್ಯಗೊಳ್ಳುವುದಿಲ್ಲ."}
+{"en": "Allow screen overlays on Settings", "t": "ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸ್ಕ್ರೀನ್ ಓವರ್‌ಲೇಗಳನ್ನು ಅನುಮತಿಸಿ"}
+{"en": "Allow apps that can display over other apps to overlay Settings screens", "t": "ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಸ್ಕ್ರೀನ್‌ಗಳನ್ನು ಓವರ್‌ಲೇ ಮಾಡಲು ಇತರ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಡಿಸ್‌ಪ್ಲೇ ಮಾಡಬಹುದಾದ ಆ್ಯಪ್‌ಗಳನ್ನು ಅನುಮತಿಸಿ"}
+{"en": "Allow Mock Modem", "t": "ಅಣಕು ಮೋಡೆಮ್ ಅನ್ನು ಅನುಮತಿಸಿ"}
+{"en": "Allow this device to run Mock Modem service for instrumentation testing. Do not enable this during normal usage of the phone", "t": "ಇನ್‌ಸ್ಟ್ರುಮೆಂಟೇಶನ್ ಪರೀಕ್ಷೆಗಾಗಿ ಅಣಕು ಮೋಡೆಮ್ ಸೇವೆಯನ್ನು ರನ್ ಮಾಡಲು ಈ ಸಾಧನಕ್ಕೆ ಅನುಮತಿಸಿ. ಫೋನ್‌ನ ಸಾಮಾನ್ಯ ಬಳಕೆಯ ಸಮಯದಲ್ಲಿ ಇದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಬೇಡಿ"}
+{"en": "Disable screen share protections", "t": "ಸ್ಕ್ರೀನ್ ಹಂಚಿಕೆ ರಕ್ಷಣೆಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"}
+{"en": "Turn off system protections for sensitive app content for upcoming screen share sessions", "t": "ಮುಂಬರುವ ಸ್ಕ್ರೀನ್ ಹಂಚಿಕೊಳ್ಳುವಿಕೆ ಸೆಶನ್‌ಗಳಲ್ಲಿ ಸೂಕ್ಷ್ಮ ಆ್ಯಪ್ ಕಂಟೆಂಟ್‌ಗಾಗಿ ಸಿಸ್ಟಮ್ ರಕ್ಷಣೆಗಳನ್ನು ಆಫ್ ಮಾಡಿ"}
+{"en": "Pin media player", "t": "ಮೀಡಿಯಾ ಪ್ಲೇಯರ್ ಅನ್ನು ಪಿನ್ ಮಾಡಿ"}
+{"en": "To quickly resume playback, media player stays open in Quick Settings", "t": "ಪ್ಲೇಬ್ಯಾಕ್ ಅನ್ನು ತ್ವರಿತವಾಗಿ ಪುನರಾರಂಭಿಸಲು, ತ್ವರಿತ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಮೀಡಿಯಾ ಪ್ಲೇಯರ್ ತೆರೆದಿರುತ್ತದೆ"}
+{"en": "Show media on lock screen", "t": "ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಮೀಡಿಯಾ ಅನ್ನು ತೋರಿಸಿ"}
+{"en": "To quickly resume playback, media player stays open on lock screen", "t": "ಪ್ಲೇಬ್ಯಾಕ್ ಅನ್ನು ತ್ವರಿತವಾಗಿ ಪುನರಾರಂಭಿಸಲು, ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಮೀಡಿಯಾ ಪ್ಲೇಯರ್ ತೆರೆದಿರುತ್ತದೆ"}
+{"en": "Show Assistant media recommendations", "t": "Assistant ಮಾಧ್ಯಮ ಶಿಫಾರಸುಗಳನ್ನು ತೋರಿಸಿ"}
+{"en": "Based on your activity", "t": "ನಿಮ್ಮ ಚಟುವಟಿಕೆಯ ಆಧಾರದ ಮೇಲೆ"}
+{"en": "Hide player", "t": "ಪ್ಲೇಯರ್ ಮರೆಮಾಡಿ"}
+{"en": "Show player", "t": "ಪ್ಲೇಯರ್ ತೋರಿಸಿ"}
+{"en": "Allow camera software extensions", "t": "ಕ್ಯಾಮರಾ ಸಾಫ್ಟ್‌ವೇರ್ ಎಕ್ಸ್‌ಟೆನ್ಶನ್‌ಗಳನ್ನು ಅನುಮತಿಸಿ"}
+{"en": "Enables the default software implementation of advanced camera features, such as HDR, Night or other camera extensions.", "t": "HDR, ರಾತ್ರಿ ಅಥವಾ ಇತರ ಕ್ಯಾಮರಾ ಎಕ್ಸ್‌ಟೆನ್ಶನ್‌ಗಳಂತಹ ಸುಧಾರಿತ ಕ್ಯಾಮರಾ ಫೀಚರ್‌ಗಳ ಡೀಫಾಲ್ಟ್ ಸಾಫ್ಟ್‌ವೇರ್ ಕಾರ್ಯಗತಗೊಳಿಸುವಿಕೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ."}
+{"en": "Bluetooth will turn on", "t": "ಬ್ಲೂಟೂತ್ ಆನ್ ಆಗುತ್ತದೆ"}
+{"en": "Internet", "t": "ಇಂಟರ್ನೆಟ್"}
+{"en": "Calls & SMS", "t": "ಕರೆಗಳು & SMS"}
+{"en": "Wi\\u2011Fi calling", "t": "ವೈ-ಫೈ ಕರೆ ಮಾಡುವಿಕೆ"}
+{"en": "Make and receive calls over Wi\\u2011Fi", "t": "ವೈ-ಫೈ ಮೇಲೆ ಕರೆಗಳನ್ನು ಮಾಡಿ ಮತ್ತು ಸ್ವೀಕರಿಸಿ"}
+{"en": "preferred", "t": "ಆದ್ಯತೆ ನೀಡಲಾಗುತ್ತದೆ"}
+{"en": "preferred for calls", "t": "ಕರೆಗಳಿಗಾಗಿ ಪ್ರಾಶಸ್ತ್ಯ ನೀಡಲಾಗಿದೆ"}
+{"en": "unavailable", "t": "ಲಭ್ಯವಿಲ್ಲ"}
+{"en": "Temporarily unavailable", "t": "ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ"}
+{"en": "Network preferences", "t": "ನೆಟ್‌ವರ್ಕ್ ಪ್ರಾಶಸ್ತ್ಯಗಳು"}
+{"en": "network connection, internet, wireless, data, wifi, wi-fi, wi fi, cellular, mobile, cell carrier, 4g, 3g, 2g, lte", "t": "ನೆಟ್‌ವರ್ಕ್ ಕನೆಕ್ಷನ್, ಇಂಟರ್ನೆಟ್, ವೈರ್‌ಲೆಸ್, ಡೇಟಾ, ವೈಫೈ, ವೈ-ಫೈ, ವೈ ಫೈ, ಸೆಲ್ಯುಲಾರ್, ಮೊಬೈಲ್, ಸೆಲ್ ವಾಹಕ, 4g, 3g, 2g, LTE"}
+{"en": "Reset your internet?", "t": "ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಅನ್ನು ರೀಸೆಟ್ ಮಾಡಬೇಕೇ?"}
+{"en": "Resetting your internet\\u2026", "t": "ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಅನ್ನು ರೀಸೆಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ…"}
+{"en": "Fix connectivity", "t": "ಸಂಪರ್ಕ ಕಲ್ಪಿಸುವಿಕೆಯ ದೋಷವನ್ನು ಸರಿಪಡಿಸಿ"}
+{"en": "Networks available", "t": "ನೆಟ್‌ವರ್ಕ್‌ಗಳು ಲಭ್ಯವಿವೆ"}
+{"en": "To switch networks, disconnect ethernet", "t": "ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ಬದಲಿಸಲು, ಇಥರ್ನೆಟ್ ಅನ್ನು ಡಿಸ್‌ಕನೆಕ್ಟ್ ಮಾಡಿ"}
+{"en": "W+ connections", "t": "W+ ಕನೆಕ್ಷನ್‌ಗಳು"}
+{"en": "Allow Google Fi to use W+ networks to improve speed and coverage", "t": "ವೇಗ ಮತ್ತು ಕವರೇಜ್ ಅನ್ನು ಸುಧಾರಿಸಲು W+ ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ಬಳಸಲು Google Fi ಅನ್ನು ಅನುಮತಿಸಿ"}
+{"en": "W+ network", "t": "W+ ನೆಟ್‌ವರ್ಕ್"}
+{"en": "mobile data", "t": "ಮೊಬೈಲ್ ಡೇಟಾ"}
+{"en": "Temporarily connected", "t": "ತಾತ್ಕಾಲಿಕವಾಗಿ ಕನೆಕ್ಟ್ ಮಾಡಲಾಗಿದೆ"}
+{"en": "No connection", "t": "ಯಾವುದೇ ಕನೆಕ್ಷನ್ ಇಲ್ಲ"}
+{"en": "Mobile data won\\u0027t auto\\u2011connect", "t": "ಮೊಬೈಲ್ ಡೇಟಾ ಸ್ವಯಂ-ಕನೆಕ್ಟ್ ಆಗುವುದಿಲ್ಲ"}
+{"en": "your carrier", "t": "ನಿಮ್ಮ ವಾಹಕ"}
+{"en": "Not allowed by your organization", "t": "ನಿಮ್ಮ ಸಂಸ್ಥೆಯಿಂದ ಅನುಮತಿಸಲಾಗಿಲ್ಲ"}
+{"en": "Reset notification importance completed.", "t": "ರೀಸೆಟ್ ನೋಟಿಫಿಕೇಶನ್ ಪ್ರಾಮುಖ್ಯತೆ ಪೂರ್ಣಗೊಂಡಿದೆ."}
+{"en": "A device wants to access your messages. Tap for details.", "t": "ಒಂದು ಸಾಧನವು ನಿಮ್ಮ ಸಂದೇಶಗಳಿಗೆ ಪ್ರವೇಶಿಸಲು ಬಯಸುತ್ತದೆ. ವಿವರಗಳಿಗಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ."}
+{"en": "A device wants to access your contacts and call log. Tap for details.", "t": "ಒಂದು ಸಾಧನವು ನಿಮ್ಮ ಸಂಪರ್ಕಗಳು ಮತ್ತು ಕರೆಯ ಲಾಗ್‌ಗೆ ಪ್ರವೇಶಿಸಲು ಬಯಸುತ್ತದೆ. ವಿವರಗಳಿಗಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ."}
+{"en": "Allow access to contacts and call log?", "t": "ಸಂಪರ್ಕಗಳು ಮತ್ತು ಕರೆಯ ಲಾಗ್‌ಗೆ ಪ್ರವೇಶಿಸಲು ಅನುಮತಿಸಬೇಕೇ?"}
+{"en": "Brightness", "t": "ಪ್ರಖರತೆ"}
+{"en": "Lock display", "t": "ಲಾಕ್ ಡಿಸ್‌ಪ್ಲೇ"}
+{"en": "Appearance", "t": "ನೋಟ"}
+{"en": "Other display controls", "t": "ಇತರ ಡಿಸ್‌ಪ್ಲೇ ನಿಯಂತ್ರಣಗಳು"}
+{"en": "Use Dark theme", "t": "ಡಾರ್ಕ್‌ ಥೀಮ್ ಬಳಸಿ"}
+{"en": "Use Bluetooth", "t": "ಬ್ಲೂಟೂತ್ ಬಳಸಿ"}
+{"en": "Use prevent ringing", "t": "ರಿಂಗ್‌ ಆಗುವುದನ್ನು ತಡೆಯುವ ಸ್ವಿಚ್ ಬಳಸಿ"}
+{"en": "Use Wi\\u2011Fi hotspot", "t": "ವೈ-ಫೈ ಹಾಟ್‌ಸ್ಪಾಟ್ ಬಳಸಿ"}
+{"en": "Use app pinning", "t": "ಆ್ಯಪ್ ಪಿನ್ನಿಂಗ್ ಬಳಸಿ"}
+{"en": "Use print service", "t": "ಪ್ರಿಂಟ್ ಸೇವೆಯನ್ನು ಬಳಸಿ"}
+{"en": "Allow user switch", "t": "ಬಳಕೆದಾರರ ಬದಲಾಯಿಸುವಿಕೆಯನ್ನು ಅನುಮತಿಸಿ"}
+{"en": "allow, multiple, user, permit, many", "t": "ಅನುಮತಿಸಿ, ಬಹು, ಬಳಕೆದಾರರು, ಪರವಾನಗಿ, ಹಲವು"}
+{"en": "multiple, users, profiles, people, accounts, switch, many", "t": "ಅನೇಕ, ಬಳಕೆದಾರರು, ಪ್ರೊಫೈಲ್‌ಗಳು, ಜನರು, ಖಾತೆಗಳು, ಸ್ವಿಚ್, ಹಲವು"}
+{"en": "Use graphics driver preferences", "t": "ಗ್ರಾಫಿಕ್ಸ್ ಡ್ರೈವರ್ ಆದ್ಯತೆಗಳನ್ನು ಬಳಸಿ"}
+{"en": "Use Night Light", "t": "ನೈಟ್ ಲೈಟ್ ಬಳಸಿ"}
+{"en": "Use NFC", "t": "NFC ಅನ್ನು ಬಳಸಿ"}
+{"en": "Use adaptive brightness", "t": "ಅಡಾಪ್ಟಿವ್ ಪ್ರಖರತೆಯನ್ನು ಬಳಸಿ"}
+{"en": "Use Wi‑Fi calling", "t": "ವೈ-ಫೈ ಕರೆ ಮಾಡುವಿಕೆಯನ್ನು ಬಳಸಿ"}
+{"en": "Smart Forwarding", "t": "ಸ್ಮಾರ್ಟ್ ಫಾರ್ವರ್ಡ್ ಮಾಡುವಿಕೆ"}
+{"en": "Smart Forwarding Enabled", "t": "ಸ್ಮಾರ್ಟ್ ಫಾರ್ವರ್ಡ್ ಮಾಡುವಿಕೆ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"}
+{"en": "Smart Forwarding Disabled", "t": "ಸ್ಮಾರ್ಟ್ ಫಾರ್ವರ್ಡ್ ಮಾಡುವಿಕೆ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"}
+{"en": "Call Settings", "t": "ಕರೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"}
+{"en": "Updating Settings...", "t": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ..."}
+{"en": "Call Settings error", "t": "ಕರೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ದೋಷ"}
+{"en": "Network or SIM error.", "t": "ನೆಟ್‌ವರ್ಕ್ ಅಥವಾ SIM ದೋಷ."}
+{"en": "Sim is not activated.", "t": "ಸಿಮ್ ಸಕ್ರಿಯಗೊಂಡಿಲ್ಲ."}
+{"en": "Enter Phone numbers", "t": "ಫೋನ್ ಸಂಖ್ಯೆಗಳನ್ನು ನಮೂದಿಸಿ"}
+{"en": "Enter Phone number", "t": "ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ"}
+{"en": "Phone number is missing.", "t": "ಫೋನ್ ಸಂಖ್ಯೆ ತಪ್ಪಿಹೋಗಿದೆ."}
+{"en": "Allow 2G", "t": "2G ಅನ್ನು ಅನುಮತಿಸಿ"}
+{"en": "2G is less secure, but may improve your connection in some locations. For emergency calls, 2G is always allowed.", "t": "2G ಅಷ್ಟು ಸುರಕ್ಷಿತವಲ್ಲ, ಆದರೆ ಕೆಲವು ಸ್ಥಳಗಳಲ್ಲಿ ನಿಮ್ಮ ಕನೆಕ್ಷನ್ ಅನ್ನು ಸುಧಾರಿಸಬಹುದು. ತುರ್ತು ಕರೆಗಳಿಗಾಗಿ 2G ಅನ್ನು ಯಾವಾಗಲೂ ಅನುಮತಿಸಲಾಗುತ್ತದೆ."}
+{"en": "Allow only encrypted networks", "t": "ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್ ನೆಟ್‌ವರ್ಕ್ ಮಾತ್ರ ಅನುಮತಿಸಿ"}
+{"en": "This is more secure but may limit your mobile network connection in some locations. Emergency calling is always allowed.", "t": "ಇದು ಹೆಚ್ಚು ಸುರಕ್ಷಿತವಾಗಿದೆ ಆದರೆ ಕೆಲವು ಸ್ಥಳಗಳಲ್ಲಿ ನಿಮ್ಮ ಮೊಬೈಲ್ ನೆಟ್‌ವರ್ಕ್ ಕನೆಕ್ಷನ್ ಅನ್ನು ಮಿತಿಗೊಳಿಸಬಹುದು. ತುರ್ತು ಕರೆ ಮಾಡುವಿಕೆಯನ್ನು ಯಾವಾಗಲೂ ಅನುಮತಿಸಲಾಗುತ್ತದೆ."}
+{"en": "All services", "t": "ಎಲ್ಲಾ ಸೇವೆಗಳು"}
+{"en": "Show clipboard access", "t": "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಆ್ಯಕ್ಸೆಸ್ ಅನ್ನು ತೋರಿಸಿ"}
+{"en": "Show a message when apps access text, images, or other content you\\u2019ve copied", "t": "ಆ್ಯಪ್‌ಗಳು ನೀವು ನಕಲಿಸಿರುವ ಪಠ್ಯ, ಚಿತ್ರಗಳು ಅಥವಾ ಇತರ ವಿಷಯವನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಿದಾಗ ಸಂದೇಶವೊಂದನ್ನು ತೋರಿಸಿ"}
+{"en": "Ultra-Wideband (UWB)", "t": "ಅಲ್ಟ್ರಾ-ವೈಡ್‌ಬ್ಯಾಂಡ್ (UWB)"}
+{"en": "Helps identify the relative position of nearby devices that have UWB", "t": "UWB ಹೊಂದಿರುವ ಸಮೀಪದ ಸಾಧನಗಳ ಸಂಬಂಧಿತ ಸ್ಥಾನವನ್ನು ಗುರುತಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ"}
+{"en": "Turn off airplane mode to use UWB", "t": "UWB ಬಳಸಲು ಏರ್‌ಪ್ಲೇನ್ ಮೋಡ್ ಅನ್ನು ಆಫ್ ಮಾಡಿ"}
+{"en": "UWB is unavailable in the current location", "t": "ಪ್ರಸ್ತುತ ಸ್ಥಳದಲ್ಲಿ UWB ಲಭ್ಯವಿಲ್ಲ"}
+{"en": "Thread", "t": "ಥ್ರೆಡ್"}
+{"en": "Use Thread", "t": "ಥ್ರೆಡ್ ಅನ್ನು ಬಳಸಿ"}
+{"en": "Learn more about Thread", "t": "ಥ್ರೆಡ್ ಕುರಿತು ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"}
+{"en": "Camera access", "t": "ಕ್ಯಾಮರಾ ಪ್ರವೇಶದ ಅನುಮತಿ"}
+{"en": "Microphone access", "t": "ಮೈಕ್ರೊಫೋನ್‌ ಪ್ರವೇಶದ ಅನುಮತಿ"}
+{"en": "For apps and services", "t": "ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ಸೇವೆಗಳಿಗಾಗಿ"}
+{"en": "For apps and services. If this setting is off, microphone data may still be shared when you call an emergency number.", "t": "ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ಸೇವೆಗಳಿಗಾಗಿ. ಈ ಸೆಟ್ಟಿಂಗ್ ಆಫ್ ಆಗಿದ್ದರೆ, ನೀವು ತುರ್ತು ಸಂಖ್ಯೆಗೆ ಕರೆ ಮಾಡಿದಾಗಲೂ ಮೈಕ್ರೊಫೋನ್ ಡೇಟಾವನ್ನು ಹಂಚಿಕೊಳ್ಳಬಹುದು."}
+{"en": "Previous", "t": "ಹಿಂದಿನದು"}
+{"en": "Color preview", "t": "ಬಣ್ಣ ಪೂರ್ವವೀಕ್ಷಣೆ"}
+{"en": "SIM access request", "t": "SIM ಆ್ಯಕ್ಸೆಸ್ ವಿನಂತಿ"}
+{"en": "A device wants to access your SIM. Tap for details.", "t": "ಸಾಧನವು ನಿಮ್ಮ SIM ಅನ್ನು ಪ್ರವೇಶಿಸಲು ಬಯಸುತ್ತದೆ. ವಿವರಗಳಿಗಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ."}
+{"en": "Allow access to SIM?", "t": "SIM ಗೆ ಪ್ರವೇಶಾವಕಾಶವನ್ನು ಅನುಮತಿಸುವುದೇ?"}
+{"en": "Bluetooth device available", "t": "ಬ್ಲೂಟೂತ್ ಸಾಧನ ಲಭ್ಯವಿದೆ"}
+{"en": "A device wants to connect. Tap for details.", "t": "ಸಂಪರ್ಕಿಸಲು ಬಯಸುವ ಸಾಧನ. ವಿವರಗಳಿಗಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ."}
+{"en": "Connect to Bluetooth device?", "t": "ಬ್ಲೂಟೂತ್‌‌ ಸಾಧನಕ್ಕೆ ಸಂಪರ್ಕಿಸುವುದೇ?"}
+{"en": "Don\\u2019t connect", "t": "ಕನೆಕ್ಟ್ ಮಾಡಬೇಡಿ"}
+{"en": "Choose a screen saver", "t": "ಸ್ಕ್ರೀನ್‌ ಸೇವರ್ ಆಯ್ಕೆಮಾಡಿ"}
+{"en": "Show additional information", "t": "ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿಯನ್ನು ತೋರಿಸಿ"}
+{"en": "Display things like the time, weather, or other information on the screen saver", "t": "ಸ್ಕ್ರೀನ್ ಸೇವರ್‌ನಲ್ಲಿ ಸಮಯ, ಹವಾಮಾನ ಅಥವಾ ಇತರ ಮಾಹಿತಿಯಂತಹ ವಿಷಯಗಳನ್ನು ಪ್ರದರ್ಶಿಸಿ"}
+{"en": "Show home controls", "t": "ಹೋಮ್ ನಿಯಂತ್ರಣಗಳನ್ನು ತೋರಿಸಿ"}
+{"en": "Show home controls button from the screen saver", "t": "ಸ್ಕ್ರೀನ್ ಸೇವರ್‌ನಿಂದ ಹೋಮ್ ಕಂಟ್ರೋಲ್‌ಗಳ ಬಟನ್ ಅನ್ನು ತೋರಿಸಿ"}
+{"en": "Choose your screen saver", "t": "ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ಸೇವರ್ ಆಯ್ಕೆಮಾಡಿ"}
+{"en": "Choose what you’ll see on your screen when your tablet is docked. Your device may use more energy when a screen saver is used.", "t": "ನಿಮ್ಮ ಟ್ಯಾಬ್ಲೆಟ್ ಅನ್ನು ಡಾಕ್ ಮಾಡಿದಾಗ ನಿಮ್ಮ ಸ್ಕ್ರೀನ್‌ನ ಮೇಲೆ ನಿಮಗೇನು ಕಾಣಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಸ್ಕ್ರೀನ್ ಸೇವರ್ ಬಳಸಿದಾಗ ನಿಮ್ಮ ಸಾಧನ ಹೆಚ್ಚಿನ ಶಕ್ತಿಯನ್ನು ಬಳಸಬಹುದು."}
+{"en": "Customize", "t": "ಕಸ್ಟಮೈಸ್ ಮಾಡಿ"}
+{"en": "A reboot is required to enable freeform window support.", "t": "ಫ್ರೀಫಾರ್ಮ್ ವಿಂಡೋ ಬೆಂಬಲವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ರೀಬೂಟ್ ಮಾಡುವ ಅಗತ್ಯವಿದೆ."}
+{"en": "A reboot is required to update availability of freeform windows.", "t": "ಫ್ರೀಫಾರ್ಮ್ ವಿಂಡೋಗಳ ಲಭ್ಯತೆಯನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ರೀಬೂಟ್ ಅಗತ್ಯವಿದೆ."}
+{"en": "A reboot is required to enable freeform windows on secondary displays.", "t": "ಎರಡನೇ ಡಿಸ್‌ಪ್ಲೇಗಳಲ್ಲಿ ಫ್ರೀಫಾರ್ಮ್ ವಿಂಡೋಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ರೀಬೂಟ್ ಅಗತ್ಯವಿದೆ."}
+{"en": "Reboot now", "t": "ಈಗಲೇ ರೀಬೂಟ್ ಮಾಡಿ"}
+{"en": "Reboot later", "t": "ನಂತರ ರೀಬೂಟ್ ಮಾಡಿ"}
+{"en": "Head tracking", "t": "ಹೆಡ್ ಟ್ರ್ಯಾಕಿಂಗ್"}
+{"en": "Audio changes as you move your head to sound more natural", "t": "ಆಡಿಯೋ ಇನ್ನಷ್ಟು ನೈಜವಾಗಿ ಕೇಳಿಸಲು ನಿಮ್ಮ ತಲೆಯನ್ನು ಸರಿಸಿದಾಗಲೆಲ್ಲಾ ಆಡಿಯೋ ಬದಲಾಗುತ್ತದೆ"}
+{"en": "Sync permissions from phone", "t": "ಫೋನ್‌ನಿಂದ ಅನುಮತಿಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಿ"}
+{"en": "Give your watch the same app permissions that you’ve allowed on this phone", "t": "ಈ ಫೋನ್‌ನಲ್ಲಿ ನೀವು ಅನುಮತಿಸಿದ ಆ್ಯಪ್ ಅನುಮತಿಗಳನ್ನು ನಿಮ್ಮ ವಾಚ್‌ಗೂ ಸಹ ನೀಡಿ"}
+{"en": "Audio device type", "t": "ಆಡಿಯೋ ಸಾಧನದ ಪ್ರಕಾರ"}
+{"en": "Speaker", "t": "ಸ್ಪೀಕರ್"}
+{"en": "Headphones", "t": "ಹೆಡ್‌ಫೋನ್‌ಗಳು"}
+{"en": "Hearing device", "t": "ಶ್ರವಣ ಸಾಧನ"}
+{"en": "Car", "t": "ಕಾರ್"}
+{"en": "Network download rate limit", "t": "ನೆಟ್‌ವರ್ಕ್ ಡೌನ್‌ಲೋಡ್ ದರದ ಮಿತಿ"}
+{"en": "Configure the network bandwidth ingress rate limit which is applied to all networks that provide internet connectivity.", "t": "ಇಂಟರ್ನೆಟ್ ಕನೆಕ್ಟಿವಿಟಿಯನ್ನು ಒದಗಿಸುವ ಎಲ್ಲಾ ನೆಟ್‌ವರ್ಕ್‌ಗಳಿಗೆ ಅನ್ವಯಿಸಲಾಗುವ ನೆಟ್‌ವರ್ಕ್ ಬ್ಯಾಂಡ್‌ವಿಡ್ತ್ ಪ್ರವೇಶ ದರದ ಮಿತಿಯನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ."}
+{"en": "Configure network download rate limit", "t": "ನೆಟ್‌ವರ್ಕ್ ಡೌನ್‌ಲೋಡ್ ದರದ ಮಿತಿಯನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ"}
+{"en": "No limit", "t": "ಯಾವುದೇ ಮಿತಿಯಿಲ್ಲ"}
+{"en": "Disable child process restrictions", "t": "ಮಕ್ಕಳ ಪ್ರಕ್ರಿಯೆಯ ನಿರ್ಬಂಧಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"}
+{"en": "Disable restrictions on the system resource usage of the app child processes", "t": "ಮಕ್ಕಳು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಿದ ಆ್ಯಪ್‌ನ ಸಿಸ್ಟಂ ಮಾಹಿತಿಯ ಮೂಲದ ಬಳಕೆಯ ಮೇಲಿನ ನಿರ್ಬಂಧಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"}
+{"en": "Force enable Notes role", "t": "ಟಿಪ್ಪಣಿಗಳ ಪಾತ್ರವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ಒತ್ತಾಯಿಸಿ"}
+{"en": "Enable note-taking system integrations via the Notes role. If the Notes role is already enabled, does nothing. Requires reboot.", "t": "ಟಿಪ್ಪಣಿಗಳ ರೋಲ್ ಅನ್ನು ಬಳಸಿಕೊಂಡು ಟಿಪ್ಪಣಿ-ತೆಗೆದುಕೊಳ್ಳುವ ಸಿಸ್ಟಮ್ ಸಂಯೋಜನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ. ಟಿಪ್ಪಣಿಗಳ ರೋಲ್ ಅನ್ನು ಈಗಾಗಲೇ ಸಕ್ರಿಯಗೊಳಿಸಿದ್ದರೆ, ಏನನ್ನೂ ಮಾಡುವುದಿಲ್ಲ. ರೀಬೂಟ್ ಮಾಡುವ ಅಗತ್ಯವಿದೆ."}
+{"en": "Broadcast", "t": "ಪ್ರಸಾರ"}
+{"en": "Listen to broadcasts that are playing near you", "t": "ನಿಮ್ಮ ಹತ್ತಿರ ಪ್ಲೇ ಆಗುತ್ತಿರುವ ಪ್ರಸಾರಗಳನ್ನು ಆಲಿಸಿ"}
+{"en": "Broadcast media to devices near you, or listen to someone else’s broadcast", "t": "ನಿಮ್ಮ ಹತ್ತಿರದ ಸಾಧನಗಳಿಗೆ ಮಾಧ್ಯಮವನ್ನು ಪ್ರಸಾರ ಮಾಡಿ ಅಥವಾ ಬೇರೆಯವರ ಪ್ರಸಾರವನ್ನು ಆಲಿಸಿ"}
+{"en": "Broadcasts", "t": "ಪ್ರಸಾರಗಳು"}
+{"en": "Listening to", "t": "ಈ ಹಾಡು ಕೇಳಿಸುತ್ತಿದೆ"}
+{"en": "Find broadcasts", "t": "ಪ್ರಸಾರಗಳನ್ನು ಹುಡುಕಿ"}
+{"en": "Leave broadcast", "t": "ಪ್ರಸಾರವನ್ನು ತೊರೆಯಿರಿ"}
+{"en": "Enter password", "t": "ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ"}
+{"en": "Can\\u2019t connect. Try again.", "t": "ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."}
+{"en": "Can\\u2019t join the broadcast", "t": "ಪ್ರಸಾರಕ್ಕೆ ಸೇರಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"}
+{"en": "To start listening, center the QR code below", "t": "ಆಲಿಸುವುದಕ್ಕೆ ಪ್ರಾರಂಭಿಸಲು, ಕ್ಯಾಮರಾವನ್ನು ಕೆಳಗಿನ QR ಕೋಡ್ ಮೇಲೆ ಕೇಂದ್ರೀಕರಿಸಿ"}
+{"en": "Convert to eSIM", "t": "eSIM ಗೆ ಪರಿವರ್ತಿಸಿ"}
+{"en": "Transfer eSIM to another device", "t": "eSIM ಅನ್ನು ಬೇರೊಂದು ಸಾಧನಕ್ಕೆ ವರ್ಗಾಯಿಸಿ"}
+{"en": "Apps installed in the background", "t": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾದ ಆ್ಯಪ್‍ಗಳು"}
+{"en": "No apps installed in the background", "t": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಯಾವುದೇ ಆ್ಯಪ್‌ಗಳಿಲ್ಲ"}
+{"en": "Aspect ratio", "t": "ದೃಶ್ಯಾನುಪಾತ"}
+{"en": "Suggested apps", "t": "ಸೂಚಿಸಿರುವ ಆ್ಯಪ್‌ಗಳು"}
+{"en": "Changed apps", "t": "ಬದಲಿಸಲಾದ ಆ್ಯಪ್"}
+{"en": "App default", "t": "ಆ್ಯಪ್ ಡೀಫಾಲ್ಟ್"}
+{"en": "Half screen", "t": "ಅರ್ಧ ಸ್ಕ್ರೀನ್"}
+{"en": "Device aspect ratio", "t": "ಸಾಧನದ ದೃಶ್ಯಾನುಪಾತ"}
+{"en": "The app will restart when you change aspect ratio. You may lose unsaved changes. Some apps may not be optimized for certain aspect ratios.", "t": "ನೀವು ದೃಶ್ಯಾನುಪಾತವನ್ನು ಬದಲಾಯಿಸಿದಾಗ ಆ್ಯಪ್ ಮರುಪ್ರಾರಂಭವಾಗುತ್ತದೆ. ಸೇವ್ ಮಾಡದಿರುವ ಬದಲಾವಣೆಗಳನ್ನು ನೀವು ಕಳೆದುಕೊಳ್ಳಬಹುದು. ಕೆಲವು ಆ್ಯಪ್‌ಗಳನ್ನು ನಿರ್ದಿಷ್ಟ ದೃಶ್ಯಾನುಪಾತಗಳಿಗಾಗಿ ಆಪ್ಟಿಮೈಸ್ ಮಾಡಿಲ್ಲದಿರಬಹುದು."}
+{"en": "Aspect ratio (experimental)", "t": "ದೃಶ್ಯಾನುಪಾತ (ಪ್ರಾಯೋಗಿಕ)"}
+{"en": "Aspect ratio (experiment)", "t": "ದೃಶ್ಯಾನುಪಾತ (ಪ್ರಯೋಗ)"}
+{"en": "Aspect ratio (labs)", "t": "ದೃಶ್ಯಾನುಪಾತ (ಲ್ಯಾಬ್ಸ್)"}
+{"en": "Experiment", "t": "ಪ್ರಯೋಗ"}
+{"en": "Labs", "t": "ಲ್ಯಾಬ್ಸ್"}
+{"en": "Fingerprint sensor", "t": "ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಸೆನ್ಸರ್"}
+{"en": "Flash notifications", "t": "ಫ್ಲ್ಯಾಶ್ ನೋಟಿಫಿಕೇಶನ್‌ಗಳು"}
+{"en": "About flash notifications", "t": "ಫ್ಲ್ಯಾಶ್ ನೋಟಿಫಿಕೇಶನ್‌ಗಳ ಕುರಿತು"}
+{"en": "On / Camera flash", "t": "ಆನ್ / ಕ್ಯಾಮರಾ ಫ್ಲ್ಯಾಶ್"}
+{"en": "On / Screen flash", "t": "ಆನ್ / ಸ್ಕ್ರೀನ್ ಫ್ಲ್ಯಾಶ್"}
+{"en": "On / Camera and screen flash", "t": "ಆನ್ / ಕ್ಯಾಮರಾ ಮತ್ತು ಸ್ಕ್ರೀನ್ ಫ್ಲ್ಯಾಶ್"}
+{"en": "Flash the camera light or the screen when you receive notifications or when alarms sound", "t": "ನೀವು ಅಧಿಸೂಚನೆಗಳನ್ನು ಸ್ವೀಕರಿಸಿದಾಗ ಅಥವಾ ಅಲಾರಾಂಗಳು ಸದ್ದು ಮಾಡಿದಾಗ ಕ್ಯಾಮರಾ ಲೈಟ್ ಅಥವಾ ಸ್ಕ್ರೀನ್ ಅನ್ನು ಫ್ಲ್ಯಾಶ್ ಮಾಡಿ"}
+{"en": "Flash the screen when you receive notifications or when alarms sound", "t": "ನೀವು ಅಧಿಸೂಚನೆಗಳನ್ನು ಸ್ವೀಕರಿಸಿದಾಗ ಅಥವಾ ಅಲಾರಾಂಗಳು ಸದ್ದು ಮಾಡಿದಾಗ ಸ್ಕ್ರೀನ್ ಅನ್ನು ಫ್ಲ್ಯಾಶ್ ಮಾಡಿ"}
+{"en": "Use flash notifications with caution if you\\u0027re light sensitive", "t": "ನಿಮಗೆ ಬೆಳಕಿನಿಂದ ಕಿರಿಕಿರಿಯಾದರೆ, ಫ್ಲ್ಯಾಶ್ ನೋಟಿಫಿಕೇಶನ್‌ಗಳನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಬಳಸಿ"}
+{"en": "flash, light, hard of hearing, hearing loss", "t": "ಫ್ಲ್ಯಾಷ್, ಲೈಟ್, ಕಿವುಡುತನ, ಶ್ರವಣ ದೋಷ"}
+{"en": "Camera flash", "t": "ಕ್ಯಾಮರಾ ಫ್ಲ್ಯಾಶ್"}
+{"en": "Screen flash", "t": "ಸ್ಕ್ರೀನ್ ಫ್ಲ್ಯಾಶ್"}
+{"en": "Screen flash color", "t": "ಸ್ಕ್ರೀನ್ ಫ್ಲ್ಯಾಶ್ ಬಣ್ಣ"}
+{"en": "Azure", "t": "ಆಕಾಶ ನೀಲಿ"}
+{"en": "Spring green", "t": "ವಸಂತಕಾಲದ ಹಸಿರು"}
+{"en": "Chartreuse green", "t": "ಚಾರ್ಟ್ರೂಸ್ ಹಸಿರು"}
+{"en": "Rose", "t": "ಗುಲಾಬಿ"}
+{"en": "Violet", "t": "ನೇರಳೆ"}
+{"en": "This app can only be opened in 1 window", "t": "ಈ ಆ್ಯಪ್ ಅನ್ನು 1 ವಿಂಡೋದಲ್ಲಿ ಮಾತ್ರ ತೆರೆಯಬಹುದು"}
+{"en": "Turns light screens dark and dark screens light", "t": "ಡಾರ್ಕ್‌ ಸ್ಕ್ರೀನ್‌ಗಳನ್ನು ಲೈಟ್ ಆಗಿಯೂ ಹಾಗೂ ಲೈಟ್ ಆದ ಸ್ಕ್ರೀನ್‌ಗಳನ್ನು ಡಾರ್ಕ್ ಆಗಿ ಪರಿವರ್ತಿಸುತ್ತದೆ"}
+{"en": "Zoom in on the screen", "t": "ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಝೂಮ್‌ ಇನ್‌ ಮಾಡಿ"}
+{"en": "Your device name is visible to apps you installed. It may also be seen by other people when you connect to Bluetooth devices, connect to a Wi-Fi network or set up a Wi-Fi hotspot.", "t": "ನೀವು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಆ್ಯಪ್‌ಗಳಿಗೆ ನಿಮ್ಮ ಸಾಧನದ ಹೆಸರು ಗೋಚರಿಸುತ್ತದೆ. ನೀವು ಬ್ಲೂಟೂತ್ ಸಾಧನಗಳಿಗೆ ಕನೆಕ್ಟ್ ಮಾಡಿದಾಗ, ವೈ-ಫೈ ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಕನೆಕ್ಟ್ ಮಾಡಿದಾಗ ಅಥವಾ ವೈ-ಫೈ ಹಾಟ್‌ಸ್ಪಾಟ್ ಅನ್ನು ಸೆಟಪ್ ಮಾಡಿದಾಗ ಇತರ ಜನರು ಸಹ ಅದನ್ನು ನೋಡಬಹುದು."}
+{"en": "Grammatical gender", "t": "ವ್ಯಾಕರಣ ಲಿಂಗ"}
+{"en": "Select Grammatical gender", "t": "ವ್ಯಾಕರಣದ ಲಿಂಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ"}
+{"en": "Scanning for deceptive apps", "t": "ಮೋಸಗೊಳಿಸುವ ಆ್ಯಪ್‌ಗಳಿಗಾಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗುತ್ತಿದೆ"}
+{"en": "Check app activity for phishing", "t": "ಫಿಶಿಂಗ್‌ಗಾಗಿ ಆ್ಯಪ್‌ನ ಚಟುವಟಿಕೆಯನ್ನು ಪರಿಶೀಲಿಸಿ"}
+{"en": "Use scanning for deceptive apps", "t": "ಮೋಸಗೊಳಿಸುವ ಆ್ಯಪ್‌ಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಲು ಸ್ಕ್ಯಾನಿಂಗ್ ಬಳಸಿ"}
+{"en": "Use scanning for deceptive apps for work", "t": "ಕೆಲಸದ ಸ್ಥಳದಲ್ಲಿ ಮೋಸಗೊಳಿಸುವ ಆ್ಯಪ್‌ಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಲು ಸ್ಕ್ಯಾನಿಂಗ್ ಬಳಸಿ"}
+{"en": "Password is now set up", "t": "ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಈಗ ಸೆಟಪ್ ಮಾಡಲಾಗಿದೆ"}
+{"en": "Show pointer while hovering", "t": "ಹೋವರ್ ಮಾಡುವಾಗ ಪಾಯಿಂಟರ್ ಅನ್ನು ತೋರಿಸಿ"}
+{"en": "Media DRM settings", "t": "ಮೀಡಿಯಾ DRM ಸೆಟ್ಟಿಂಗ್‌ಗಳು"}
+{"en": "Force Software Secure Crypto", "t": "ಸಾಫ್ಟ್‌ವೇರ್ ಸುರಕ್ಷಿತ ಕ್ರಿಪ್ಟೋವನ್ನು ಒತ್ತಾಯಿಸಿ"}
+{"en": "Force DRM key management to use software-based whitebox crypto", "t": "ಸಾಫ್ಟ್‌ವೇರ್ ಆಧಾರಿತ ವೈಟ್‌ಬಾಕ್ಸ್ ಕ್ರಿಪ್ಟೋವನ್ನು ಬಳಸಲು DRM ಕೀ ನಿರ್ವಹಣೆಯನ್ನು ಒತ್ತಾಯಿಸಿ"}
+{"en": "Clean your screen near the sensor and try again", "t": "ಸೆನ್ಸರ್ ಸಮೀಪವಿರುವ ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ಅನ್ನು ಸ್ವಚ್ಚಗೊಳಿಸಿ ಮತ್ತು ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"}
+{"en": "Converted to eSIM. Remove and discard.", "t": "eSIM ಗೆ ಪರಿವರ್ತಿಸಲಾಗಿದೆ. ತೆಗೆದುಹಾಕಿ ಮತ್ತು ತ್ಯಜಿಸಿ."}
+{"en": "Sync across devices", "t": "ಸಾಧನಗಳಾದ್ಯಂತ ಸಿಂಕ್ ಮಾಡಿ"}
+{"en": "Device diagnostics", "t": "ಸಾಧನದ ಡಯಾಗ್ನಾಸ್ಟಿಕ್ಸ್"}
+{"en": "Audio sharing", "t": "ಆಡಿಯೋ ಹಂಚಿಕೊಳ್ಳುವಿಕೆ"}
+{"en": "Share audio", "t": "ಆಡಿಯೋ ಹಂಚಿಕೊಳ್ಳಿ"}
+{"en": "Calls and alarms", "t": "ಕರೆಗಳು ಮತ್ತು ಅಲಾರಾಂಗಳು"}
+{"en": "Let people listen to your media along with you. Listeners need their own LE Audio headphones.", "t": "ಜನರು ನಿಮ್ಮ ಜೊತೆಗೆ ನಿಮ್ಮ ಮೀಡಿಯಾವನ್ನು ಕೇಳಲು ಅವಕಾಶ ಮಾಡಿಕೊಡಿ. ಕೇಳುಗರಿಗೆ ತಮ್ಮದೇ ಆದ LE ಆಡಿಯೋ ಹೆಡ್‌ಫೋನ್‌ಗಳ ಅಗತ್ಯವಿದೆ."}
+{"en": "Active media devices", "t": "ಸಕ್ರಿಯ ಮಾಧ್ಯಮ ಸಾಧನಗಳು"}
+{"en": "Call audio", "t": "ಆಡಿಯೋ ಕರೆ ಮಾಡಿ"}
+{"en": "Play a test sound", "t": "ಪರೀಕ್ಷಾ ಧ್ವನಿಯನ್ನು ಪ್ಲೇ ಮಾಡಿ"}
+{"en": "Everyone listening should hear it", "t": "ಆಲಿಸುತ್ತಿರುವ ಪ್ರತಿಯೊಬ್ಬರೂ ಅದನ್ನು ಕೇಳಬೇಕು"}
+{"en": "Audio stream settings", "t": "ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"}
+{"en": "Improve compatibility", "t": "ಹೊಂದಾಣಿಕೆಯನ್ನು ಸುಧಾರಿಸಿ"}
+{"en": "Helps some devices, like hearing aids, connect by reducing audio quality", "t": "ಶ್ರವಣ ಸಾಧನಗಳಂತಹ ಕೆಲವು ಸಾಧನಗಳ ಆಡಿಯೋ ಗುಣಮಟ್ಟವನ್ನು ಕಡಿಮೆ ಮಾಡುವ ಮೂಲಕ ಕನೆಕ್ಟ್‌ ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ"}
+{"en": "Turns off the audio sharing to config the compatibility", "t": "ಹೊಂದಾಣಿಕೆಯನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಲು ಆಡಿಯೋ ಹಂಚಿಕೊಳ್ಳುವಿಕೆಯನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ"}
+{"en": "Listen to nearby audio", "t": "ಸಮೀಪದ ಆಡಿಯೋವನ್ನು ಆಲಿಸಿ"}
+{"en": "Audio sharing supports Auracast™", "t": "ಆಡಿಯೋ ಹಂಚಿಕೊಳ್ಳುವಿಕೆಯು Auracast™ ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ"}
+{"en": "Audio stream name", "t": "ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್ ಹೆಸರು"}
+{"en": "Audio stream password", "t": "ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್ ಪಾಸ್‌ವರ್ಡ್"}
+{"en": "Other media devices", "t": "ಇತರ ಮಾಧ್ಯಮ ಸಾಧನಗಳು"}
+{"en": "Share your audio", "t": "ನಿಮ್ಮ ಆಡಿಯೋವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ"}
+{"en": "Share audio with another device", "t": "ಮತ್ತೊಂದು ಸಾಧನದ ಜೊತೆಗೆ ಆಡಿಯೋ ಹಂಚಿಕೊಳ್ಳಿ"}
+{"en": "Connect another pair of compatible headphones, or share your stream's name and password with the other person", "t": "ಮತ್ತೊಂದು ಹೊಂದಾಣಿಕೆಯ ಜೋಡಿ ಹೆಡ್‌ಫೋನ್‌ಗಳನ್ನು ಕನೆಕ್ಟ್‌ ಮಾಡಿ ಅಥವಾ ನಿಮ್ಮ ಸ್ಟ್ರೀಮ್‌ನ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಇತರ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ"}
+{"en": "Pair another set of compatible headphones, or share your audio stream QR code with the other person", "t": "ಹೊಂದಾಣಿಕೆಯ ಹೆಡ್‌ಫೋನ್‌ಗಳ ಮತ್ತೊಂದು ಸೆಟ್ ಅನ್ನು ಜೋಡಿಸಿ ಅಥವಾ ನಿಮ್ಮ ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್ QR ಕೋಡ್ ಅನ್ನು ಇತರ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ"}
+{"en": "Show QR code", "t": "QR ಕೋಡ್ ತೋರಿಸಿ"}
+{"en": "You're sharing audio", "t": "ನೀವು ಆಡಿಯೋವನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತಿರುವಿರಿ"}
+{"en": "People listening can hear your media. They won't hear calls.", "t": "ಆಲಿಸುತ್ತಿರುವ ಜನರು ನಿಮ್ಮ ಮೀಡಿಯಾವನ್ನು ಕೇಳಬಹುದು. ಅವರು ಕರೆಗಳನ್ನು ಕೇಳಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ."}
+{"en": "Stop sharing", "t": "ಹಂಚಿಕೊಳ್ಳುವಿಕೆಯನ್ನು ನಿಲ್ಲಿಸಿ"}
+{"en": "Choose a device to disconnect", "t": "ಡಿಸ್‌ಕನೆಕ್ಟ್ ಮಾಡಲು ಸಾಧನವನ್ನು ಆಯ್ಕೆಮಾಡಿ"}
+{"en": "You'll stop sharing audio with the connected headphones", "t": "ಕನೆಕ್ಟ್‌ ಮಾಡಲಾದ ಹೆಡ್‌ಫೋನ್‌ಗಳ ಜೊತೆಗೆ ಆಡಿಯೋ ಹಂಚಿಕೊಳ್ಳುವುದನ್ನು ನೀವು ನಿಲ್ಲಿಸುತ್ತೀರಿ"}
+{"en": "Audio sharing stopped", "t": "ಆಡಿಯೋ ಹಂಚಿಕೊಳ್ಳುವಿಕೆಯನ್ನು ನಿಲ್ಲಿಸಲಾಗಿದೆ"}
+{"en": "Connect a compatible device", "t": "ಹೊಂದಾಣಿಕೆಯಾಗುವ ಸಾಧನವನ್ನು ಕನೆಕ್ಟ್‌ ಮಾಡಿ"}
+{"en": "To start sharing audio, first connect LE Audio headphones to your phone", "t": "ಆಡಿಯೋವನ್ನು ಹಂಚಿಕೊಳ್ಳಲು ಪ್ರಾರಂಭಿಸುವುದಕ್ಕೆ ಮೊದಲು ನಿಮ್ಮ ಫೋನ್‌ಗೆ LE ಆಡಿಯೋ ಹೆಡ್‌ಫೋನ್‌ಗಳನ್ನು ಕನೆಕ್ಟ್‌ ಮಾಡಿ"}
+{"en": "Couldn't share audio", "t": "ಆಡಿಯೋವನ್ನು ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"}
+{"en": "Something went wrong. Please try again.", "t": "ಏನೋ ತಪ್ಪಾಗಿದೆ. ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."}
+{"en": "Audio sharing only works with headphones that support LE Audio", "t": "LE ಆಡಿಯೋವನ್ನು ಬೆಂಬಲಿಸುವ ಹೆಡ್‌ಫೋನ್‌ಗಳೊಂದಿಗೆ ಮಾತ್ರ ಆಡಿಯೋ ಹಂಚಿಕೊಳ್ಳುವಿಕೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ"}
+{"en": "Connect to a LE audio stream", "t": "LE ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್‌ಗೆ ಕನೆಕ್ಟ್ ಮಾಡಿ"}
+{"en": "Nearby audio streams", "t": "ಸಮೀಪದ ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್‌ಗಳು"}
+{"en": "Audio streams", "t": "ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್‌ಗಳು"}
+{"en": "Connect to an audio stream using QR code", "t": "QR ಕೋಡ್ ಅನ್ನು ಬಳಸಿಕೊಂಡು ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್‌ಗೆ ಕನೆಕ್ಟ್ ಮಾಡಿ"}
+{"en": "No nearby audio streams were found.", "t": "ಸಮೀಪದ ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ."}
+{"en": "Check password and try again", "t": "ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ ಹಾಗೂ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"}
+{"en": "Can\\u0027t connect. Try again.", "t": "ಕನೆಕ್ಟ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."}
+{"en": "Audio stream isn\\u0027t available", "t": "ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್ ಲಭ್ಯವಿಲ್ಲ"}
+{"en": "This audio stream isn\\u0027t playing anything right now", "t": "ಈ ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್ ಸದ್ಯಕ್ಕೆ ಏನನ್ನೂ ಪ್ಲೇ ಮಾಡುತ್ತಿಲ್ಲ"}
+{"en": "Listen", "t": "ಆಲಿಸಿ"}
+{"en": "Listen to audio stream", "t": "ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್ ಅನ್ನು ಆಲಿಸಿ"}
+{"en": "Can\\u0027t listen to audio stream", "t": "ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್ ಅನ್ನು ಕೇಳಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"}
+{"en": "connected compatible headphones", "t": "ಹೊಂದಾಣಿಕೆಯ ಹೆಡ್‌ಫೋನ್‌ಗಳನ್ನು ಕನೆಕ್ಟ್‌ ಮಾಡಲಾಗಿದೆ"}
+{"en": "No password", "t": "ಯಾವುದೇ ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲ"}
+{"en": "Listening now", "t": "ಈಗ ಆಲಿಸಲಾಗುತ್ತಿದೆ"}
+{"en": "Paused by host", "t": "ಹೋಸ್ಟ್‌ನಿಂದ ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ"}
+{"en": "Stop listening", "t": "ಆಲಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿ"}
+{"en": "Connect compatible headphones", "t": "ಹೊಂದಾಣಿಕೆಯ ಹೆಡ್‌ಫೋನ್‌ಗಳನ್ನು ಕನೆಕ್ಟ್ ಮಾಡಿ"}
+{"en": "Connect a device", "t": "ಸಾಧನವನ್ನು ಕನೆಕ್ಟ್ ಮಾಡಿ"}
+{"en": "Audio stream details", "t": "ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್ ವಿವರಗಳು"}
+{"en": "Audio stream QR code", "t": "ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್ QR ಕೋಡ್‌"}
+{"en": "Find an audio stream", "t": "ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್ ಅನ್ನು ಹುಡುಕಿ"}
+{"en": "Listen to a device that\\u0027s sharing audio or to a nearby Auracast broadcast", "t": "ಆಡಿಯೋವನ್ನು ಹಂಚಿಕೊಳ್ಳುವ ಸಾಧನ ಅಥವಾ ಸಮೀಪದಲ್ಲಿರುವ Auracast ಪ್ರಸಾರವನ್ನು ಆಲಿಸಿ"}
+{"en": "Your audio device", "t": "ನಿಮ್ಮ ಆಡಿಯೋ ಸಾಧನ"}
+{"en": "Audio streams nearby", "t": "ಸಮೀಪದಲ್ಲಿರುವ ಆಡಿಯೋ ಸ್ಟ್ರೀಮ್‌ಗಳು"}
+{"en": "Start listening by scanning a stream\\u0027s QR code", "t": "ಸ್ಟ್ರೀಮ್‌ನ QR ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಮೂಲಕ ಆಲಿಸಲು ಪ್ರಾರಂಭಿಸಿ"}
+{"en": "Listen to stream", "t": "ಸ್ಟ್ರೀಮ್ ಅನ್ನು ಆಲಿಸಿ"}
+{"en": "Can\\u0027t edit password while sharing. To change the password, first turn off audio sharing.", "t": "ಹಂಚಿಕೊಳ್ಳುವಾಗ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಎಡಿಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಯಿಸಲು, ಮೊದಲು ಆಡಿಯೋ ಹಂಚಿಕೊಳ್ಳುವಿಕೆಯನ್ನು ಆಫ್ ಮಾಡಿ."}
+{"en": "Your password must contain 4-16 characters and use only letters, numbers and symbols", "t": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ 4-16 ಅಕ್ಷರಗಳನ್ನು ಹೊಂದಿರಬೇಕು ಮತ್ತು ಅಕ್ಷರಗಳು, ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಚಿಹ್ನೆಗಳನ್ನು ಮಾತ್ರ ಬಳಸಬೇಕು"}
+{"en": "QR code scanner", "t": "QR ಕೋಡ್ ಸ್ಕ್ಯಾನರ್"}
+{"en": "Search Settings", "t": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಹುಡುಕಿ"}
+{"en": "contacts, storage, account", "t": "ಸಂಪರ್ಕಗಳು, ಸಂಗ್ರಹಣೆ, ಖಾತೆ"}
+{"en": "Contacts storage", "t": "ಸಂಪರ್ಕಗಳ ಸಂಗ್ರಹಣೆ"}
+{"en": "Device only", "t": "ಸಾಧನ ಮಾತ್ರ"}
+{"en": "New contacts won't be synced with an account", "t": "ಹೊಸ ಸಂಪರ್ಕಗಳನ್ನು ಖಾತೆಯ ಜೊತೆ ಸಿಂಕ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ"}
+{"en": "Contacts will be saved to your device and synced to your account by default", "t": "ಸಂಪರ್ಕಗಳನ್ನು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಸೇವ್ ಮಾಡಲಾಗುತ್ತದೆ ಮತ್ತು ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಮ್ಮ ಖಾತೆಗೆ ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತದೆ"}
+{"en": "Error setting the default account", "t": "ಡೀಫಾಲ್ಟ್ ಖಾತೆಯನ್ನು ಸೆಟ್ ಮಾಡುವಾಗ ದೋಷ ಎದುರಾಗಿದೆ"}
+{"en": "No default set", "t": "ಡೀಫಾಲ್ಟ್ ಆಗಿ ಯಾವುದನ್ನೂ ಸೆಟ್ ಮಾಡಿಲ್ಲ"}
+{"en": "Device and %1$s", "t": "ಸಾಧನ ಮತ್ತು %1$s"}
+{"en": "Add an account to get started", "t": "ಪ್ರಾರಂಭಿಸಲು ಒಂದು ಖಾತೆಯನ್ನು ಸೇರಿಸಿ"}
+{"en": "Where to save contacts", "t": "ಸಂಪರ್ಕಗಳನ್ನು ಎಲ್ಲಿ ಸೇವ್ ಮಾಡಬೇಕು"}
+{"en": "Circle to Search", "t": "ಹುಡುಕಲು ಒಂದು ಸರ್ಕಲ್ ರಚಿಸಿ"}
+{"en": "Touch and hold the Home button or the navigation handle to search using the content on your screen.", "t": "ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ಮೇಲಿನ ಕಂಟೆಂಟ್ ಅನ್ನು ಬಳಸಿಕೊಂಡು ಹುಡುಕಲು ಹೋಮ್ ಬಟನ್ ಅಥವಾ ನ್ಯಾವಿಗೇಶನ್ ಹ್ಯಾಂಡಲ್ ಅನ್ನು ಸ್ಪರ್ಶಿಸಿ ಮತ್ತು ಒತ್ತಿ ಹಿಡಿಯಿರಿ."}
