@@ -31,3 +31,11 @@ def test_cli_audit_check_and_translate(tmp_path, monkeypatch, capsys):
         encoding="utf-8",
     )
     assert main(["check", str(en_file), str(broken_file), "--lang", "hi"]) == 1
+
+    cfg_path = tmp_path / "bhashakit.config.json"
+    sync_out = tmp_path / "synced"
+    assert main(["init", str(en_file), "--lang", "hi,ta", "--out", str(sync_out), "--config", str(cfg_path)]) == 0
+    assert cfg_path.exists()
+    assert main(["sync", "--config", str(cfg_path)]) == 0
+    assert (sync_out / "hi.json").exists()
+    assert (sync_out / "ta.json").exists()

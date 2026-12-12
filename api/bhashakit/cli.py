@@ -15,7 +15,7 @@ from .extract_xliff import extract_xliff
 from .glossary import normalize_glossary
 from .languages import get_language
 from .mask import mask
-from .pipeline import translate_batch
+from .pipeline import translate_batch, translate_batch_consensus
 
 
 def _extract_file(path: Path):
@@ -59,29 +59,43 @@ def cmd_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def _flatten_json_values(node: object, prefix: str = "") -> dict[str, str]:
+    out: dict[str, str] = {}
+    if isinstance(node, str):
+        out[prefix] = node
+    elif isinstance(node, list):
+        for idx, item in enumerate(node):
+            out.update(_flatten_json_values(item, f"{prefix}[{idx}]"))
+    elif isinstance(node, dict):
+        for k, v in node.items():
+            nxt = f"{prefix}.{k}" if prefix else str(k)
+            out.update(_flatten_json_values(v, nxt))
+    return out
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     get_language(args.lang)
     src_path = Path(args.source)
     tgt_path = Path(args.target)
     try:
         _fmt_s, _raw_s, src_units, _ = _extract_file(src_path)
-        _fmt_t, _raw_t, tgt_units, _ = _extract_file(tgt_path)
+        fmt_t, raw_t, tgt_units, _ = _extract_file(tgt_path)
     except (OSError, UnsupportedFormat) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 
-    tgt_map = {u.key: u for u in tgt_units}
+    tgt_map = _flatten_json_values(json.loads(raw_t)) if fmt_t == "json" else {u.key: u.text for u in tgt_units}
     glossary = normalize_glossary([g.strip() for g in (args.glossary or "").split(",") if g.strip()])
     failures = 0
     missing = 0
     for u in src_units:
-        tu = tgt_map.get(u.key)
-        if tu is None:
+        t_text = tgt_map.get(u.key)
+        if t_text is None:
             missing += 1
             print(f"  [missing] {u.key}")
             continue
         m_src = mask(u.text, icu_branch=u.icu is not None)
-        m_tgt = mask(tu.text, icu_branch=u.icu is not None)
+        m_tgt = mask(t_text, icu_branch=u.icu is not None)
         checks = run_checks(m_src.masked, m_tgt.masked, m_src.tokens, m_src.prefix, args.lang, glossary, u.max_len, u.icu)
         if has_blocking_failure(checks):
             failures += 1
@@ -108,11 +122,13 @@ def cmd_translate(args: argparse.Namespace) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     ext = ".json" if fmt == "json" else ".xml" if fmt == "android" else ".xliff"
+    runner = translate_batch_consensus if getattr(args, "consensus", False) else translate_batch
+    step = 10
     for lang in langs:
         tmap: dict[str, str] = {}
         ok = fixed = flagged = 0
-        for i in range(0, len(units), 25):
-            res = translate_batch(units[i : i + 25], lang, glossary=glossary, use_tm=not args.no_tm)
+        for i in range(0, len(units), step):
+            res = runner(units[i : i + step], lang, glossary=glossary, use_tm=not args.no_tm)
             for item in res["results"]:
                 if item["status"] == "flagged":
                     flagged += 1
@@ -126,6 +142,62 @@ def cmd_translate(args: argparse.Namespace) -> int:
         dest = out_dir / f"{lang}{ext}"
         dest.write_text(built, encoding="utf-8")
         print(f"Wrote {dest} ({ok} ok, {fixed} fixed, {flagged} flagged)")
+    return 0
+
+
+def cmd_init(args: argparse.Namespace) -> int:
+    src_path = Path(args.file)
+    try:
+        fmt, _raw, units, _ = _extract_file(src_path)
+    except (OSError, UnsupportedFormat) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    report = audit_units(units)
+    langs = [l.strip() for l in args.lang.split(",") if l.strip()]
+    for l in langs:
+        get_language(l)
+    cfg = {
+        "source": str(src_path),
+        "format": fmt,
+        "languages": langs,
+        "out_dir": args.out,
+        "glossary": report["suggested_glossary"],
+        "consensus": bool(args.consensus),
+    }
+    cfg_path = Path(args.config)
+    cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Created {cfg_path} (format={fmt}, languages={','.join(langs)}, glossary={len(cfg['glossary'])} terms)")
+    return 0
+
+
+def cmd_sync(args: argparse.Namespace) -> int:
+    cfg_path = Path(args.config)
+    if not cfg_path.exists():
+        print(f"Config not found: {cfg_path}", file=sys.stderr)
+        return 2
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    tr_args = argparse.Namespace(
+        file=cfg["source"],
+        lang=",".join(cfg["languages"]),
+        out=cfg.get("out_dir", "locales"),
+        glossary=",".join(cfg.get("glossary", [])),
+        no_tm=args.no_tm,
+        consensus=cfg.get("consensus", False),
+    )
+    rc = cmd_translate(tr_args)
+    if rc != 0:
+        return rc
+    fmt = cfg.get("format", "json")
+    ext = ".json" if fmt == "json" else ".xml" if fmt == "android" else ".xliff"
+    for lang in cfg["languages"]:
+        chk_args = argparse.Namespace(
+            source=cfg["source"],
+            target=str(Path(cfg.get("out_dir", "locales")) / f"{lang}{ext}"),
+            lang=lang,
+            glossary=",".join(cfg.get("glossary", [])),
+        )
+        if cmd_check(chk_args) != 0:
+            return 1
     return 0
 
 
@@ -151,7 +223,21 @@ def main(argv: list[str] | None = None) -> int:
     p_tr.add_argument("--out", default="locales", help="Output directory")
     p_tr.add_argument("--glossary", default="", help="Comma-separated protected terms")
     p_tr.add_argument("--no-tm", action="store_true", help="Disable SQLite/Postgres TM cache")
+    p_tr.add_argument("--consensus", action="store_true", help="Use 4-model chrF MBR consensus")
     p_tr.set_defaults(func=cmd_translate)
+
+    p_init = sub.add_parser("init", help="Generate bhashakit.config.json from a source file")
+    p_init.add_argument("file", help="Source English locale file")
+    p_init.add_argument("--lang", default="hi,ta", help="Comma-separated language codes")
+    p_init.add_argument("--out", default="locales", help="Output directory")
+    p_init.add_argument("--config", default="bhashakit.config.json", help="Config output path")
+    p_init.add_argument("--consensus", action="store_true", help="Enable MBR consensus in sync")
+    p_init.set_defaults(func=cmd_init)
+
+    p_sync = sub.add_parser("sync", help="Translate and verify targets defined in bhashakit.config.json")
+    p_sync.add_argument("--config", default="bhashakit.config.json", help="Config path")
+    p_sync.add_argument("--no-tm", action="store_true", help="Disable SQLite/Postgres TM cache")
+    p_sync.set_defaults(func=cmd_sync)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

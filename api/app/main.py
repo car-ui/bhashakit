@@ -22,7 +22,7 @@ from bhashakit.github_repo import RepoError, fetch_repo_file, scan_repo
 from bhashakit.languages import LANGUAGES, get_language
 from bhashakit.llm import LLMUnavailable, is_fake_mode
 from bhashakit.pipeline import translate_batch
-from bhashakit.tm import init_tm
+from bhashakit.tm import get_tm_stats, init_tm
 from bhashakit.units import Unit
 
 from .ratelimit import rate_limiter
@@ -54,7 +54,7 @@ app = FastAPI(title="BhashaKit API", version="0.1.0", lifespan=lifespan)
 
 allowed_origins = [
     o.strip()
-    for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+    for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
     if o.strip()
 ]
 
@@ -124,6 +124,11 @@ def health() -> dict[str, Any]:
 @app.get("/api/languages")
 def list_languages() -> list[dict[str, Any]]:
     return [asdict(lang) for lang in LANGUAGES.values()]
+
+
+@app.get("/api/tm/stats")
+def tm_stats_endpoint() -> dict[str, Any]:
+    return get_tm_stats()
 
 
 @app.get("/api/sample")

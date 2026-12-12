@@ -124,5 +124,10 @@
   "stack_model_id": "stack/bhashakit-indic-ui",
   "stack_base_model": "deepseek-v4.1-flash-1017",
   "stack_agentic_memory": true,
-  "stack_self_improvement": true
+  "stack_self_improvement": true,
+  "v2_retrieval_index": {
+    "dataset_id": "c5ace86b-1cdb-448a-8414-c9f169310d81",
+    "status": "running",
+    "error": null
+  }
 }

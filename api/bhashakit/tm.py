@@ -5,7 +5,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from sqlalchemy import Column, DateTime, MetaData, String, Table, Text, create_engine, select
+from sqlalchemy import Column, DateTime, MetaData, String, Table, Text, create_engine, func, select
 from sqlalchemy.engine import Engine
 
 logger = logging.getLogger(__name__)
@@ -104,3 +104,18 @@ def save_tm(lang: str, ctx: str, src_masked: str, tgt_masked: str, model: str) -
                 )
     except Exception as exc:
         logger.warning("TM save failed: %s", exc)
+
+
+def get_tm_stats() -> dict[str, object]:
+    """Return total and per-language Translation Memory entry counts."""
+    try:
+        engine = get_engine()
+        with engine.connect() as conn:
+            rows = conn.execute(
+                select(tm_table.c.lang, func.count(tm_table.c.id)).group_by(tm_table.c.lang)
+            ).all()
+            by_lang = {str(r[0]): int(r[1]) for r in rows}
+            return {"total": sum(by_lang.values()), "by_language": by_lang}
+    except Exception as exc:
+        logger.warning("TM stats failed: %s", exc)
+        return {"total": 0, "by_language": {}}
