@@ -20,6 +20,7 @@ Indian app developers, startups, and open-source maintainers who want to reach B
 |---|---:|---:|---:|---:|---:|---:|
 | `bhashakit+fewshot:deepseek-v4.1-flash-1017` | **70.78** | **100.0%** | **100.0%** | 4.3% | 434.7 ms | — |
 | `bhashakit+fewshot:deepseek-v4-flash` | 69.89 | **100.0%** | **100.0%** | **2.9%** | 415.4 ms | **0.0089** |
+| `bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus` | 69.65 | **100.0%** | **100.0%** | 5.7% | **149.2 ms** | 0.0001 |
 | `bhashakit+fewshot:gemma-4-31b-it` | 67.01 | **100.0%** | **100.0%** | **2.9%** | **320.2 ms** | — |
 | `bhashakit+fewshot:qwen3.5-397b` | 64.71 | **100.0%** | **100.0%** | 4.3% | 518.3 ms | 0.1616 |
 | `finetuned+fewshot:qwen3.5-4b` (AutoScientist LoRA + BM25) | 62.93 | 99.7% | **100.0%** | 10.0% | 1061.3 ms | — (GPU) |

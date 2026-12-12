@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T07:31:31.862145+00:00",
+  "generated_at": "2026-12-12T07:43:32.491617+00:00",
   "eval_set": {
     "size": 300,
     "per_language": 50,
@@ -267,6 +267,51 @@
         },
         "kn": {
           "chrf": 75.89,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
+      "id": "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus",
+      "label": "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 69.65,
+        "placeholder_safe": 100.0,
+        "script_ok": 100.0,
+        "too_long": 5.7,
+        "latency_ms_p50": 149.2,
+        "credits_per_1k": 0.0001
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 65.54,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 69.78,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 66.27,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 69.19,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 68.31,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 79.14,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         }
@@ -553,6 +598,7 @@
         "bhashakit+fewshot:deepseek-v4-flash": "उपशीर्षक दिखाना बंद करें",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "उपशीर्षक दिखाना बंद करें",
         "bhashakit+fewshot:gemma-4-31b-it": "उपशीर्षक दिखाना बंद करें",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "उपशीर्षक दिखाना बंद करें",
         "bhashakit+fewshot:qwen3.5-397b": "उपशीर्षक दिखाना बंद करें",
         "finetuned+fewshot:qwen3.5-4b": "उपशीर्षक बंद करें",
         "finetuned:qwen3.5-4b": "उपशीर्षक न दिखाएं",
@@ -568,6 +614,7 @@
         "bhashakit+fewshot:deepseek-v4-flash": "চ্যানেল অ্যাক্সেস টোকেন",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "চ্যানেল অ্যাক্সেস টোকেন",
         "bhashakit+fewshot:gemma-4-31b-it": "চ্যানেল অ্যাক্সেস টোকেন",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "চ্যানেল অ্যাক্সেস টোকেন",
         "bhashakit+fewshot:qwen3.5-397b": "চ্যানেল অ্যাক্সেস টোকেন",
         "finetuned+fewshot:qwen3.5-4b": "চ্যানেল অ্যাক্সেস টোকেন",
         "finetuned:qwen3.5-4b": "চ্যানেল অ্যাক্সেস টোকেন",
@@ -583,6 +630,7 @@
         "bhashakit+fewshot:deepseek-v4-flash": "सहभागी शोधा",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "सहभागी शोधा",
         "bhashakit+fewshot:gemma-4-31b-it": "सहभागी शोधा",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "सहभागी शोधा",
         "bhashakit+fewshot:qwen3.5-397b": "सहभगी शोधा",
         "finetuned+fewshot:qwen3.5-4b": "सहभागी शोधा",
         "finetuned:qwen3.5-4b": "स्पीकर शोधा",
@@ -598,6 +646,7 @@
         "bhashakit+fewshot:deepseek-v4-flash": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
         "bhashakit+fewshot:gemma-4-31b-it": "మీ అడ్మిన్ ఖాతాను క్రియేట్ చేయండి",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "మీ అడ్మిన్ ఖాతాను క్రియేట్ చేయండి",
         "bhashakit+fewshot:qwen3.5-397b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
         "finetuned+fewshot:qwen3.5-4b": "మీ నిర్వాహకుల ఖాతాను క్రియేట్ చేయండి",
         "finetuned:qwen3.5-4b": "మీ నిర్వాహకులు ఖాతాను క్రియేట్ చేయండి",
@@ -613,6 +662,7 @@
         "bhashakit+fewshot:deepseek-v4-flash": "நேரடி செய்திகளை விரிவாக்கு",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "நேரடி செய்திகளை விரிவாக்கு",
         "bhashakit+fewshot:gemma-4-31b-it": "நேரடி செய்திகளை விரிவுபடுத்து",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "நேரடி செய்திகளை விரிவுபடுத்து",
         "bhashakit+fewshot:qwen3.5-397b": "நேரடிக் செய்திகளை விரிவாக்கு",
         "finetuned+fewshot:qwen3.5-4b": "நேரடி செய்திகளை விரிவாக்கு",
         "finetuned:qwen3.5-4b": "நேரடி செய்திகளை விரிவாக்கு",
@@ -628,6 +678,7 @@
         "bhashakit+fewshot:deepseek-v4-flash": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
         "bhashakit+fewshot:gemma-4-31b-it": "ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸಲು ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಖಾತೆಯಿಲ್ಲ",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "ಯಾವುದೇ ಖಾತೆಯು ಪ್ರಸ್ತುತ ಬ್ಯಾಕಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
         "bhashakit+fewshot:qwen3.5-397b": "ಯಾವುದೇ ಖಾತೆಯು ಪ್ರಸ್ತುತ ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
         "finetuned+fewshot:qwen3.5-4b": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆ ಬ್ಯಾಕಪ್ ಮಾಡಲಾದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
         "finetuned:qwen3.5-4b": "ಪರಿವರ್ತನೆ ಮಾಡಲಾದ ಡೇಟಾವನ್ನು ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆ ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
