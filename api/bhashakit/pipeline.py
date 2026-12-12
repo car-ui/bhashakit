@@ -287,10 +287,11 @@ def json_single(uid: str, t: str) -> str:
 
 
 DEFAULT_CONSENSUS_MODELS = (
-    "deepseek-v4.1-flash-1017",
     "deepseek-v4-flash",
+    "glm-5.2",
+    "glm-5.3-flash",
+    "deepseek-v4.1-flash-1017",
     "qwen-SEA-LION-v5-397b-a17b-plus",
-    "gemma-4-31b-it",
 )
 
 
