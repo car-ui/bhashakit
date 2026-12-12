@@ -66,7 +66,7 @@ export default function ModelPage() {
           <div className="mt-1 text-2xl font-extrabold text-slate-900">
             {bestChrf !== null ? bestChrf.toFixed(2) : "Eval running"}
           </div>
-          <div className="mt-1 text-[11px] text-slate-500">deepseek-v4.1-flash-1017 + 30k few-shot</div>
+          <div className="mt-1 text-[11px] text-slate-500">4-model chrF MBR consensus + 30k few-shot</div>
         </div>
       </div>
 

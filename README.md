@@ -13,9 +13,9 @@ Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `t
 `GitHub Repo / Upload -> Extractors (JSON / Android XML / XLIFF 1.2) -> Mask + 30k Hybrid BM25 Few-Shot -> Adaption API / Stack (with fallback) -> Automated Checks + Batched Auto-Fix -> Live Preview / Zip / GitHub PR`
 
 ## How Adaption Is Used
-- **Hosted Inference (`client.chat.completions`):** `deepseek-v4.1-flash-1017` primary (**71.15 chrF**, **100.0%** placeholder safe, **198.3 ms** p50) with `deepseek-v4-flash` fallback (**69.89 chrF**), plus `qwen-SEA-LION-v5-397b-a17b-plus` (**149.2 ms** p50), `gemma-4-31b-it`, and `qwen3.5-397b` benchmarked.
+- **Hosted Inference & MBR Consensus (`client.chat.completions`):** `deepseek-v4.1-flash-1017` primary (**71.15 chrF**, **198.3 ms** p50), `deepseek-v4-flash` fallback (**71.40 chrF**), `qwen-SEA-LION-v5-397b-a17b-plus` (**70.77 chrF**, **225.9 ms**), `gemma-4-31b-it` (**68.62 chrF**), and **4-model chrF MBR consensus** reaching **71.97 chrF** (**100.0%** placeholder & script safe).
 - **Adaptive Stack (`client.responses`):** Active Stack `stack/bhashakit-indic-ui` (`86c5a842…`) with `agentic_memory=True` and `self_improvement=True` (**68.94 chrF**, **71.99** on Bengali).
-- **AutoScientist LoRA Fine-Tuning:** `v1` run `45b65f2e…` (`Qwen/Qwen3.5-4B`, `15,000` rows, `dataset_id: 05b615f8…`) succeeded at **64.06%** win rate (`56.41` zero-shot / **62.93** w/ BM25); `v2` run `75aba836…` (`Qwen/Qwen3.5-9B`, `29,265` rows, `dataset_id: c5ace86b…`) succeeded (`2/2` iters, `56.54` in 4-bit).
+- **AutoScientist LoRA Fine-Tuning:** `v1` run `45b65f2e…` (`Qwen/Qwen3.5-4B`, `15,000` rows, `dataset_id: 05b615f8…`) succeeded at **64.06%** win rate (`56.41` zero-shot / **62.93** w/ BM25); `v2` run `75aba836…` (`Qwen/Qwen3.5-9B`, `29,265` rows, `dataset_id: c5ace86b…`, Retrieval Index `succeeded`) succeeded (`2/2` iters, `56.54` in 4-bit).
 - **Adaptive Data (`client.datasets`):** Audited 1k sample (`3ef11f8a…`, summary `C 5.0 -> B 8.1` vs raw percentile `B 8.2 -> B 8.1`); BhashaKit caught `104/1,000` placeholder mismatches in unvalidated enhanced output and applied its technical-term Visualize insight to `prompts.py`.
 
 ## Who it's for
@@ -24,11 +24,12 @@ Indian app developers, startups, and open-source maintainers who want to reach B
 ## Evaluation (300 Held-Out Human Strings)
 | System | chrF (word_order=2) | Placeholder Safe | Script OK | Too Long | Median Latency | Credits / 1k |
 |---|---:|---:|---:|---:|---:|---:|
-| `bhashakit+fewshot:deepseek-v4.1-flash-1017` | **71.15** | **100.0%** | **100.0%** | 4.3% | **198.3 ms** | — |
-| `bhashakit+fewshot:deepseek-v4-flash` | 69.89 | **100.0%** | **100.0%** | **2.9%** | 415.4 ms | **0.0089** |
-| `bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus` | 69.65 | **100.0%** | **100.0%** | 5.7% | **149.2 ms** | 0.0001 |
+| `bhashakit+mbr:4model-consensus` (4-model chrF MBR) | **71.97** | **100.0%** | **100.0%** | 5.7% | 628.2 ms | — |
+| `bhashakit+fewshot:deepseek-v4-flash` | 71.40 | **100.0%** | **100.0%** | 4.3% | 608.5 ms | 0.0118 |
+| `bhashakit+fewshot:deepseek-v4.1-flash-1017` | 71.15 | **100.0%** | **100.0%** | 4.3% | **198.3 ms** | — |
+| `bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus` | 70.77 | **100.0%** | **100.0%** | 5.7% | 225.9 ms | — |
 | `bhashakit+fewshot:stack_bhashakit-indic-ui` (Adaptive Stack) | 68.94 | 99.7% | **100.0%** | 5.7% | 23696.4 ms | 0.0082 |
-| `bhashakit+fewshot:gemma-4-31b-it` | 67.01 | **100.0%** | **100.0%** | **2.9%** | 320.2 ms | — |
+| `bhashakit+fewshot:gemma-4-31b-it` | 68.62 | **100.0%** | **100.0%** | 4.3% | 387.1 ms | — |
 | `bhashakit+fewshot:qwen3.5-397b` | 64.71 | **100.0%** | **100.0%** | 4.3% | 518.3 ms | 0.1616 |
 | `finetuned+fewshot:qwen3.5-4b` (AutoScientist 4B bf16 + BM25) | 62.93 | 99.7% | **100.0%** | 10.0% | 1061.3 ms | — (GPU) |
 | `finetuned+fewshot:qwen3.5-9b` (AutoScientist 9B 4-bit + BM25) | 56.54 | 99.7% | 99.3% | 4.3% | 1004.7 ms | — (GPU) |

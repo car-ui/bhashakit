@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T10:19:14.432569+00:00",
+  "generated_at": "2026-12-12T14:39:50.347430+00:00",
   "eval_set": {
     "size": 300,
     "per_language": 50,
@@ -192,6 +192,96 @@
   },
   "systems": [
     {
+      "id": "bhashakit+mbr:4model-consensus",
+      "label": "bhashakit+mbr:4model-consensus",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 71.97,
+        "placeholder_safe": 100.0,
+        "script_ok": 100.0,
+        "too_long": 5.7,
+        "latency_ms_p50": 628.2,
+        "credits_per_1k": 0.0069
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 70.16,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 72.87,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 70.9,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 68.77,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 70.27,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 77.84,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
+      "id": "bhashakit+fewshot:deepseek-v4-flash",
+      "label": "bhashakit+fewshot:deepseek-v4-flash",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 71.4,
+        "placeholder_safe": 100.0,
+        "script_ok": 100.0,
+        "too_long": 4.3,
+        "latency_ms_p50": 608.5,
+        "credits_per_1k": 0.0118
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 67.1,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 70.82,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 71.13,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 69.91,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 71.15,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 77.88,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
       "id": "bhashakit+fewshot:deepseek-v4.1-flash-1017",
       "label": "bhashakit+fewshot:deepseek-v4.1-flash-1017",
       "kind": "hosted_fewshot",
@@ -237,90 +327,45 @@
       }
     },
     {
-      "id": "bhashakit+fewshot:deepseek-v4-flash",
-      "label": "bhashakit+fewshot:deepseek-v4-flash",
-      "kind": "hosted_fewshot",
-      "overall": {
-        "chrf": 69.89,
-        "placeholder_safe": 100.0,
-        "script_ok": 100.0,
-        "too_long": 2.9,
-        "latency_ms_p50": 415.4,
-        "credits_per_1k": 0.0089
-      },
-      "by_language": {
-        "hi": {
-          "chrf": 66.44,
-          "placeholder_safe": 100.0,
-          "script_ok": 100.0
-        },
-        "bn": {
-          "chrf": 70.61,
-          "placeholder_safe": 100.0,
-          "script_ok": 100.0
-        },
-        "mr": {
-          "chrf": 68.39,
-          "placeholder_safe": 100.0,
-          "script_ok": 100.0
-        },
-        "te": {
-          "chrf": 67.43,
-          "placeholder_safe": 100.0,
-          "script_ok": 100.0
-        },
-        "ta": {
-          "chrf": 69.96,
-          "placeholder_safe": 100.0,
-          "script_ok": 100.0
-        },
-        "kn": {
-          "chrf": 75.89,
-          "placeholder_safe": 100.0,
-          "script_ok": 100.0
-        }
-      }
-    },
-    {
       "id": "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus",
       "label": "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus",
       "kind": "hosted_fewshot",
       "overall": {
-        "chrf": 69.65,
+        "chrf": 70.77,
         "placeholder_safe": 100.0,
         "script_ok": 100.0,
         "too_long": 5.7,
-        "latency_ms_p50": 149.2,
-        "credits_per_1k": 0.0001
+        "latency_ms_p50": 225.9,
+        "credits_per_1k": 0.0005
       },
       "by_language": {
         "hi": {
-          "chrf": 65.54,
+          "chrf": 67.98,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "bn": {
-          "chrf": 69.78,
+          "chrf": 72.9,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "mr": {
-          "chrf": 66.27,
+          "chrf": 66.28,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "te": {
-          "chrf": 69.19,
+          "chrf": 67.59,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "ta": {
-          "chrf": 68.31,
+          "chrf": 70.54,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "kn": {
-          "chrf": 79.14,
+          "chrf": 78.65,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         }
@@ -376,41 +421,41 @@
       "label": "bhashakit+fewshot:gemma-4-31b-it",
       "kind": "hosted_fewshot",
       "overall": {
-        "chrf": 67.01,
+        "chrf": 68.62,
         "placeholder_safe": 100.0,
         "script_ok": 100.0,
-        "too_long": 2.9,
-        "latency_ms_p50": 320.2,
-        "credits_per_1k": null
+        "too_long": 4.3,
+        "latency_ms_p50": 387.1,
+        "credits_per_1k": 0.0007
       },
       "by_language": {
         "hi": {
-          "chrf": 61.5,
+          "chrf": 64.84,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "bn": {
-          "chrf": 71.93,
+          "chrf": 71.54,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "mr": {
-          "chrf": 62.63,
+          "chrf": 63.73,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "te": {
-          "chrf": 65.05,
+          "chrf": 68.23,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "ta": {
-          "chrf": 66.01,
+          "chrf": 67.0,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "kn": {
-          "chrf": 74.09,
+          "chrf": 75.66,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         }
@@ -697,9 +742,10 @@
         "bhashakit+fewshot:deepseek-v4-flash": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "लाइब्रेरी में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
         "bhashakit+fewshot:gemma-4-31b-it": "लाइब्रेरी में इमेज जोड़ने की सुविधा जल्द ही आएगी!",
-        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "संग्रह में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "लाइब्रेरी में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
         "bhashakit+fewshot:qwen3.5-397b": "लाइब्रेरी में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
+        "bhashakit+mbr:4model-consensus": "लाइब्रेरी में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
         "finetuned+fewshot:qwen3.5-4b": "चित्र में संग्रह में जोड़ने के लिए सहायता ज़रिये से जोड़ने की सुविधा ज़यदा ज़यदा आ रही है!",
         "finetuned+fewshot:qwen3.5-9b": "लाइब्रेरी में इमेजेस जोडने के लिए सहायता जल्द ही उपलब्ध होगी!",
         "finetuned:qwen3.5-4b": "इमेज को संग्रह में जोड़ने के लिए सपोर्ट ज़्यादा ज़्यादा आ रहा है!",
@@ -712,12 +758,13 @@
       "ref": "সার্ভার টাইমজোনের মতোই",
       "outputs": {
         "base:qwen3.5-4b": "সার্ভার সময়সূচীর মতোই {PH0}",
-        "bhashakit+fewshot:deepseek-v4-flash": "সার্ভার টাইমজোনের মতোই",
+        "bhashakit+fewshot:deepseek-v4-flash": "সার্ভার টাইমজোনের মতো",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "সার্ভার টাইমজোনের মতোই",
         "bhashakit+fewshot:gemma-4-31b-it": "সার্ভার টাইমজোনের মতোই",
-        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "সার্ভার টাইমজোনের মতোই",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "সার্ভার টাইমজোনের সমান",
         "bhashakit+fewshot:qwen3.5-397b": "সার্ভার টাইমজোনের সমান",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "সার্ভার টাইমজোনের মতো",
+        "bhashakit+mbr:4model-consensus": "সার্ভার টাইমজোনের মতোই",
         "finetuned+fewshot:qwen3.5-4b": "সার্ভার টাইমজোন সাথেই",
         "finetuned+fewshot:qwen3.5-9b": "সার্ভার টাইমজোন",
         "finetuned:qwen3.5-4b": "সার্ভার টাইমজোনের সাথেই",
@@ -730,12 +777,13 @@
       "ref": "{{exportSelection}} फळी वर पी-एन-जी स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
       "outputs": {
         "base:qwen3.5-4b": "क्लिपबोर्डमध्ये {{exportSelection}} असे PNG\n({{exportColorScheme}}) कॉपी केले.",
-        "bhashakit+fewshot:deepseek-v4-flash": "{{exportSelection}} फळी वर पी-एन-जी स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
+        "bhashakit+fewshot:deepseek-v4-flash": "{{exportSelection}} फळी वर PNG रूपे कॉपी झाली\n({{exportColorScheme}})",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "{{exportSelection}} फळी वर PNG\n({{exportColorScheme}}) स्वरूपात कॉपी झाली",
-        "bhashakit+fewshot:gemma-4-31b-it": "{{exportSelection}} पीएनजी स्वरूपात क्लिपबोर्डवर कॉपी झाले\n({{exportColorScheme}})",
-        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "{{exportSelection}} फळी वर पी-एन-जी स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
+        "bhashakit+fewshot:gemma-4-31b-it": "{{exportSelection}} PNG रूपे फळी वर कॉपी झाले\n({{exportColorScheme}})",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "{{exportSelection}} PNG स्वरूपात फळीवर कॉपी झाली\n({{exportColorScheme}})",
         "bhashakit+fewshot:qwen3.5-397b": "{{exportSelection}} पी-एन-जी स्वरूपात क्लिपबोर्डवर कॉप केले\n({{exportColorScheme}})",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "{{exportSelection}} PNG रूपात क्लिपबोर्डवर कॉपी झाली\n({{exportColorScheme}})",
+        "bhashakit+mbr:4model-consensus": "{{exportSelection}} फळी वर PNG\n({{exportColorScheme}}) स्वरूपात कॉपी झाली",
         "finetuned+fewshot:qwen3.5-4b": "PNG रूपे फळी वर कॉपी झाले {{exportSelection}}\n({{exportColorScheme}})",
         "finetuned+fewshot:qwen3.5-9b": "{{{exportSelection}}} क्लिपबोर्डवर {\n} रूपात कॉपी झाली\n({{{exportColorScheme}}})",
         "finetuned:qwen3.5-4b": "PNG म्हणून क्लिपबोर्डवर कॉपी झाली {{exportSelection}}\n({{exportColorScheme}})",
@@ -754,6 +802,7 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "మానిటర్ చేయాల్సిన MQTT టాపిక్",
         "bhashakit+fewshot:qwen3.5-397b": "మానిటర్ చేయాల్సిన MQTT టాపిక్",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
+        "bhashakit+mbr:4model-consensus": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
         "finetuned+fewshot:qwen3.5-4b": "మానిటర్ చేయాల్సిన MQTT సంభాషణ",
         "finetuned+fewshot:qwen3.5-9b": "మోనిటర్ చేసే MQTT టాపిక్",
         "finetuned:qwen3.5-4b": "మానిటర్ చేయాల్సిన MQTT సంభాషణ",
@@ -766,12 +815,13 @@
       "ref": "அசிஸ்டண்ட்டைத் துவக்க ஸ்வைப் செய்தல்",
       "outputs": {
         "base:qwen3.5-4b": "{PH0} உதவியை அழைக்க இழுக்கவும்.",
-        "bhashakit+fewshot:deepseek-v4-flash": "Assistantஐ இயக்க ஸ்வைப் செய்யுங்கள்",
+        "bhashakit+fewshot:deepseek-v4-flash": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யுங்கள்",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:gemma-4-31b-it": "அசிஸ்டண்ட்டை இயக்க ஸ்வைப் செய்யவும்",
-        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "Assistantஐ அழைக்க ஸ்வைப் செய்யவும்",
+        "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "அசிஸ்டண்டைத் துவக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:qwen3.5-397b": "உதவியாளரை அழைக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
+        "bhashakit+mbr:4model-consensus": "அசிஸ்டண்ட்டை இயக்க ஸ்வைப் செய்யவும்",
         "finetuned+fewshot:qwen3.5-4b": "அசிஸ்டண்டைப் பயன்படுத்த, ஸ்வைப் செய்யவும்",
         "finetuned+fewshot:qwen3.5-9b": "சுவைப் பிடித்து அழைக்க",
         "finetuned:qwen3.5-4b": "சேவையகத்தை அழைக்க ச்வைப் செய்யவும்",
@@ -784,12 +834,13 @@
       "ref": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ",
       "outputs": {
         "base:qwen3.5-4b": "ಪರತರದಲ್ಲಿ ಅಪ್ಲಿಕೇಷನ್ ಚಲಿಸಲು ಅನುಮತಿಸಿ {PH0}",
-        "bhashakit+fewshot:deepseek-v4-flash": "ಆ್ಯಪ್ ಅನ್ನು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "bhashakit+fewshot:deepseek-v4-flash": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:gemma-4-31b-it": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:qwen3.5-397b": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "ಆ್ಯಪ್‌ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "bhashakit+mbr:4model-consensus": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "finetuned+fewshot:qwen3.5-4b": "ಆ್ಯಪ್‌ಗೆ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "finetuned+fewshot:qwen3.5-9b": "ಆ್ಯಪ್‌ಗೆ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "finetuned:qwen3.5-4b": "ಯಾವುದೇ ಹಿನ್ನೆಲೆ ಪ್ರವರ್ತನೆಯಿರದಿರುವಂತೆ ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿಸಿ",
