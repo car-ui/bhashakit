@@ -13,6 +13,8 @@ CANDIDATE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"(^|/)res/values/strings\.xml$", re.I), "android"),
     (re.compile(r"(^|/)(locales?|i18n|lang|langs|translations|messages)/en([-_](us|gb|in))?\.(xlf|xliff)$", re.I), "xliff"),
     (re.compile(r"(^|/)messages\.(xlf|xliff)$", re.I), "xliff"),
+    (re.compile(r"(^|/)(l10n|intl|locales?)/.*en([-_](us|gb|in))?\.arb$", re.I), "arb"),
+    (re.compile(r"(^|/)app_en\.arb$", re.I), "arb"),
 ]
 
 EXCLUDED_PARTS = ("node_modules/", "vendor/", "dist/", "build/", ".next/", "__tests__/", "fixtures/")

@@ -6,11 +6,13 @@ from pathlib import Path
 
 from .audit import audit_units
 from .build_android import build_android
+from .build_arb import build_arb
 from .build_json import build_json
 from .build_xliff import build_xliff
 from .checks import has_blocking_failure, run_checks
 from .detect import UnsupportedFormat, detect_format
 from .extract_android import extract_android
+from .extract_arb import extract_arb
 from .extract_json import extract_json
 from .extract_xliff import extract_xliff
 from .glossary import normalize_glossary
@@ -26,6 +28,8 @@ def _extract_file(path: Path):
     fmt = detect_format(path.name, content)
     if fmt == "json":
         units, warnings = extract_json(content)
+    elif fmt == "arb":
+        units, warnings = extract_arb(content)
     elif fmt == "android":
         units, warnings = extract_android(content)
     else:
@@ -36,6 +40,8 @@ def _extract_file(path: Path):
 def _build_output(fmt: str, raw_src: str, tmap: dict[str, str], lang: str) -> str:
     if fmt == "json":
         return build_json(raw_src, tmap)
+    if fmt == "arb":
+        return build_arb(raw_src, tmap, lang=lang)
     if fmt == "android":
         return build_android(raw_src, tmap)
     return build_xliff(raw_src, tmap, target_lang=lang)
@@ -133,7 +139,7 @@ def cmd_translate(args: argparse.Namespace) -> int:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    ext = ".json" if fmt == "json" else ".xml" if fmt == "android" else ".xliff"
+    ext = ".json" if fmt == "json" else ".arb" if fmt == "arb" else ".xml" if fmt == "android" else ".xliff"
     runner = translate_batch_consensus if getattr(args, "consensus", False) else translate_batch
     step = 10
     for lang in langs:
@@ -218,7 +224,7 @@ def cmd_sync(args: argparse.Namespace) -> int:
 
     out_dir = Path(cfg.get("out_dir", "locales"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    ext = ".json" if fmt == "json" else ".xml" if fmt == "android" else ".xliff"
+    ext = ".json" if fmt == "json" else ".arb" if fmt == "arb" else ".xml" if fmt == "android" else ".xliff"
     glossary = [str(g).strip() for g in cfg.get("glossary", []) if str(g).strip()]
     runner = translate_batch_consensus if cfg.get("consensus", False) else translate_batch
     lock_path = cfg_path.parent / ".bhashakit-lock.json"

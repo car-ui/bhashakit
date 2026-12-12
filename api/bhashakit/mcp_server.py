@@ -9,6 +9,7 @@ from .checks import has_blocking_failure, run_checks
 from .context import context_from_key
 from .detect import detect_format
 from .extract_android import extract_android
+from .extract_arb import extract_arb
 from .extract_json import extract_json
 from .extract_xliff import extract_xliff
 from .glossary import normalize_glossary
@@ -101,6 +102,8 @@ def _call_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
         fmt = detect_format(args["filename"], args["content"])
         if fmt == "json":
             units, warnings = extract_json(args["content"])
+        elif fmt == "arb":
+            units, warnings = extract_arb(args["content"])
         elif fmt == "android":
             units, warnings = extract_android(args["content"])
         else:

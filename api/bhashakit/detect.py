@@ -27,8 +27,10 @@ def detect_format(filename: str, content: str) -> str:
     try:
         parsed = json.loads(cleaned)
     except json.JSONDecodeError as exc:
-        raise UnsupportedFormat("Only JSON locale files, Android strings.xml, and XLIFF (.xlf/.xliff) are supported") from exc
+        raise UnsupportedFormat("Only JSON, Flutter .arb, Android strings.xml, and XLIFF (.xlf/.xliff) are supported") from exc
 
     if isinstance(parsed, dict):
+        if lower_name.endswith(".arb") or "@@locale" in parsed:
+            return "arb"
         return "json"
-    raise UnsupportedFormat("Only JSON locale files, Android strings.xml, and XLIFF (.xlf/.xliff) are supported")
+    raise UnsupportedFormat("Only JSON, Flutter .arb, Android strings.xml, and XLIFF (.xlf/.xliff) are supported")
