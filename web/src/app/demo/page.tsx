@@ -99,7 +99,7 @@ export default function DemoPage() {
     setPrUrl("");
     setProgress({});
     try {
-      await runTranslation(units, selectedLangs, ["UPI", "OTP", "Cartly"], "sample", (lang, prog) => {
+      await runTranslation(units, selectedLangs, ["UPI", "OTP", "Cartly", "GPay", "PhonePe", "Paytm"], "sample", (lang, prog) => {
         setProgress((prev) => ({ ...prev, [lang]: prog }));
       });
     } catch (err) {

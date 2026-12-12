@@ -1,6 +1,6 @@
 import re
 
-DEFAULT_GLOSSARY: list[str] = ["UPI", "OTP", "Cartly"]
+DEFAULT_GLOSSARY: list[str] = ["UPI", "OTP", "Cartly", "GPay", "PhonePe", "Paytm"]
 
 
 def normalize_glossary(terms: list[str] | None) -> list[str]:

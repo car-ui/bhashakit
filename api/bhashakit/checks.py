@@ -92,8 +92,16 @@ def run_checks(
         stripped_out = pat.sub("", stripped_out)
         stripped_src = pat.sub("", stripped_src)
 
-    # 4. script_ok (ignore uppercase technical acronyms like LTE/DKIM/USB when checking ratio)
+    # 4. script_ok (ignore uppercase tech acronyms, UPI handles like name@upi, and capitalized source brands)
+    src_brands = {w for w in re.findall(r"\b[A-Za-z][A-Za-z0-9]{1,}\b", stripped_src) if not w.islower()}
     script_out = _ACRONYM_RE.sub("", stripped_out)
+    script_out = re.sub(r"\b[\w.+-]+@[\w.-]+\b", "", script_out)
+    if src_brands:
+        script_out = re.sub(
+            r"\b[A-Za-z][A-Za-z0-9]{1,}\b",
+            lambda m: "" if m.group(0) in src_brands else m.group(0),
+            script_out,
+        )
     letters = [ch for ch in script_out if unicodedata.category(ch).startswith(("L", "M"))]
     if not letters:
         script_ok = True

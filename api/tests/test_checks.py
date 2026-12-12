@@ -62,10 +62,16 @@ def test_checks_all_pass_and_each_fail():
     kn_ok = _by_name(run_checks("{PH0} items", "{PH0} ವಸ್ತುಗಳು", ["#"], "PH", "kn", [], icu_meta={"type": "plural", "branch": "other"}))
     assert kn_ok["plurals_ok"]["ok"]
 
-    # Uppercase technical acronyms don't trigger false script_ok failures
+    # Uppercase technical acronyms and source-copied mixed-case brands don't trigger false script_ok failures
     tech_te = _by_name(run_checks("Preferred network mode: LTE/TDSCDMA/WCDMA", "ప్రాధాన్య నెట్‌వర్క్ మోడ్: LTE/TDSCDMA/WCDMA", [], "PH", "te", []))
     assert tech_te["script_ok"]["ok"]
     assert tech_te["not_english"]["ok"]
+
+    upi_ta = _by_name(run_checks("Pay via UPI (GPay, PhonePe, Paytm)", "UPI மூலம் செலுத்து (GPay, PhonePe, Paytm)", [], "PH", "ta", ["UPI"]))
+    assert upi_ta["script_ok"]["ok"]
+    assert upi_ta["not_english"]["ok"]
+    upi_bad = _by_name(run_checks("Pay via UPI (GPay, PhonePe, Paytm)", "Pay via UPI (GPay, PhonePe, Paytm)", [], "PH", "ta", ["UPI"]))
+    assert not upi_bad["not_english"]["ok"]
 
     # Confidence scoring
     assert compute_confidence(list(ok.values()), 1, "model", "ok") == 100
