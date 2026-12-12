@@ -96,7 +96,7 @@ def run_bhashakit(rows: list[dict], model: str, use_fewshot: bool) -> list[dict]
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rows = _load_eval()
-    primary = os.getenv("MODEL_PRIMARY", "qwen3.5-397b")
+    primary = os.getenv("MODEL_PRIMARY", "deepseek-v4.1-flash-1017")
     fallback = os.getenv("MODEL_FALLBACK", "deepseek-v4-flash")
 
     systems = [

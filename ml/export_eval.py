@@ -76,7 +76,7 @@ def main() -> None:
             kind = "naive"
         elif sys_id.startswith("base:"):
             kind = "base"
-        elif sys_id.startswith("finetuned:"):
+        elif sys_id.startswith("finetuned"):
             kind = "finetuned"
         else:
             kind = "hosted_fewshot"
@@ -87,6 +87,7 @@ def main() -> None:
             "kind": kind,
             **scored,
         })
+    systems.sort(key=lambda s: s["overall"]["chrf"], reverse=True)
 
     out = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
