@@ -13,8 +13,8 @@ Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `t
 `GitHub Repo / Upload -> Extractors (JSON / Android XML / XLIFF 1.2) -> Mask + 30k Hybrid BM25 Few-Shot -> Adaption API / Stack (with fallback) -> Automated Checks + Batched Auto-Fix -> Live Preview / Zip / GitHub PR`
 
 ## How Adaption Is Used
-- **Hosted Inference & MBR Consensus (`client.chat.completions`):** `deepseek-v4.1-flash-1017` primary (**71.15 chrF**, **198.3 ms** p50), `deepseek-v4-flash` fallback (**71.40 chrF**), `qwen-SEA-LION-v5-397b-a17b-plus` (**70.77 chrF**, **225.9 ms**), `gemma-4-31b-it` (**68.62 chrF**), and **4-model chrF MBR consensus** reaching **71.97 chrF** (**100.0%** placeholder & script safe).
-- **Adaptive Stack (`client.responses`):** Active Stack `stack/bhashakit-indic-ui` (`86c5a842…`) with `agentic_memory=True` and `self_improvement=True` (**68.94 chrF**, **71.99** on Bengali).
+- **Hosted Inference & 5-Model MBR Consensus (`client.chat.completions`):** `deepseek-v4-flash` (**71.40 chrF**), `glm-5.2` (**71.40 chrF**), `glm-5.3-flash` (**71.37 chrF**), `deepseek-v4.1-flash-1017` (**71.15 chrF**, **198.3 ms** p50), and `qwen-SEA-LION-v5-397b-a17b-plus` (**70.77 chrF**), combined via **5-model chrF MBR consensus** reaching **72.68 chrF** (**100.0%** placeholder & script safe).
+- **Adaptive Stack (`client.responses`):** Active Stack `stack/bhashakit-indic-ui` (`86c5a842…`, upgraded to `deepseek-v4-flash`) with `agentic_memory=True`, `self_improvement=True`, and optional hybrid `file_search` over `c5ace86b…` (**68.94 chrF** on baseline `deepseek-v4.1-flash-1017`, **71.99** on Bengali).
 - **AutoScientist LoRA Fine-Tuning:** `v1` run `45b65f2e…` (`Qwen/Qwen3.5-4B`, `15,000` rows, `dataset_id: 05b615f8…`) succeeded at **64.06%** win rate (`56.41` zero-shot / **62.93** w/ BM25); `v2` run `75aba836…` (`Qwen/Qwen3.5-9B`, `29,265` rows, `dataset_id: c5ace86b…`, Retrieval Index `succeeded`) succeeded (`2/2` iters, `56.54` in 4-bit).
 - **Adaptive Data (`client.datasets`):** Audited 1k sample (`3ef11f8a…`, summary `C 5.0 -> B 8.1` vs raw percentile `B 8.2 -> B 8.1`); BhashaKit caught `104/1,000` placeholder mismatches in unvalidated enhanced output and applied its technical-term Visualize insight to `prompts.py`.
 
@@ -24,8 +24,10 @@ Indian app developers, startups, and open-source maintainers who want to reach B
 ## Evaluation (300 Held-Out Human Strings)
 | System | chrF (word_order=2) | Placeholder Safe | Script OK | Too Long | Median Latency | Credits / 1k |
 |---|---:|---:|---:|---:|---:|---:|
-| `bhashakit+mbr:4model-consensus` (4-model chrF MBR) | **71.97** | **100.0%** | **100.0%** | 5.7% | 628.2 ms | — |
+| `bhashakit+mbr:5model-consensus` (5-model chrF MBR) | **72.68** | **100.0%** | **100.0%** | 5.7% | 5848.6 ms | — |
 | `bhashakit+fewshot:deepseek-v4-flash` | 71.40 | **100.0%** | **100.0%** | 4.3% | 608.5 ms | 0.0118 |
+| `bhashakit+fewshot:glm-5.2` | 71.40 | **100.0%** | **100.0%** | 5.7% | — | — |
+| `bhashakit+fewshot:glm-5.3-flash` | 71.37 | **100.0%** | **100.0%** | 4.3% | — | — |
 | `bhashakit+fewshot:deepseek-v4.1-flash-1017` | 71.15 | **100.0%** | **100.0%** | 4.3% | **198.3 ms** | — |
 | `bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus` | 70.77 | **100.0%** | **100.0%** | 5.7% | 225.9 ms | — |
 | `bhashakit+fewshot:stack_bhashakit-indic-ui` (Adaptive Stack) | 68.94 | 99.7% | **100.0%** | 5.7% | 23696.4 ms | 0.0082 |
