@@ -34,8 +34,20 @@ def test_cli_audit_check_and_translate(tmp_path, monkeypatch, capsys):
 
     cfg_path = tmp_path / "bhashakit.config.json"
     sync_out = tmp_path / "synced"
-    assert main(["init", str(en_file), "--lang", "hi,ta", "--out", str(sync_out), "--config", str(cfg_path)]) == 0
+    assert main(["init", str(en_file), "--lang", "hi,ta", "--out", str(sync_out), "--config", str(cfg_path), "--ci"]) == 0
     assert cfg_path.exists()
+    assert (tmp_path / ".github" / "workflows" / "bhashakit-sync.yml").exists()
     assert main(["sync", "--config", str(cfg_path)]) == 0
     assert (sync_out / "hi.json").exists()
     assert (sync_out / "ta.json").exists()
+    assert (tmp_path / ".bhashakit-lock.json").exists()
+
+    # Diff-aware incremental sync: unchanged keys are reused, only new key is translated
+    en_file.write_text(
+        json.dumps({"save": "Save {{name}}", "cancel": "Cancel", "retry": "Retry"}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    capsys.readouterr()
+    assert main(["sync", "--config", str(cfg_path)]) == 0
+    sync_log = capsys.readouterr().out
+    assert "reused 2, ok 1" in sync_log

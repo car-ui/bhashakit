@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -73,18 +74,27 @@ def _flatten_json_values(node: object, prefix: str = "") -> dict[str, str]:
     return out
 
 
+def _source_hash(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def _load_target_map(tgt_path: Path) -> dict[str, str]:
+    fmt_t, raw_t, tgt_units, _ = _extract_file(tgt_path)
+    if fmt_t == "json":
+        return _flatten_json_values(json.loads(raw_t))
+    return {u.key: u.text for u in tgt_units}
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     get_language(args.lang)
     src_path = Path(args.source)
     tgt_path = Path(args.target)
     try:
         _fmt_s, _raw_s, src_units, _ = _extract_file(src_path)
-        fmt_t, raw_t, tgt_units, _ = _extract_file(tgt_path)
+        tgt_map = _load_target_map(tgt_path)
     except (OSError, UnsupportedFormat) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
-
-    tgt_map = _flatten_json_values(json.loads(raw_t)) if fmt_t == "json" else {u.key: u.text for u in tgt_units}
     glossary = normalize_glossary([g.strip() for g in (args.glossary or "").split(",") if g.strip()])
     failures = 0
     missing = 0
@@ -167,6 +177,27 @@ def cmd_init(args: argparse.Namespace) -> int:
     cfg_path = Path(args.config)
     cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Created {cfg_path} (format={fmt}, languages={','.join(langs)}, glossary={len(cfg['glossary'])} terms)")
+    if getattr(args, "ci", False):
+        wf_path = cfg_path.parent / ".github" / "workflows" / "bhashakit-sync.yml"
+        wf_path.parent.mkdir(parents=True, exist_ok=True)
+        wf_path.write_text(
+            "name: BhashaKit i18n Sync\n"
+            "on:\n"
+            "  pull_request:\n"
+            f"    paths:\n      - '{src_path.as_posix()}'\n"
+            "jobs:\n"
+            "  sync:\n"
+            "    runs-on: ubuntu-latest\n"
+            "    steps:\n"
+            "      - uses: actions/checkout@v4\n"
+            "      - uses: actions/setup-python@v5\n"
+            "        with:\n          python-version: '3.12'\n"
+            "      - run: pip install -r api/requirements.txt\n"
+            "      - env:\n          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}\n"
+            "        run: PYTHONPATH=api python -m bhashakit sync --config bhashakit.config.json\n",
+            encoding="utf-8",
+        )
+        print(f"Created {wf_path}")
     return 0
 
 
@@ -176,28 +207,72 @@ def cmd_sync(args: argparse.Namespace) -> int:
         print(f"Config not found: {cfg_path}", file=sys.stderr)
         return 2
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-    tr_args = argparse.Namespace(
-        file=cfg["source"],
-        lang=",".join(cfg["languages"]),
-        out=cfg.get("out_dir", "locales"),
-        glossary=",".join(cfg.get("glossary", [])),
-        no_tm=args.no_tm,
-        consensus=cfg.get("consensus", False),
-    )
-    rc = cmd_translate(tr_args)
-    if rc != 0:
-        return rc
-    fmt = cfg.get("format", "json")
+    src_path = Path(cfg["source"])
+    try:
+        fmt, raw_src, units, _ = _extract_file(src_path)
+    except (OSError, UnsupportedFormat) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+    out_dir = Path(cfg.get("out_dir", "locales"))
+    out_dir.mkdir(parents=True, exist_ok=True)
     ext = ".json" if fmt == "json" else ".xml" if fmt == "android" else ".xliff"
+    glossary = [str(g).strip() for g in cfg.get("glossary", []) if str(g).strip()]
+    runner = translate_batch_consensus if cfg.get("consensus", False) else translate_batch
+    lock_path = cfg_path.parent / ".bhashakit-lock.json"
+    lock_data: dict[str, dict[str, str]] = (
+        json.loads(lock_path.read_text(encoding="utf-8")) if lock_path.exists() else {}
+    )
+
     for lang in cfg["languages"]:
+        get_language(lang)
+        dest = out_dir / f"{lang}{ext}"
+        existing_map: dict[str, str] = {}
+        if dest.exists():
+            try:
+                existing_map = _load_target_map(dest)
+            except (OSError, UnsupportedFormat, json.JSONDecodeError):
+                existing_map = {}
+
+        lang_lock = lock_data.get(lang, {})
+        tmap: dict[str, str] = {}
+        pending = []
+        reused = 0
+        for u in units:
+            h = _source_hash(u.text)
+            if u.key in existing_map and lang_lock.get(u.key) == h:
+                tmap[u.key] = existing_map[u.key]
+                reused += 1
+            else:
+                pending.append(u)
+
+        ok = fixed = flagged = 0
+        for i in range(0, len(pending), 10):
+            res = runner(pending[i : i + 10], lang, glossary=glossary, use_tm=not args.no_tm)
+            for item in res["results"]:
+                if item["status"] == "flagged":
+                    flagged += 1
+                else:
+                    tmap[item["key"]] = item["translation"]
+                    if item["status"] == "fixed":
+                        fixed += 1
+                    else:
+                        ok += 1
+
+        dest.write_text(_build_output(fmt, raw_src, tmap, lang), encoding="utf-8")
+        lock_data[lang] = {u.key: _source_hash(u.text) for u in units if u.key in tmap}
+        print(f"Synced {dest} (reused {reused}, ok {ok}, fixed {fixed}, flagged {flagged})")
+
         chk_args = argparse.Namespace(
-            source=cfg["source"],
-            target=str(Path(cfg.get("out_dir", "locales")) / f"{lang}{ext}"),
+            source=str(src_path),
+            target=str(dest),
             lang=lang,
-            glossary=",".join(cfg.get("glossary", [])),
+            glossary=",".join(glossary),
         )
         if cmd_check(chk_args) != 0:
             return 1
+
+    lock_path.write_text(json.dumps(lock_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0
 
 
@@ -232,6 +307,7 @@ def main(argv: list[str] | None = None) -> int:
     p_init.add_argument("--out", default="locales", help="Output directory")
     p_init.add_argument("--config", default="bhashakit.config.json", help="Config output path")
     p_init.add_argument("--consensus", action="store_true", help="Enable MBR consensus in sync")
+    p_init.add_argument("--ci", action="store_true", help="Scaffold .github/workflows/bhashakit-sync.yml")
     p_init.set_defaults(func=cmd_init)
 
     p_sync = sub.add_parser("sync", help="Translate and verify targets defined in bhashakit.config.json")
