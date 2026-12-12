@@ -135,7 +135,13 @@ export default function TranslatePage() {
       const flaggedItems: { key: string; reason: string }[] = [];
       const fKeys: string[] = [];
       let ok = 0;
+      let confSum = 0;
+      let confCount = 0;
       for (const r of prog.results) {
+        if (r.confidence !== undefined) {
+          confSum += r.confidence;
+          confCount += 1;
+        }
         if (r.status === "flagged") {
           const reason = r.checks.filter((c) => !c.ok).map((c) => c.detail).join("; ");
           flaggedItems.push({ key: r.key, reason });
@@ -147,7 +153,8 @@ export default function TranslatePage() {
       }
       translations[lang] = tmap;
       flagged_keys[lang] = fKeys;
-      stats[lang] = { total: prog.total, ok, fixed: prog.fixed, flagged: prog.flagged, cached: prog.cached, too_long: prog.tooLong, model: prog.model, flagged_items: flaggedItems };
+      const avg_confidence = confCount > 0 ? Math.round(confSum / confCount) : undefined;
+      stats[lang] = { total: prog.total, ok, fixed: prog.fixed, flagged: prog.flagged, cached: prog.cached, too_long: prog.tooLong, model: prog.model, avg_confidence, flagged_items: flaggedItems };
     }
     const sourceText = originalContent || JSON.stringify(Object.fromEntries(extracted.units.map((u) => [u.key, u.text])), null, 2);
     const built = await buildOutputsApi(extracted.format, extracted.file_path, sourceText, translations, stats, flagged_keys);
@@ -159,7 +166,7 @@ export default function TranslatePage() {
       <div>
         <h1 className="text-2xl font-extrabold text-slate-900">Translate Your App or Repo</h1>
         <p className="text-sm text-slate-600">
-          Supports i18next / next-intl JSON and Android <code>res/values/strings.xml</code> (up to 500 strings, max 3 languages).
+          Supports i18next / next-intl JSON, Android <code>res/values/strings.xml</code>, and XLIFF <code>.xlf/.xliff</code> (up to 500 strings, max 3 languages).
         </p>
       </div>
 
@@ -240,7 +247,7 @@ export default function TranslatePage() {
           <div className="space-y-2">
             <input
               type="file"
-              accept=".json,.xml"
+              accept=".json,.xml,.xlf,.xliff"
               onChange={(e) => handleFileUpload(e.target.files?.[0])}
               className="block w-full text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100"
             />

@@ -55,6 +55,7 @@ export async function runSamplePrecomputed(
       source: "tm",
       model: "precomputed",
       attempts: 0,
+      confidence: 75,
     }));
     stateMap[lang] = {
       lang,

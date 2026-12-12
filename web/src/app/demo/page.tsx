@@ -150,7 +150,13 @@ export default function DemoPage() {
       const flaggedItems: { key: string; reason: string }[] = [];
       const fKeys: string[] = [];
       let ok = 0;
+      let confSum = 0;
+      let confCount = 0;
       for (const r of prog.results) {
+        if (r.confidence !== undefined) {
+          confSum += r.confidence;
+          confCount += 1;
+        }
         if (r.status === "flagged") {
           const reason = r.checks.filter((c) => !c.ok).map((c) => c.detail).join("; ");
           flaggedItems.push({ key: r.key, reason });
@@ -162,6 +168,7 @@ export default function DemoPage() {
       }
       translations[lang] = tmap;
       flagged_keys[lang] = fKeys;
+      const avg_confidence = confCount > 0 ? Math.round(confSum / confCount) : undefined;
       stats[lang] = {
         total: prog.total,
         ok,
@@ -170,6 +177,7 @@ export default function DemoPage() {
         cached: prog.cached,
         too_long: prog.tooLong,
         model: prog.model,
+        avg_confidence,
         flagged_items: flaggedItems,
       };
     }

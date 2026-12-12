@@ -25,10 +25,11 @@ export interface TranslateItemOut {
   source: "tm" | "model" | "fallback" | "source_copy";
   model: string;
   attempts: number;
+  confidence?: number;
 }
 
 export interface ExtractResponse {
-  format: "json" | "android";
+  format: "json" | "android" | "xliff";
   file_path: string;
   units: UnitIO[];
   warnings: string[];
@@ -38,7 +39,7 @@ export interface ExtractResponse {
 
 export interface RepoCandidate {
   path: string;
-  format: "json" | "android";
+  format: "json" | "android" | "xliff";
   size: number;
 }
 
@@ -104,7 +105,7 @@ export async function translateBatchApi(
 }
 
 export async function buildOutputsApi(
-  format: "json" | "android",
+  format: "json" | "android" | "xliff",
   file_path: string,
   original_content: string,
   translations: Record<string, Record<string, string>>,

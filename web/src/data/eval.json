@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T18:57:26.234708+00:00",
+  "generated_at": "2026-12-12T06:50:12.757129+00:00",
   "eval_set": {
     "size": 300,
     "per_language": 50,
@@ -369,7 +369,7 @@
       "overall": {
         "chrf": 56.2,
         "placeholder_safe": 99.3,
-        "script_ok": 99.7,
+        "script_ok": 100.0,
         "too_long": 7.1,
         "latency_ms_p50": 3834.7,
         "credits_per_1k": 0.1027
@@ -393,7 +393,7 @@
         "te": {
           "chrf": 55.01,
           "placeholder_safe": 100.0,
-          "script_ok": 98.0
+          "script_ok": 100.0
         },
         "ta": {
           "chrf": 61.89,
