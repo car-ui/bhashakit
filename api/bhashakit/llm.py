@@ -105,7 +105,7 @@ def _get_adaption_client() -> Any:
     global _CLIENT_SINGLETON
     if _CLIENT_SINGLETON is None:
         from adaption import Adaption
-        _CLIENT_SINGLETON = Adaption(timeout=60.0, max_retries=2)
+        _CLIENT_SINGLETON = Adaption(timeout=25.0, max_retries=1)
     return _CLIENT_SINGLETON
 
 

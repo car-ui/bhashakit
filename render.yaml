@@ -21,4 +21,6 @@ services:
       - key: ALLOWED_ORIGINS
         sync: false
       - key: MODEL_PRIMARY
-        value: qwen3.5-397b
+        value: deepseek-v4.1-flash-1017
+      - key: MODEL_FALLBACK
+        value: deepseek-v4-flash

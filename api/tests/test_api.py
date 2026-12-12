@@ -93,6 +93,17 @@ def test_rate_limit_429(monkeypatch):
     assert r.json()["error"] == "rate_limited"
 
 
+def test_daily_cap_returns_503_and_sample_works(monkeypatch):
+    monkeypatch.setattr(rate_limiter, "check_daily_strings", lambda *a, **kw: False)
+    r = client.post(
+        "/api/translate",
+        json={"lang": "hi", "units": [{"key": "a", "text": "Hi", "context": "text", "path": ["a"]}]},
+    )
+    assert r.status_code == 503
+    assert r.json()["error"] == "busy"
+    assert client.get("/api/sample").status_code == 200
+
+
 def test_repo_scan_mocked(monkeypatch):
     from bhashakit import github_repo
 

@@ -1,4 +1,6 @@
+import json
 import os
+import time
 from typing import Any
 
 from .checks import compute_confidence, has_blocking_failure, has_too_long, run_checks
@@ -87,6 +89,7 @@ def translate_batch(
 
     used_model = model_primary
     if misses:
+        t_start = time.monotonic()
         miss_units = [u for _, u, _ in misses]
         fewshot_pairs = retrieve_fewshot(miss_units, lang)
         sys_prompt = build_system_prompt(lang, clean_glossary)
@@ -113,100 +116,159 @@ def translate_batch(
             _add_usage(total_usage, usage)
         used_model = active_model
 
+        states: list[dict[str, Any]] = []
         for i, (orig_idx, unit, m) in enumerate(misses):
             uid = f"u{i}"
             candidate = parsed_map.get(uid, "")
-            attempts = 1
             checks = run_checks(m.masked, candidate, m.tokens, m.prefix, lang, clean_glossary, unit.max_len, unit.icu)
-            blocked = has_blocking_failure(checks)
-            cur_source = source_tag
-            cur_model = active_model
+            states.append({
+                "orig_idx": orig_idx,
+                "uid": uid,
+                "unit": unit,
+                "m": m,
+                "candidate": candidate,
+                "attempts": 1,
+                "checks": checks,
+                "blocked": has_blocking_failure(checks),
+                "cur_source": source_tag,
+                "cur_model": active_model,
+            })
 
-            # Up to 2 individual retries for blocking failures
-            retry_messages = list(base_messages)
-            for _ in range(2):
-                if not blocked:
-                    break
-                fail_details = "; ".join(c["detail"] for c in checks if not c["ok"] and c["severity"] == "block")
-                retry_messages.append({"role": "assistant", "content": json_single(uid, candidate)})
-                retry_messages.append({"role": "user", "content": build_retry_message(uid, fail_details, m.masked)})
-                try:
-                    retry_map, r_usage = _call_model_batch(
-                        retry_messages, cur_model, [{"id": uid, "ctx": unit.context, "text": m.masked}], lang, clean_glossary
+        # Batched retries (up to 2 rounds) for all blocked strings together, bounded by 28s budget
+        retry_history = list(base_messages)
+        for _ in range(2):
+            blocked_states = [s for s in states if s["blocked"]]
+            if not blocked_states or (time.monotonic() - t_start) >= 28.0:
+                break
+            prev_payload = json.dumps(
+                {"items": [{"id": s["uid"], "t": s["candidate"]} for s in blocked_states]},
+                ensure_ascii=False,
+            )
+            details = "; ".join(
+                f'{s["uid"]} ({"; ".join(c["detail"] for c in s["checks"] if not c["ok"] and c["severity"] == "block")})'
+                for s in blocked_states
+            )
+            retry_items = [{"id": s["uid"], "ctx": s["unit"].context, "text": s["m"].masked} for s in blocked_states]
+            retry_history.append({"role": "assistant", "content": prev_payload})
+            retry_history.append({
+                "role": "user",
+                "content": (
+                    f"These items failed checks: {details}. "
+                    f"Fix all of them and return JSON only: {json.dumps({'items': retry_items}, ensure_ascii=False)}"
+                ),
+            })
+            try:
+                retry_map, r_usage = _call_model_batch(
+                    retry_history, active_model, retry_items, lang, clean_glossary
+                )
+                _add_usage(total_usage, r_usage)
+                for s in blocked_states:
+                    if s["uid"] in retry_map:
+                        s["candidate"] = retry_map[s["uid"]]
+                    s["attempts"] += 1
+                    s["checks"] = run_checks(
+                        s["m"].masked, s["candidate"], s["m"].tokens, s["m"].prefix,
+                        lang, clean_glossary, s["unit"].max_len, s["unit"].icu,
                     )
-                    _add_usage(total_usage, r_usage)
-                    candidate = retry_map.get(uid, "")
-                    attempts += 1
-                    checks = run_checks(m.masked, candidate, m.tokens, m.prefix, lang, clean_glossary, unit.max_len, unit.icu)
-                    blocked = has_blocking_failure(checks)
-                except LLMUnavailable:
-                    break
+                    s["blocked"] = has_blocking_failure(s["checks"])
+            except LLMUnavailable:
+                break
 
-            # Fallback model once if still blocked
-            if blocked and cur_model != model_fallback:
-                try:
-                    fb_items = [{"id": uid, "ctx": unit.context, "text": m.masked}]
-                    fb_msgs = [
-                        {"role": "system", "content": sys_prompt},
-                        {"role": "user", "content": build_batch_user_message(fb_items, fewshot_pairs)},
-                    ]
-                    fb_map, fb_usage = _call_model_batch(fb_msgs, model_fallback, fb_items, lang, clean_glossary)
-                    _add_usage(total_usage, fb_usage)
-                    candidate = fb_map.get(uid, "")
-                    attempts += 1
-                    cur_model = model_fallback
-                    cur_source = "fallback"
-                    checks = run_checks(m.masked, candidate, m.tokens, m.prefix, lang, clean_glossary, unit.max_len, unit.icu)
-                    blocked = has_blocking_failure(checks)
-                except LLMUnavailable:
-                    pass
-
-            # One shorten retry if too_long (warn only)
-            if not blocked and has_too_long(checks) and unit.max_len is not None:
-                shorten_detail = f"too long for a {unit.context}; use at most {unit.max_len} characters"
-                shorten_msgs = list(base_messages) + [
-                    {"role": "assistant", "content": json_single(uid, candidate)},
-                    {"role": "user", "content": build_retry_message(uid, shorten_detail, m.masked)},
-                ]
-                try:
-                    s_map, s_usage = _call_model_batch(
-                        shorten_msgs, cur_model, [{"id": uid, "ctx": unit.context, "text": m.masked}], lang, clean_glossary
+        # Batched fallback model call for any items still blocked
+        still_blocked = [s for s in states if s["blocked"] and s["cur_model"] != model_fallback]
+        if still_blocked and (time.monotonic() - t_start) < 28.0:
+            fb_items = [{"id": s["uid"], "ctx": s["unit"].context, "text": s["m"].masked} for s in still_blocked]
+            fb_msgs = [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": build_batch_user_message(fb_items, fewshot_pairs)},
+            ]
+            try:
+                fb_map, fb_usage = _call_model_batch(fb_msgs, model_fallback, fb_items, lang, clean_glossary)
+                _add_usage(total_usage, fb_usage)
+                for s in still_blocked:
+                    if s["uid"] in fb_map:
+                        s["candidate"] = fb_map[s["uid"]]
+                    s["attempts"] += 1
+                    s["cur_model"] = model_fallback
+                    s["cur_source"] = "fallback"
+                    s["checks"] = run_checks(
+                        s["m"].masked, s["candidate"], s["m"].tokens, s["m"].prefix,
+                        lang, clean_glossary, s["unit"].max_len, s["unit"].icu,
                     )
-                    _add_usage(total_usage, s_usage)
-                    s_cand = s_map.get(uid, "")
-                    s_checks = run_checks(m.masked, s_cand, m.tokens, m.prefix, lang, clean_glossary, unit.max_len, unit.icu)
+                    s["blocked"] = has_blocking_failure(s["checks"])
+            except LLMUnavailable:
+                pass
+
+        # One batched shorten retry for unblocked items exceeding max_len
+        too_long_states = [
+            s for s in states if not s["blocked"] and has_too_long(s["checks"]) and s["unit"].max_len is not None
+        ]
+        if too_long_states and (time.monotonic() - t_start) < 28.0:
+            shorten_items = [
+                {"id": s["uid"], "ctx": s["unit"].context, "max_len": str(s["unit"].max_len), "text": s["m"].masked}
+                for s in too_long_states
+            ]
+            shorten_prev = json.dumps(
+                {"items": [{"id": s["uid"], "t": s["candidate"]} for s in too_long_states]},
+                ensure_ascii=False,
+            )
+            shorten_msgs = list(base_messages) + [
+                {"role": "assistant", "content": shorten_prev},
+                {
+                    "role": "user",
+                    "content": (
+                        "These translations are too long for the UI slot. Shorten each within its max_len while keeping placeholders unchanged. "
+                        f"Return JSON only: {json.dumps({'items': shorten_items}, ensure_ascii=False)}"
+                    ),
+                },
+            ]
+            try:
+                s_map, s_usage = _call_model_batch(shorten_msgs, active_model, shorten_items, lang, clean_glossary)
+                _add_usage(total_usage, s_usage)
+                for s in too_long_states:
+                    s_cand = s_map.get(s["uid"], "")
+                    if not s_cand:
+                        continue
+                    s_checks = run_checks(
+                        s["m"].masked, s_cand, s["m"].tokens, s["m"].prefix,
+                        lang, clean_glossary, s["unit"].max_len, s["unit"].icu,
+                    )
                     if not has_blocking_failure(s_checks):
-                        candidate = s_cand
-                        checks = s_checks
-                        attempts += 1
-                except LLMUnavailable:
-                    pass
+                        s["candidate"] = s_cand
+                        s["checks"] = s_checks
+                        s["attempts"] += 1
+            except LLMUnavailable:
+                pass
 
-            if blocked:
+        for s in states:
+            orig_idx = s["orig_idx"]
+            unit = s["unit"]
+            m = s["m"]
+            if s["blocked"]:
                 results[orig_idx] = {
                     "key": unit.key,
                     "translation": "",
                     "status": "flagged",
-                    "checks": checks,
+                    "checks": s["checks"],
                     "source": "source_copy",
-                    "model": cur_model,
-                    "attempts": attempts,
+                    "model": s["cur_model"],
+                    "attempts": s["attempts"],
                     "confidence": 0,
                 }
             else:
-                unmasked = unmask(candidate, m.tokens, prefix=m.prefix)
-                status = "ok" if attempts == 1 else "fixed"
+                unmasked = unmask(s["candidate"], m.tokens, prefix=m.prefix)
+                status = "ok" if s["attempts"] == 1 else "fixed"
                 if use_tm:
-                    save_tm(lang, unit.context, m.masked, candidate, cur_model)
+                    save_tm(lang, unit.context, m.masked, s["candidate"], s["cur_model"])
                 results[orig_idx] = {
                     "key": unit.key,
                     "translation": unmasked,
                     "status": status,
-                    "checks": checks,
-                    "source": cur_source,
-                    "model": cur_model,
-                    "attempts": attempts,
-                    "confidence": compute_confidence(checks, attempts, cur_source, status),
+                    "checks": s["checks"],
+                    "source": s["cur_source"],
+                    "model": s["cur_model"],
+                    "attempts": s["attempts"],
+                    "confidence": compute_confidence(s["checks"], s["attempts"], s["cur_source"], status),
                 }
 
     return {

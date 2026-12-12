@@ -185,11 +185,12 @@ def repo_extract_endpoint(req: RepoExtractRequest) -> RepoExtractResponse:
 
     max_units = int(os.getenv("MAX_UNITS_REAL", "500"))
     if len(units) > max_units:
-        raise APIError(
-            413,
-            "too_many_strings",
-            f"File has {len(units)} strings; max allowed is {max_units}.",
-        )
+        total_units = len(units)
+        units = units[:max_units]
+        warnings = [
+            *warnings,
+            f"Translating {max_units} of {total_units} strings (single-run cap is {max_units}).",
+        ]
 
     return RepoExtractResponse(
         repo=repo_slug,
@@ -207,6 +208,8 @@ def translate_endpoint(req: TranslateRequest, request: Request) -> TranslateResp
     ip = _client_ip(request)
     if not rate_limiter.check_ip(ip, per_min=60, per_hour=600):
         raise APIError(429, "rate_limited", "Too many translation requests; slow down and retry.")
+    if not rate_limiter.check_daily_strings(len(req.units)):
+        raise APIError(503, "busy", "Daily translation budget reached; sample demo remains available from cache.")
 
     try:
         get_language(req.lang)
