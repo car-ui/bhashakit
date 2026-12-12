@@ -18,10 +18,13 @@ Indian app developers, startups, and open-source maintainers who want to reach B
 ## Evaluation (300 Held-Out Human Strings)
 | System | chrF (word_order=2) | Placeholder Safe | Script OK | Too Long | Median Latency | Credits / 1k |
 |---|---:|---:|---:|---:|---:|---:|
-| `bhashakit+fewshot:deepseek-v4-flash` | **64.31** | **100.0%** | 99.3% | 4.3% | 621.5 ms | 0.0091 |
-| `bhashakit+fewshot:qwen3.5-397b` | 62.91 | **100.0%** | 99.7% | **2.9%** | 631.9 ms | 0.1598 |
-| `finetuned:qwen3.5-4b` (AutoScientist LoRA) | 56.41 | 99.7% | **100.0%** | **2.9%** | 993.0 ms | — (GPU) |
-| `naive:qwen3.5-397b` | 56.20 | 99.3% | 99.7% | 7.1% | 3834.7 ms | 0.1027 |
+| `bhashakit+fewshot:deepseek-v4.1-flash-1017` | **70.78** | **100.0%** | **100.0%** | 4.3% | 434.7 ms | — |
+| `bhashakit+fewshot:deepseek-v4-flash` | 69.89 | **100.0%** | **100.0%** | **2.9%** | 415.4 ms | **0.0089** |
+| `bhashakit+fewshot:gemma-4-31b-it` | 67.01 | **100.0%** | **100.0%** | **2.9%** | **320.2 ms** | — |
+| `bhashakit+fewshot:qwen3.5-397b` | 64.71 | **100.0%** | **100.0%** | 4.3% | 518.3 ms | 0.1616 |
+| `finetuned+fewshot:qwen3.5-4b` (AutoScientist LoRA + BM25) | 62.93 | 99.7% | **100.0%** | 10.0% | 1061.3 ms | — (GPU) |
+| `finetuned:qwen3.5-4b` (AutoScientist LoRA zero-shot) | 56.41 | 99.7% | **100.0%** | **2.9%** | 993.0 ms | — (GPU) |
+| `naive:qwen3.5-397b` | 56.20 | 99.3% | **100.0%** | 7.1% | 3834.7 ms | 0.1027 |
 | `base:qwen3.5-4b` (untuned 4B) | 43.74 | 90.3% | **100.0%** | 8.6% | 708.2 ms | — (GPU) |
 
 ## Tech stack

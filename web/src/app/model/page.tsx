@@ -75,7 +75,7 @@ export default function ModelPage() {
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-base font-bold text-slate-900">Adaption AutoScientist Run (Offline Fine-Tune)</h2>
           <p className="mt-1 text-xs text-slate-500">
-            LoRA fine-tune on our 15,000-row SFT set. The live app serves Adaption&apos;s hosted API + BM25 few-shot retrieval while AutoScientist completes.
+            LoRA fine-tune on our 15,000-row SFT set, evaluated offline on GPU in zero-shot and few-shot modes. The live app serves Adaption&apos;s hosted API + BM25 few-shot retrieval across 30,149 UI pairs.
           </p>
           <dl className="mt-3 space-y-2 text-sm">
             <div className="flex justify-between">
@@ -230,7 +230,7 @@ export default function ModelPage() {
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-xs text-slate-600 shadow-sm">
         <h2 className="mb-2 text-sm font-bold text-slate-900">Methodology &amp; Limitations</h2>
         <p>
-          Reference translations come from MIT and Apache-2.0 open-source Android and web applications, deduplicated and leakage-filtered against the training split. Automated metrics (chrF, placeholder multiset, Unicode script range) are measured directly; the AutoScientist LoRA run is training offline and will be evaluated separately once complete.
+          Reference translations come from MIT and Apache-2.0 open-source Android and web applications, deduplicated and leakage-filtered against the training split. Automated metrics (chrF, placeholder multiset, Unicode script range, and UI length bounds) are measured directly across both hosted Adaption API pipelines and the completed AutoScientist LoRA adapter on GPU.
         </p>
       </div>
     </div>

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T06:50:12.757129+00:00",
+  "generated_at": "2026-12-12T07:31:31.862145+00:00",
   "eval_set": {
     "size": 300,
     "per_language": 50,
@@ -183,46 +183,46 @@
   },
   "systems": [
     {
-      "id": "base:qwen3.5-4b",
-      "label": "base:qwen3.5-4b",
-      "kind": "base",
+      "id": "bhashakit+fewshot:deepseek-v4.1-flash-1017",
+      "label": "bhashakit+fewshot:deepseek-v4.1-flash-1017",
+      "kind": "hosted_fewshot",
       "overall": {
-        "chrf": 43.74,
-        "placeholder_safe": 90.3,
+        "chrf": 70.78,
+        "placeholder_safe": 100.0,
         "script_ok": 100.0,
-        "too_long": 8.6,
-        "latency_ms_p50": 708.2,
+        "too_long": 4.3,
+        "latency_ms_p50": 434.7,
         "credits_per_1k": 0.0
       },
       "by_language": {
         "hi": {
-          "chrf": 46.91,
-          "placeholder_safe": 98.0,
+          "chrf": 68.31,
+          "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "bn": {
-          "chrf": 48.94,
-          "placeholder_safe": 86.0,
+          "chrf": 70.2,
+          "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "mr": {
-          "chrf": 41.67,
-          "placeholder_safe": 92.0,
+          "chrf": 69.57,
+          "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "te": {
-          "chrf": 40.96,
-          "placeholder_safe": 90.0,
+          "chrf": 68.32,
+          "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "ta": {
-          "chrf": 44.02,
-          "placeholder_safe": 98.0,
+          "chrf": 69.46,
+          "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "kn": {
-          "chrf": 37.15,
-          "placeholder_safe": 78.0,
+          "chrf": 78.07,
+          "placeholder_safe": 100.0,
           "script_ok": 100.0
         }
       }
@@ -232,41 +232,86 @@
       "label": "bhashakit+fewshot:deepseek-v4-flash",
       "kind": "hosted_fewshot",
       "overall": {
-        "chrf": 64.31,
+        "chrf": 69.89,
         "placeholder_safe": 100.0,
-        "script_ok": 99.3,
-        "too_long": 4.3,
-        "latency_ms_p50": 621.5,
-        "credits_per_1k": 0.0091
+        "script_ok": 100.0,
+        "too_long": 2.9,
+        "latency_ms_p50": 415.4,
+        "credits_per_1k": 0.0089
       },
       "by_language": {
         "hi": {
-          "chrf": 58.07,
+          "chrf": 66.44,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "bn": {
-          "chrf": 68.23,
+          "chrf": 70.61,
           "placeholder_safe": 100.0,
-          "script_ok": 98.0
+          "script_ok": 100.0
         },
         "mr": {
-          "chrf": 65.54,
+          "chrf": 68.39,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "te": {
-          "chrf": 65.59,
+          "chrf": 67.43,
           "placeholder_safe": 100.0,
-          "script_ok": 98.0
+          "script_ok": 100.0
         },
         "ta": {
-          "chrf": 67.02,
+          "chrf": 69.96,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "kn": {
-          "chrf": 59.12,
+          "chrf": 75.89,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
+      "id": "bhashakit+fewshot:gemma-4-31b-it",
+      "label": "bhashakit+fewshot:gemma-4-31b-it",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 67.01,
+        "placeholder_safe": 100.0,
+        "script_ok": 100.0,
+        "too_long": 2.9,
+        "latency_ms_p50": 320.2,
+        "credits_per_1k": 0.0
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 61.5,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 71.93,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 62.63,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 65.05,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 66.01,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 74.09,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         }
@@ -277,41 +322,86 @@
       "label": "bhashakit+fewshot:qwen3.5-397b",
       "kind": "hosted_fewshot",
       "overall": {
-        "chrf": 62.91,
+        "chrf": 64.71,
         "placeholder_safe": 100.0,
-        "script_ok": 99.7,
-        "too_long": 2.9,
-        "latency_ms_p50": 631.9,
-        "credits_per_1k": 0.1598
+        "script_ok": 100.0,
+        "too_long": 4.3,
+        "latency_ms_p50": 518.3,
+        "credits_per_1k": 0.1616
       },
       "by_language": {
         "hi": {
-          "chrf": 60.85,
+          "chrf": 55.97,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "bn": {
-          "chrf": 72.18,
+          "chrf": 69.29,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "mr": {
-          "chrf": 56.53,
+          "chrf": 60.61,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "te": {
-          "chrf": 58.82,
+          "chrf": 60.23,
           "placeholder_safe": 100.0,
-          "script_ok": 98.0
+          "script_ok": 100.0
         },
         "ta": {
-          "chrf": 62.67,
+          "chrf": 63.84,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "kn": {
-          "chrf": 63.86,
+          "chrf": 78.01,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
+      "id": "finetuned+fewshot:qwen3.5-4b",
+      "label": "finetuned+fewshot:qwen3.5-4b",
+      "kind": "finetuned",
+      "overall": {
+        "chrf": 62.93,
+        "placeholder_safe": 99.7,
+        "script_ok": 100.0,
+        "too_long": 10.0,
+        "latency_ms_p50": 1061.3,
+        "credits_per_1k": 0.0
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 60.87,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 63.79,
+          "placeholder_safe": 98.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 59.43,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 64.5,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 59.07,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 70.11,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         }
@@ -406,6 +496,51 @@
           "script_ok": 100.0
         }
       }
+    },
+    {
+      "id": "base:qwen3.5-4b",
+      "label": "base:qwen3.5-4b",
+      "kind": "base",
+      "overall": {
+        "chrf": 43.74,
+        "placeholder_safe": 90.3,
+        "script_ok": 100.0,
+        "too_long": 8.6,
+        "latency_ms_p50": 708.2,
+        "credits_per_1k": 0.0
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 46.91,
+          "placeholder_safe": 98.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 48.94,
+          "placeholder_safe": 86.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 41.67,
+          "placeholder_safe": 92.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 40.96,
+          "placeholder_safe": 90.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 44.02,
+          "placeholder_safe": 98.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 37.15,
+          "placeholder_safe": 78.0,
+          "script_ok": 100.0
+        }
+      }
     }
   ],
   "examples": [
@@ -416,7 +551,10 @@
       "outputs": {
         "base:qwen3.5-4b": "सबटाइटल दिखाएँ नहीं",
         "bhashakit+fewshot:deepseek-v4-flash": "उपशीर्षक दिखाना बंद करें",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "उपशीर्षक दिखाना बंद करें",
+        "bhashakit+fewshot:gemma-4-31b-it": "उपशीर्षक दिखाना बंद करें",
         "bhashakit+fewshot:qwen3.5-397b": "उपशीर्षक दिखाना बंद करें",
+        "finetuned+fewshot:qwen3.5-4b": "उपशीर्षक बंद करें",
         "finetuned:qwen3.5-4b": "उपशीर्षक न दिखाएं",
         "naive:qwen3.5-397b": "उपशीर्षक दिखाना बंद करें।"
       }
@@ -428,7 +566,10 @@
       "outputs": {
         "base:qwen3.5-4b": "চ্যানেল অ্যাক্সেস টোকেন",
         "bhashakit+fewshot:deepseek-v4-flash": "চ্যানেল অ্যাক্সেস টোকেন",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "চ্যানেল অ্যাক্সেস টোকেন",
+        "bhashakit+fewshot:gemma-4-31b-it": "চ্যানেল অ্যাক্সেস টোকেন",
         "bhashakit+fewshot:qwen3.5-397b": "চ্যানেল অ্যাক্সেস টোকেন",
+        "finetuned+fewshot:qwen3.5-4b": "চ্যানেল অ্যাক্সেস টোকেন",
         "finetuned:qwen3.5-4b": "চ্যানেল অ্যাক্সেস টোকেন",
         "naive:qwen3.5-397b": "চ্যানেল অ্যাক্সেস টোকেন"
       }
@@ -440,7 +581,10 @@
       "outputs": {
         "base:qwen3.5-4b": "संशोधनकर्ते शोधण्यासाठी",
         "bhashakit+fewshot:deepseek-v4-flash": "सहभागी शोधा",
-        "bhashakit+fewshot:qwen3.5-397b": "सहभागी शोधा",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "सहभागी शोधा",
+        "bhashakit+fewshot:gemma-4-31b-it": "सहभागी शोधा",
+        "bhashakit+fewshot:qwen3.5-397b": "सहभगी शोधा",
+        "finetuned+fewshot:qwen3.5-4b": "सहभागी शोधा",
         "finetuned:qwen3.5-4b": "स्पीकर शोधा",
         "naive:qwen3.5-397b": "सहभागी शोधा"
       }
@@ -452,7 +596,10 @@
       "outputs": {
         "base:qwen3.5-4b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
         "bhashakit+fewshot:deepseek-v4-flash": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
+        "bhashakit+fewshot:gemma-4-31b-it": "మీ అడ్మిన్ ఖాతాను క్రియేట్ చేయండి",
         "bhashakit+fewshot:qwen3.5-397b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
+        "finetuned+fewshot:qwen3.5-4b": "మీ నిర్వాహకుల ఖాతాను క్రియేట్ చేయండి",
         "finetuned:qwen3.5-4b": "మీ నిర్వాహకులు ఖాతాను క్రియేట్ చేయండి",
         "naive:qwen3.5-397b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి"
       }
@@ -464,7 +611,10 @@
       "outputs": {
         "base:qwen3.5-4b": "நேரடியான செய்திகளை விரிவுபடுத்தவும்",
         "bhashakit+fewshot:deepseek-v4-flash": "நேரடி செய்திகளை விரிவாக்கு",
-        "bhashakit+fewshot:qwen3.5-397b": "நேரடி செய்திகளை விரிவாக்கு",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "நேரடி செய்திகளை விரிவாக்கு",
+        "bhashakit+fewshot:gemma-4-31b-it": "நேரடி செய்திகளை விரிவுபடுத்து",
+        "bhashakit+fewshot:qwen3.5-397b": "நேரடிக் செய்திகளை விரிவாக்கு",
+        "finetuned+fewshot:qwen3.5-4b": "நேரடி செய்திகளை விரிவாக்கு",
         "finetuned:qwen3.5-4b": "நேரடி செய்திகளை விரிவாக்கு",
         "naive:qwen3.5-397b": "நேரடி செய்திகளை விரிவுபடுத்து"
       }
@@ -475,8 +625,11 @@
       "ref": "ಬ್ಯಾಕ್‌ ಅಪ್‌ ಆಗಿರುವ ಡೇಟಾವನ್ನು ಯಾವುದೇ ಖಾತೆಯು ಪ್ರಸ್ತುತ ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
       "outputs": {
         "base:qwen3.5-4b": "ಈಗಾಗಲೇ ಯಾವುದೇ ಖಾತೆ ಬ್ಯಾಕ್‌ಅಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸಿಲ್ಲ.",
-        "bhashakit+fewshot:deepseek-v4-flash": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯಲ್ಲಿ ಬ್ಯಾಕಪ್ ಡೇಟಾ ಸಂಗ್ರಹವಾಗಿಲ್ಲ",
-        "bhashakit+fewshot:qwen3.5-397b": "ಯಾವುದೇ ಖಾತೆಯು ಈಗ ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
+        "bhashakit+fewshot:deepseek-v4-flash": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
+        "bhashakit+fewshot:gemma-4-31b-it": "ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸಲು ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಖಾತೆಯಿಲ್ಲ",
+        "bhashakit+fewshot:qwen3.5-397b": "ಯಾವುದೇ ಖಾತೆಯು ಪ್ರಸ್ತುತ ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
+        "finetuned+fewshot:qwen3.5-4b": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆ ಬ್ಯಾಕಪ್ ಮಾಡಲಾದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
         "finetuned:qwen3.5-4b": "ಪರಿವರ್ತನೆ ಮಾಡಲಾದ ಡೇಟಾವನ್ನು ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆ ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
         "naive:qwen3.5-397b": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ದತ್ತಾಂಶವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ."
       }
