@@ -9,6 +9,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from bhashakit.audit import audit_units
 from bhashakit.build_android import build_android, output_android_path
 from bhashakit.build_json import build_json, output_json_path
 from bhashakit.build_xliff import build_xliff, output_xliff_path
@@ -152,6 +153,7 @@ def extract_endpoint(req: ExtractRequest) -> ExtractResponse:
         units=[asdict(u) for u in units],  # type: ignore[arg-type]
         warnings=warnings,
         count=len(units),
+        audit=audit_units(units),  # type: ignore[arg-type]
     )
 
 
@@ -196,6 +198,7 @@ def repo_extract_endpoint(req: RepoExtractRequest) -> RepoExtractResponse:
         units=[asdict(u) for u in units],  # type: ignore[arg-type]
         warnings=warnings,
         count=len(units),
+        audit=audit_units(units),  # type: ignore[arg-type]
     )
 
 

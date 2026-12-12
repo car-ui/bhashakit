@@ -11,6 +11,18 @@ class UnitIO(BaseModel):
     icu: dict[str, Any] | None = None
 
 
+class AuditIssueOut(BaseModel):
+    kind: str
+    severity: str
+    message: str
+
+
+class AuditOut(BaseModel):
+    score: int
+    suggested_glossary: list[str]
+    issues: list[AuditIssueOut]
+
+
 class ExtractRequest(BaseModel):
     filename: str
     content: str
@@ -22,6 +34,7 @@ class ExtractResponse(BaseModel):
     units: list[UnitIO]
     warnings: list[str]
     count: int
+    audit: AuditOut | None = None
 
 
 class RepoScanRequest(BaseModel):
