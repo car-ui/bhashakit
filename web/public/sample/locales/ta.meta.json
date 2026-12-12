@@ -232,7 +232,7 @@
     "attempts": 1
   },
   "common.confirm_button": {
-    "status": "ok",
+    "status": "fixed",
     "checks": [
       {
         "name": "not_empty",
@@ -277,9 +277,9 @@
         "detail": ""
       }
     ],
-    "confidence": 100,
+    "confidence": 92,
     "model": "qwen3.5-397b",
-    "attempts": 1
+    "attempts": 2
   },
   "common.back_button": {
     "status": "fixed",
@@ -422,12 +422,12 @@
       },
       {
         "name": "too_long",
-        "ok": false,
+        "ok": true,
         "severity": "warn",
-        "detail": "length 16 exceeds max_len 15"
+        "detail": ""
       }
     ],
-    "confidence": 82,
+    "confidence": 92,
     "model": "qwen3.5-397b",
     "attempts": 2
   },
@@ -1894,12 +1894,12 @@
       },
       {
         "name": "too_long",
-        "ok": true,
+        "ok": false,
         "severity": "warn",
-        "detail": ""
+        "detail": "length 14 exceeds max_len 12"
       }
     ],
-    "confidence": 92,
+    "confidence": 82,
     "model": "qwen3.5-397b",
     "attempts": 2
   },
@@ -2320,12 +2320,12 @@
       },
       {
         "name": "too_long",
-        "ok": false,
+        "ok": true,
         "severity": "warn",
-        "detail": "length 12 exceeds max_len 8"
+        "detail": ""
       }
     ],
-    "confidence": 82,
+    "confidence": 92,
     "model": "qwen3.5-397b",
     "attempts": 2
   },
@@ -2868,7 +2868,7 @@
     "attempts": 1
   },
   "checkout.upi_option": {
-    "status": "flagged",
+    "status": "ok",
     "checks": [
       {
         "name": "not_empty",
@@ -2890,9 +2890,9 @@
       },
       {
         "name": "script_ok",
-        "ok": false,
+        "ok": true,
         "severity": "block",
-        "detail": "only 52% characters in Tamil script"
+        "detail": ""
       },
       {
         "name": "not_english",
@@ -2907,9 +2907,9 @@
         "detail": ""
       }
     ],
-    "confidence": 0,
-    "model": "deepseek-v4-flash",
-    "attempts": 4
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
   },
   "checkout.upi_id_hint": {
     "status": "ok",

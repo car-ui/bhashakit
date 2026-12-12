@@ -28,8 +28,8 @@ def main() -> None:
     for code in LANGUAGES:
         tmap: dict[str, str] = {}
         meta: dict[str, dict] = {}
-        for i in range(0, len(units), 25):
-            chunk = units[i : i + 25]
+        for i in range(0, len(units), 15):
+            chunk = units[i : i + 15]
             res = translate_batch(chunk, code, glossary=DEFAULT_GLOSSARY, use_tm=False)
             for item in res["results"]:
                 tmap[item["key"]] = item["translation"]
@@ -48,6 +48,13 @@ def main() -> None:
         ]
         if leaked:
             raise SystemExit(f"Untranslated English keys in {code}: {leaked}")
+        flagged_or_empty = [
+            u.key
+            for u in units
+            if meta.get(u.key, {}).get("status") == "flagged" or not tmap.get(u.key, "").strip()
+        ]
+        if flagged_or_empty:
+            raise SystemExit(f"Flagged or empty keys in {code}: {flagged_or_empty}")
 
         built = build_json(raw_en, tmap)
         out_file = WEB_LOCALES / f"{code}.json"

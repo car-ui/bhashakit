@@ -2868,7 +2868,7 @@
     "attempts": 1
   },
   "checkout.upi_option": {
-    "status": "flagged",
+    "status": "ok",
     "checks": [
       {
         "name": "not_empty",
@@ -2890,9 +2890,9 @@
       },
       {
         "name": "script_ok",
-        "ok": false,
+        "ok": true,
         "severity": "block",
-        "detail": "only 50% characters in Bengali script"
+        "detail": ""
       },
       {
         "name": "not_english",
@@ -2907,12 +2907,12 @@
         "detail": ""
       }
     ],
-    "confidence": 0,
-    "model": "deepseek-v4-flash",
-    "attempts": 4
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
   },
   "checkout.upi_id_hint": {
-    "status": "fixed",
+    "status": "ok",
     "checks": [
       {
         "name": "not_empty",
@@ -2951,9 +2951,9 @@
         "detail": ""
       }
     ],
-    "confidence": 84,
+    "confidence": 100,
     "model": "qwen3.5-397b",
-    "attempts": 3
+    "attempts": 1
   },
   "checkout.cod_option": {
     "status": "ok",
@@ -3150,7 +3150,7 @@
     "attempts": 1
   },
   "checkout.pay_now_button": {
-    "status": "ok",
+    "status": "fixed",
     "checks": [
       {
         "name": "not_empty",
@@ -3195,9 +3195,9 @@
         "detail": ""
       }
     ],
-    "confidence": 100,
+    "confidence": 92,
     "model": "qwen3.5-397b",
-    "attempts": 1
+    "attempts": 2
   },
   "checkout.place_order_button": {
     "status": "ok",
