@@ -119,5 +119,10 @@
   "v2_dataset_rows": 29265,
   "v2_run_id": "75aba836-c874-4e50-9894-f7c3831f0434",
   "v2_base_model": "Qwen/Qwen3.5-9B",
-  "v2_run_status": "running"
+  "v2_run_status": "succeeded",
+  "stack_id": "86c5a842-99e6-4ee2-b355-050aff0b9f9d",
+  "stack_model_id": "stack/bhashakit-indic-ui",
+  "stack_base_model": "deepseek-v4.1-flash-1017",
+  "stack_agentic_memory": true,
+  "stack_self_improvement": true
 }
