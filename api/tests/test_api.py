@@ -12,9 +12,16 @@ client = TestClient(app_main.app)
 def test_health_and_sample():
     r = client.get("/api/health")
     assert r.status_code == 200
+    assert "x-request-id" in r.headers
+    assert "x-response-time-ms" in r.headers
     body = r.json()
     assert body["ok"] is True
     assert "fewshot" in body
+
+    m = client.get("/api/metrics")
+    assert m.status_code == 200
+    assert m.json()["requests"]["total_requests"] >= 1
+    assert "budget" in m.json()
 
     s = client.get("/api/sample")
     assert s.status_code == 200
@@ -26,6 +33,17 @@ def test_extract_json_and_android():
     assert r1.status_code == 200
     assert r1.json()["format"] == "json"
     assert r1.json()["count"] == 1
+
+    r_arb = client.post(
+        "/api/extract",
+        json={
+            "filename": "app_en.arb",
+            "content": '{"@@locale":"en","cta":"Pay via UPI","@cta":{"description":"Checkout CTA"}}',
+        },
+    )
+    assert r_arb.status_code == 200
+    assert r_arb.json()["format"] == "arb"
+    assert "Checkout CTA" in r_arb.json()["units"][0]["context"]
 
     xml = (Path(__file__).parent / "fixtures" / "strings.xml").read_text(encoding="utf-8")
     r2 = client.post("/api/extract", json={"filename": "strings.xml", "content": xml})

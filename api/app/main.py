@@ -1,4 +1,7 @@
 import os
+import threading
+import time
+import uuid
 from contextlib import asynccontextmanager
 from dataclasses import asdict
 from pathlib import Path
@@ -11,11 +14,13 @@ from fastapi.responses import JSONResponse
 
 from bhashakit.audit import audit_units
 from bhashakit.build_android import build_android, output_android_path
+from bhashakit.build_arb import build_arb, output_arb_path
 from bhashakit.build_json import build_json, output_json_path
 from bhashakit.build_xliff import build_xliff, output_xliff_path
 from bhashakit.checks import has_blocking_failure, run_checks
 from bhashakit.detect import UnsupportedFormat, detect_format
 from bhashakit.extract_android import extract_android
+from bhashakit.extract_arb import extract_arb
 from bhashakit.extract_json import extract_json
 from bhashakit.extract_xliff import extract_xliff
 from bhashakit.github_pr import GitHubUnavailable, open_sample_pr
@@ -71,6 +76,23 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
+
+_START_TIME = time.monotonic()
+_METRICS_LOCK = threading.Lock()
+_METRICS: dict[str, int] = {"total_requests": 0, "translate_requests": 0, "consensus_requests": 0}
+
+
+@app.middleware("http")
+async def observability_middleware(request: Request, call_next):
+    req_id = request.headers.get("X-Request-Id") or uuid.uuid4().hex[:12]
+    t0 = time.perf_counter()
+    response = await call_next(request)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
+    with _METRICS_LOCK:
+        _METRICS["total_requests"] += 1
+    response.headers["X-Request-Id"] = req_id
+    response.headers["X-Response-Time-Ms"] = str(elapsed_ms)
+    return response
 
 SAMPLE_PATH = Path(__file__).resolve().parent.parent / "bhashakit" / "data" / "sample" / "en.json"
 
@@ -137,6 +159,19 @@ def tm_stats_endpoint() -> dict[str, Any]:
     return get_tm_stats()
 
 
+@app.get("/api/metrics")
+def metrics_endpoint() -> dict[str, Any]:
+    with _METRICS_LOCK:
+        counts = dict(_METRICS)
+    return {
+        "uptime_seconds": round(time.monotonic() - _START_TIME, 1),
+        "requests": counts,
+        "budget": rate_limiter.snapshot(),
+        "tm": get_tm_stats(),
+        "fake_mode": is_fake_mode(),
+    }
+
+
 @app.post("/api/tm/feedback")
 def tm_feedback_endpoint(req: TMFeedbackRequest) -> dict[str, Any]:
     try:
@@ -182,6 +217,8 @@ def extract_endpoint(req: ExtractRequest) -> ExtractResponse:
 
     if fmt == "json":
         units, warnings = extract_json(req.content)
+    elif fmt == "arb":
+        units, warnings = extract_arb(req.content)
     elif fmt == "android":
         units, warnings = extract_android(req.content)
     else:
@@ -218,6 +255,8 @@ def repo_extract_endpoint(req: RepoExtractRequest) -> RepoExtractResponse:
 
     if fmt == "json":
         units, warnings = extract_json(content)
+    elif fmt == "arb":
+        units, warnings = extract_arb(content)
     elif fmt == "android":
         units, warnings = extract_android(content)
     else:
@@ -269,6 +308,10 @@ def translate_endpoint(req: TranslateRequest, request: Request) -> TranslateResp
     ]
 
     try:
+        with _METRICS_LOCK:
+            _METRICS["translate_requests"] += 1
+            if req.consensus:
+                _METRICS["consensus_requests"] += 1
         runner = translate_batch_consensus if req.consensus else translate_batch
         res = runner(units, req.lang, glossary=req.glossary, use_tm=True)
     except LLMUnavailable as exc:
@@ -344,6 +387,9 @@ def build_endpoint(req: BuildRequest) -> BuildResponse:
         if req.format == "json":
             out_path = output_json_path(req.file_path, lang_code)
             content = build_json(req.original_content, clean_tmap, omit_keys=omit)
+        elif req.format == "arb":
+            out_path = output_arb_path(req.file_path, lang_code)
+            content = build_arb(req.original_content, clean_tmap, lang=lang_code, omit_keys=omit)
         elif req.format == "android":
             out_path = output_android_path(req.file_path, lang_code)
             content = build_android(req.original_content, clean_tmap, omit_keys=omit)

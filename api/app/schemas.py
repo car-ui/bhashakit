@@ -29,7 +29,7 @@ class ExtractRequest(BaseModel):
 
 
 class ExtractResponse(BaseModel):
-    format: Literal["json", "android", "xliff"]
+    format: Literal["json", "android", "xliff", "arb"]
     file_path: str
     units: list[UnitIO]
     warnings: list[str]
@@ -43,7 +43,7 @@ class RepoScanRequest(BaseModel):
 
 class RepoCandidate(BaseModel):
     path: str
-    format: Literal["json", "android", "xliff"]
+    format: Literal["json", "android", "xliff", "arb"]
     size: int
 
 
@@ -96,7 +96,7 @@ class TranslateResponse(BaseModel):
 
 
 class BuildRequest(BaseModel):
-    format: Literal["json", "android", "xliff"]
+    format: Literal["json", "android", "xliff", "arb"]
     file_path: str
     original_content: str
     translations: dict[str, dict[str, str]]

@@ -37,10 +37,11 @@ jobs:
           node-version: "24"
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
-      - name: Install and build web
+      - name: Install, lint, and build web
         run: |
           cd web
           pnpm install --frozen-lockfile
+          pnpm lint
           pnpm build
 
   e2e:
