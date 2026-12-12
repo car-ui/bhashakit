@@ -119,14 +119,19 @@ def _call_stack(
 
     sys_parts = [m["content"] for m in messages if m.get("role") == "system" and m.get("content")]
     conv = [{"role": m["role"], "content": m["content"]} for m in messages if m.get("role") != "system"]
+    dataset_id = os.getenv("ADAPTION_RETRIEVAL_DATASET_ID", "c5ace86b-1cdb-448a-8414-c9f169310d81").strip()
+    use_file_search = os.getenv("ADAPTION_STACK_FILE_SEARCH", "0") == "1" and bool(dataset_id)
     kwargs: dict[str, Any] = {
         "model": model,
         "input": conv or messages,
         "agentic_memory": True,
         "self_improvement": True,
         "temperature": 0.2,
-        "max_output_tokens": 256 + 80 * n_items,
+        "max_output_tokens": 1024 + 120 * n_items if use_file_search else 256 + 80 * n_items,
     }
+    if use_file_search:
+        kwargs["tools"] = [{"type": "file_search", "dataset_ids": [dataset_id], "search_mode": "hybrid"}]
+        kwargs["max_tool_calls"] = 2
     if sys_parts:
         kwargs["instructions"] = "\n\n".join(sys_parts)
 
