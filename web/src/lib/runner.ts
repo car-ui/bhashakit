@@ -246,3 +246,27 @@ export async function runTranslation(
   await Promise.all(workers);
   return stateMap;
 }
+
+export function applyInlineEdit(
+  prev: Record<string, LangProgress>,
+  lang: string,
+  key: string,
+  nextText: string,
+): Record<string, LangProgress> {
+  const cur = prev[lang];
+  if (!cur) return prev;
+  const results = cur.results.map((r) =>
+    r.key === key
+      ? { ...r, translation: nextText, status: "ok" as const, model: "manual-edit", confidence: 100 }
+      : r,
+  );
+  return {
+    ...prev,
+    [lang]: {
+      ...cur,
+      flagged: results.filter((r) => r.status === "flagged").length,
+      fixed: results.filter((r) => r.status === "fixed").length,
+      results,
+    },
+  };
+}

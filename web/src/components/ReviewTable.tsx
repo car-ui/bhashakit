@@ -11,16 +11,38 @@ const STATUS_STYLES: Record<string, string> = {
   cached: "bg-slate-100 text-slate-700 border-slate-200",
 };
 
+const TOKEN_HIGHLIGHT_RE = /(\{\{[^{}]+\}\}|%\d+\$[sdif]|%[sdif]|\{[A-Za-z0-9_]+\})/g;
+
+function renderWithTokenPills(text: string) {
+  const parts = text.split(TOKEN_HIGHLIGHT_RE);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <span
+        key={idx}
+        className="mx-0.5 inline-block rounded border border-indigo-200 bg-indigo-50 px-1 py-0 font-mono text-[10px] font-semibold text-indigo-800"
+      >
+        {part}
+      </span>
+    ) : (
+      <span key={idx}>{part}</span>
+    ),
+  );
+}
+
 export function ReviewTable({
   units,
   progress,
+  onEditTranslation,
 }: {
   units: UnitIO[];
   progress: Record<string, LangProgress>;
+  onEditTranslation?: (lang: string, key: string, nextText: string) => void;
 }) {
   const langs = Object.keys(progress);
   const [selectedLang, setSelectedLang] = useState<string>(langs[0] || "");
   const [filter, setFilter] = useState<string>("all");
+  const [editingKey, setEditingKey] = useState<string | null>(null);
+  const [draftText, setDraftText] = useState<string>("");
 
   const activeLang = langs.includes(selectedLang) ? selectedLang : langs[0] || "";
   if (!activeLang) return null;
@@ -104,14 +126,56 @@ export function ReviewTable({
               return (
                 <tr key={unit.key} className="hover:bg-slate-50">
                   <td className="hidden px-3 py-2 font-mono text-[11px] text-slate-600 sm:table-cell">{unit.key}</td>
-                  <td className="px-2.5 py-2 text-slate-800 sm:px-3">{unit.text}</td>
+                  <td className="px-2.5 py-2 text-slate-800 sm:px-3">{renderWithTokenPills(unit.text)}</td>
                   <td className="px-2.5 py-2 font-medium text-slate-900 sm:px-3">
-                    {res ? (
-                      res.status === "flagged" ? (
-                        <span className="italic text-rose-700">Omitted (flagged — fallback to English)</span>
-                      ) : (
-                        res.translation
-                      )
+                    {editingKey === unit.key ? (
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          type="text"
+                          value={draftText}
+                          onChange={(e) => setDraftText(e.target.value)}
+                          className="min-w-0 flex-1 rounded border border-indigo-400 bg-white px-2 py-1 text-xs"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (onEditTranslation) onEditTranslation(activeLang, unit.key, draftText);
+                            setEditingKey(null);
+                          }}
+                          className="rounded bg-indigo-700 px-2 py-1 text-[10px] font-semibold text-white"
+                        >
+                          Save
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditingKey(null)}
+                          className="rounded border border-slate-300 px-1.5 py-1 text-[10px] text-slate-600"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : res ? (
+                      <div className="flex items-start justify-between gap-2">
+                        <span>
+                          {res.status === "flagged" ? (
+                            <span className="italic text-rose-700">Omitted (flagged — fallback to English)</span>
+                          ) : (
+                            renderWithTokenPills(res.translation)
+                          )}
+                        </span>
+                        {onEditTranslation && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingKey(unit.key);
+                              setDraftText(res.status === "flagged" ? "" : res.translation);
+                            }}
+                            className="shrink-0 rounded border border-slate-200 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 hover:border-indigo-300 hover:text-indigo-700"
+                          >
+                            Edit
+                          </button>
+                        )}
+                      </div>
                     ) : (
                       <span className="text-slate-400">Pending...</span>
                     )}

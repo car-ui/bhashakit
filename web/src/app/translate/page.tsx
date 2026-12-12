@@ -10,7 +10,7 @@ import {
   extractRepoFile,
   scanRepo,
 } from "@/lib/api";
-import { LangProgress, runTranslation } from "@/lib/runner";
+import { LangProgress, applyInlineEdit, runTranslation } from "@/lib/runner";
 import { BHASHAKIT_CI_WORKFLOW, downloadLanguagePackZip } from "@/lib/zip";
 import { DiffPreview } from "@/components/DiffPreview";
 import { ProgressPanel } from "@/components/ProgressPanel";
@@ -470,7 +470,17 @@ export default function TranslatePage() {
           reportMd={builtPreview.report_md}
         />
       )}
-      {extracted && <ReviewTable units={extracted.units} progress={progress} />}
+      {extracted && (
+        <ReviewTable
+          units={extracted.units}
+          progress={progress}
+          onEditTranslation={async (lang, key, nextText) => {
+            const next = applyInlineEdit(progress, lang, key, nextText);
+            setProgress(next);
+            await buildPreviewForState(next);
+          }}
+        />
+      )}
     </div>
   );
 }

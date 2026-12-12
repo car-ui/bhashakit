@@ -8,7 +8,7 @@ import {
   extractFile,
   openSamplePrApi,
 } from "@/lib/api";
-import { LangProgress, runSamplePrecomputed, runTranslation } from "@/lib/runner";
+import { LangProgress, applyInlineEdit, runSamplePrecomputed, runTranslation } from "@/lib/runner";
 import { downloadLanguagePackZip } from "@/lib/zip";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { ProgressPanel } from "@/components/ProgressPanel";
@@ -315,7 +315,11 @@ export default function DemoPage() {
         </div>
       </div>
 
-      <ReviewTable units={units} progress={progress} />
+      <ReviewTable
+        units={units}
+        progress={progress}
+        onEditTranslation={(lang, key, nextText) => setProgress((prev) => applyInlineEdit(prev, lang, key, nextText))}
+      />
     </div>
   );
 }
