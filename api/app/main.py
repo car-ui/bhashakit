@@ -115,7 +115,7 @@ def health() -> dict[str, Any]:
     return {
         "ok": True,
         "fake": is_fake_mode(),
-        "model_primary": os.getenv("MODEL_PRIMARY", "qwen3.5-397b"),
+        "model_primary": os.getenv("MODEL_PRIMARY", "deepseek-v4.1-flash-1017"),
         "db": _db_kind(),
         "fewshot": _fewshot_counts(),
     }

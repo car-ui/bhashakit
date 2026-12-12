@@ -45,7 +45,7 @@ def translate_batch(
             raise ValueError(f"Unit {u.key} exceeds 1000 characters")
 
     clean_glossary = normalize_glossary(glossary)
-    model_primary = os.getenv("MODEL_PRIMARY", "qwen3.5-397b")
+    model_primary = os.getenv("MODEL_PRIMARY", "deepseek-v4.1-flash-1017")
     model_fallback = os.getenv("MODEL_FALLBACK", "deepseek-v4-flash")
     total_usage = {"prompt_tokens": 0, "completion_tokens": 0}
 

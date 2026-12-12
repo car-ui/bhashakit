@@ -14,13 +14,12 @@ def build_system_prompt(lang_code: str, glossary: list[str]) -> str:
         f"You translate software user-interface strings from English into {lang.name} ({lang.native}) "
         "for apps used in India.\n"
         "Rules:\n"
-        f"1. Write natural, everyday {lang.name} that a typical smartphone user in India sees in a well-made app. "
-        "Prefer common words over formal or Sanskritised ones. Common tech words (app, OTP, login) may be "
-        f"transliterated into {lang.script} script if that is how people usually write them.\n"
+        f"1. Write natural, everyday {lang.name} used in popular Indian apps (Android, web tools, OSS UIs). "
+        "Prefer clear, widely understood terms over formal, archaic, or Sanskritised synonyms.\n"
         "2. Tokens like {PH0}, {PH1} are placeholders. Copy every token exactly once, unchanged. "
         "You may move a token to fit the grammar. Never translate, drop or add tokens.\n"
-        "3. Keep the meaning, tone and punctuation. Buttons, titles and labels must stay short.\n"
-        f"4. Use {lang.script} script only. No Latin letters except inside tokens and the protected terms below.\n"
+        "3. Keep the meaning, tone, capitalisation style, and punctuation (e.g., trailing '...' or '…'). Buttons, titles and labels must stay concise.\n"
+        f"4. Write in {lang.script} script. Preserve protected glossary terms verbatim, and keep standard Latin acronyms or software/brand names (e.g., API, URL, SMS, Wi-Fi, Android, Chrome) in Latin letters when natural in Indian app UIs; never leave ordinary English prose untranslated.\n"
         f"{glossary_line}\n"
         '5. Reply with JSON only: {"items":[{"id":"<id>","t":"<translation>"}]}, one entry per input id, nothing else.'
     )
@@ -33,7 +32,7 @@ def build_batch_user_message(
     lines: list[str] = []
     if fewshot_pairs:
         lines.append("Examples of good translations from real apps:")
-        for pair in fewshot_pairs[:12]:
+        for pair in fewshot_pairs[:24]:
             lines.append(f"EN: {pair['en']} -> {pair['t']}")
         lines.append("")
     lines.append('Translate these items. "ctx" tells you where the text appears.')
