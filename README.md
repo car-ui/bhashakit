@@ -1,6 +1,6 @@
 # BhashaKit
 
-Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) in one click — with zero broken placeholders, automated script/glossary verification, fuzzy Translation Memory caching, an AI-agent MCP server, and multi-model Adaption `chrF` Minimum Bayes Risk (MBR) consensus reaching **72.96 chrF** (**100.0%** placeholder & script safe).
+Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) in one click — with zero broken placeholders, automated script/glossary verification, fuzzy Translation Memory caching, an AI-agent MCP server, and multi-model Adaption + LoRA `chrF` Minimum Bayes Risk (MBR) consensus reaching **73.26 chrF** (**100.0%** placeholder & script safe, all 6 languages > 70 chrF).
 
 ---
 
@@ -61,8 +61,10 @@ Live Preview / Download .zip + REPORT.md / GitHub PR / CLI CI Gate
 
 | System | chrF (word_order=2) | Placeholder Safe | Script OK | Too Long | Median Latency | Credits / 1k |
 |---|---:|---:|---:|---:|---:|---:|
-| `bhashakit+mbr:8model-adaption-consensus` (8-model Adaption MBR incl. Stack) | **72.96** | **100.0%** | **100.0%** | 5.7% | 23696.4 ms | — |
+| `bhashakit+mbr:8model-hybrid-consensus` (Adaption MBR + Stack + Sarvam-4B LoRA) | **73.26** | **100.0%** | **100.0%** | 5.7% | 23696.4 ms | — |
+| `bhashakit+mbr:8model-adaption-consensus` (8-model pure Adaption MBR incl. Stack) | 72.96 | **100.0%** | **100.0%** | 5.7% | 23696.4 ms | — |
 | `bhashakit+mbr:5model-consensus` (5-model fast live MBR) | 72.68 | **100.0%** | **100.0%** | 5.7% | 5848.6 ms | — |
+| `bhashakit+fewshot_t65:glm-5.2` | 71.42 | **100.0%** | **100.0%** | 5.7% | — | — |
 | `bhashakit+fewshot:deepseek-v4-flash` | 71.40 | **100.0%** | **100.0%** | 4.3% | 608.5 ms | 0.0118 |
 | `bhashakit+fewshot:glm-5.2` | 71.40 | **100.0%** | **100.0%** | 5.7% | — | — |
 | `bhashakit+fewshot:glm-5.3-flash` | 71.37 | **100.0%** | **100.0%** | 4.3% | — | — |
@@ -72,14 +74,16 @@ Live Preview / Download .zip + REPORT.md / GitHub PR / CLI CI Gate
 | `bhashakit+fewshot:gemma-4-31b-it` | 68.62 | **100.0%** | **100.0%** | 4.3% | 387.1 ms | — |
 | `bhashakit+fewshot:gemma-4-26b-a4b-it` | 68.60 | **100.0%** | **100.0%** | 4.3% | — | — |
 | `bhashakit+fewshot:qwen3.5-397b` | 64.71 | **100.0%** | **100.0%** | 4.3% | 518.3 ms | 0.1616 |
+| `finetuned:sarvam-translate-4b` (BF16 UI LoRA, 18k pairs, zero few-shots) | 63.23 | **100.0%** | **100.0%** | 4.3% | 107.8 ms | — (GPU) |
 | `finetuned+fewshot:qwen3.5-4b` (AutoScientist 4B bf16 + BM25) | 62.93 | 99.7% | **100.0%** | 10.0% | 1061.3 ms | — (GPU) |
 | `finetuned+fewshot:qwen3.5-9b` (AutoScientist 9B 4-bit + BM25) | 56.54 | 99.7% | 99.3% | 4.3% | 1004.7 ms | — (GPU) |
 | `finetuned:qwen3.5-4b` (AutoScientist 4B zero-shot) | 56.41 | 99.7% | **100.0%** | **2.9%** | 993.0 ms | — (GPU) |
 | `naive:qwen3.5-397b` | 56.20 | 99.3% | **100.0%** | 7.1% | 3834.7 ms | 0.1027 |
 | `bhashakit+gpu:nllb-200-1.3b` (Meta NLLB-200 1.3B NMT) | 55.72 | 99.3% | **100.0%** | 4.3% | **53.9 ms** | — (GPU) |
+| `bhashakit+gpu:sarvam-translate` (Sarvam-Translate 4B zero-shot) | 55.18 | 98.0% | **100.0%** | 4.3% | 103.9 ms | — (GPU) |
 | `base:qwen3.5-4b` (untuned 4B) | 43.74 | 90.3% | **100.0%** | 8.6% | 708.2 ms | — (GPU) |
 
-**Per-language `chrF` for `bhashakit+mbr:8model-adaption-consensus`:** Hindi `70.52` · Bengali `74.85` · Marathi `69.79` · Telugu `71.42` · Tamil `71.74` · Kannada `78.65`.
+**Per-language `chrF` for `bhashakit+mbr:8model-hybrid-consensus` (all 6 languages > 70 chrF):** Hindi `70.08` · Bengali `74.86` · Marathi `71.89` · Telugu `71.15` · Tamil `71.55` · Kannada `79.26`.
 
 ---
 
@@ -164,7 +168,7 @@ bhashakit/
 │   └── tests/          # Pytest unit & integration suite (45 tests)
 ├── web/
 │   ├── src/app/        # Landing, /demo, /translate, /model pages
-│   ├── src/data/       # Exported eval.json (17 systems)
+│   ├── src/data/       # Exported eval.json (21 systems)
 │   └── e2e/            # Playwright E2E suite
 └── ml/
     ├── data/           # Cleaned datasets, eval.jsonl, runs.json, SOURCES.md

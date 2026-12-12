@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T18:50:55.274518+00:00",
+  "generated_at": "2026-12-12T20:12:54.034638+00:00",
   "eval_set": {
     "size": 300,
     "per_language": 50,
@@ -210,6 +210,51 @@
   },
   "systems": [
     {
+      "id": "bhashakit+mbr:8model-hybrid-consensus",
+      "label": "bhashakit+mbr:8model-hybrid-consensus",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 73.26,
+        "placeholder_safe": 100.0,
+        "script_ok": 100.0,
+        "too_long": 5.7,
+        "latency_ms_p50": 23696.4,
+        "credits_per_1k": null
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 70.08,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 74.86,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 71.89,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 71.15,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 71.55,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 79.26,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
       "id": "bhashakit+mbr:8model-adaption-consensus",
       "label": "bhashakit+mbr:8model-adaption-consensus",
       "kind": "hosted_fewshot",
@@ -294,6 +339,51 @@
         },
         "kn": {
           "chrf": 77.67,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
+      "id": "bhashakit+fewshot_t65:glm-5.2",
+      "label": "bhashakit+fewshot_t65:glm-5.2",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 71.42,
+        "placeholder_safe": 100.0,
+        "script_ok": 100.0,
+        "too_long": 5.7,
+        "latency_ms_p50": 2351.8,
+        "credits_per_1k": 0.0037
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 69.71,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 72.96,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 67.42,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 65.77,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 71.94,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 79.54,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         }
@@ -705,6 +795,51 @@
       }
     },
     {
+      "id": "finetuned:sarvam-translate-4b",
+      "label": "finetuned:sarvam-translate-4b",
+      "kind": "finetuned",
+      "overall": {
+        "chrf": 63.23,
+        "placeholder_safe": 100.0,
+        "script_ok": 100.0,
+        "too_long": 4.3,
+        "latency_ms_p50": 107.8,
+        "credits_per_1k": null
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 59.14,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 62.8,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 60.11,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 63.75,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 66.84,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 65.4,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
       "id": "finetuned+fewshot:qwen3.5-4b",
       "label": "finetuned+fewshot:qwen3.5-4b",
       "kind": "finetuned",
@@ -930,6 +1065,51 @@
       }
     },
     {
+      "id": "bhashakit+gpu:sarvam-translate",
+      "label": "bhashakit+gpu:sarvam-translate",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 55.18,
+        "placeholder_safe": 98.0,
+        "script_ok": 100.0,
+        "too_long": 4.3,
+        "latency_ms_p50": 103.9,
+        "credits_per_1k": null
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 51.28,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 56.61,
+          "placeholder_safe": 94.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 52.47,
+          "placeholder_safe": 96.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 56.35,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 61.39,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 50.43,
+          "placeholder_safe": 98.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
       "id": "base:qwen3.5-4b",
       "label": "base:qwen3.5-4b",
       "kind": "base",
@@ -991,12 +1171,16 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "लाइब्रेरी में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
         "bhashakit+fewshot:qwen3.5-397b": "लाइब्रेरी में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
+        "bhashakit+fewshot_t65:glm-5.2": "लाइब्रेरी में छवियां जोड़ने का समर्थन जल्द आ रहा है!",
         "bhashakit+gpu:nllb-200-1.3b": "लाइब्रेरी में छवियों को जोड़ने के लिए समर्थन जल्द ही आ रहा है!",
+        "bhashakit+gpu:sarvam-translate": "जल्द ही पुस्तकालय में चित्र जोड़ने का समर्थन!",
         "bhashakit+mbr:5model-consensus": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
         "bhashakit+mbr:8model-adaption-consensus": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
+        "bhashakit+mbr:8model-hybrid-consensus": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
         "finetuned+fewshot:qwen3.5-4b": "चित्र में संग्रह में जोड़ने के लिए सहायता ज़रिये से जोड़ने की सुविधा ज़यदा ज़यदा आ रही है!",
         "finetuned+fewshot:qwen3.5-9b": "लाइब्रेरी में इमेजेस जोडने के लिए सहायता जल्द ही उपलब्ध होगी!",
         "finetuned:qwen3.5-4b": "इमेज को संग्रह में जोड़ने के लिए सपोर्ट ज़्यादा ज़्यादा आ रहा है!",
+        "finetuned:sarvam-translate-4b": "चित्रों को संग्रह में जोड़ने की सुविधा जल्द ही उपलब्ध होगी!",
         "naive:qwen3.5-397b": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द ही उपलब्ध होगा!"
       }
     },
@@ -1015,12 +1199,16 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "সার্ভার টাইমজোনের সমান",
         "bhashakit+fewshot:qwen3.5-397b": "সার্ভার টাইমজোনের সমান",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "সার্ভার টাইমজোনের মতো",
+        "bhashakit+fewshot_t65:glm-5.2": "সার্ভার টাইমজোনের মতোই",
         "bhashakit+gpu:nllb-200-1.3b": "সার্ভারের টাইমজোনের সাথে একই",
+        "bhashakit+gpu:sarvam-translate": "সার্ভারের সময় অঞ্চলের মতোই।",
         "bhashakit+mbr:5model-consensus": "সার্ভার টাইমজোনের মতোই",
         "bhashakit+mbr:8model-adaption-consensus": "সার্ভার টাইমজোনের মতোই",
+        "bhashakit+mbr:8model-hybrid-consensus": "সার্ভার টাইমজোনের মতোই",
         "finetuned+fewshot:qwen3.5-4b": "সার্ভার টাইমজোন সাথেই",
         "finetuned+fewshot:qwen3.5-9b": "সার্ভার টাইমজোন",
         "finetuned:qwen3.5-4b": "সার্ভার টাইমজোনের সাথেই",
+        "finetuned:sarvam-translate-4b": "সার্ভারের টাইমজোনের মতোই",
         "naive:qwen3.5-397b": "সার্ভারের সময় অঞ্চলের সমান"
       }
     },
@@ -1039,12 +1227,16 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "{{exportSelection}} PNG स्वरूपात फळीवर कॉपी झाली\n({{exportColorScheme}})",
         "bhashakit+fewshot:qwen3.5-397b": "{{exportSelection}} पी-एन-जी स्वरूपात क्लिपबोर्डवर कॉप केले\n({{exportColorScheme}})",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "{{exportSelection}} PNG रूपात क्लिपबोर्डवर कॉपी झाली\n({{exportColorScheme}})",
+        "bhashakit+fewshot_t65:glm-5.2": "{{exportSelection}} फळी वर PNG स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
         "bhashakit+gpu:nllb-200-1.3b": "पीएनजी म्हणून क्लिपबोर्डवर कॉपी केलेले {{exportSelection}}",
+        "bhashakit+gpu:sarvam-translate": "{{exportSelection}} हे \n({{exportColorScheme}}) म्हणून क्लिपबोर्डवर कॉपी केले.",
         "bhashakit+mbr:5model-consensus": "{{exportSelection}} फळी वर PNG स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
         "bhashakit+mbr:8model-adaption-consensus": "{{exportSelection}} फळी वर PNG स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
+        "bhashakit+mbr:8model-hybrid-consensus": "{{exportSelection}} फळी वर PNG स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
         "finetuned+fewshot:qwen3.5-4b": "PNG रूपे फळी वर कॉपी झाले {{exportSelection}}\n({{exportColorScheme}})",
         "finetuned+fewshot:qwen3.5-9b": "{{{exportSelection}}} क्लिपबोर्डवर {\n} रूपात कॉपी झाली\n({{{exportColorScheme}}})",
         "finetuned:qwen3.5-4b": "PNG म्हणून क्लिपबोर्डवर कॉपी झाली {{exportSelection}}\n({{exportColorScheme}})",
+        "finetuned:sarvam-translate-4b": "पीएनजी \n({{exportColorScheme}}) म्हणून क्लिपबोर्डवर {{exportSelection}} कॉपी केले",
         "naive:qwen3.5-397b": "{{exportSelection}} क्लिपबोर्डवर PNG स्वरूपात कॉपी केले ({{exportColorScheme}})"
       }
     },
@@ -1063,12 +1255,16 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "మానిటర్ చేయాల్సిన MQTT టాపిక్",
         "bhashakit+fewshot:qwen3.5-397b": "మానిటర్ చేయాల్సిన MQTT టాపిక్",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
+        "bhashakit+fewshot_t65:glm-5.2": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
         "bhashakit+gpu:nllb-200-1.3b": "పర్యవేక్షించవలసిన MQTT అంశం",
+        "bhashakit+gpu:sarvam-translate": "పర్యవేక్షించాల్సిన MQTT అంశం",
         "bhashakit+mbr:5model-consensus": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
         "bhashakit+mbr:8model-adaption-consensus": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
+        "bhashakit+mbr:8model-hybrid-consensus": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
         "finetuned+fewshot:qwen3.5-4b": "మానిటర్ చేయాల్సిన MQTT సంభాషణ",
         "finetuned+fewshot:qwen3.5-9b": "మోనిటర్ చేసే MQTT టాపిక్",
         "finetuned:qwen3.5-4b": "మానిటర్ చేయాల్సిన MQTT సంభాషణ",
+        "finetuned:sarvam-translate-4b": "పర్యవేక్షించాల్సిన MQTT అంశం",
         "naive:qwen3.5-397b": "పర్యవేక్షించడానికి MQTT టాపిక్"
       }
     },
@@ -1087,12 +1283,16 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "அசிஸ்டண்டைத் துவக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:qwen3.5-397b": "உதவியாளரை அழைக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
+        "bhashakit+fewshot_t65:glm-5.2": "அசிஸ்டண்ட்டை இயக்க ஸ்வைப் செய்யவும்",
         "bhashakit+gpu:nllb-200-1.3b": "உதவியாளரை அழைக்க ஸ்வைப் செய்யவும்",
+        "bhashakit+gpu:sarvam-translate": "உதவியாளரை அழைக்க ஸ்வைப் செய்யவும்",
         "bhashakit+mbr:5model-consensus": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
         "bhashakit+mbr:8model-adaption-consensus": "அசிஸ்டண்ட்டை இயக்க ஸ்வைப் செய்யவும்",
+        "bhashakit+mbr:8model-hybrid-consensus": "அசிஸ்டண்ட்டை இயக்க ஸ்வைப் செய்யவும்",
         "finetuned+fewshot:qwen3.5-4b": "அசிஸ்டண்டைப் பயன்படுத்த, ஸ்வைப் செய்யவும்",
         "finetuned+fewshot:qwen3.5-9b": "சுவைப் பிடித்து அழைக்க",
         "finetuned:qwen3.5-4b": "சேவையகத்தை அழைக்க ச்வைப் செய்யவும்",
+        "finetuned:sarvam-translate-4b": "உதவியாளரை அழைக்க ஸ்வைப் செய்யவும்",
         "naive:qwen3.5-397b": "உதவியாளரை அழைக்க ஸ்வைப் செய்யவும்"
       }
     },
@@ -1111,12 +1311,16 @@
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:qwen3.5-397b": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "ಆ್ಯಪ್‌ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "bhashakit+fewshot_t65:glm-5.2": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+gpu:nllb-200-1.3b": "ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಚಲಾಯಿಸಲು ಅನುಮತಿಸಿ",
+        "bhashakit+gpu:sarvam-translate": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಅಪ್ಲಿಕೇಶನ್ ಚಲಾಯಿಸಲು ಅನುಮತಿಸಿ.",
         "bhashakit+mbr:5model-consensus": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+mbr:8model-adaption-consensus": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "bhashakit+mbr:8model-hybrid-consensus": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "finetuned+fewshot:qwen3.5-4b": "ಆ್ಯಪ್‌ಗೆ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "finetuned+fewshot:qwen3.5-9b": "ಆ್ಯಪ್‌ಗೆ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "finetuned:qwen3.5-4b": "ಯಾವುದೇ ಹಿನ್ನೆಲೆ ಪ್ರವರ್ತನೆಯಿರದಿರುವಂತೆ ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿಸಿ",
+        "finetuned:sarvam-translate-4b": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಆ್ಯಪ್‌ ಅನ್ನು ರನ್ ಮಾಡಲು ಅನುಮತಿಸಿ",
         "naive:qwen3.5-397b": "ಅಪ್ಲಿಕೇಶನ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಚಾಲನೆಯಾಗಲು ಅನುಮತಿಸಿ"
       }
     }

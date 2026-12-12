@@ -20,7 +20,7 @@ export default function HomePage() {
             Make any app speak Bharat
           </h1>
           <p className="text-base text-slate-600 sm:text-lg">
-            Paste a GitHub repo, upload i18n files (JSON, Flutter <code>.arb</code>, Android XML, XLIFF), or scan raw JSX/TSX. BhashaKit translates into 6 Indian languages using Adaption multi-model <code>chrF</code> MBR consensus (<strong>72.96 chrF</strong>, <strong>100%</strong> placeholder safe), verifies every string, and opens a ready-to-merge PR.
+            Paste a GitHub repo, upload i18n files (JSON, Flutter <code>.arb</code>, Android XML, XLIFF), or scan raw JSX/TSX. BhashaKit translates into 6 Indian languages using Adaption multi-model <code>chrF</code> MBR consensus (<strong>73.26 chrF</strong>, <strong>100%</strong> placeholder safe), verifies every string, and opens a ready-to-merge PR.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -40,7 +40,7 @@ export default function HomePage() {
               href="/model"
               className="rounded-xl border border-indigo-200 bg-indigo-50 px-5 py-3 text-sm font-semibold text-indigo-800 transition hover:bg-indigo-100"
             >
-              17-System Eval &amp; Playground
+              21-System Eval &amp; Playground
             </Link>
           </div>
 
@@ -59,9 +59,9 @@ export default function HomePage() {
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 shadow-sm">
-          <div className="text-3xl font-extrabold text-indigo-700">72.96 chrF</div>
+          <div className="text-3xl font-extrabold text-indigo-700">73.26 chrF</div>
           <p className="mt-1.5 text-xs text-slate-700">
-            8-model Adaption <code>chrF</code> MBR consensus (+16.96 over Meta NLLB-200 1.3B).
+            8-model Hybrid Adaption + LoRA <code>chrF</code> MBR (+17.54 over Meta NLLB-200 1.3B, all 6 langs &gt; 70).
           </p>
         </div>
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 shadow-sm">
