@@ -102,3 +102,29 @@ def test_call_chat_routes_stack_models_via_responses(monkeypatch):
     assert captured["instructions"] == "SYS_RULE"
     assert captured["agentic_memory"] is True
     assert captured["self_improvement"] is True
+
+
+def test_consensus_mbr_selects_agreed_candidate(monkeypatch, tmp_path):
+    from bhashakit.consensus import select_mbr_candidate
+
+    # Two close Hindi translations + 1 outlier -> MBR picks one of the agreed ones
+    cands = ["रद्द करें", "रद्द कीजिए", "कुछ और बिल्कुल अलग"]
+    win = select_mbr_candidate(cands)
+    assert win in (0, 1)
+
+    monkeypatch.setenv("FAKE_LLM", "0")
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{(tmp_path / 'tm_mbr.db').as_posix()}")
+
+    def fake_call_chat(messages, model, n_items=1):
+        if model == "m1":
+            return '{"items":[{"id":"u0","t":"फ़ाइल सहेजें"}]}', {"prompt_tokens": 5, "completion_tokens": 5}
+        if model == "m2":
+            return '{"items":[{"id":"u0","t":"फ़ाइल सहेजें।"}]}', {"prompt_tokens": 5, "completion_tokens": 5}
+        return '{"items":[{"id":"u0","t":"संपूर्ण अलग अनुवाद"}]}', {"prompt_tokens": 5, "completion_tokens": 5}
+
+    monkeypatch.setattr(pipeline, "call_chat", fake_call_chat)
+    u = Unit(key="save_file", path=["save_file"], text="Save file", context="button")
+    res = pipeline.translate_batch_consensus([u], "hi", glossary=[], models=("m1", "m2", "m3"), use_tm=False)
+    assert res["results"][0]["translation"] in ("फ़ाइल सहेजें", "फ़ाइल सहेजें।")
+    assert res["results"][0]["model"].startswith("mbr:")
+    assert res["usage"]["prompt_tokens"] == 15

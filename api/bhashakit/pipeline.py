@@ -1,9 +1,11 @@
 import json
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from .checks import compute_confidence, has_blocking_failure, has_too_long, run_checks
+from .consensus import select_mbr_candidate
 from .fewshot import retrieve_fewshot
 from .glossary import normalize_glossary
 from .languages import get_language
@@ -38,6 +40,7 @@ def translate_batch(
     lang: str,
     glossary: list[str] | None = None,
     use_tm: bool = True,
+    model_override: str | None = None,
 ) -> dict[str, Any]:
     get_language(lang)
     if not (1 <= len(units) <= 25):
@@ -47,7 +50,7 @@ def translate_batch(
             raise ValueError(f"Unit {u.key} exceeds 1000 characters")
 
     clean_glossary = normalize_glossary(glossary)
-    model_primary = os.getenv("MODEL_PRIMARY", "deepseek-v4.1-flash-1017")
+    model_primary = model_override or os.getenv("MODEL_PRIMARY", "deepseek-v4.1-flash-1017")
     model_fallback = os.getenv("MODEL_FALLBACK", "deepseek-v4-flash")
     total_usage = {"prompt_tokens": 0, "completion_tokens": 0}
 
@@ -280,5 +283,53 @@ def translate_batch(
 
 
 def json_single(uid: str, t: str) -> str:
-    import json
     return json.dumps({"items": [{"id": uid, "t": t}]}, ensure_ascii=False)
+
+
+DEFAULT_CONSENSUS_MODELS = (
+    "deepseek-v4.1-flash-1017",
+    "deepseek-v4-flash",
+    "qwen-SEA-LION-v5-397b-a17b-plus",
+    "gemma-4-31b-it",
+)
+
+
+def translate_batch_consensus(
+    units: list[Unit],
+    lang: str,
+    glossary: list[str] | None = None,
+    models: tuple[str, ...] | list[str] = DEFAULT_CONSENSUS_MODELS,
+    use_tm: bool = True,
+) -> dict[str, Any]:
+    """Run multiple Adaption models in parallel and pick per-string chrF MBR consensus."""
+    model_list = list(models)
+    with ThreadPoolExecutor(max_workers=len(model_list)) as pool:
+        runs = list(
+            pool.map(
+                lambda m: translate_batch(units, lang, glossary=glossary, use_tm=use_tm and m == model_list[0], model_override=m),
+                model_list,
+            )
+        )
+
+    total_usage = {
+        "prompt_tokens": sum(r["usage"]["prompt_tokens"] for r in runs),
+        "completion_tokens": sum(r["usage"]["completion_tokens"] for r in runs),
+    }
+    chosen_results: list[dict[str, Any]] = []
+    for idx in range(len(units)):
+        per_model_items = [r["results"][idx] for r in runs]
+        valid = [it for it in per_model_items if it["status"] != "flagged" and it["translation"].strip()]
+        if not valid:
+            chosen_results.append(per_model_items[0])
+            continue
+        win_i = select_mbr_candidate([it["translation"] for it in valid])
+        winner = dict(valid[win_i])
+        winner["model"] = f"mbr:{winner['model']}"
+        chosen_results.append(winner)
+
+    return {
+        "lang": lang,
+        "results": chosen_results,
+        "usage": total_usage,
+        "model": f"mbr:{'+'.join(model_list)}",
+    }
