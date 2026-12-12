@@ -12,9 +12,11 @@ _DATA_DIR = Path(__file__).resolve().parent / "data" / "fewshot"
 
 
 def _tokenize(text: str) -> tuple[list[str], int]:
-    """Build hybrid word + stem-prefix + placeholder tokens for BM25 retrieval."""
+    """Build hybrid word + bigram + stem-prefix + placeholder tokens for BM25 retrieval."""
     words = _WORD_RE.findall(text.lower())
     tokens = list(words)
+    for i in range(len(words) - 1):
+        tokens.append(f"b:{words[i]}_{words[i + 1]}")
     for w in words:
         if len(w) >= 5:
             tokens.append(f"p:{w[:4]}")

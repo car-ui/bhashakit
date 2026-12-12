@@ -24,7 +24,7 @@ Indian app developers, startups, and open-source maintainers who want to reach B
 ## Evaluation (300 Held-Out Human Strings)
 | System | chrF (word_order=2) | Placeholder Safe | Script OK | Too Long | Median Latency | Credits / 1k |
 |---|---:|---:|---:|---:|---:|---:|
-| `bhashakit+fewshot:deepseek-v4.1-flash-1017` | **70.78** | **100.0%** | **100.0%** | 4.3% | 434.7 ms | — |
+| `bhashakit+fewshot:deepseek-v4.1-flash-1017` | **71.15** | **100.0%** | **100.0%** | 4.3% | **198.3 ms** | — |
 | `bhashakit+fewshot:deepseek-v4-flash` | 69.89 | **100.0%** | **100.0%** | **2.9%** | 415.4 ms | **0.0089** |
 | `bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus` | 69.65 | **100.0%** | **100.0%** | 5.7% | **149.2 ms** | 0.0001 |
 | `bhashakit+fewshot:stack_bhashakit-indic-ui` (Adaptive Stack) | 68.94 | 99.7% | **100.0%** | 5.7% | 23696.4 ms | 0.0082 |
@@ -66,6 +66,14 @@ pnpm dev
 ```bash
 cd api
 FAKE_LLM=1 pytest
+```
+
+## CLI (`inlang check` / `lingo.dev` style)
+```bash
+cd api
+python -m bhashakit audit ../web/public/sample/en.json --strict
+python -m bhashakit translate ../web/public/sample/en.json --lang hi,ta --out ./out
+python -m bhashakit check ../web/public/sample/en.json ./out/hi.json --lang hi
 ```
 
 ## Known limits

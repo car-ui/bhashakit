@@ -66,9 +66,9 @@ def run_bhashakit(rows: list[dict], model: str, use_fewshot: bool) -> list[dict]
                 Unit(key=r["key"], path=[r["key"]], text=r["en"], context=context_from_key(r["key"]))
                 for r in lang_rows
             ]
-            for i in range(0, len(units), 25):
-                chunk = units[i : i + 25]
-                chunk_rows = lang_rows[i : i + 25]
+            for i in range(0, len(units), 10):
+                chunk = units[i : i + 10]
+                chunk_rows = lang_rows[i : i + 10]
                 t0 = time.perf_counter()
                 res = translate_batch(chunk, lang, glossary=[], use_tm=False)
                 ms = (time.perf_counter() - t0) * 1000

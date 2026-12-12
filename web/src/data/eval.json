@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T09:41:30.582996+00:00",
+  "generated_at": "2026-12-12T10:19:14.432569+00:00",
   "eval_set": {
     "size": 300,
     "per_language": 50,
@@ -196,41 +196,41 @@
       "label": "bhashakit+fewshot:deepseek-v4.1-flash-1017",
       "kind": "hosted_fewshot",
       "overall": {
-        "chrf": 70.78,
+        "chrf": 71.15,
         "placeholder_safe": 100.0,
         "script_ok": 100.0,
         "too_long": 4.3,
-        "latency_ms_p50": 434.7,
+        "latency_ms_p50": 198.3,
         "credits_per_1k": null
       },
       "by_language": {
         "hi": {
-          "chrf": 68.31,
+          "chrf": 69.17,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "bn": {
-          "chrf": 70.2,
+          "chrf": 71.65,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "mr": {
-          "chrf": 69.57,
+          "chrf": 68.3,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "te": {
-          "chrf": 68.32,
+          "chrf": 68.12,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "ta": {
-          "chrf": 69.46,
+          "chrf": 71.1,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         },
         "kn": {
-          "chrf": 78.07,
+          "chrf": 77.47,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         }
@@ -767,7 +767,7 @@
       "outputs": {
         "base:qwen3.5-4b": "{PH0} உதவியை அழைக்க இழுக்கவும்.",
         "bhashakit+fewshot:deepseek-v4-flash": "Assistantஐ இயக்க ஸ்வைப் செய்யுங்கள்",
-        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "Assistantடை இயக்க ஸ்வைப் செய்யுங்கள்",
+        "bhashakit+fewshot:deepseek-v4.1-flash-1017": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:gemma-4-31b-it": "அசிஸ்டண்ட்டை இயக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "Assistantஐ அழைக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:qwen3.5-397b": "உதவியாளரை அழைக்க ஸ்வைப் செய்யவும்",
