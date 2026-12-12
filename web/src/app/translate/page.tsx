@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ExtractResponse,
   INDIC_LANGUAGES,
@@ -8,6 +8,8 @@ import {
   buildOutputsApi,
   extractFile,
   extractRepoFile,
+  getTmStatsApi,
+  saveTmFeedbackApi,
   scanRepo,
 } from "@/lib/api";
 import { LangProgress, applyInlineEdit, runTranslation } from "@/lib/runner";
@@ -36,6 +38,13 @@ export default function TranslatePage() {
   const [progress, setProgress] = useState<Record<string, LangProgress>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [tmTotal, setTmTotal] = useState<number | null>(null);
+
+  useEffect(() => {
+    getTmStatsApi()
+      .then((s) => setTmTotal(s.total))
+      .catch(() => {});
+  }, []);
 
   const toggleLang = (code: string) => {
     setSelectedLangs((prev) => {
@@ -137,6 +146,9 @@ export default function TranslatePage() {
         useConsensus,
       );
       await buildPreviewForState(doneState);
+      getTmStatsApi()
+        .then((s) => setTmTotal(s.total))
+        .catch(() => {});
     } catch (err) {
       setError(err instanceof Error ? err.message : "Translation failed");
     } finally {
@@ -444,6 +456,11 @@ export default function TranslatePage() {
               />
               <span>5-Model chrF MBR Consensus (72.68 chrF)</span>
             </label>
+            {tmTotal !== null && (
+              <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700">
+                TM Cache: {tmTotal} strings
+              </span>
+            )}
             <button
               type="button"
               onClick={handleRun}
@@ -495,6 +512,13 @@ export default function TranslatePage() {
             const next = applyInlineEdit(progress, lang, key, nextText);
             setProgress(next);
             await buildPreviewForState(next);
+            const unit = extracted.units.find((u) => u.key === key);
+            if (unit) {
+              const glossary = glossaryInput.split(",").map((s) => s.trim()).filter(Boolean);
+              saveTmFeedbackApi(lang, unit.text, nextText, unit.context, glossary)
+                .then((res) => setTmTotal(res.tm_stats.total))
+                .catch(() => {});
+            }
           }}
         />
       )}

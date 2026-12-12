@@ -135,3 +135,19 @@ export async function openSamplePrApi(
 ): Promise<{ pr_url: string; branch: string }> {
   return postJson("/api/pr", { translations, report_md });
 }
+
+export async function getTmStatsApi(): Promise<{ total: number; by_language: Record<string, number> }> {
+  const res = await fetch(`${API_URL}/api/tm/stats`);
+  if (!res.ok) throw new ApiError(res.status, "tm_error", "Could not fetch TM stats");
+  return res.json();
+}
+
+export async function saveTmFeedbackApi(
+  lang: string,
+  source_text: string,
+  translation: string,
+  context = "text",
+  glossary: string[] = [],
+): Promise<{ saved: boolean; tm_stats: { total: number; by_language: Record<string, number> } }> {
+  return postJson("/api/tm/feedback", { lang, source_text, translation, context, glossary });
+}

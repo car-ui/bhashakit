@@ -56,9 +56,10 @@ test("4. Translate upload Android strings.xml -> kn zip", async ({ page }) => {
 
   await expect(page.getByText(/Extracted/)).toBeVisible();
   await expect(page.getByText("Pre-flight i18n Audit")).toBeVisible();
-  // Deselect hi, select kn
+  // Deselect hi, select kn, enable 5-Model MBR Consensus
   await page.getByRole("button", { name: /Kannada/ }).click();
   await page.getByRole("button", { name: /Hindi/ }).click();
+  await page.getByLabel(/5-Model chrF MBR Consensus/).click();
   await page.getByRole("button", { name: "Run translation" }).click();
 
   await expect(page.getByRole("button", { name: "Download language pack" })).toBeVisible({ timeout: 30_000 });
