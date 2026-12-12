@@ -71,3 +71,34 @@ def test_pipeline_fallback_succeeds_when_primary_fails(monkeypatch, tmp_path):
     assert res["results"][0]["source"] == "fallback"
     assert res["results"][0]["model"] == "deepseek-v4-flash"
     assert res["results"][0]["translation"] == "மாற்றங்களைச் சேமி"
+
+
+def test_call_chat_routes_stack_models_via_responses(monkeypatch):
+    from types import SimpleNamespace
+    from bhashakit import llm
+
+    captured = {}
+
+    class DummyResponses:
+        def create(self, **kwargs):
+            captured.update(kwargs)
+            return SimpleNamespace(
+                output_text='{"items":[{"id":"u0","t":"सेव करें"}]}',
+                usage=SimpleNamespace(input_tokens=42, output_tokens=11),
+            )
+
+    monkeypatch.setattr(llm, "_get_adaption_client", lambda: SimpleNamespace(responses=DummyResponses()))
+    text, usage = llm.call_chat(
+        [
+            {"role": "system", "content": "SYS_RULE"},
+            {"role": "user", "content": "USER_MSG"},
+        ],
+        model="stack/bhashakit-indic-ui",
+        n_items=2,
+    )
+    assert '"सेव करें"' in text
+    assert usage == {"prompt_tokens": 42, "completion_tokens": 11}
+    assert captured["model"] == "stack/bhashakit-indic-ui"
+    assert captured["instructions"] == "SYS_RULE"
+    assert captured["agentic_memory"] is True
+    assert captured["self_improvement"] is True

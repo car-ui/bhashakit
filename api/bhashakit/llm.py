@@ -109,6 +109,50 @@ def _get_adaption_client() -> Any:
     return _CLIENT_SINGLETON
 
 
+def _call_stack(
+    client: Any,
+    messages: list[dict[str, str]],
+    model: str,
+    n_items: int,
+) -> tuple[str, dict[str, int]]:
+    from adaption import APIConnectionError, BadRequestError, InternalServerError, RateLimitError
+
+    sys_parts = [m["content"] for m in messages if m.get("role") == "system" and m.get("content")]
+    conv = [{"role": m["role"], "content": m["content"]} for m in messages if m.get("role") != "system"]
+    kwargs: dict[str, Any] = {
+        "model": model,
+        "input": conv or messages,
+        "agentic_memory": True,
+        "self_improvement": True,
+        "temperature": 0.2,
+        "max_output_tokens": 256 + 80 * n_items,
+    }
+    if sys_parts:
+        kwargs["instructions"] = "\n\n".join(sys_parts)
+
+    try:
+        resp = client.responses.create(**kwargs, timeout=180.0)
+    except (BadRequestError, APIConnectionError, RateLimitError, InternalServerError, TimeoutError) as exc:
+        raise LLMUnavailable(str(exc)) from exc
+
+    content = getattr(resp, "output_text", "") or ""
+    if not content:
+        chunks: list[str] = []
+        for item in getattr(resp, "output", []) or []:
+            for block in getattr(item, "content", []) or []:
+                txt = getattr(block, "text", None)
+                if txt:
+                    chunks.append(txt)
+        content = "".join(chunks)
+
+    usage_obj = getattr(resp, "usage", None)
+    usage = {
+        "prompt_tokens": getattr(usage_obj, "input_tokens", 0) or 0,
+        "completion_tokens": getattr(usage_obj, "output_tokens", 0) or 0,
+    }
+    return content, usage
+
+
 def call_chat(
     messages: list[dict[str, str]],
     model: str,
@@ -118,6 +162,8 @@ def call_chat(
     from adaption import APIConnectionError, BadRequestError, InternalServerError, RateLimitError
 
     client = _get_adaption_client()
+    if model.startswith("stack/"):
+        return _call_stack(client, messages, model, n_items)
     disabled = _BAD_PARAMS_CACHE.setdefault(model, set())
     kwargs: dict[str, Any] = {
         "model": model,
