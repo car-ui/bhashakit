@@ -1,4 +1,4 @@
-from bhashakit.checks import check_icu_plurals, run_checks
+from bhashakit.checks import check_icu_plurals, compute_confidence, run_checks
 
 
 def _by_name(checks):
@@ -61,3 +61,13 @@ def test_checks_all_pass_and_each_fail():
     # H1: Tamil & Kannada plural categories
     kn_ok = _by_name(run_checks("{PH0} items", "{PH0} ವಸ್ತುಗಳು", ["#"], "PH", "kn", [], icu_meta={"type": "plural", "branch": "other"}))
     assert kn_ok["plurals_ok"]["ok"]
+
+    # Uppercase technical acronyms don't trigger false script_ok failures
+    tech_te = _by_name(run_checks("Preferred network mode: LTE/TDSCDMA/WCDMA", "ప్రాధాన్య నెట్‌వర్క్ మోడ్: LTE/TDSCDMA/WCDMA", [], "PH", "te", []))
+    assert tech_te["script_ok"]["ok"]
+    assert tech_te["not_english"]["ok"]
+
+    # Confidence scoring
+    assert compute_confidence(list(ok.values()), 1, "model", "ok") == 100
+    assert compute_confidence(list(ok.values()), 2, "fallback", "fixed") == 82
+    assert compute_confidence([], 1, "source_copy", "flagged") == 0
