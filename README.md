@@ -1,27 +1,62 @@
 # BhashaKit
 
-Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) in one click.
+Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) in one click — with zero broken placeholders, automated script/glossary verification, Translation Memory caching, and 5-model `chrF` Minimum Bayes Risk (MBR) consensus reaching **72.68 chrF** (**100.0%** placeholder & script safe).
 
-## What it does
-- Extracts UI strings from `i18next` / `next-intl` ICU JSON, Android `res/values/strings.xml`, and XLIFF 1.2 (`.xlf` / `.xliff`).
-- Protects placeholders (`{{var}}`, `%1$s`, `<xliff:g>`, HTML/Trans tags, URLs, newlines) and glossary terms (`UPI`, `OTP`, brand names).
-- Translates using Adaption AI with BM25 few-shot retrieval from real open-source Indian app locales.
-- Verifies every translation automatically (placeholder multiset, target Unicode script >= 60% ignoring uppercase tech acronyms, non-English, glossary, ICU plural categories, and UI length) with per-string confidence scoring, auto-fix retry, and fallback model loop.
-- Previews the live Cartly demo app in any language, exports a `.zip` language pack with `REPORT.md`, or opens a GitHub Pull Request on the demo repo.
+---
+
+## Key Capabilities
+- **Multi-format i18n extraction & rebuild:** `i18next` / `next-intl` ICU JSON, Android `res/values/strings.xml`, and XLIFF 1.2 (`.xlf` / `.xliff`).
+- **Placeholder & glossary protection:** Masks `{{var}}`, `%1$s`, `<xliff:g>`, HTML/Trans tags, URLs, emails, and newlines (`mask.py`), and enforces protected terms (`UPI`, `OTP`, brand names).
+- **Pre-flight i18n audit:** Detects concatenation/unmasked variable risks and suggests glossary terms before translation (`audit.py`).
+- **30k Hybrid BM25 few-shot retrieval:** Word + bigram + stem-prefix + placeholder-aware BM25 retrieval (`fewshot.py`) across 30,149 cleaned open-source Indic UI pairs.
+- **5-Model `chrF` MBR Consensus:** Runs parallel inference across 5 Adaption models (`deepseek-v4-flash`, `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash-1017`, `qwen-SEA-LION-v5-397b-a17b-plus`) and selects the candidate maximizing expected character 1..4-gram F2 consensus (`consensus.py`).
+- **Automated verification & batched auto-fix:** Checks placeholder multisets, target Unicode script (`>= 60%` ignoring uppercase acronyms), non-English output, glossary terms, ICU plural categories, and UI length bounds, with per-string confidence scoring, batched retry, and fallback routing.
+- **Translation Memory (TM) & Exports:** SQLite/Postgres TM cache (`tm.py` + `/api/tm/stats`), live Cartly demo phone preview, `.zip` language pack with `REPORT.md` + CI workflow, and one-click GitHub PR creation.
+
+---
 
 ## Architecture
-`GitHub Repo / Upload -> Extractors (JSON / Android XML / XLIFF 1.2) -> Mask + 30k Hybrid BM25 Few-Shot -> Adaption API / Stack (with fallback) -> Automated Checks + Batched Auto-Fix -> Live Preview / Zip / GitHub PR`
+
+```text
+GitHub Repo / File Upload / Paste
+  │
+  ▼
+Extractors (JSON / Android XML / XLIFF 1.2) + Pre-flight Audit
+  │
+  ▼
+Mask Placeholders + 30k Hybrid BM25 Few-Shot Retrieval + TM Lookup
+  │
+  ▼
+Adaption Inference (Single Model / 5-Model chrF MBR Consensus / Adaptive Stack)
+  │
+  ▼
+Automated Checks (Placeholder, Script, Glossary, ICU, Length) + Batched Auto-Fix
+  │
+  ▼
+Live Preview / Download .zip + REPORT.md / GitHub PR / CLI CI Gate
+```
+
+---
 
 ## How Adaption Is Used
-- **Hosted Inference & 5-Model MBR Consensus (`client.chat.completions`):** `deepseek-v4-flash` (**71.40 chrF**), `glm-5.2` (**71.40 chrF**), `glm-5.3-flash` (**71.37 chrF**), `deepseek-v4.1-flash-1017` (**71.15 chrF**, **198.3 ms** p50), and `qwen-SEA-LION-v5-397b-a17b-plus` (**70.77 chrF**), combined via **5-model chrF MBR consensus** reaching **72.68 chrF** (**100.0%** placeholder & script safe).
-- **Adaptive Stack (`client.responses`):** Active Stack `stack/bhashakit-indic-ui` (`86c5a842…`) with `agentic_memory=True`, `self_improvement=True`, and optional hybrid `file_search` over `c5ace86b…` (**68.94 chrF**, **71.99** on Bengali).
-- **AutoScientist LoRA Fine-Tuning:** `v1` run `45b65f2e…` (`Qwen/Qwen3.5-4B`, `15,000` rows, `dataset_id: 05b615f8…`) succeeded at **64.06%** win rate (`56.41` zero-shot / **62.93** w/ BM25); `v2` run `75aba836…` (`Qwen/Qwen3.5-9B`, `29,265` rows, `dataset_id: c5ace86b…`, Retrieval Index `succeeded`) succeeded (`2/2` iters, `56.54` in 4-bit).
-- **Adaptive Data (`client.datasets`):** Audited 1k sample (`3ef11f8a…`, summary `C 5.0 -> B 8.1` vs raw percentile `B 8.2 -> B 8.1`); BhashaKit caught `104/1,000` placeholder mismatches in unvalidated enhanced output and applied its technical-term Visualize insight to `prompts.py`.
 
-## Who it's for
-Indian app developers, startups, and open-source maintainers who want to reach Bharat's 870M+ Indic-language internet users (98% of 886M users, IAMAI-Kantar 2024) without breaking UI placeholders.
+- **Hosted Inference & 5-Model MBR Consensus (`client.chat.completions`):**
+  - `deepseek-v4-flash` (**71.40 chrF**), `glm-5.2` (**71.40 chrF**), `glm-5.3-flash` (**71.37 chrF**), `deepseek-v4.1-flash-1017` (**71.15 chrF**, **198.3 ms** p50), and `qwen-SEA-LION-v5-397b-a17b-plus` (**70.77 chrF**).
+  - Combined via **5-model `chrF` MBR consensus** (`translate_batch_consensus`), reaching **72.68 chrF** with **100.0%** placeholder safety and **100.0%** script accuracy.
+- **Adaptive Stack (`client.responses`):**
+  - Active Stack `stack/bhashakit-indic-ui` (`86c5a842…`) with `agentic_memory=True`, `self_improvement=True`, and opt-in `ADAPTION_STACK_FILE_SEARCH=1` hybrid `file_search` over `c5ace86b…` (**68.94 chrF** overall, **71.99** on Bengali).
+- **AutoScientist LoRA Fine-Tuning:**
+  - `v1` run `45b65f2e…` (`Qwen/Qwen3.5-4B`, `15,000` rows, `dataset_id: 05b615f8…`) succeeded at **64.06%** win rate (`56.41` zero-shot / **62.93** w/ BM25).
+  - `v2` run `75aba836…` (`Qwen/Qwen3.5-9B`, `29,265` rows, `dataset_id: c5ace86b…`, Retrieval Index `status: succeeded`) succeeded (`2/2` iters, `56.54` in 4-bit).
+- **Adaptive Data (`client.datasets`):**
+  - Audited 1k sample (`3ef11f8a…`, summary `C 5.0 -> B 8.1` vs raw percentile `B 8.2 -> B 8.1`); BhashaKit caught `104/1,000` placeholder mismatches in unvalidated enhanced output and applied its technical-term Visualize insight to `prompts.py`.
+
+---
 
 ## Evaluation (300 Held-Out Human Strings)
+
+50 held-out strings per language (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) with zero English overlap against training and few-shot splits:
+
 | System | chrF (word_order=2) | Placeholder Safe | Script OK | Too Long | Median Latency | Credits / 1k |
 |---|---:|---:|---:|---:|---:|---:|
 | `bhashakit+mbr:5model-consensus` (5-model chrF MBR) | **72.68** | **100.0%** | **100.0%** | 5.7% | 5848.6 ms | — |
@@ -39,12 +74,75 @@ Indian app developers, startups, and open-source maintainers who want to reach B
 | `naive:qwen3.5-397b` | 56.20 | 99.3% | **100.0%** | 7.1% | 3834.7 ms | 0.1027 |
 | `base:qwen3.5-4b` (untuned 4B) | 43.74 | 90.3% | **100.0%** | 8.6% | 708.2 ms | — (GPU) |
 
-## Tech stack
-- **Frontend:** Next.js (App Router, TypeScript, Tailwind CSS), `i18next` / `react-i18next`, `jszip`
-- **Backend:** FastAPI (Python 3.12), SQLAlchemy 2, `lxml`, `rank-bm25`, `PyGithub`, `httpx`
-- **AI & Training:** Adaption SDK (`adaption==0.21.0`: Hosted Chat Completions, Adaptive Stacks `responses.create` w/ Agentic Memory + Self-Improvement, Adaptive Data 1k audit, AutoScientist LoRA fine-tuning `Qwen/Qwen3.5-4B` & `Qwen/Qwen3.5-9B`), hybrid BM25 few-shot retrieval
+**Per-language `chrF` for `bhashakit+mbr:5model-consensus`:** Hindi `70.04` · Bengali `74.23` · Marathi `71.79` · Telugu `69.93` · Tamil `71.36` · Kannada `77.67`.
 
-## Run locally
+---
+
+## Developer CLI
+
+Run from `api/` via `python -m bhashakit`:
+
+```bash
+cd api
+
+# 1. Pre-flight i18n audit (--strict exits non-zero on warnings)
+python -m bhashakit audit ../web/public/sample/en.json --strict
+
+# 2. Translate into Indic languages (--consensus enables 5-model chrF MBR)
+python -m bhashakit translate ../web/public/sample/en.json --lang hi,ta --out ./out
+python -m bhashakit translate ../web/public/sample/en.json --lang hi,kn --out ./out --consensus
+
+# 3. Verify translated locale against source (placeholder, script, glossary, length)
+python -m bhashakit check ../web/public/sample/en.json ./out/hi.json --lang hi
+
+# 4. Initialize bhashakit.config.json and sync all configured targets in CI/local
+python -m bhashakit init ../web/public/sample/en.json --lang hi,ta,kn --out ./out --consensus
+python -m bhashakit sync --config bhashakit.config.json
+```
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Service status, DB backend, and fake/live mode |
+| `GET` | `/api/languages` | Supported Indic language metadata |
+| `GET` | `/api/tm/stats` | Translation Memory entry count and per-language breakdown |
+| `GET` | `/api/sample` | Bundled Cartly sample `en.json` units |
+| `POST` | `/api/extract` | Parse JSON / Android XML / XLIFF + run pre-flight audit |
+| `POST` | `/api/repo/scan` | Scan a public GitHub repo for locale files |
+| `POST` | `/api/repo/extract` | Fetch and extract a locale file from a public GitHub repo |
+| `POST` | `/api/translate` | Translate units with TM cache, BM25 few-shot, checks, and auto-fix |
+| `POST` | `/api/build` | Rebuild translated JSON / Android XML / XLIFF files |
+| `POST` | `/api/pr` | Open a localization Pull Request on the demo repository |
+
+---
+
+## Tech Stack & Project Layout
+
+- **Frontend (`web/`):** Next.js 16 (App Router, TypeScript, Tailwind CSS), `i18next` / `react-i18next`, `jszip`, Playwright E2E
+- **Backend (`api/`):** FastAPI, SQLAlchemy 2, `lxml`, `rank-bm25`, `PyGithub`, `httpx`
+- **ML & Eval (`ml/`):** Adaption SDK (`adaption==0.21.0`), AutoScientist LoRA configs, `eval_hosted.py`, `score.py`, `export_eval.py`
+
+```text
+bhashakit/
+├── api/
+│   ├── app/            # FastAPI routes, schemas, rate limiter
+│   ├── bhashakit/      # Extractors, builders, mask, checks, fewshot, consensus, pipeline, tm, cli
+│   └── tests/          # Pytest unit & integration suite (40 tests)
+├── web/
+│   ├── src/app/        # Landing, /demo, /translate, /model pages
+│   ├── src/data/       # Exported eval.json (14 systems)
+│   └── e2e/            # Playwright E2E suite
+└── ml/
+    ├── data/           # Cleaned datasets, eval.jsonl, runs.json, SOURCES.md
+    └── out/            # Per-system 300-row prediction files (.jsonl)
+```
+
+---
+
+## Run Locally & Verify
 
 ### 1. API
 ```bash
@@ -65,30 +163,30 @@ pnpm install
 pnpm dev
 ```
 
-## Tests
+### 3. Tests & Build
 ```bash
+# API tests (40 tests)
 cd api
-FAKE_LLM=1 pytest
+FAKE_LLM=1 pytest -v
+
+# Web production build & Playwright E2E (with API on :8000 and web on :3000)
+cd ../web
+pnpm build
+BASE_URL=http://127.0.0.1:3000 pnpm exec playwright test --reporter=list
 ```
 
-## CLI (`inlang check` / `lingo.dev` style)
-```bash
-cd api
-python -m bhashakit audit ../web/public/sample/en.json --strict
-python -m bhashakit translate ../web/public/sample/en.json --lang hi,ta --out ./out
-python -m bhashakit check ../web/public/sample/en.json ./out/hi.json --lang hi
-```
+---
 
-## Known limits
-- Real-repo mode supports **public GitHub repositories only** and returns up to the **first 500 strings** (with a truncation warning) and **3 languages** per run.
-- API rate limits: `60 req/min` and `600 req/hour` per IP on `/api/translate`, a `20,000` strings/day global budget guard (`503` when reached while cached demo remains available), plus `10 PRs/hour` global on `/api/pr` (in-memory; resets on server restart).
-- Only `i18next` / `next-intl` JSON, Android `res/values/strings.xml`, and XLIFF 1.2 (`.xlf` / `.xliff`) are supported (raw hard-coded JSX string extraction is planned for next phase).
-- Dataset & eval honesty: `32,478` of `42,004` raw rows (`77%`) come from AOSP Settings; the 300-string eval is in-domain with zero English overlap against training and few-shot splits. Both AutoScientist LoRA runs (`Qwen/Qwen3.5-4B` and `Qwen/Qwen3.5-9B`) have completed and are benchmarked alongside the live hosted pipeline.
+## Who It's For & Known Limits
+- **Audience:** Indian app developers, startups, and open-source maintainers reaching Bharat's 870M+ Indic-language internet users (98% of 886M users, IAMAI-Kantar 2024) without breaking UI placeholders.
+- **Repo limits:** Real-repo mode supports **public GitHub repositories only**, up to the **first 500 strings** (with a truncation warning) and **3 languages** per run.
+- **Rate & budget guards:** `60 req/min` and `600 req/hour` per IP on `/api/translate`, `20,000` strings/day global budget guard (`503` when reached while cached demo remains available), plus `10 PRs/hour` global on `/api/pr` (in-memory).
+- **Supported formats:** `i18next` / `next-intl` JSON, Android `res/values/strings.xml`, and XLIFF 1.2 (`.xlf` / `.xliff`).
+- **Dataset & eval transparency:** `32,478` of `42,004` raw rows (`77%`) come from AOSP Settings; the 300-string eval is in-domain with zero English overlap against training and few-shot splits.
 
-## Dataset sources & licences
-All training, few-shot, and evaluation rows are derived strictly from MIT and Apache-2.0 open-source repositories. See `NOTICE.md` and `ml/data/SOURCES.md`.
+## Dataset Sources & Team
+All training, few-shot, and evaluation rows are derived strictly from MIT and Apache-2.0 open-source repositories. See [NOTICE.md](NOTICE.md) and [ml/data/SOURCES.md](ml/data/SOURCES.md).
 
-## Team
 - `car-ui`
 - `sricharanreddycheruku`
 - `TheOrangeCarXX`

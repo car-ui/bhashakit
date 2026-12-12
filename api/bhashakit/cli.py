@@ -223,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
     p_tr.add_argument("--out", default="locales", help="Output directory")
     p_tr.add_argument("--glossary", default="", help="Comma-separated protected terms")
     p_tr.add_argument("--no-tm", action="store_true", help="Disable SQLite/Postgres TM cache")
-    p_tr.add_argument("--consensus", action="store_true", help="Use 4-model chrF MBR consensus")
+    p_tr.add_argument("--consensus", action="store_true", help="Use 5-model chrF MBR consensus")
     p_tr.set_defaults(func=cmd_translate)
 
     p_init = sub.add_parser("init", help="Generate bhashakit.config.json from a source file")
