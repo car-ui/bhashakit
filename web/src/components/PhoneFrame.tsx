@@ -23,13 +23,21 @@ function CartlyScreens({
   setActiveTab,
   highlightMap,
   highlightEnabled,
+  activeLang,
 }: {
   activeTab: TabId;
   setActiveTab: (t: TabId) => void;
   highlightMap: Record<string, "ok" | "fixed" | "flagged" | "cached">;
   highlightEnabled: boolean;
+  activeLang: string;
 }) {
   const { t } = useTranslation();
+  const inr = (amount: number) =>
+    new Intl.NumberFormat(activeLang === "en" ? "en-IN" : `${activeLang}-IN`, {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0,
+    }).format(amount);
 
   const hl = (key: string) => {
     if (!highlightEnabled) return "";
@@ -104,7 +112,7 @@ function CartlyScreens({
               <span className="text-slate-500">{t("product.reviews", { count: 1 })} · {t("product.reviews", { count: 42 })}</span>
             </div>
             <div className="text-[11px] font-semibold text-slate-900">
-              {t("product.price_label")}: ₹799 <span className="font-normal text-slate-500">{t("product.mrp_note", { price: "₹999" })}</span>
+              {t("product.price_label")}: {inr(12799)} <span className="font-normal text-slate-500">{t("product.mrp_note", { price: inr(14999) })}</span>
             </div>
             <div className="text-[11px] text-amber-700">{t("product.stock_left", { count: 3 })}</div>
             <div className="text-[11px] text-slate-600">{t("product.seller_label", { name: "Kaveri Mart" })}</div>
@@ -185,7 +193,7 @@ function CartlyScreens({
             </div>
             <div className="flex gap-1.5">
               <button type="button" className="flex-1 rounded-lg bg-indigo-700 py-1.5 font-semibold text-white">
-                {t("checkout.pay_now_button", { price: "₹789" })}
+                {t("checkout.pay_now_button", { price: inr(12789) })}
               </button>
               <button type="button" className="rounded-lg border border-slate-200 px-2 py-1.5 font-semibold text-slate-700">
                 {t("checkout.place_order_button")}
@@ -334,6 +342,7 @@ export function PhoneFrame({
               setActiveTab={setActiveTab}
               highlightMap={highlightMapByLang[safeLang] || {}}
               highlightEnabled={highlightEnabled}
+              activeLang={safeLang}
             />
           </I18nextProvider>
         </div>

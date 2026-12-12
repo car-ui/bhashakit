@@ -11,7 +11,8 @@ import {
   scanRepo,
 } from "@/lib/api";
 import { LangProgress, runTranslation } from "@/lib/runner";
-import { downloadLanguagePackZip } from "@/lib/zip";
+import { BHASHAKIT_CI_WORKFLOW, downloadLanguagePackZip } from "@/lib/zip";
+import { DiffPreview } from "@/components/DiffPreview";
 import { ProgressPanel } from "@/components/ProgressPanel";
 import { ReviewTable } from "@/components/ReviewTable";
 
@@ -29,6 +30,8 @@ export default function TranslatePage() {
 
   const [selectedLangs, setSelectedLangs] = useState<string[]>(["hi"]);
   const [glossaryInput, setGlossaryInput] = useState("UPI, OTP");
+  const [includeCi, setIncludeCi] = useState(true);
+  const [builtPreview, setBuiltPreview] = useState<{ files: { path: string; content: string }[]; report_md: string } | null>(null);
   const [progress, setProgress] = useState<Record<string, LangProgress>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -105,15 +108,27 @@ export default function TranslatePage() {
     }
   };
 
+  const addGlossaryTerm = (term: string) => {
+    const existing = glossaryInput
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (!existing.includes(term)) {
+      setGlossaryInput([...existing, term].join(", "));
+    }
+  };
+
   const handleRun = async () => {
     if (!extracted || extracted.units.length === 0) return;
     setBusy(true);
     setError("");
+    setBuiltPreview(null);
     const glossary = glossaryInput.split(",").map((s) => s.trim()).filter(Boolean);
     try {
-      await runTranslation(extracted.units, selectedLangs, glossary, "real", (lang, prog) => {
+      const doneState = await runTranslation(extracted.units, selectedLangs, glossary, "real", (lang, prog) => {
         setProgress((prev) => ({ ...prev, [lang]: prog }));
       });
+      await buildPreviewForState(doneState);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Translation failed");
     } finally {
@@ -125,12 +140,12 @@ export default function TranslatePage() {
     Object.keys(progress).length > 0 &&
     Object.values(progress).every((p) => p.done === p.total && p.total > 0);
 
-  const handleDownload = async () => {
-    if (!extracted) return;
+  const buildPreviewForState = async (stateMap: Record<string, LangProgress>) => {
+    if (!extracted) return null;
     const translations: Record<string, Record<string, string>> = {};
     const stats: Record<string, unknown> = {};
     const flagged_keys: Record<string, string[]> = {};
-    for (const [lang, prog] of Object.entries(progress)) {
+    for (const [lang, prog] of Object.entries(stateMap)) {
       const tmap: Record<string, string> = {};
       const flaggedItems: { key: string; reason: string }[] = [];
       const fKeys: string[] = [];
@@ -158,7 +173,14 @@ export default function TranslatePage() {
     }
     const sourceText = originalContent || JSON.stringify(Object.fromEntries(extracted.units.map((u) => [u.key, u.text])), null, 2);
     const built = await buildOutputsApi(extracted.format, extracted.file_path, sourceText, translations, stats, flagged_keys);
-    await downloadLanguagePackZip(built.files, built.report_md, "bhashakit-repo-pack.zip");
+    setBuiltPreview(built);
+    return built;
+  };
+
+  const handleDownload = async () => {
+    const built = builtPreview || (await buildPreviewForState(progress));
+    if (!built) return;
+    await downloadLanguagePackZip(built.files, built.report_md, "bhashakit-repo-pack.zip", includeCi);
   };
 
   return (
@@ -329,10 +351,45 @@ export default function TranslatePage() {
                 onChange={(e) => setGlossaryInput(e.target.value)}
                 className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs"
               />
+              {extracted.audit && extracted.audit.suggested_glossary.length > 0 && (
+                <div className="mt-2 flex flex-wrap items-center gap-1">
+                  <span className="text-[11px] text-slate-500">Auto-detected:</span>
+                  {extracted.audit.suggested_glossary.slice(0, 6).map((term) => (
+                    <button
+                      key={term}
+                      type="button"
+                      onClick={() => addGlossaryTerm(term)}
+                      className="rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700 hover:bg-indigo-100"
+                    >
+                      + {term}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-3">
+          {extracted.audit && (
+            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-slate-900">Pre-flight i18n Audit</span>
+                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 font-semibold text-emerald-800">
+                  Source Health: {extracted.audit.score}/100
+                </span>
+              </div>
+              {extracted.audit.issues.length === 0 ? (
+                <p className="mt-1 text-slate-600">Clean source strings—no mixed placeholders or formatting issues found.</p>
+              ) : (
+                <ul className="mt-1.5 space-y-1 text-slate-700">
+                  {extracted.audit.issues.map((iss, i) => (
+                    <li key={i}>• {iss.message}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleRun}
@@ -342,19 +399,40 @@ export default function TranslatePage() {
               {busy ? "Translating..." : "Run translation"}
             </button>
             {allDone && (
-              <button
-                type="button"
-                onClick={handleDownload}
-                className="rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-600"
-              >
-                Download language pack
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={handleDownload}
+                  className="rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-600"
+                >
+                  Download language pack
+                </button>
+                <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-600">
+                  <input
+                    type="checkbox"
+                    checked={includeCi}
+                    onChange={(e) => setIncludeCi(e.target.checked)}
+                    className="rounded border-slate-300 text-indigo-700"
+                  />
+                  Include GitHub CI check workflow
+                </label>
+              </>
             )}
           </div>
         </div>
       )}
 
       <ProgressPanel progress={progress} />
+      {builtPreview && (
+        <DiffPreview
+          files={
+            includeCi
+              ? [...builtPreview.files, { path: ".github/workflows/bhashakit-check.yml", content: BHASHAKIT_CI_WORKFLOW }]
+              : builtPreview.files
+          }
+          reportMd={builtPreview.report_md}
+        />
+      )}
       {extracted && <ReviewTable units={extracted.units} progress={progress} />}
     </div>
   );

@@ -55,6 +55,7 @@ test("4. Translate upload Android strings.xml -> kn zip", async ({ page }) => {
   await page.locator('input[type="file"]').setInputFiles(fixturePath);
 
   await expect(page.getByText(/Extracted/)).toBeVisible();
+  await expect(page.getByText("Pre-flight i18n Audit")).toBeVisible();
   // Deselect hi, select kn
   await page.getByRole("button", { name: /Kannada/ }).click();
   await page.getByRole("button", { name: /Hindi/ }).click();
@@ -68,6 +69,7 @@ test("4. Translate upload Android strings.xml -> kn zip", async ({ page }) => {
   const dlPath = await download.path();
   const zip = await JSZip.loadAsync(fs.readFileSync(dlPath!));
   expect(zip.file("res/values-kn/strings.xml")).toBeTruthy();
+  expect(zip.file(".github/workflows/bhashakit-check.yml")).toBeTruthy();
 });
 
 test("5. Model page renders without NaN or undefined", async ({ page }) => {

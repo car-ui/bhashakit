@@ -28,6 +28,18 @@ export interface TranslateItemOut {
   confidence?: number;
 }
 
+export interface AuditIssueOut {
+  kind: string;
+  severity: string;
+  message: string;
+}
+
+export interface AuditOut {
+  score: number;
+  suggested_glossary: string[];
+  issues: AuditIssueOut[];
+}
+
 export interface ExtractResponse {
   format: "json" | "android" | "xliff";
   file_path: string;
@@ -35,6 +47,7 @@ export interface ExtractResponse {
   warnings: string[];
   count: number;
   repo?: string;
+  audit?: AuditOut | null;
 }
 
 export interface RepoCandidate {
