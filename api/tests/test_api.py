@@ -82,6 +82,20 @@ def test_translate_validation_and_build(monkeypatch, tmp_path):
     assert r_too_many_langs.status_code == 422
     assert r_too_many_langs.json()["error"] == "too_many_languages"
 
+    r_mbr = client.post(
+        "/api/translate",
+        json={
+            "lang": "hi",
+            "units": [{"key": "save", "text": "Save changes", "context": "button", "path": ["save"]}],
+            "consensus": True,
+        },
+    )
+    assert r_mbr.status_code == 200
+    assert r_mbr.json()["model"].startswith("mbr:")
+    r_tm = client.get("/api/tm/stats")
+    assert r_tm.status_code == 200
+    assert r_tm.json()["total"] >= 1
+
 
 def test_rate_limit_429(monkeypatch):
     monkeypatch.setattr(rate_limiter, "check_ip", lambda *a, **kw: False)

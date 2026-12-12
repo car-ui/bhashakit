@@ -21,7 +21,7 @@ from bhashakit.github_pr import GitHubUnavailable, open_sample_pr
 from bhashakit.github_repo import RepoError, fetch_repo_file, scan_repo
 from bhashakit.languages import LANGUAGES, get_language
 from bhashakit.llm import LLMUnavailable, is_fake_mode
-from bhashakit.pipeline import translate_batch
+from bhashakit.pipeline import translate_batch, translate_batch_consensus
 from bhashakit.tm import get_tm_stats, init_tm
 from bhashakit.units import Unit
 
@@ -234,7 +234,8 @@ def translate_endpoint(req: TranslateRequest, request: Request) -> TranslateResp
     ]
 
     try:
-        res = translate_batch(units, req.lang, glossary=req.glossary, use_tm=True)
+        runner = translate_batch_consensus if req.consensus else translate_batch
+        res = runner(units, req.lang, glossary=req.glossary, use_tm=True)
     except LLMUnavailable as exc:
         raise APIError(503, "llm_unavailable", "AI translation service is busy; please try again.") from exc
     except ValueError as exc:

@@ -67,6 +67,7 @@ class TranslateRequest(BaseModel):
     units: list[UnitIO] = Field(..., min_length=1, max_length=25)
     glossary: list[str] = Field(default_factory=list, max_length=50)
     mode: Literal["sample", "real"] = "real"
+    consensus: bool = False
 
 
 class CheckOut(BaseModel):
