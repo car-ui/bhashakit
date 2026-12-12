@@ -17,6 +17,7 @@ from .glossary import normalize_glossary
 from .languages import get_language
 from .mask import mask
 from .pipeline import translate_batch, translate_batch_consensus
+from .pseudoloc import pseudolocalize
 from .scan_jsx import scan_jsx_path
 
 
@@ -294,6 +295,22 @@ def cmd_scan_code(args: argparse.Namespace) -> int:
     return 1 if (args.strict and report["count"] > 0) else 0
 
 
+def cmd_pseudoloc(args: argparse.Namespace) -> int:
+    src_path = Path(args.file)
+    try:
+        fmt, raw_src, units, _ = _extract_file(src_path)
+    except (OSError, UnsupportedFormat) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    glossary = [g.strip() for g in (args.glossary or "").split(",") if g.strip()]
+    tmap = {u.key: pseudolocalize(u.text, expansion=args.expansion, glossary=glossary) for u in units}
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(_build_output(fmt, raw_src, tmap, "pseudo"), encoding="utf-8")
+    print(f"Wrote pseudo-localized {out_path} ({len(tmap)} strings, +{int(args.expansion * 100)}% expansion)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bhashakit", description="BhashaKit Indic UI localization CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -338,6 +355,13 @@ def main(argv: list[str] | None = None) -> int:
     p_scan.add_argument("--out", default="", help="Optional path to write suggested en.json")
     p_scan.add_argument("--strict", action="store_true", help="Exit non-zero if hardcoded strings are found")
     p_scan.set_defaults(func=cmd_scan_code)
+
+    p_pseudo = sub.add_parser("pseudoloc", help="Generate +35% expanded pseudo-localized file for UI overflow testing")
+    p_pseudo.add_argument("file", help="Source English locale file")
+    p_pseudo.add_argument("--out", default="pseudo.json", help="Output file path")
+    p_pseudo.add_argument("--expansion", type=float, default=0.35, help="Expansion ratio (default 0.35)")
+    p_pseudo.add_argument("--glossary", default="UPI,OTP", help="Comma-separated protected terms")
+    p_pseudo.set_defaults(func=cmd_pseudoloc)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

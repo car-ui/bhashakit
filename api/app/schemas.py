@@ -131,3 +131,8 @@ class TMFeedbackRequest(BaseModel):
     context: str = "text"
     glossary: list[str] = Field(default_factory=list, max_length=50)
     icu: bool = False
+
+
+class ScanCodeRequest(BaseModel):
+    filename: str = "Component.tsx"
+    content: str = Field(..., min_length=1, max_length=200_000)

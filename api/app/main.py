@@ -25,6 +25,7 @@ from bhashakit.languages import LANGUAGES, get_language
 from bhashakit.llm import LLMUnavailable, is_fake_mode
 from bhashakit.mask import mask
 from bhashakit.pipeline import translate_batch, translate_batch_consensus
+from bhashakit.scan_jsx import scan_jsx_source
 from bhashakit.tm import get_tm_stats, init_tm, save_tm
 from bhashakit.units import Unit
 
@@ -40,6 +41,7 @@ from .schemas import (
     RepoExtractResponse,
     RepoScanRequest,
     RepoScanResponse,
+    ScanCodeRequest,
     TMFeedbackRequest,
     TranslateRequest,
     TranslateResponse,
@@ -157,6 +159,11 @@ def tm_feedback_endpoint(req: TMFeedbackRequest) -> dict[str, Any]:
 
     save_tm(req.lang, req.context, m.masked, tgt_masked, "human-verified")
     return {"saved": True, "tm_stats": get_tm_stats()}
+
+
+@app.post("/api/scan-code")
+def scan_code_endpoint(req: ScanCodeRequest) -> dict[str, Any]:
+    return scan_jsx_source(req.content, filename=req.filename)
 
 
 @app.get("/api/sample")
