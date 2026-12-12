@@ -6,6 +6,23 @@ from .languages import get_language
 from .mask import extract_token_ids, unmask
 
 _TOKEN_STRIP_RE = re.compile(r"\{(?:PH|QX)\d+\}")
+_ACRONYM_RE = re.compile(r"(?<![A-Za-z0-9_])[A-Z][A-Z0-9]{1,}(?![A-Za-z0-9_])")
+
+
+def compute_confidence(checks: list[dict], attempts: int, source: str, status: str) -> int:
+    if status == "flagged":
+        return 0
+    if status == "cached" and not checks:
+        return 75
+    score = 100
+    if attempts > 1:
+        score -= min(20, 8 * (attempts - 1))
+    if source == "fallback":
+        score -= 10
+    for c in checks:
+        if not c.get("ok"):
+            score -= 10 if c.get("severity") == "warn" else 50
+    return max(0, min(100, score))
 
 
 def check_icu_plurals(icu_meta: dict | None, translated_branches: dict[str, str], lang_code: str) -> dict:
@@ -75,8 +92,9 @@ def run_checks(
         stripped_out = pat.sub("", stripped_out)
         stripped_src = pat.sub("", stripped_src)
 
-    # 4. script_ok
-    letters = [ch for ch in stripped_out if unicodedata.category(ch).startswith(("L", "M"))]
+    # 4. script_ok (ignore uppercase technical acronyms like LTE/DKIM/USB when checking ratio)
+    script_out = _ACRONYM_RE.sub("", stripped_out)
+    letters = [ch for ch in script_out if unicodedata.category(ch).startswith(("L", "M"))]
     if not letters:
         script_ok = True
         script_detail = ""

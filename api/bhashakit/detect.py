@@ -18,14 +18,17 @@ def detect_format(filename: str, content: str) -> str:
         raise UnsupportedFormat("File exceeds 1,000,000 bytes limit")
 
     stripped = cleaned.lstrip()
-    if filename.lower().endswith(".xml") or stripped.startswith("<?xml") or stripped.startswith("<resources"):
+    lower_name = filename.lower()
+    if lower_name.endswith((".xlf", ".xliff")) or "<xliff" in stripped[:400].lower():
+        return "xliff"
+    if lower_name.endswith(".xml") or stripped.startswith("<?xml") or stripped.startswith("<resources"):
         return "android"
 
     try:
         parsed = json.loads(cleaned)
     except json.JSONDecodeError as exc:
-        raise UnsupportedFormat("Only JSON locale files and Android strings.xml are supported") from exc
+        raise UnsupportedFormat("Only JSON locale files, Android strings.xml, and XLIFF (.xlf/.xliff) are supported") from exc
 
     if isinstance(parsed, dict):
         return "json"
-    raise UnsupportedFormat("Only JSON locale files and Android strings.xml are supported")
+    raise UnsupportedFormat("Only JSON locale files, Android strings.xml, and XLIFF (.xlf/.xliff) are supported")

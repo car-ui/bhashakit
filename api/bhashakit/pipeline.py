@@ -1,7 +1,7 @@
 import os
 from typing import Any
 
-from .checks import has_blocking_failure, has_too_long, run_checks
+from .checks import compute_confidence, has_blocking_failure, has_too_long, run_checks
 from .fewshot import retrieve_fewshot
 from .glossary import normalize_glossary
 from .languages import get_language
@@ -80,6 +80,7 @@ def translate_batch(
                         "source": "tm",
                         "model": tm_model,
                         "attempts": 0,
+                        "confidence": compute_confidence(checks, 0, "tm", "cached"),
                     }
                     continue
         misses.append((idx, unit, m))
@@ -190,6 +191,7 @@ def translate_batch(
                     "source": "source_copy",
                     "model": cur_model,
                     "attempts": attempts,
+                    "confidence": 0,
                 }
             else:
                 unmasked = unmask(candidate, m.tokens, prefix=m.prefix)
@@ -204,6 +206,7 @@ def translate_batch(
                     "source": cur_source,
                     "model": cur_model,
                     "attempts": attempts,
+                    "confidence": compute_confidence(checks, attempts, cur_source, status),
                 }
 
     return {
