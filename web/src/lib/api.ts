@@ -113,8 +113,9 @@ export async function translateBatchApi(
   glossary: string[],
   mode: "sample" | "real",
   signal?: AbortSignal,
+  consensus = false,
 ): Promise<{ lang: string; results: TranslateItemOut[]; usage: Record<string, number>; model: string }> {
-  return postJson("/api/translate", { lang, units, glossary, mode }, signal);
+  return postJson("/api/translate", { lang, units, glossary, mode, consensus }, signal);
 }
 
 export async function buildOutputsApi(

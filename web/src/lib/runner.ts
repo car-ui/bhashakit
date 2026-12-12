@@ -139,12 +139,13 @@ async function callWithTimeoutAndRetry(
   batch: UnitIO[],
   glossary: string[],
   mode: "sample" | "real",
+  consensus = false,
 ) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 40_000);
     try {
-      const res = await translateBatchApi(lang, batch, glossary, mode, controller.signal);
+      const res = await translateBatchApi(lang, batch, glossary, mode, controller.signal, consensus);
       clearTimeout(timer);
       return res;
     } catch (err) {
@@ -161,6 +162,7 @@ export async function runTranslation(
   glossary: string[],
   mode: "sample" | "real",
   onProgress: (lang: string, progress: LangProgress) => void,
+  consensus = false,
 ): Promise<Record<string, LangProgress>> {
   const startTime = Date.now();
   const stateMap: Record<string, LangProgress> = {};
@@ -202,7 +204,7 @@ export async function runTranslation(
 
       const batch = units.slice(i, i + 25);
       try {
-        const res = await callWithTimeoutAndRetry(lang, batch, glossary, mode);
+        const res = await callWithTimeoutAndRetry(lang, batch, glossary, mode, consensus);
         prog.model = res.model;
         for (const item of res.results) {
           prog.results.push(item);

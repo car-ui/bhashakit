@@ -30,6 +30,7 @@ export default function TranslatePage() {
 
   const [selectedLangs, setSelectedLangs] = useState<string[]>(["hi"]);
   const [glossaryInput, setGlossaryInput] = useState("UPI, OTP");
+  const [useConsensus, setUseConsensus] = useState(false);
   const [includeCi, setIncludeCi] = useState(true);
   const [builtPreview, setBuiltPreview] = useState<{ files: { path: string; content: string }[]; report_md: string } | null>(null);
   const [progress, setProgress] = useState<Record<string, LangProgress>>({});
@@ -125,9 +126,16 @@ export default function TranslatePage() {
     setBuiltPreview(null);
     const glossary = glossaryInput.split(",").map((s) => s.trim()).filter(Boolean);
     try {
-      const doneState = await runTranslation(extracted.units, selectedLangs, glossary, "real", (lang, prog) => {
-        setProgress((prev) => ({ ...prev, [lang]: prog }));
-      });
+      const doneState = await runTranslation(
+        extracted.units,
+        selectedLangs,
+        glossary,
+        "real",
+        (lang, prog) => {
+          setProgress((prev) => ({ ...prev, [lang]: prog }));
+        },
+        useConsensus,
+      );
       await buildPreviewForState(doneState);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Translation failed");
@@ -427,6 +435,15 @@ export default function TranslatePage() {
           )}
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
+            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-1.5 text-xs font-medium text-indigo-900">
+              <input
+                type="checkbox"
+                checked={useConsensus}
+                onChange={(e) => setUseConsensus(e.target.checked)}
+                className="h-3.5 w-3.5 rounded border-indigo-300 text-indigo-700"
+              />
+              <span>5-Model chrF MBR Consensus (72.68 chrF)</span>
+            </label>
             <button
               type="button"
               onClick={handleRun}
