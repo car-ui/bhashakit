@@ -71,13 +71,13 @@ export default function ModelPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-base font-bold text-slate-900">Adaption AutoScientist &amp; Stack Runs</h2>
           <p className="mt-1 text-xs text-slate-500">
             v1 LoRA (15,000 rows) and v2 LoRA (29,265 rows) trained via AutoScientist, plus our live Adaptive Stack (agentic memory + self-improvement).
           </p>
           <dl className="mt-3 space-y-2 text-sm">
-            <div className="flex justify-between">
+            <div className="flex flex-wrap justify-between gap-x-3">
               <dt className="text-slate-500">v1 Run ({evalData.adaption.base_model || "Qwen/Qwen3.5-4B"})</dt>
               <dd className="font-semibold text-slate-900">
                 {evalData.adaption.status} · {evalData.adaption.iterations_completed} iters ·{" "}
@@ -86,20 +86,20 @@ export default function ModelPage() {
                   : "Pending"}
               </dd>
             </div>
-            <div className="flex justify-between">
+            <div className="flex flex-wrap justify-between gap-x-3">
               <dt className="text-slate-500">v2 Run ({evalData.adaption.v2_base_model || "Qwen/Qwen3.5-9B"})</dt>
               <dd className="font-semibold text-slate-900">
                 {evalData.adaption.v2_status || "running"} · {(evalData.adaption.v2_dataset_rows || 29265).toLocaleString()} rows
               </dd>
             </div>
-            <div className="flex justify-between">
+            <div className="flex flex-wrap justify-between gap-x-3">
               <dt className="text-slate-500">Run IDs (v1 / v2)</dt>
               <dd className="font-mono text-[11px] text-slate-800">
                 {(evalData.adaption.run_id || "").slice(0, 8)} / {(evalData.adaption.v2_run_id || "").slice(0, 8)}
               </dd>
             </div>
             {evalData.adaption.stack_model_id && (
-              <div className="flex justify-between">
+              <div className="flex flex-wrap justify-between gap-x-3">
                 <dt className="text-slate-500">Active Stack</dt>
                 <dd className="font-mono text-xs text-indigo-700">{evalData.adaption.stack_model_id}</dd>
               </div>
@@ -125,7 +125,7 @@ export default function ModelPage() {
           </a>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-base font-bold text-slate-900">Open-Source Dataset &amp; Cleaning</h2>
           <p className="mt-2 text-xs text-slate-600">
             Collected from MIT and Apache-2.0 open-source repositories. Raw: <strong>{evalData.dataset.cleaning.raw.toLocaleString()}</strong> · Cleaned pool: <strong>{evalData.dataset.cleaning.kept.toLocaleString()}</strong> · Few-shot index: <strong>{(evalData.dataset.rows_fewshot || 30149).toLocaleString()}</strong> · v1 SFT (4B): <strong>{evalData.dataset.rows_sft.toLocaleString()}</strong> · v2 SFT (9B): <strong>{(evalData.dataset.rows_sft_v2 || 29265).toLocaleString()}</strong>.
@@ -214,7 +214,7 @@ export default function ModelPage() {
       </div>
 
       {examples.length > 0 && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-base font-bold text-slate-900">Sample Held-Out Comparisons</h2>
           <div className="mt-4 space-y-3">
             {examples.map((ex, i) => (

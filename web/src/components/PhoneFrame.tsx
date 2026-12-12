@@ -356,10 +356,15 @@ export function PhoneFrame({
               const [sec, leaf] = k.split(".");
               const enVal = ((enJson[sec] as Record<string, string> | undefined)?.[leaf]) || "";
               const trVal = (((translatedLocales[safeLang][sec]) as Record<string, string> | undefined)?.[leaf]) || "";
+              const isFlagged = highlightMapByLang[safeLang]?.[k] === "flagged";
               return (
                 <div key={k} className="grid grid-cols-2 gap-2 rounded-lg bg-white px-2.5 py-1.5 border border-slate-200">
                   <span className="text-slate-600">{enVal}</span>
-                  <span className="font-medium text-indigo-900">{trVal}</span>
+                  {isFlagged ? (
+                    <span className="font-medium text-rose-700">Flagged for review (English kept)</span>
+                  ) : (
+                    <span className="font-medium text-indigo-900">{trVal}</span>
+                  )}
                 </div>
               );
             })}
