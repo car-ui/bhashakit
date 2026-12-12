@@ -32,11 +32,51 @@ function flattenJson(obj: unknown, prefix = ""): Record<string, string> {
   return out;
 }
 
-async function fetchSampleCache(lang: string): Promise<Record<string, string>> {
-  const res = await fetch(`/sample/locales/${lang}.json`);
-  if (!res.ok) return {};
-  const json = await res.json();
-  return flattenJson(json);
+interface SampleMetaEntry {
+  status?: "ok" | "fixed" | "flagged" | "cached";
+  checks?: { name: string; ok: boolean; severity: string; detail?: string }[];
+  confidence?: number;
+  model?: string;
+  attempts?: number;
+}
+
+async function fetchSampleCache(
+  lang: string,
+): Promise<{ textMap: Record<string, string>; metaMap: Record<string, SampleMetaEntry> }> {
+  const [resJson, resMeta] = await Promise.all([
+    fetch(`/sample/locales/${lang}.json`),
+    fetch(`/sample/locales/${lang}.meta.json`).catch(() => null),
+  ]);
+  const textMap = resJson.ok ? flattenJson(await resJson.json()) : {};
+  const metaMap = resMeta && resMeta.ok ? ((await resMeta.json()) as Record<string, SampleMetaEntry>) : {};
+  return { textMap, metaMap };
+}
+
+function buildOfflineItem(u: UnitIO, textMap: Record<string, string>, metaMap: Record<string, SampleMetaEntry>, fallbackModel: string): TranslateItemOut {
+  const translated = textMap[u.key];
+  if (!translated) {
+    return {
+      key: u.key,
+      translation: "",
+      status: "flagged",
+      checks: [{ name: "not_empty", ok: false, severity: "block", detail: "not available offline" }],
+      source: "tm",
+      model: fallbackModel,
+      attempts: 0,
+      confidence: 0,
+    };
+  }
+  const m = metaMap[u.key];
+  return {
+    key: u.key,
+    translation: translated,
+    status: m?.status || "cached",
+    checks: m?.checks || [],
+    source: m ? "model" : "tm",
+    model: m?.model || fallbackModel,
+    attempts: m?.attempts ?? 0,
+    confidence: m?.confidence ?? 75,
+  };
 }
 
 export async function runSamplePrecomputed(
@@ -46,32 +86,50 @@ export async function runSamplePrecomputed(
 ): Promise<Record<string, LangProgress>> {
   const stateMap: Record<string, LangProgress> = {};
   for (const lang of langs) {
-    const cachedMap = await fetchSampleCache(lang);
-    const results: TranslateItemOut[] = units.map((u) => ({
-      key: u.key,
-      translation: cachedMap[u.key] || u.text,
-      status: "cached",
-      checks: [],
-      source: "tm",
+    stateMap[lang] = {
+      lang,
+      total: units.length,
+      done: 0,
+      placeholdersSafe: 0,
+      fixed: 0,
+      flagged: 0,
+      cached: 0,
+      tooLong: 0,
       model: "precomputed",
-      attempts: 0,
-      confidence: 75,
-    }));
+      usedCacheFallback: false,
+      isPrecomputed: true,
+      results: [],
+    };
+    onProgress(lang, { ...stateMap[lang] });
+  }
+  for (const lang of langs) {
+    const { textMap, metaMap } = await fetchSampleCache(lang);
+    const results: TranslateItemOut[] = units.map((u) => buildOfflineItem(u, textMap, metaMap, "precomputed"));
+    const placeholdersSafe = results.filter((r) => r.checks.find((c) => c.name === "placeholders_ok")?.ok).length;
+    const fixed = results.filter((r) => r.status === "fixed").length;
+    const flagged = results.filter((r) => r.status === "flagged").length;
+    const cached = results.filter((r) => r.status === "cached").length;
+    const tooLong = results.filter((r) => {
+      const len = r.checks.find((c) => c.name === "too_long");
+      return len && !len.ok;
+    }).length;
+    const sampleModel = results.find((r) => r.model && r.model !== "precomputed")?.model;
     stateMap[lang] = {
       lang,
       total: units.length,
       done: units.length,
-      placeholdersSafe: 0,
-      fixed: 0,
-      flagged: 0,
-      cached: units.length,
-      tooLong: 0,
-      model: "precomputed",
+      placeholdersSafe,
+      fixed,
+      flagged,
+      cached,
+      tooLong,
+      model: sampleModel ? `precomputed (${sampleModel})` : "precomputed",
       usedCacheFallback: false,
       isPrecomputed: true,
       results,
     };
     onProgress(lang, { ...stateMap[lang] });
+    await new Promise((r) => setTimeout(r, 350));
   }
   return stateMap;
 }
@@ -128,19 +186,14 @@ export async function runTranslation(
     const prog = stateMap[lang];
     for (let i = 0; i < units.length; i += 25) {
       if (mode === "sample" && Date.now() - startTime > 60_000) {
-        const cachedMap = await fetchSampleCache(lang);
+        const { textMap, metaMap } = await fetchSampleCache(lang);
         for (const u of units.slice(i)) {
-          prog.results.push({
-            key: u.key,
-            translation: cachedMap[u.key] || u.text,
-            status: "cached",
-            checks: [],
-            source: "tm",
-            model: "cache",
-            attempts: 0,
-          });
+          const item = buildOfflineItem(u, textMap, metaMap, "cache");
+          prog.results.push(item);
           prog.done += 1;
-          prog.cached += 1;
+          if (item.status === "flagged") prog.flagged += 1;
+          else if (item.status === "fixed") prog.fixed += 1;
+          else if (item.status === "cached") prog.cached += 1;
         }
         prog.usedCacheFallback = true;
         onProgress(lang, { ...prog, results: [...prog.results] });
@@ -165,19 +218,14 @@ export async function runTranslation(
         onProgress(lang, { ...prog, results: [...prog.results] });
       } catch (err) {
         if (mode === "sample") {
-          const cachedMap = await fetchSampleCache(lang);
+          const { textMap, metaMap } = await fetchSampleCache(lang);
           for (const u of units.slice(i)) {
-            prog.results.push({
-              key: u.key,
-              translation: cachedMap[u.key] || u.text,
-              status: "cached",
-              checks: [],
-              source: "tm",
-              model: "cache",
-              attempts: 0,
-            });
+            const item = buildOfflineItem(u, textMap, metaMap, "cache");
+            prog.results.push(item);
             prog.done += 1;
-            prog.cached += 1;
+            if (item.status === "flagged") prog.flagged += 1;
+            else if (item.status === "fixed") prog.fixed += 1;
+            else if (item.status === "cached") prog.cached += 1;
           }
           prog.usedCacheFallback = true;
           onProgress(lang, { ...prog, results: [...prog.results] });

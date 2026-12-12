@@ -27,15 +27,34 @@ def main() -> None:
 
     for code in LANGUAGES:
         tmap: dict[str, str] = {}
+        meta: dict[str, dict] = {}
         for i in range(0, len(units), 25):
             chunk = units[i : i + 25]
             res = translate_batch(chunk, code, glossary=DEFAULT_GLOSSARY, use_tm=False)
             for item in res["results"]:
                 tmap[item["key"]] = item["translation"]
+                meta[item["key"]] = {
+                    "status": item["status"],
+                    "checks": item["checks"],
+                    "confidence": item["confidence"],
+                    "model": item["model"],
+                    "attempts": item["attempts"],
+                }
+
+        leaked = [
+            u.key
+            for u in units
+            if u.key != "common.appName" and tmap.get(u.key, "").strip().casefold() == u.text.strip().casefold()
+        ]
+        if leaked:
+            raise SystemExit(f"Untranslated English keys in {code}: {leaked}")
+
         built = build_json(raw_en, tmap)
         out_file = WEB_LOCALES / f"{code}.json"
         out_file.write_text(built, encoding="utf-8")
-        print(f"Wrote {out_file} ({len(tmap)} keys)")
+        meta_file = WEB_LOCALES / f"{code}.meta.json"
+        meta_file.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Wrote {out_file} + {meta_file.name} ({len(tmap)} keys, 0 English leaks)")
 
 
 if __name__ == "__main__":

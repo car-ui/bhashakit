@@ -1,0 +1,3880 @@
+{
+  "common.appName": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "common.tagline": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "common.searchHint": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "common.save_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "common.cancel_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "common.confirm_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "common.back_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "common.close_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "common.retry_button": {
+    "status": "fixed",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": false,
+        "severity": "warn",
+        "detail": "length 16 exceeds max_len 15"
+      }
+    ],
+    "confidence": 82,
+    "model": "qwen3.5-397b",
+    "attempts": 2
+  },
+  "common.loading": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "common.welcome_user": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "common.support_line": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "common.terms_agree": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "common.marketing_banner": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.title": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.subtitle": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.deals_heading": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.categories_heading": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.tab_home": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.tab_product": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.tab_cart": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.tab_checkout": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.tab_errors": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.featured_badge": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.free_delivery": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.delivery_eta": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "home.explore_button": {
+    "status": "fixed",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 92,
+    "model": "qwen3.5-397b",
+    "attempts": 2
+  },
+  "home.view_all_button": {
+    "status": "fixed",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": false,
+        "severity": "warn",
+        "detail": "length 14 exceeds max_len 13"
+      }
+    ],
+    "confidence": 82,
+    "model": "qwen3.5-397b",
+    "attempts": 2
+  },
+  "product.title": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "product.rating_label": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "product.reviews_one": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "product.reviews_other": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "product.price_label": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "product.mrp_note": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "product.stock_left": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "product.seller_label": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "product.pincode_hint": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "product.check_pincode_button": {
+    "status": "fixed",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": false,
+        "severity": "warn",
+        "detail": "length 9 exceeds max_len 8"
+      }
+    ],
+    "confidence": 82,
+    "model": "qwen3.5-397b",
+    "attempts": 2
+  },
+  "product.add_to_cart_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "product.buy_now_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "product.wishlist_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "product.delivery_guarantee": {
+    "status": "fixed",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 70,
+    "model": "deepseek-v4-flash",
+    "attempts": 4
+  },
+  "cart.title": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "cart.items_one": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "cart.items_other": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "cart.empty_title": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "cart.empty_subtitle": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "cart.coupon_hint": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "cart.apply_coupon_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "cart.subtotal_label": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "cart.delivery_fee_label": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "cart.discount_label": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "cart.total_label": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "cart.remove_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "cart.checkout_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.title": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.address_heading": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.address_hint": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.phone_hint": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.payment_heading": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.upi_option": {
+    "status": "flagged",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": false,
+        "severity": "block",
+        "detail": "only 41% characters in Kannada script"
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 0,
+    "model": "deepseek-v4-flash",
+    "attempts": 4
+  },
+  "checkout.upi_id_hint": {
+    "status": "fixed",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 92,
+    "model": "qwen3.5-397b",
+    "attempts": 2
+  },
+  "checkout.cod_option": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.otp_label": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.send_otp_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.verify_otp_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.pay_now_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.place_order_button": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.orders_one": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.orders_other": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "checkout.order_confirmed": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "errors.title": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "too_long",
+        "ok": true,
+        "severity": "warn",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "errors.network_error": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "errors.server_error": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "errors.invalid_otp_error": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "errors.expired_otp_error": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "errors.upi_failed_error": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "errors.upi_timeout_error": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "errors.out_of_stock_error": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "errors.invalid_pincode_error": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "errors.invalid_coupon_error": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  },
+  "errors.min_order_warning": {
+    "status": "ok",
+    "checks": [
+      {
+        "name": "not_empty",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "placeholders_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "newlines_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "script_ok",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "not_english",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      },
+      {
+        "name": "glossary_kept",
+        "ok": true,
+        "severity": "block",
+        "detail": ""
+      }
+    ],
+    "confidence": 100,
+    "model": "qwen3.5-397b",
+    "attempts": 1
+  }
+}
