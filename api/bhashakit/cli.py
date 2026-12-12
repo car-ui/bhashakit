@@ -1,0 +1,157 @@
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .audit import audit_units
+from .build_android import build_android
+from .build_json import build_json
+from .build_xliff import build_xliff
+from .checks import has_blocking_failure, run_checks
+from .detect import UnsupportedFormat, detect_format
+from .extract_android import extract_android
+from .extract_json import extract_json
+from .extract_xliff import extract_xliff
+from .glossary import normalize_glossary
+from .languages import get_language
+from .mask import mask
+from .pipeline import translate_batch
+
+
+def _extract_file(path: Path):
+    content = path.read_text(encoding="utf-8")
+    fmt = detect_format(path.name, content)
+    if fmt == "json":
+        units, warnings = extract_json(content)
+    elif fmt == "android":
+        units, warnings = extract_android(content)
+    else:
+        units, warnings = extract_xliff(content)
+    return fmt, content, units, warnings
+
+
+def _build_output(fmt: str, raw_src: str, tmap: dict[str, str], lang: str) -> str:
+    if fmt == "json":
+        return build_json(raw_src, tmap)
+    if fmt == "android":
+        return build_android(raw_src, tmap)
+    return build_xliff(raw_src, tmap, target_lang=lang)
+
+
+def cmd_audit(args: argparse.Namespace) -> int:
+    path = Path(args.file)
+    try:
+        fmt, _raw, units, warnings = _extract_file(path)
+    except (OSError, UnsupportedFormat) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    report = audit_units(units)
+    print(f"File: {path} ({fmt}, {len(units)} strings)")
+    print(f"i18n Readiness Score: {report['score']}/100")
+    if report["suggested_glossary"]:
+        print(f"Suggested Glossary: {', '.join(report['suggested_glossary'])}")
+    for w in warnings:
+        print(f"  [warn] {w}")
+    for iss in report["issues"]:
+        print(f"  [{iss['severity']}] {iss['kind']}: {iss['message']}")
+    if args.strict and any(iss["severity"] == "warn" for iss in report["issues"]):
+        return 1
+    return 0
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    get_language(args.lang)
+    src_path = Path(args.source)
+    tgt_path = Path(args.target)
+    try:
+        _fmt_s, _raw_s, src_units, _ = _extract_file(src_path)
+        _fmt_t, _raw_t, tgt_units, _ = _extract_file(tgt_path)
+    except (OSError, UnsupportedFormat) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+    tgt_map = {u.key: u for u in tgt_units}
+    glossary = normalize_glossary([g.strip() for g in (args.glossary or "").split(",") if g.strip()])
+    failures = 0
+    missing = 0
+    for u in src_units:
+        tu = tgt_map.get(u.key)
+        if tu is None:
+            missing += 1
+            print(f"  [missing] {u.key}")
+            continue
+        m_src = mask(u.text, icu_branch=u.icu is not None)
+        m_tgt = mask(tu.text, icu_branch=u.icu is not None)
+        checks = run_checks(m_src.masked, m_tgt.masked, m_src.tokens, m_src.prefix, args.lang, glossary, u.max_len, u.icu)
+        if has_blocking_failure(checks):
+            failures += 1
+            details = "; ".join(c["detail"] for c in checks if not c["ok"] and c["severity"] == "block")
+            print(f"  [fail] {u.key}: {details}")
+
+    print(f"Checked {len(src_units)} strings ({args.lang}): {failures} failed, {missing} missing")
+    return 1 if (failures > 0 or missing > 0) else 0
+
+
+def cmd_translate(args: argparse.Namespace) -> int:
+    src_path = Path(args.file)
+    try:
+        fmt, raw_src, units, _ = _extract_file(src_path)
+    except (OSError, UnsupportedFormat) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+    langs = [l.strip() for l in args.lang.split(",") if l.strip()]
+    for l in langs:
+        get_language(l)
+    glossary = [g.strip() for g in (args.glossary or "").split(",") if g.strip()]
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    ext = ".json" if fmt == "json" else ".xml" if fmt == "android" else ".xliff"
+    for lang in langs:
+        tmap: dict[str, str] = {}
+        ok = fixed = flagged = 0
+        for i in range(0, len(units), 25):
+            res = translate_batch(units[i : i + 25], lang, glossary=glossary, use_tm=not args.no_tm)
+            for item in res["results"]:
+                if item["status"] == "flagged":
+                    flagged += 1
+                else:
+                    tmap[item["key"]] = item["translation"]
+                    if item["status"] == "fixed":
+                        fixed += 1
+                    else:
+                        ok += 1
+        built = _build_output(fmt, raw_src, tmap, lang)
+        dest = out_dir / f"{lang}{ext}"
+        dest.write_text(built, encoding="utf-8")
+        print(f"Wrote {dest} ({ok} ok, {fixed} fixed, {flagged} flagged)")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="bhashakit", description="BhashaKit Indic UI localization CLI")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_audit = sub.add_parser("audit", help="Pre-flight i18n audit of a locale file")
+    p_audit.add_argument("file", help="Path to en.json, strings.xml, or .xlf/.xliff")
+    p_audit.add_argument("--strict", action="store_true", help="Exit non-zero on audit warnings")
+    p_audit.set_defaults(func=cmd_audit)
+
+    p_check = sub.add_parser("check", help="Verify a translated locale file against source")
+    p_check.add_argument("source", help="Source English locale file")
+    p_check.add_argument("target", help="Translated target locale file")
+    p_check.add_argument("--lang", required=True, help="Target language code (hi, bn, mr, te, ta, kn)")
+    p_check.add_argument("--glossary", default="", help="Comma-separated protected terms")
+    p_check.set_defaults(func=cmd_check)
+
+    p_tr = sub.add_parser("translate", help="Translate a locale file into Indic languages")
+    p_tr.add_argument("file", help="Source English locale file")
+    p_tr.add_argument("--lang", required=True, help="Comma-separated language codes")
+    p_tr.add_argument("--out", default="locales", help="Output directory")
+    p_tr.add_argument("--glossary", default="", help="Comma-separated protected terms")
+    p_tr.add_argument("--no-tm", action="store_true", help="Disable SQLite/Postgres TM cache")
+    p_tr.set_defaults(func=cmd_translate)
+
+    args = parser.parse_args(argv)
+    return int(args.func(args))
