@@ -5,7 +5,7 @@ Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `t
 ---
 
 ## Key Capabilities
-- **Multi-format i18n extraction & rebuild:** `i18next` / `next-intl` ICU JSON, Android `res/values/strings.xml`, and XLIFF 1.2 (`.xlf` / `.xliff`).
+- **Multi-format i18n extraction & rebuild:** `i18next` / `next-intl` ICU JSON, **Flutter `.arb`** (preserving `@key.description` as LLM context), Android `res/values/strings.xml`, and XLIFF 1.2 (`.xlf` / `.xliff`).
 - **Placeholder & glossary protection:** Masks `{{var}}`, `%1$s`, `<xliff:g>`, HTML/Trans tags, URLs, emails, and newlines (`mask.py`), and enforces protected terms (`UPI`, `OTP`, brand names).
 - **Pre-flight i18n audit:** Detects concatenation/unmasked variable risks and suggests glossary terms before translation (`audit.py`).
 - **30k Hybrid BM25 few-shot retrieval:** Word + bigram + stem-prefix + placeholder-aware BM25 retrieval (`fewshot.py`) across 30,149 cleaned open-source Indic UI pairs.
@@ -135,6 +135,7 @@ python -m bhashakit.mcp_server
 | Method | Endpoint | Purpose |
 |---|---|---|
 | `GET` | `/api/health` | Service status, DB backend, and fake/live mode |
+| `GET` | `/api/metrics` | Live uptime, request/consensus counters, TM stats, and daily budget snapshot |
 | `GET` | `/api/languages` | Supported Indic language metadata |
 | `GET` | `/api/tm/stats` | Translation Memory entry count and per-language breakdown |
 | `POST` | `/api/tm/feedback` | Save verified human-in-the-loop edits into Translation Memory |
@@ -160,7 +161,7 @@ bhashakit/
 ├── api/
 │   ├── app/            # FastAPI routes, schemas, rate limiter
 │   ├── bhashakit/      # Extractors, builders, mask, checks, fewshot, consensus, pipeline, tm, cli
-│   └── tests/          # Pytest unit & integration suite (44 tests)
+│   └── tests/          # Pytest unit & integration suite (45 tests)
 ├── web/
 │   ├── src/app/        # Landing, /demo, /translate, /model pages
 │   ├── src/data/       # Exported eval.json (17 systems)
@@ -174,6 +175,14 @@ bhashakit/
 
 ## Run Locally & Verify
 
+### Option A: One-Command Docker Compose
+```bash
+ADAPTION_API_KEY=your_key docker compose up --build
+# Or offline deterministic mode:
+FAKE_LLM=1 docker compose up --build
+```
+
+### Option B: Manual (API + Web)
 ### 1. API
 ```bash
 cd api
@@ -211,7 +220,7 @@ BASE_URL=http://127.0.0.1:3000 pnpm exec playwright test --reporter=list
 - **Audience:** Indian app developers, startups, and open-source maintainers reaching Bharat's 870M+ Indic-language internet users (98% of 886M users, IAMAI-Kantar 2024) without breaking UI placeholders.
 - **Repo limits:** Real-repo mode supports **public GitHub repositories only**, up to the **first 500 strings** (with a truncation warning) and **3 languages** per run.
 - **Rate & budget guards:** `60 req/min` and `600 req/hour` per IP on `/api/translate`, `20,000` strings/day global budget guard (`503` when reached while cached demo remains available), plus `10 PRs/hour` global on `/api/pr` (in-memory).
-- **Supported formats:** `i18next` / `next-intl` JSON, Android `res/values/strings.xml`, and XLIFF 1.2 (`.xlf` / `.xliff`).
+- **Supported formats:** `i18next` / `next-intl` JSON, Flutter `.arb`, Android `res/values/strings.xml`, XLIFF 1.2 (`.xlf` / `.xliff`), plus JSX/TSX hardcoded-string scanning (`scan-code` & `/api/scan-code`).
 - **Dataset & eval transparency:** `32,478` of `42,004` raw rows (`77%`) come from AOSP Settings; the 300-string eval is in-domain with zero English overlap against training and few-shot splits.
 
 ## Dataset Sources & Team

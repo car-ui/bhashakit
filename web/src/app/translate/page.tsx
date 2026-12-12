@@ -10,6 +10,7 @@ import {
   extractRepoFile,
   getTmStatsApi,
   saveTmFeedbackApi,
+  scanCodeApi,
   scanRepo,
 } from "@/lib/api";
 import { LangProgress, applyInlineEdit, runTranslation } from "@/lib/runner";
@@ -18,7 +19,7 @@ import { DiffPreview } from "@/components/DiffPreview";
 import { ProgressPanel } from "@/components/ProgressPanel";
 import { ReviewTable } from "@/components/ReviewTable";
 
-type SourceTab = "repo" | "upload" | "paste";
+type SourceTab = "repo" | "upload" | "paste" | "scan";
 
 export default function TranslatePage() {
   const [tab, setTab] = useState<SourceTab>("repo");
@@ -27,6 +28,10 @@ export default function TranslatePage() {
   const [selectedCandidate, setSelectedCandidate] = useState<string>("");
   const [pasteFilename, setPasteFilename] = useState("en.json");
   const [pasteContent, setPasteContent] = useState("");
+  const [jsxFilename, setJsxFilename] = useState("CheckoutCard.tsx");
+  const [jsxContent, setJsxContent] = useState(
+    `export function CheckoutCard({ count, amount }: { count: number; amount: string }) {\n  return (\n    <section>\n      <h2>Express UPI Checkout</h2>\n      <p>You have {count} items in your cart</p>\n      <input placeholder="Enter UPI ID (e.g. name@okaxis)" />\n      <button>Pay Now</button>\n    </section>\n  );\n}`,
+  );
   const [extracted, setExtracted] = useState<ExtractResponse | null>(null);
   const [originalContent, setOriginalContent] = useState<string>("");
 
@@ -113,6 +118,28 @@ export default function TranslatePage() {
       setProgress({});
     } catch (err) {
       setError(err instanceof Error ? err.message : "Extraction failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleScanJsx = async () => {
+    if (!jsxContent.trim()) return;
+    setBusy(true);
+    setError("");
+    try {
+      const scan = await scanCodeApi(jsxFilename || "Component.tsx", jsxContent);
+      if (scan.count === 0) {
+        setError("No hardcoded English UI strings detected in this JSX/TSX snippet.");
+        return;
+      }
+      const generatedJson = JSON.stringify(scan.suggested_en_json, null, 2) + "\n";
+      const res = await extractFile("en.json", generatedJson);
+      setExtracted(res);
+      setOriginalContent(generatedJson);
+      setProgress({});
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not scan JSX/TSX code");
     } finally {
       setBusy(false);
     }
@@ -208,17 +235,18 @@ export default function TranslatePage() {
       <div>
         <h1 className="text-2xl font-extrabold text-slate-900">Translate Your App or Repo</h1>
         <p className="text-sm text-slate-600">
-          Supports i18next / next-intl JSON, Android <code>res/values/strings.xml</code>, and XLIFF <code>.xlf/.xliff</code> (up to 500 strings, max 3 languages).
+          Supports i18next / next-intl JSON, Flutter <code>.arb</code>, Android <code>res/values/strings.xml</code>, XLIFF <code>.xlf/.xliff</code>, and hardcoded JSX/TSX scanning (up to 500 strings, max 3 languages).
         </p>
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div className="mb-4 flex gap-2 border-b border-slate-200 pb-3">
+        <div className="mb-4 flex flex-wrap gap-2 border-b border-slate-200 pb-3">
           {(
             [
               ["repo", "GitHub repo"],
               ["upload", "Upload file"],
               ["paste", "Paste"],
+              ["scan", "Scan JSX/TSX"],
             ] as [SourceTab, string][]
           ).map(([id, label]) => (
             <button
@@ -320,7 +348,7 @@ export default function TranslatePage() {
           <div className="space-y-2">
             <input
               type="file"
-              accept=".json,.xml,.xlf,.xliff"
+              accept=".json,.arb,.xml,.xlf,.xliff"
               onChange={(e) => handleFileUpload(e.target.files?.[0])}
               className="block w-full text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100"
             />
@@ -333,7 +361,7 @@ export default function TranslatePage() {
               type="text"
               value={pasteFilename}
               onChange={(e) => setPasteFilename(e.target.value)}
-              placeholder="en.json or strings.xml"
+              placeholder="en.json, app_en.arb, or strings.xml"
               className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-mono"
             />
             <textarea
@@ -350,6 +378,33 @@ export default function TranslatePage() {
               className="rounded-xl bg-indigo-700 px-4 py-2 text-xs font-semibold text-white"
             >
               Extract strings
+            </button>
+          </div>
+        )}
+
+        {tab === "scan" && (
+          <div className="space-y-3">
+            <input
+              type="text"
+              value={jsxFilename}
+              onChange={(e) => setJsxFilename(e.target.value)}
+              placeholder="CheckoutCard.tsx"
+              className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-mono"
+            />
+            <textarea
+              rows={7}
+              value={jsxContent}
+              onChange={(e) => setJsxContent(e.target.value)}
+              placeholder="Paste React/Next.js JSX or TSX component..."
+              className="w-full rounded-xl border border-slate-300 p-3 font-mono text-xs"
+            />
+            <button
+              type="button"
+              onClick={handleScanJsx}
+              disabled={busy || !jsxContent.trim()}
+              className="rounded-xl bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
+            >
+              Scan JSX &amp; extract keys
             </button>
           </div>
         )}

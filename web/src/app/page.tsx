@@ -14,13 +14,13 @@ export default function HomePage() {
       <section className="rounded-3xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm sm:px-12">
         <div className="mx-auto max-w-3xl space-y-5">
           <span className="inline-block rounded-full bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-700">
-            Developer Tools &amp; Infra · Powered by Adaption
+            Developer Tools &amp; Infra · Powered by 5 Adaption AI Surfaces
           </span>
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
             Make any app speak Bharat
           </h1>
           <p className="text-base text-slate-600 sm:text-lg">
-            Paste a GitHub repo or upload your English strings file. BhashaKit extracts UI strings, translates them into 6 Indian languages with placeholder protection, verifies every string, and opens a ready-to-merge Pull Request.
+            Paste a GitHub repo, upload i18n files (JSON, Flutter <code>.arb</code>, Android XML, XLIFF), or scan raw JSX/TSX. BhashaKit translates into 6 Indian languages using Adaption multi-model <code>chrF</code> MBR consensus (<strong>72.96 chrF</strong>, <strong>100%</strong> placeholder safe), verifies every string, and opens a ready-to-merge PR.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -35,6 +35,12 @@ export default function HomePage() {
               className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
             >
               Translate your repo
+            </Link>
+            <Link
+              href="/model"
+              className="rounded-xl border border-indigo-200 bg-indigo-50 px-5 py-3 text-sm font-semibold text-indigo-800 transition hover:bg-indigo-100"
+            >
+              17-System Eval &amp; Playground
             </Link>
           </div>
 
@@ -51,21 +57,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="text-3xl font-extrabold text-indigo-700">98% of 886M</div>
-          <p className="mt-2 text-sm text-slate-700">Indian internet users accessed content in Indic languages in 2024.</p>
-          <p className="mt-2 text-xs text-slate-400">Source: IAMAI–Kantar, Internet in India 2024</p>
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 shadow-sm">
+          <div className="text-3xl font-extrabold text-indigo-700">72.96 chrF</div>
+          <p className="mt-1.5 text-xs text-slate-700">
+            8-model Adaption <code>chrF</code> MBR consensus (+16.96 over Meta NLLB-200 1.3B).
+          </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="text-3xl font-extrabold text-amber-500">57%</div>
-          <p className="mt-2 text-sm text-slate-700">of urban Indian users prefer consuming digital content in Indic languages.</p>
-          <p className="mt-2 text-xs text-slate-400">Source: IAMAI–Kantar, Internet in India 2024</p>
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 shadow-sm">
+          <div className="text-3xl font-extrabold text-emerald-700">100.0%</div>
+          <p className="mt-1.5 text-xs text-slate-700">
+            Placeholder &amp; target-script accuracy verified across 300 held-out human strings.
+          </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="text-3xl font-extrabold text-amber-500">98% of 886M</div>
+          <p className="mt-1.5 text-xs text-slate-700">
+            Indian internet users consume Indic content (IAMAI–Kantar 2024).
+          </p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="text-3xl font-extrabold text-slate-900">21.9M+</div>
-          <p className="mt-2 text-sm text-slate-700">developers in India building apps—most shipping English-only by default.</p>
-          <p className="mt-2 text-xs text-slate-400">Source: GitHub Octoverse 2025</p>
+          <p className="mt-1.5 text-xs text-slate-700">
+            Developers in India shipping apps—mostly English-only by default (GitHub Octoverse 2025).
+          </p>
         </div>
       </section>
 
@@ -73,10 +88,22 @@ export default function HomePage() {
         <h2 className="text-xl font-bold text-slate-900">How it works</h2>
         <div className="grid gap-4 sm:grid-cols-4">
           {[
-            { step: "1. Extract", desc: "Parses i18next, next-intl ICU JSON, or Android strings.xml while preserving keys and context." },
-            { step: "2. Translate", desc: "Uses Adaption AI + BM25 few-shot examples from real open-source Indian apps." },
-            { step: "3. Check & Fix", desc: "Verifies placeholders, target script, glossary terms, newlines, and button length." },
-            { step: "4. Ship", desc: "Preview live in a phone frame, download a zip pack, or open a GitHub PR." },
+            {
+              step: "1. Extract & Audit",
+              desc: "Parses i18next/next-intl JSON, Flutter .arb (with @key context), Android strings.xml, XLIFF 1.2, or scans raw JSX/TSX.",
+            },
+            {
+              step: "2. Adaption MBR + TM",
+              desc: "Combines 30k hybrid BM25 few-shot + human-verified fuzzy TM with Adaption multi-model chrF MBR & Adaptive Stack.",
+            },
+            {
+              step: "3. Check & Auto-Fix",
+              desc: "Enforces placeholder multisets, Indic Unicode script >= 60%, glossary terms, ICU plurals, and UI length bounds.",
+            },
+            {
+              step: "4. Ship Anywhere",
+              desc: "Preview live (+ Pseudo-L10n +35%), download .zip + REPORT.md, open a GitHub PR, or sync via CLI & MCP server.",
+            },
           ].map((item) => (
             <div key={item.step} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="text-sm font-bold text-indigo-700">{item.step}</div>
@@ -87,14 +114,14 @@ export default function HomePage() {
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-bold text-slate-900">What it checks automatically</h2>
+        <h2 className="text-lg font-bold text-slate-900">Built for real developer workflows</h2>
         <div className="mt-4 grid gap-3 text-sm text-slate-700 sm:grid-cols-2 lg:grid-cols-3">
-          <div>• <strong>Placeholders:</strong> <code>{"{{var}}"}</code>, <code>%1$s</code>, <code>&lt;xliff:g&gt;</code>, HTML/Trans tags</div>
-          <div>• <strong>Script purity:</strong> ≥60% target Indic Unicode range</div>
-          <div>• <strong>Glossary terms:</strong> Keeps UPI, OTP, and brand names intact</div>
-          <div>• <strong>Not untranslated:</strong> Flags accidental English pass-throughs</div>
-          <div>• <strong>Line breaks:</strong> Preserves exact <code>\n</code> structure</div>
-          <div>• <strong>UI fit:</strong> Auto-shortens buttons, titles, and labels that overflow</div>
+          <div>• <strong>Placeholders:</strong> <code>{"{{var}}"}</code>, <code>%1$s</code>, <code>&lt;xliff:g&gt;</code>, ICU plurals</div>
+          <div>• <strong>CLI &amp; Lockfile:</strong> <code>audit</code>, <code>translate --consensus</code>, diff-aware <code>sync</code>, <code>scan-code</code>, <code>pseudoloc</code></div>
+          <div>• <strong>AI Agent MCP Server:</strong> Stdio JSON-RPC 2.0 server for OxCode, Cursor, Claude Code &amp; Antigravity</div>
+          <div>• <strong>Human-in-the-Loop TM:</strong> Inline edits save to exact + fuzzy Translation Memory automatically</div>
+          <div>• <strong>5 Adaption Surfaces:</strong> Hosted MBR, Adaptive Stack, AutoScientist v1–v3, Retrieval Index &amp; Custom Eval</div>
+          <div>• <strong>Production Ready:</strong> Docker Compose, <code>/api/metrics</code>, <code>X-Request-Id</code>, 45+ API tests &amp; Playwright E2E</div>
         </div>
       </section>
 

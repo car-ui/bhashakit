@@ -41,7 +41,7 @@ export interface AuditOut {
 }
 
 export interface ExtractResponse {
-  format: "json" | "android" | "xliff";
+  format: "json" | "android" | "xliff" | "arb";
   file_path: string;
   units: UnitIO[];
   warnings: string[];
@@ -52,7 +52,7 @@ export interface ExtractResponse {
 
 export interface RepoCandidate {
   path: string;
-  format: "json" | "android" | "xliff";
+  format: "json" | "android" | "xliff" | "arb";
   size: number;
 }
 
@@ -119,7 +119,7 @@ export async function translateBatchApi(
 }
 
 export async function buildOutputsApi(
-  format: "json" | "android" | "xliff",
+  format: "json" | "android" | "xliff" | "arb",
   file_path: string,
   original_content: string,
   translations: Record<string, Record<string, string>>,
@@ -150,4 +150,16 @@ export async function saveTmFeedbackApi(
   glossary: string[] = [],
 ): Promise<{ saved: boolean; tm_stats: { total: number; by_language: Record<string, number> } }> {
   return postJson("/api/tm/feedback", { lang, source_text, translation, context, glossary });
+}
+
+export async function scanCodeApi(
+  filename: string,
+  content: string,
+): Promise<{
+  file: string;
+  count: number;
+  findings: { line: number; kind: string; text: string; suggested_key: string }[];
+  suggested_en_json: Record<string, string>;
+}> {
+  return postJson("/api/scan-code", { filename, content });
 }
