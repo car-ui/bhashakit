@@ -66,6 +66,7 @@ jobs:
       - name: Run Playwright E2E
         env:
           FAKE_LLM: "1"
+          ALLOWED_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
         run: |
           (cd api && uvicorn app.main:app --host 127.0.0.1 --port 8000) > /tmp/api.log 2>&1 &
           (cd web && pnpm start -H 127.0.0.1 -p 3000) > /tmp/web.log 2>&1 &
@@ -80,4 +81,4 @@ jobs:
             echo "=== WEB LOG ===" && cat /tmp/web.log
             exit 1
           fi
-          cd web && BASE_URL=http://127.0.0.1:3000 pnpm exec playwright test --reporter=list
+          cd web && BASE_URL=http://localhost:3000 pnpm exec playwright test --reporter=list
