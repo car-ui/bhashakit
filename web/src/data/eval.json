@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T07:43:32.491617+00:00",
+  "generated_at": "2026-12-12T09:33:36.030532+00:00",
   "eval_set": {
     "size": 300,
     "per_language": 50,
@@ -318,6 +318,51 @@
       }
     },
     {
+      "id": "bhashakit+fewshot:stack_bhashakit-indic-ui",
+      "label": "bhashakit+fewshot:stack_bhashakit-indic-ui",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 68.94,
+        "placeholder_safe": 99.7,
+        "script_ok": 100.0,
+        "too_long": 5.7,
+        "latency_ms_p50": 23696.4,
+        "credits_per_1k": 0.0082
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 65.31,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 71.99,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 64.66,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 65.9,
+          "placeholder_safe": 98.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 68.39,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 76.53,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
       "id": "bhashakit+fewshot:gemma-4-31b-it",
       "label": "bhashakit+fewshot:gemma-4-31b-it",
       "kind": "hosted_fewshot",
@@ -447,6 +492,51 @@
         },
         "kn": {
           "chrf": 70.11,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
+      "id": "finetuned+fewshot:qwen3.5-9b",
+      "label": "finetuned+fewshot:qwen3.5-9b",
+      "kind": "finetuned",
+      "overall": {
+        "chrf": 56.54,
+        "placeholder_safe": 99.7,
+        "script_ok": 99.3,
+        "too_long": 4.3,
+        "latency_ms_p50": 1004.7,
+        "credits_per_1k": 0.0
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 58.82,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 60.2,
+          "placeholder_safe": 100.0,
+          "script_ok": 98.0
+        },
+        "mr": {
+          "chrf": 49.75,
+          "placeholder_safe": 98.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 55.69,
+          "placeholder_safe": 100.0,
+          "script_ok": 98.0
+        },
+        "ta": {
+          "chrf": 50.33,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 64.6,
           "placeholder_safe": 100.0,
           "script_ok": 100.0
         }
@@ -600,7 +690,9 @@
         "bhashakit+fewshot:gemma-4-31b-it": "उपशीर्षक दिखाना बंद करें",
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "उपशीर्षक दिखाना बंद करें",
         "bhashakit+fewshot:qwen3.5-397b": "उपशीर्षक दिखाना बंद करें",
+        "bhashakit+fewshot:stack_bhashakit-indic-ui": "उपशीर्षक दिखाना बंद करें",
         "finetuned+fewshot:qwen3.5-4b": "उपशीर्षक बंद करें",
+        "finetuned+fewshot:qwen3.5-9b": "उपशीर्षक बंद करें",
         "finetuned:qwen3.5-4b": "उपशीर्षक न दिखाएं",
         "naive:qwen3.5-397b": "उपशीर्षक दिखाना बंद करें।"
       }
@@ -616,7 +708,9 @@
         "bhashakit+fewshot:gemma-4-31b-it": "চ্যানেল অ্যাক্সেস টোকেন",
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "চ্যানেল অ্যাক্সেস টোকেন",
         "bhashakit+fewshot:qwen3.5-397b": "চ্যানেল অ্যাক্সেস টোকেন",
+        "bhashakit+fewshot:stack_bhashakit-indic-ui": "চ্যানেল অ্যাক্সেস টোকেন",
         "finetuned+fewshot:qwen3.5-4b": "চ্যানেল অ্যাক্সেস টোকেন",
+        "finetuned+fewshot:qwen3.5-9b": "চ্যানেল অ্যাক্সেস টোকেন",
         "finetuned:qwen3.5-4b": "চ্যানেল অ্যাক্সেস টোকেন",
         "naive:qwen3.5-397b": "চ্যানেল অ্যাক্সেস টোকেন"
       }
@@ -632,7 +726,9 @@
         "bhashakit+fewshot:gemma-4-31b-it": "सहभागी शोधा",
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "सहभागी शोधा",
         "bhashakit+fewshot:qwen3.5-397b": "सहभगी शोधा",
+        "bhashakit+fewshot:stack_bhashakit-indic-ui": "सहभागी शोधा",
         "finetuned+fewshot:qwen3.5-4b": "सहभागी शोधा",
+        "finetuned+fewshot:qwen3.5-9b": "सहभागी शोध",
         "finetuned:qwen3.5-4b": "स्पीकर शोधा",
         "naive:qwen3.5-397b": "सहभागी शोधा"
       }
@@ -648,7 +744,9 @@
         "bhashakit+fewshot:gemma-4-31b-it": "మీ అడ్మిన్ ఖాతాను క్రియేట్ చేయండి",
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "మీ అడ్మిన్ ఖాతాను క్రియేట్ చేయండి",
         "bhashakit+fewshot:qwen3.5-397b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
+        "bhashakit+fewshot:stack_bhashakit-indic-ui": "మీ అడ్మిన్ ఖాతాను సృష్టించండి",
         "finetuned+fewshot:qwen3.5-4b": "మీ నిర్వాహకుల ఖాతాను క్రియేట్ చేయండి",
+        "finetuned+fewshot:qwen3.5-9b": "మీ అడ్మిన్ ఖాతాను క్రియేట్ చేయండి",
         "finetuned:qwen3.5-4b": "మీ నిర్వాహకులు ఖాతాను క్రియేట్ చేయండి",
         "naive:qwen3.5-397b": "మీ అడ్మిన్ ఖాతాను సృష్టించండి"
       }
@@ -664,7 +762,9 @@
         "bhashakit+fewshot:gemma-4-31b-it": "நேரடி செய்திகளை விரிவுபடுத்து",
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "நேரடி செய்திகளை விரிவுபடுத்து",
         "bhashakit+fewshot:qwen3.5-397b": "நேரடிக் செய்திகளை விரிவாக்கு",
+        "bhashakit+fewshot:stack_bhashakit-indic-ui": "நேரடி செய்திகளை விரிவாக்கு",
         "finetuned+fewshot:qwen3.5-4b": "நேரடி செய்திகளை விரிவாக்கு",
+        "finetuned+fewshot:qwen3.5-9b": "விரிவுபடுத்த நேரடிக் கணversations",
         "finetuned:qwen3.5-4b": "நேரடி செய்திகளை விரிவாக்கு",
         "naive:qwen3.5-397b": "நேரடி செய்திகளை விரிவுபடுத்து"
       }
@@ -680,7 +780,9 @@
         "bhashakit+fewshot:gemma-4-31b-it": "ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸಲು ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಖಾತೆಯಿಲ್ಲ",
         "bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus": "ಯಾವುದೇ ಖಾತೆಯು ಪ್ರಸ್ತುತ ಬ್ಯಾಕಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
         "bhashakit+fewshot:qwen3.5-397b": "ಯಾವುದೇ ಖಾತೆಯು ಪ್ರಸ್ತುತ ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
+        "bhashakit+fewshot:stack_bhashakit-indic-ui": "ಯಾವುದೇ ಖಾತೆಯು ಈಗ ಬ್ಯಾಕಪ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
         "finetuned+fewshot:qwen3.5-4b": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆ ಬ್ಯಾಕಪ್ ಮಾಡಲಾದ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
+        "finetuned+fewshot:qwen3.5-9b": "ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಡೇಟೆಯನ್ನು ಸಂಗ್ರಹಿಸಿಲ್ಲ",
         "finetuned:qwen3.5-4b": "ಪರಿವರ್ತನೆ ಮಾಡಲಾದ ಡೇಟಾವನ್ನು ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆ ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ",
         "naive:qwen3.5-397b": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಖಾತೆಯು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ದತ್ತಾಂಶವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ."
       }

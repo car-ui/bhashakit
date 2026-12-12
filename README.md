@@ -21,17 +21,19 @@ Indian app developers, startups, and open-source maintainers who want to reach B
 | `bhashakit+fewshot:deepseek-v4.1-flash-1017` | **70.78** | **100.0%** | **100.0%** | 4.3% | 434.7 ms | — |
 | `bhashakit+fewshot:deepseek-v4-flash` | 69.89 | **100.0%** | **100.0%** | **2.9%** | 415.4 ms | **0.0089** |
 | `bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus` | 69.65 | **100.0%** | **100.0%** | 5.7% | **149.2 ms** | 0.0001 |
-| `bhashakit+fewshot:gemma-4-31b-it` | 67.01 | **100.0%** | **100.0%** | **2.9%** | **320.2 ms** | — |
+| `bhashakit+fewshot:stack_bhashakit-indic-ui` (Adaptive Stack) | 68.94 | 99.7% | **100.0%** | 5.7% | 23696.4 ms | 0.0082 |
+| `bhashakit+fewshot:gemma-4-31b-it` | 67.01 | **100.0%** | **100.0%** | **2.9%** | 320.2 ms | — |
 | `bhashakit+fewshot:qwen3.5-397b` | 64.71 | **100.0%** | **100.0%** | 4.3% | 518.3 ms | 0.1616 |
-| `finetuned+fewshot:qwen3.5-4b` (AutoScientist LoRA + BM25) | 62.93 | 99.7% | **100.0%** | 10.0% | 1061.3 ms | — (GPU) |
-| `finetuned:qwen3.5-4b` (AutoScientist LoRA zero-shot) | 56.41 | 99.7% | **100.0%** | **2.9%** | 993.0 ms | — (GPU) |
+| `finetuned+fewshot:qwen3.5-4b` (AutoScientist 4B bf16 + BM25) | 62.93 | 99.7% | **100.0%** | 10.0% | 1061.3 ms | — (GPU) |
+| `finetuned+fewshot:qwen3.5-9b` (AutoScientist 9B 4-bit + BM25) | 56.54 | 99.7% | 99.3% | 4.3% | 1004.7 ms | — (GPU) |
+| `finetuned:qwen3.5-4b` (AutoScientist 4B zero-shot) | 56.41 | 99.7% | **100.0%** | **2.9%** | 993.0 ms | — (GPU) |
 | `naive:qwen3.5-397b` | 56.20 | 99.3% | **100.0%** | 7.1% | 3834.7 ms | 0.1027 |
 | `base:qwen3.5-4b` (untuned 4B) | 43.74 | 90.3% | **100.0%** | 8.6% | 708.2 ms | — (GPU) |
 
 ## Tech stack
 - **Frontend:** Next.js (App Router, TypeScript, Tailwind CSS), `i18next` / `react-i18next`, `jszip`
 - **Backend:** FastAPI (Python 3.12), SQLAlchemy 2, `lxml`, `rank-bm25`, `PyGithub`, `httpx`
-- **AI & Training:** Adaption SDK (`adaption==0.21.0`), AutoScientist LoRA fine-tuning (`Qwen/Qwen3.5-4B`), BM25 few-shot retrieval
+- **AI & Training:** Adaption SDK (`adaption==0.21.0`: Hosted Chat Completions, Adaptive Stacks `responses.create` w/ Agentic Memory + Self-Improvement, Adaptive Data `Grade C -> B`, AutoScientist LoRA fine-tuning `Qwen/Qwen3.5-4B` & `Qwen/Qwen3.5-9B`), hybrid BM25 few-shot retrieval
 
 ## Run locally
 
