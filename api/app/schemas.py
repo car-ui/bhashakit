@@ -17,7 +17,7 @@ class ExtractRequest(BaseModel):
 
 
 class ExtractResponse(BaseModel):
-    format: Literal["json", "android"]
+    format: Literal["json", "android", "xliff"]
     file_path: str
     units: list[UnitIO]
     warnings: list[str]
@@ -30,7 +30,7 @@ class RepoScanRequest(BaseModel):
 
 class RepoCandidate(BaseModel):
     path: str
-    format: Literal["json", "android"]
+    format: Literal["json", "android", "xliff"]
     size: int
 
 
@@ -71,6 +71,7 @@ class TranslateItemOut(BaseModel):
     source: Literal["tm", "model", "fallback", "source_copy"]
     model: str
     attempts: int
+    confidence: int = 100
 
 
 class TranslateResponse(BaseModel):
@@ -81,7 +82,7 @@ class TranslateResponse(BaseModel):
 
 
 class BuildRequest(BaseModel):
-    format: Literal["json", "android"]
+    format: Literal["json", "android", "xliff"]
     file_path: str
     original_content: str
     translations: dict[str, dict[str, str]]

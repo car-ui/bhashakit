@@ -3,10 +3,10 @@
 Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) in one click.
 
 ## What it does
-- Extracts UI strings from `i18next` / `next-intl` ICU JSON and Android `res/values/strings.xml`.
+- Extracts UI strings from `i18next` / `next-intl` ICU JSON, Android `res/values/strings.xml`, and XLIFF 1.2 (`.xlf` / `.xliff`).
 - Protects placeholders (`{{var}}`, `%1$s`, `<xliff:g>`, HTML/Trans tags, URLs, newlines) and glossary terms (`UPI`, `OTP`, brand names).
 - Translates using Adaption AI with BM25 few-shot retrieval from real open-source Indian app locales.
-- Verifies every translation automatically (placeholder multiset, target Unicode script >= 60%, non-English, glossary, ICU plural categories, and UI length) with an auto-fix retry and fallback model loop.
+- Verifies every translation automatically (placeholder multiset, target Unicode script >= 60% ignoring uppercase tech acronyms, non-English, glossary, ICU plural categories, and UI length) with per-string confidence scoring, auto-fix retry, and fallback model loop.
 - Previews the live Cartly demo app in any language, exports a `.zip` language pack with `REPORT.md`, or opens a GitHub Pull Request on the demo repo.
 
 ## Architecture
@@ -59,7 +59,7 @@ FAKE_LLM=1 pytest
 ## Known limits
 - Real-repo mode supports **public GitHub repositories only** and caps extraction at **500 strings** and **3 languages** per run.
 - API rate limits: `60 req/min` and `600 req/hour` per IP on `/api/translate`, plus `10 PRs/hour` global on `/api/pr` (in-memory; resets on server restart).
-- Only `i18next` / `next-intl` JSON and Android `res/values/strings.xml` are supported (raw hard-coded JSX string extraction is planned for next phase).
+- Only `i18next` / `next-intl` JSON, Android `res/values/strings.xml`, and XLIFF 1.2 (`.xlf` / `.xliff`) are supported (raw hard-coded JSX string extraction is planned for next phase).
 - Live inference uses Adaption's hosted API + BM25 few-shot retrieval while the AutoScientist `Qwen/Qwen3.5-4B` fine-tune finishes.
 
 ## Dataset sources & licences

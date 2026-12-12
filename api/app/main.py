@@ -1,4 +1,5 @@
 import os
+from contextlib import asynccontextmanager
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -10,9 +11,11 @@ from fastapi.responses import JSONResponse
 
 from bhashakit.build_android import build_android, output_android_path
 from bhashakit.build_json import build_json, output_json_path
+from bhashakit.build_xliff import build_xliff, output_xliff_path
 from bhashakit.detect import UnsupportedFormat, detect_format
 from bhashakit.extract_android import extract_android
 from bhashakit.extract_json import extract_json
+from bhashakit.extract_xliff import extract_xliff
 from bhashakit.github_pr import GitHubUnavailable, open_sample_pr
 from bhashakit.github_repo import RepoError, fetch_repo_file, scan_repo
 from bhashakit.languages import LANGUAGES, get_language
@@ -39,7 +42,14 @@ from .schemas import (
 
 load_dotenv()
 
-app = FastAPI(title="BhashaKit API", version="0.1.0")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    init_tm()
+    yield
+
+
+app = FastAPI(title="BhashaKit API", version="0.1.0", lifespan=lifespan)
 
 allowed_origins = [
     o.strip()
@@ -69,11 +79,6 @@ class APIError(Exception):
 @app.exception_handler(APIError)
 async def api_error_handler(_: Request, exc: APIError) -> JSONResponse:
     return JSONResponse(status_code=exc.status_code, content={"error": exc.code, "message": exc.message})
-
-
-@app.on_event("startup")
-def on_startup() -> None:
-    init_tm()
 
 
 def _db_kind() -> str:
@@ -136,8 +141,10 @@ def extract_endpoint(req: ExtractRequest) -> ExtractResponse:
 
     if fmt == "json":
         units, warnings = extract_json(req.content)
-    else:
+    elif fmt == "android":
         units, warnings = extract_android(req.content)
+    else:
+        units, warnings = extract_xliff(req.content)
 
     return ExtractResponse(
         format=fmt,  # type: ignore[arg-type]
@@ -169,8 +176,10 @@ def repo_extract_endpoint(req: RepoExtractRequest) -> RepoExtractResponse:
 
     if fmt == "json":
         units, warnings = extract_json(content)
-    else:
+    elif fmt == "android":
         units, warnings = extract_android(content)
+    else:
+        units, warnings = extract_xliff(content)
 
     max_units = int(os.getenv("MAX_UNITS_REAL", "500"))
     if len(units) > max_units:
@@ -231,8 +240,8 @@ def _build_report_md(
     lines = [
         "# BhashaKit Localization Report",
         "",
-        "| Language | Strings | OK | Fixed | Flagged | Cached | Too-long Warnings |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Language | Strings | OK | Fixed | Flagged | Cached | Too-long Warnings | Avg Confidence |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     flagged_notes: list[str] = []
     for lang_code, tmap in translations.items():
@@ -244,13 +253,15 @@ def _build_report_md(
         flagged = st.get("flagged", 0)
         cached = st.get("cached", 0)
         too_long = st.get("too_long", 0)
-        lines.append(f"| {lang_name} (`{lang_code}`) | {total} | {ok} | {fixed} | {flagged} | {cached} | {too_long} |")
+        avg_conf = st.get("avg_confidence", "—")
+        conf_str = f"{avg_conf}%" if isinstance(avg_conf, (int, float)) else str(avg_conf)
+        lines.append(f"| {lang_name} (`{lang_code}`) | {total} | {ok} | {fixed} | {flagged} | {cached} | {too_long} | {conf_str} |")
         for item in st.get("flagged_items", []):
             flagged_notes.append(f"- `{lang_code}` `{item.get('key', '')}`: {item.get('reason', 'check failed')}")
 
     lines.append("")
     if flagged_notes:
-        lines.append("## Flagged Keys")
+        lines.append("## Flagged Keys (omitted from built files)")
         lines.extend(flagged_notes)
         lines.append("")
     if models_used:
@@ -262,6 +273,10 @@ def _build_report_md(
 
 @app.post("/api/build", response_model=BuildResponse)
 def build_endpoint(req: BuildRequest) -> BuildResponse:
+    max_langs = int(os.getenv("MAX_LANGS_REAL", "3"))
+    if len(req.translations) > max_langs:
+        raise APIError(422, "too_many_languages", f"At most {max_langs} languages allowed per build.")
+
     built_files: list[dict[str, str]] = []
     for lang_code, tmap in req.translations.items():
         try:
@@ -282,9 +297,12 @@ def build_endpoint(req: BuildRequest) -> BuildResponse:
         if req.format == "json":
             out_path = output_json_path(req.file_path, lang_code)
             content = build_json(req.original_content, clean_tmap, omit_keys=omit)
-        else:
+        elif req.format == "android":
             out_path = output_android_path(req.file_path, lang_code)
             content = build_android(req.original_content, clean_tmap, omit_keys=omit)
+        else:
+            out_path = output_xliff_path(req.file_path, lang_code)
+            content = build_xliff(req.original_content, clean_tmap, lang=lang_code, omit_keys=omit)
         built_files.append({"path": out_path, "content": content})
 
     models_used = []
@@ -305,6 +323,9 @@ def build_endpoint(req: BuildRequest) -> BuildResponse:
 def pr_endpoint(req: PRRequest) -> PRResponse:
     if not rate_limiter.check_global("pr", per_hour=10):
         raise APIError(429, "rate_limited", "PR rate limit reached; try again later.")
+    max_langs = int(os.getenv("MAX_LANGS_REAL", "3"))
+    if len(req.translations) > max_langs:
+        raise APIError(422, "too_many_languages", f"At most {max_langs} languages allowed per PR.")
     if not SAMPLE_PATH.exists():
         raise APIError(404, "sample_missing", "Sample en.json not found")
 
