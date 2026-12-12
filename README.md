@@ -95,8 +95,8 @@ python -m bhashakit translate ../web/public/sample/en.json --lang hi,kn --out ./
 # 3. Verify translated locale against source (placeholder, script, glossary, length)
 python -m bhashakit check ../web/public/sample/en.json ./out/hi.json --lang hi
 
-# 4. Initialize bhashakit.config.json and sync all configured targets in CI/local
-python -m bhashakit init ../web/public/sample/en.json --lang hi,ta,kn --out ./out --consensus
+# 4. Initialize bhashakit.config.json (+ optional GitHub Action) and run diff-aware incremental sync (.bhashakit-lock.json)
+python -m bhashakit init ../web/public/sample/en.json --lang hi,ta,kn --out ./out --consensus --ci
 python -m bhashakit sync --config bhashakit.config.json
 ```
 
