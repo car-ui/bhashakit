@@ -263,7 +263,7 @@ export default function DemoPage() {
                 disabled={running || units.length === 0}
                 className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
               >
-                Live re-translate via Adaption API
+                Translate live now
               </button>
             </div>
 

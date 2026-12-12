@@ -225,7 +225,7 @@ export default function TranslatePage() {
                 value={repoUrl}
                 onChange={(e) => setRepoUrl(e.target.value)}
                 placeholder="https://github.com/owner/repo"
-                className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
               />
               <button
                 type="button"
@@ -235,6 +235,37 @@ export default function TranslatePage() {
               >
                 Scan
               </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+              <span>Try an example:</span>
+              {[
+                { label: "excalidraw/excalidraw", url: "https://github.com/excalidraw/excalidraw" },
+                { label: "louislam/uptime-kuma", url: "https://github.com/louislam/uptime-kuma" },
+              ].map((ex) => (
+                <button
+                  key={ex.url}
+                  type="button"
+                  onClick={() => setRepoUrl(ex.url)}
+                  className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-indigo-700 hover:bg-indigo-50"
+                >
+                  {ex.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setTab("paste");
+                  setPasteFilename("res/values/strings.xml");
+                  setPasteContent(
+                    `<resources>\n  <string name="app_name">Cartly</string>\n  <string name="pay_upi">Pay via UPI (GPay, PhonePe)</string>\n  <string name="greeting">Welcome back, %1$s!</string>\n</resources>`,
+                  );
+                  setError("");
+                }}
+                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+              >
+                Sample Android strings.xml
+              </button>
+              <span className="text-slate-400">· Public GitHub repos with JSON, strings.xml, or .xlf/.xliff</span>
             </div>
 
             {candidates.length > 0 && (
@@ -321,6 +352,12 @@ export default function TranslatePage() {
               </span>
             </div>
           </div>
+
+          {extracted.warnings && extracted.warnings.length > 0 && (
+            <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              {extracted.warnings.join(" ")}
+            </div>
+          )}
 
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <div>

@@ -84,11 +84,11 @@ export function ReviewTable({
         <table className="w-full border-collapse text-left text-xs">
           <thead className="sticky top-0 bg-slate-50 text-slate-600">
             <tr>
-              <th className="border-b border-slate-200 px-3 py-2 font-semibold">Key</th>
-              <th className="border-b border-slate-200 px-3 py-2 font-semibold">English</th>
-              <th className="border-b border-slate-200 px-3 py-2 font-semibold">Translation</th>
-              <th className="border-b border-slate-200 px-3 py-2 font-semibold">Status</th>
-              <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold">Conf.</th>
+              <th className="hidden border-b border-slate-200 px-3 py-2 font-semibold sm:table-cell">Key</th>
+              <th className="border-b border-slate-200 px-2.5 py-2 font-semibold sm:px-3">English</th>
+              <th className="border-b border-slate-200 px-2.5 py-2 font-semibold sm:px-3">Translation</th>
+              <th className="border-b border-slate-200 px-2.5 py-2 font-semibold sm:px-3">Status</th>
+              <th className="border-b border-slate-200 px-2.5 py-2 text-right font-semibold sm:px-3">Conf.</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -103,9 +103,9 @@ export function ReviewTable({
                     : "All checks passed";
               return (
                 <tr key={unit.key} className="hover:bg-slate-50">
-                  <td className="px-3 py-2 font-mono text-[11px] text-slate-600">{unit.key}</td>
-                  <td className="px-3 py-2 text-slate-800">{unit.text}</td>
-                  <td className="px-3 py-2 font-medium text-slate-900">
+                  <td className="hidden px-3 py-2 font-mono text-[11px] text-slate-600 sm:table-cell">{unit.key}</td>
+                  <td className="px-2.5 py-2 text-slate-800 sm:px-3">{unit.text}</td>
+                  <td className="px-2.5 py-2 font-medium text-slate-900 sm:px-3">
                     {res ? (
                       res.status === "flagged" ? (
                         <span className="italic text-rose-700">Omitted (flagged — fallback to English)</span>

@@ -43,7 +43,7 @@ test("2. Demo runs cache-first hi + ta, switches to Tamil, downloads zip, and su
   expect(zip.file("locales/ta.json")).toBeTruthy();
   expect(zip.file("REPORT.md")).toBeTruthy();
 
-  await page.getByRole("button", { name: "Live re-translate via Adaption API" }).click();
+  await page.getByRole("button", { name: "Translate live now" }).click();
   await expect(page.getByRole("button", { name: "Download language pack" })).toBeVisible({ timeout: 30_000 });
   expect(translateCalls).toBeGreaterThan(0);
 });

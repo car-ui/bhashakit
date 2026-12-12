@@ -49,11 +49,11 @@ function CartlyScreens({
   };
 
   return (
-    <div className="flex h-[520px] flex-col bg-slate-50 text-xs text-slate-800">
+    <div lang={activeLang} className="flex h-[520px] flex-col bg-slate-50 text-xs text-slate-800">
       <div className="bg-indigo-700 px-3.5 py-2.5 text-white">
-        <div className="flex items-center justify-between">
-          <span className={`text-sm font-bold ${hl("common.appName")}`}>{t("common.appName")}</span>
-          <span className={`text-[10px] text-indigo-100 ${hl("common.tagline")}`}>{t("common.tagline")}</span>
+        <div className="flex flex-col gap-0.5">
+          <span className={`text-sm font-bold leading-tight ${hl("common.appName")}`}>{t("common.appName")}</span>
+          <span className={`text-[10px] leading-snug text-indigo-100 ${hl("common.tagline")}`}>{t("common.tagline")}</span>
         </div>
         <input
           readOnly
