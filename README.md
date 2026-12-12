@@ -1,6 +1,6 @@
 # BhashaKit
 
-Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) in one click — with zero broken placeholders, automated script/glossary verification, Translation Memory caching, and 5-model `chrF` Minimum Bayes Risk (MBR) consensus reaching **72.68 chrF** (**100.0%** placeholder & script safe).
+Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) in one click — with zero broken placeholders, automated script/glossary verification, fuzzy Translation Memory caching, an AI-agent MCP server, and multi-model Adaption `chrF` Minimum Bayes Risk (MBR) consensus reaching **72.96 chrF** (**100.0%** placeholder & script safe).
 
 ---
 
@@ -9,9 +9,9 @@ Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `t
 - **Placeholder & glossary protection:** Masks `{{var}}`, `%1$s`, `<xliff:g>`, HTML/Trans tags, URLs, emails, and newlines (`mask.py`), and enforces protected terms (`UPI`, `OTP`, brand names).
 - **Pre-flight i18n audit:** Detects concatenation/unmasked variable risks and suggests glossary terms before translation (`audit.py`).
 - **30k Hybrid BM25 few-shot retrieval:** Word + bigram + stem-prefix + placeholder-aware BM25 retrieval (`fewshot.py`) across 30,149 cleaned open-source Indic UI pairs.
-- **5-Model `chrF` MBR Consensus:** Runs parallel inference across 5 Adaption models (`deepseek-v4-flash`, `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash-1017`, `qwen-SEA-LION-v5-397b-a17b-plus`) and selects the candidate maximizing expected character 1..4-gram F2 consensus (`consensus.py`).
+- **Multi-Model `chrF` MBR Consensus:** Runs parallel inference across Adaption models (`deepseek-v4-flash`, `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash-1017`, `qwen-SEA-LION-v5-397b-a17b-plus` in fast 5-model live mode at **72.68 chrF**, and full 8-model Adaption suite including `stack/bhashakit-indic-ui` at **72.96 chrF**).
 - **Automated verification & batched auto-fix:** Checks placeholder multisets, target Unicode script (`>= 60%` ignoring uppercase acronyms), non-English output, glossary terms, ICU plural categories, and UI length bounds, with per-string confidence scoring, batched retry, and fallback routing.
-- **Translation Memory (TM) & Exports:** SQLite/Postgres TM cache (`tm.py` + `/api/tm/stats`), live Cartly demo phone preview, `.zip` language pack with `REPORT.md` + CI workflow, and one-click GitHub PR creation.
+- **Human-in-the-Loop Fuzzy TM & Exports:** SQLite/Postgres exact + fuzzy Translation Memory (`tm.py` + `/api/tm/stats` + `POST /api/tm/feedback`, prioritizing `human-verified` edits in future prompts), JSX/TSX hardcoded-string scanner (`scan-code`), stdio **MCP Server** (`python -m bhashakit.mcp_server`), live Cartly demo preview, `/model` live playground, `.zip` pack with `REPORT.md`, and GitHub PR creation.
 
 ---
 
@@ -49,8 +49,9 @@ Live Preview / Download .zip + REPORT.md / GitHub PR / CLI CI Gate
   - `v1` run `45b65f2e…` (`Qwen/Qwen3.5-4B`, `15,000` rows, `dataset_id: 05b615f8…`) succeeded at **64.06%** win rate (`56.41` zero-shot / **62.93** w/ BM25).
   - `v2` run `75aba836…` (`Qwen/Qwen3.5-9B`, `29,265` rows, `dataset_id: c5ace86b…`, Retrieval Index `status: succeeded`) succeeded (`2/2` iters, `56.54` in 4-bit).
   - `v3` run `31111113…` (`Qwen/Qwen3.6-35B-A3B`, `29,265` rows, `recommend_hyperparams` LoRA) running on Adaption cloud.
-- **Adaptive Data (`client.datasets`):**
+- **Adaptive Data & Custom Evals (`client.datasets` + `client.datasets.custom_evals`):**
   - Audited 1k sample (`3ef11f8a…`, summary `C 5.0 -> B 8.1` vs raw percentile `B 8.2 -> B 8.1`); BhashaKit caught `104/1,000` placeholder mismatches in unvalidated enhanced output and applied its technical-term Visualize insight to `prompts.py`.
+  - Registered domain-specific Adaption Custom Eval `bhashakit-indic-ui-placeholder-script-eval` (`22928f1f…`), which scored `9.58 -> 8.86` (`-7.5%`, 100 rows) — independently confirming why deterministic placeholder validation is mandatory before training on synthetic enhancements.
 
 ---
 
@@ -60,7 +61,8 @@ Live Preview / Download .zip + REPORT.md / GitHub PR / CLI CI Gate
 
 | System | chrF (word_order=2) | Placeholder Safe | Script OK | Too Long | Median Latency | Credits / 1k |
 |---|---:|---:|---:|---:|---:|---:|
-| `bhashakit+mbr:5model-consensus` (5-model chrF MBR) | **72.68** | **100.0%** | **100.0%** | 5.7% | 5848.6 ms | — |
+| `bhashakit+mbr:8model-adaption-consensus` (8-model Adaption MBR incl. Stack) | **72.96** | **100.0%** | **100.0%** | 5.7% | 23696.4 ms | — |
+| `bhashakit+mbr:5model-consensus` (5-model fast live MBR) | 72.68 | **100.0%** | **100.0%** | 5.7% | 5848.6 ms | — |
 | `bhashakit+fewshot:deepseek-v4-flash` | 71.40 | **100.0%** | **100.0%** | 4.3% | 608.5 ms | 0.0118 |
 | `bhashakit+fewshot:glm-5.2` | 71.40 | **100.0%** | **100.0%** | 5.7% | — | — |
 | `bhashakit+fewshot:glm-5.3-flash` | 71.37 | **100.0%** | **100.0%** | 4.3% | — | — |
@@ -68,6 +70,7 @@ Live Preview / Download .zip + REPORT.md / GitHub PR / CLI CI Gate
 | `bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus` | 70.77 | **100.0%** | **100.0%** | 5.7% | 225.9 ms | — |
 | `bhashakit+fewshot:stack_bhashakit-indic-ui` (Adaptive Stack) | 68.94 | 99.7% | **100.0%** | 5.7% | 23696.4 ms | 0.0082 |
 | `bhashakit+fewshot:gemma-4-31b-it` | 68.62 | **100.0%** | **100.0%** | 4.3% | 387.1 ms | — |
+| `bhashakit+fewshot:gemma-4-26b-a4b-it` | 68.60 | **100.0%** | **100.0%** | 4.3% | — | — |
 | `bhashakit+fewshot:qwen3.5-397b` | 64.71 | **100.0%** | **100.0%** | 4.3% | 518.3 ms | 0.1616 |
 | `finetuned+fewshot:qwen3.5-4b` (AutoScientist 4B bf16 + BM25) | 62.93 | 99.7% | **100.0%** | 10.0% | 1061.3 ms | — (GPU) |
 | `finetuned+fewshot:qwen3.5-9b` (AutoScientist 9B 4-bit + BM25) | 56.54 | 99.7% | 99.3% | 4.3% | 1004.7 ms | — (GPU) |
@@ -76,7 +79,7 @@ Live Preview / Download .zip + REPORT.md / GitHub PR / CLI CI Gate
 | `bhashakit+gpu:nllb-200-1.3b` (Meta NLLB-200 1.3B NMT) | 55.72 | 99.3% | **100.0%** | 4.3% | **53.9 ms** | — (GPU) |
 | `base:qwen3.5-4b` (untuned 4B) | 43.74 | 90.3% | **100.0%** | 8.6% | 708.2 ms | — (GPU) |
 
-**Per-language `chrF` for `bhashakit+mbr:5model-consensus`:** Hindi `70.04` · Bengali `74.23` · Marathi `71.79` · Telugu `69.93` · Tamil `71.36` · Kannada `77.67`.
+**Per-language `chrF` for `bhashakit+mbr:8model-adaption-consensus`:** Hindi `70.52` · Bengali `74.85` · Marathi `69.79` · Telugu `71.42` · Tamil `71.74` · Kannada `78.65`.
 
 ---
 
@@ -100,6 +103,12 @@ python -m bhashakit check ../web/public/sample/en.json ./out/hi.json --lang hi
 # 4. Initialize bhashakit.config.json (+ optional GitHub Action) and run diff-aware incremental sync (.bhashakit-lock.json)
 python -m bhashakit init ../web/public/sample/en.json --lang hi,ta,kn --out ./out --consensus --ci
 python -m bhashakit sync --config bhashakit.config.json
+
+# 5. Scan React/Next.js JSX/TSX code for hardcoded English UI strings
+python -m bhashakit scan-code ../web/src/components --out suggested_en.json
+
+# 6. Run BhashaKit MCP Server (stdio JSON-RPC 2.0 for OxCode / Cursor / Claude Code / Antigravity)
+python -m bhashakit.mcp_server
 ```
 
 ---
@@ -133,10 +142,10 @@ bhashakit/
 ├── api/
 │   ├── app/            # FastAPI routes, schemas, rate limiter
 │   ├── bhashakit/      # Extractors, builders, mask, checks, fewshot, consensus, pipeline, tm, cli
-│   └── tests/          # Pytest unit & integration suite (40 tests)
+│   └── tests/          # Pytest unit & integration suite (43 tests)
 ├── web/
 │   ├── src/app/        # Landing, /demo, /translate, /model pages
-│   ├── src/data/       # Exported eval.json (14 systems)
+│   ├── src/data/       # Exported eval.json (17 systems)
 │   └── e2e/            # Playwright E2E suite
 └── ml/
     ├── data/           # Cleaned datasets, eval.jsonl, runs.json, SOURCES.md

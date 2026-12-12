@@ -1,4 +1,5 @@
 import evalData from "@/data/eval.json";
+import { LivePlayground } from "@/components/LivePlayground";
 
 interface EvalSystem {
   id: string;
@@ -33,6 +34,21 @@ export default function ModelPage() {
   const systems = (evalData.systems || []) as EvalSystem[];
   const sources = (evalData.dataset?.sources || []) as DatasetSource[];
   const examples = (evalData.examples || []) as EvalExample[];
+  const adaption = evalData.adaption as typeof evalData.adaption & {
+    v3_run_id?: string;
+    v3_base_model?: string;
+    v3_status?: string;
+    v2_retrieval_index?: { dataset_id?: string; status?: string };
+    custom_eval?: {
+      id?: string;
+      name?: string;
+      status?: string;
+      score_before?: number;
+      score_after?: number;
+      improvement_percent?: number;
+      scored_rows?: number;
+    };
+  };
   const hasSystems = systems.length > 0;
   const bestChrf = hasSystems ? Math.max(...systems.map((s) => s.overall.chrf || 0)) : null;
 
@@ -66,9 +82,11 @@ export default function ModelPage() {
           <div className="mt-1 text-2xl font-extrabold text-slate-900">
             {bestChrf !== null ? bestChrf.toFixed(2) : "Eval running"}
           </div>
-          <div className="mt-1 text-[11px] text-slate-500">5-model chrF MBR consensus + 30k few-shot</div>
+          <div className="mt-1 text-[11px] text-slate-500">Multi-model chrF MBR consensus + 30k few-shot</div>
         </div>
       </div>
+
+      <LivePlayground />
 
       <div className="grid gap-6 md:grid-cols-2">
         <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -92,16 +110,42 @@ export default function ModelPage() {
                 {evalData.adaption.v2_status || "running"} · {(evalData.adaption.v2_dataset_rows || 29265).toLocaleString()} rows
               </dd>
             </div>
+            {adaption.v3_run_id && (
+              <div className="flex flex-wrap justify-between gap-x-3">
+                <dt className="text-slate-500">v3 Run ({adaption.v3_base_model || "Qwen/Qwen3.6-35B-A3B"})</dt>
+                <dd className="font-semibold text-slate-900">
+                  {adaption.v3_status || "running"} · {(evalData.adaption.v2_dataset_rows || 29265).toLocaleString()} rows
+                </dd>
+              </div>
+            )}
             <div className="flex flex-wrap justify-between gap-x-3">
-              <dt className="text-slate-500">Run IDs (v1 / v2)</dt>
+              <dt className="text-slate-500">Run IDs (v1 / v2{adaption.v3_run_id ? " / v3" : ""})</dt>
               <dd className="font-mono text-[11px] text-slate-800">
                 {(evalData.adaption.run_id || "").slice(0, 8)} / {(evalData.adaption.v2_run_id || "").slice(0, 8)}
+                {adaption.v3_run_id ? ` / ${adaption.v3_run_id.slice(0, 8)}` : ""}
               </dd>
             </div>
+            {adaption.v2_retrieval_index?.status && (
+              <div className="flex flex-wrap justify-between gap-x-3">
+                <dt className="text-slate-500">Retrieval Index ({(adaption.v2_retrieval_index.dataset_id || "").slice(0, 8)})</dt>
+                <dd className="font-semibold text-emerald-700">{adaption.v2_retrieval_index.status}</dd>
+              </div>
+            )}
             {evalData.adaption.stack_model_id && (
               <div className="flex flex-wrap justify-between gap-x-3">
                 <dt className="text-slate-500">Active Stack</dt>
                 <dd className="font-mono text-xs text-indigo-700">{evalData.adaption.stack_model_id}</dd>
+              </div>
+            )}
+            {adaption.custom_eval?.status && (
+              <div className="rounded-lg border border-indigo-100 bg-indigo-50/50 p-2 text-xs">
+                <div className="font-semibold text-indigo-900">
+                  Adaption Custom Eval ({(adaption.custom_eval.id || "").slice(0, 8)}):
+                </div>
+                <div className="mt-0.5 text-indigo-800">
+                  Placeholder &amp; Script Judge ({adaption.custom_eval.scored_rows} rows):{" "}
+                  <strong>{adaption.custom_eval.score_before} → {adaption.custom_eval.score_after}</strong> ({adaption.custom_eval.improvement_percent}%) — independently confirmed why BhashaKit&apos;s deterministic placeholder guard is required before training on synthetic enhancements.
+                </div>
               </div>
             )}
             {evalData.adaption.adaptive_data_eval?.quality && (

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T18:41:51.549646+00:00",
+  "generated_at": "2026-12-12T18:50:55.274518+00:00",
   "eval_set": {
     "size": 300,
     "per_language": 50,
@@ -81,6 +81,24 @@
     "v2_run_id": "75aba836-c874-4e50-9894-f7c3831f0434",
     "v2_base_model": "Qwen/Qwen3.5-9B",
     "v2_status": "succeeded",
+    "v3_run_id": "31111113-3da0-488b-a119-3e7d6a03b7a8",
+    "v3_base_model": "Qwen/Qwen3.6-35B-A3B",
+    "v3_status": "running",
+    "v2_retrieval_index": {
+      "dataset_id": "c5ace86b-1cdb-448a-8414-c9f169310d81",
+      "status": "succeeded",
+      "error": null
+    },
+    "custom_eval": {
+      "id": "22928f1f-cacb-450b-855e-3863a23e87f4",
+      "dataset_id": "3ef11f8a-ea88-4ea4-b907-473503d84ea1",
+      "name": "bhashakit-indic-ui-placeholder-script-eval",
+      "status": "succeeded",
+      "score_before": 9.58,
+      "score_after": 8.86,
+      "improvement_percent": -7.5,
+      "scored_rows": 100
+    },
     "stack_id": "86c5a842-99e6-4ee2-b355-050aff0b9f9d",
     "stack_model_id": "stack/bhashakit-indic-ui",
     "adaptive_data_eval": {
@@ -191,6 +209,51 @@
     "leaderboard_url": "https://adaptionlabs.ai/auto-scientist-leaderboard"
   },
   "systems": [
+    {
+      "id": "bhashakit+mbr:8model-adaption-consensus",
+      "label": "bhashakit+mbr:8model-adaption-consensus",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 72.96,
+        "placeholder_safe": 100.0,
+        "script_ok": 100.0,
+        "too_long": 5.7,
+        "latency_ms_p50": 23696.4,
+        "credits_per_1k": null
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 70.52,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 74.85,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 69.79,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 71.42,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 71.74,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 78.65,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
     {
       "id": "bhashakit+mbr:5model-consensus",
       "label": "bhashakit+mbr:5model-consensus",
@@ -552,6 +615,51 @@
       }
     },
     {
+      "id": "bhashakit+fewshot:gemma-4-26b-a4b-it",
+      "label": "bhashakit+fewshot:gemma-4-26b-a4b-it",
+      "kind": "hosted_fewshot",
+      "overall": {
+        "chrf": 68.6,
+        "placeholder_safe": 100.0,
+        "script_ok": 100.0,
+        "too_long": 4.3,
+        "latency_ms_p50": 330.7,
+        "credits_per_1k": 0.027
+      },
+      "by_language": {
+        "hi": {
+          "chrf": 67.22,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "bn": {
+          "chrf": 69.79,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "mr": {
+          "chrf": 62.35,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "te": {
+          "chrf": 67.92,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "ta": {
+          "chrf": 68.76,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        },
+        "kn": {
+          "chrf": 74.82,
+          "placeholder_safe": 100.0,
+          "script_ok": 100.0
+        }
+      }
+    },
+    {
       "id": "bhashakit+fewshot:qwen3.5-397b",
       "label": "bhashakit+fewshot:qwen3.5-397b",
       "kind": "hosted_fewshot",
@@ -876,6 +984,7 @@
         "base:qwen3.5-4b": "कृपया ध्यान दें: {PH0} की सहायता के लिए तुरंत आने वाली सुविधा है।",
         "bhashakit+fewshot:deepseek-v4-flash": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "लाइब्रेरी में इमेज जोड़ने का सपोर्ट जल्द आ रहा है!",
+        "bhashakit+fewshot:gemma-4-26b-a4b-it": "लाइब्रेरी में इमेज जोड़ने की सुविधा जल्द ही आ रही है!",
         "bhashakit+fewshot:gemma-4-31b-it": "लाइब्रेरी में इमेज जोड़ने की सुविधा जल्द ही आएगी!",
         "bhashakit+fewshot:glm-5.2": "लाइब्रेरी में छवियां जोड़ने का समर्थन जल्द आ रहा है!",
         "bhashakit+fewshot:glm-5.3-flash": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
@@ -884,6 +993,7 @@
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
         "bhashakit+gpu:nllb-200-1.3b": "लाइब्रेरी में छवियों को जोड़ने के लिए समर्थन जल्द ही आ रहा है!",
         "bhashakit+mbr:5model-consensus": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
+        "bhashakit+mbr:8model-adaption-consensus": "लाइब्रेरी में छवियाँ जोड़ने का समर्थन जल्द आ रहा है!",
         "finetuned+fewshot:qwen3.5-4b": "चित्र में संग्रह में जोड़ने के लिए सहायता ज़रिये से जोड़ने की सुविधा ज़यदा ज़यदा आ रही है!",
         "finetuned+fewshot:qwen3.5-9b": "लाइब्रेरी में इमेजेस जोडने के लिए सहायता जल्द ही उपलब्ध होगी!",
         "finetuned:qwen3.5-4b": "इमेज को संग्रह में जोड़ने के लिए सपोर्ट ज़्यादा ज़्यादा आ रहा है!",
@@ -898,6 +1008,7 @@
         "base:qwen3.5-4b": "সার্ভার সময়সূচীর মতোই {PH0}",
         "bhashakit+fewshot:deepseek-v4-flash": "সার্ভার টাইমজোনের মতো",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "সার্ভার টাইমজোনের মতোই",
+        "bhashakit+fewshot:gemma-4-26b-a4b-it": "সার্ভার টাইমজোনের মতোই",
         "bhashakit+fewshot:gemma-4-31b-it": "সার্ভার টাইমজোনের মতোই",
         "bhashakit+fewshot:glm-5.2": "সার্ভার টাইমজোনের মতোই",
         "bhashakit+fewshot:glm-5.3-flash": "সার্ভার টাইমজোনের মতো",
@@ -906,6 +1017,7 @@
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "সার্ভার টাইমজোনের মতো",
         "bhashakit+gpu:nllb-200-1.3b": "সার্ভারের টাইমজোনের সাথে একই",
         "bhashakit+mbr:5model-consensus": "সার্ভার টাইমজোনের মতোই",
+        "bhashakit+mbr:8model-adaption-consensus": "সার্ভার টাইমজোনের মতোই",
         "finetuned+fewshot:qwen3.5-4b": "সার্ভার টাইমজোন সাথেই",
         "finetuned+fewshot:qwen3.5-9b": "সার্ভার টাইমজোন",
         "finetuned:qwen3.5-4b": "সার্ভার টাইমজোনের সাথেই",
@@ -920,6 +1032,7 @@
         "base:qwen3.5-4b": "क्लिपबोर्डमध्ये {{exportSelection}} असे PNG\n({{exportColorScheme}}) कॉपी केले.",
         "bhashakit+fewshot:deepseek-v4-flash": "{{exportSelection}} फळी वर PNG रूपे कॉपी झाली\n({{exportColorScheme}})",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "{{exportSelection}} फळी वर PNG\n({{exportColorScheme}}) स्वरूपात कॉपी झाली",
+        "bhashakit+fewshot:gemma-4-26b-a4b-it": "{{exportSelection}} PNG रूपे फळी वर कॉपी झाले \n({{exportColorScheme}})",
         "bhashakit+fewshot:gemma-4-31b-it": "{{exportSelection}} PNG रूपे फळी वर कॉपी झाले\n({{exportColorScheme}})",
         "bhashakit+fewshot:glm-5.2": "{{exportSelection}} फळी वर PNG स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
         "bhashakit+fewshot:glm-5.3-flash": "{{exportSelection}} फळी वर PNG रूपे कॉपी झाली\n({{exportColorScheme}})",
@@ -928,6 +1041,7 @@
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "{{exportSelection}} PNG रूपात क्लिपबोर्डवर कॉपी झाली\n({{exportColorScheme}})",
         "bhashakit+gpu:nllb-200-1.3b": "पीएनजी म्हणून क्लिपबोर्डवर कॉपी केलेले {{exportSelection}}",
         "bhashakit+mbr:5model-consensus": "{{exportSelection}} फळी वर PNG स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
+        "bhashakit+mbr:8model-adaption-consensus": "{{exportSelection}} फळी वर PNG स्वरूपात कॉपी झाली\n({{exportColorScheme}})",
         "finetuned+fewshot:qwen3.5-4b": "PNG रूपे फळी वर कॉपी झाले {{exportSelection}}\n({{exportColorScheme}})",
         "finetuned+fewshot:qwen3.5-9b": "{{{exportSelection}}} क्लिपबोर्डवर {\n} रूपात कॉपी झाली\n({{{exportColorScheme}}})",
         "finetuned:qwen3.5-4b": "PNG म्हणून क्लिपबोर्डवर कॉपी झाली {{exportSelection}}\n({{exportColorScheme}})",
@@ -942,6 +1056,7 @@
         "base:qwen3.5-4b": "నిరీక్షించాల్సిన MQTT టాపిక్ {PH0}",
         "bhashakit+fewshot:deepseek-v4-flash": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
+        "bhashakit+fewshot:gemma-4-26b-a4b-it": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
         "bhashakit+fewshot:gemma-4-31b-it": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
         "bhashakit+fewshot:glm-5.2": "మానిటర్ చేయడానికి MQTT టాపిక్",
         "bhashakit+fewshot:glm-5.3-flash": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
@@ -950,6 +1065,7 @@
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
         "bhashakit+gpu:nllb-200-1.3b": "పర్యవేక్షించవలసిన MQTT అంశం",
         "bhashakit+mbr:5model-consensus": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
+        "bhashakit+mbr:8model-adaption-consensus": "పర్యవేక్షించాల్సిన MQTT టాపిక్",
         "finetuned+fewshot:qwen3.5-4b": "మానిటర్ చేయాల్సిన MQTT సంభాషణ",
         "finetuned+fewshot:qwen3.5-9b": "మోనిటర్ చేసే MQTT టాపిక్",
         "finetuned:qwen3.5-4b": "మానిటర్ చేయాల్సిన MQTT సంభాషణ",
@@ -964,6 +1080,7 @@
         "base:qwen3.5-4b": "{PH0} உதவியை அழைக்க இழுக்கவும்.",
         "bhashakit+fewshot:deepseek-v4-flash": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யுங்கள்",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
+        "bhashakit+fewshot:gemma-4-26b-a4b-it": "அசிஸ்டண்ட்டைத் துவக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:gemma-4-31b-it": "அசிஸ்டண்ட்டை இயக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:glm-5.2": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
         "bhashakit+fewshot:glm-5.3-flash": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
@@ -972,6 +1089,7 @@
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
         "bhashakit+gpu:nllb-200-1.3b": "உதவியாளரை அழைக்க ஸ்வைப் செய்யவும்",
         "bhashakit+mbr:5model-consensus": "அசிஸ்டண்டை இயக்க ஸ்வைப் செய்யவும்",
+        "bhashakit+mbr:8model-adaption-consensus": "அசிஸ்டண்ட்டை இயக்க ஸ்வைப் செய்யவும்",
         "finetuned+fewshot:qwen3.5-4b": "அசிஸ்டண்டைப் பயன்படுத்த, ஸ்வைப் செய்யவும்",
         "finetuned+fewshot:qwen3.5-9b": "சுவைப் பிடித்து அழைக்க",
         "finetuned:qwen3.5-4b": "சேவையகத்தை அழைக்க ச்வைப் செய்யவும்",
@@ -986,6 +1104,7 @@
         "base:qwen3.5-4b": "ಪರತರದಲ್ಲಿ ಅಪ್ಲಿಕೇಷನ್ ಚಲಿಸಲು ಅನುಮತಿಸಿ {PH0}",
         "bhashakit+fewshot:deepseek-v4-flash": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:deepseek-v4.1-flash-1017": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "bhashakit+fewshot:gemma-4-26b-a4b-it": "ಆ್ಯಪ್‌ಗೆ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:gemma-4-31b-it": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:glm-5.2": "ಆ್ಯಪ್‌ಗೆ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+fewshot:glm-5.3-flash": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
@@ -994,6 +1113,7 @@
         "bhashakit+fewshot:stack_bhashakit-indic-ui": "ಆ್ಯಪ್‌ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "bhashakit+gpu:nllb-200-1.3b": "ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಚಲಾಯಿಸಲು ಅನುಮತಿಸಿ",
         "bhashakit+mbr:5model-consensus": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
+        "bhashakit+mbr:8model-adaption-consensus": "ಆ್ಯಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "finetuned+fewshot:qwen3.5-4b": "ಆ್ಯಪ್‌ಗೆ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "finetuned+fewshot:qwen3.5-9b": "ಆ್ಯಪ್‌ಗೆ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗಲು ಅನುಮತಿಸಿ",
         "finetuned:qwen3.5-4b": "ಯಾವುದೇ ಹಿನ್ನೆಲೆ ಪ್ರವರ್ತನೆಯಿರದಿರುವಂತೆ ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿಸಿ",
