@@ -1,17 +1,44 @@
-# BhashaKit
+# BhashaKit — Make Any App Speak Bharat
 
-Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) in one click — with zero broken placeholders, automated script/glossary verification, fuzzy Translation Memory caching, an AI-agent MCP server, and multi-model Adaption + LoRA `chrF` Minimum Bayes Risk (MBR) consensus reaching **73.26 chrF** (**100.0%** placeholder & script safe, all 6 languages > 70 chrF).
+Make any web, Flutter, or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) in one click — with zero broken placeholders, automated script/glossary/ICU verification, human-in-the-loop fuzzy Translation Memory, an AI-agent MCP server, and Adaption multi-model `chrF` Minimum Bayes Risk (MBR) consensus reaching **73.26 chrF** (**100.0%** placeholder & script safe, all 6 languages > 70 chrF).
+
+![BhashaKit Landing Page — Interactive 6-Language Localization Diff Preview](docs/screenshots/home.png)
+
+---
+
+## Product Showcase
+
+### 1. Live Interactive Sample App Demo & One-Click GitHub PR (`/demo`)
+Localize all 82 UI strings across Cartly's 5 screens, toggle any Indic script or `+35%` **Pseudo-L10n** overflow stress test, inspect inline placeholder pills, and open a real Pull Request directly on [`car-ui/bhashakit-demo-shop`](https://github.com/car-ui/bhashakit-demo-shop). Dynamic `Step 1 / 2 / 3` guidance strips and the floating **`Guide (0/4)`** walkthrough drawer guide first-time visitors through every workflow automatically.
+
+![Cartly Sample App Localized in Tamil with Live Phone Preview and Open PR](docs/screenshots/demo-localized.png)
+
+### 2. Localization Workbench (`/translate`)
+Paste any public GitHub repo URL, upload or paste `i18next`/`next-intl` JSON, **Flutter `.arb`** (preserving `@key.description` as LLM context), **Android `strings.xml`**, or **XLIFF 1.2**, or scan hardcoded React/Next.js **JSX/TSX** components. Includes Pre-flight i18n Audit, `5-Model chrF MBR Consensus` toggle, dark-editor file diff preview, and `.zip` + CI workflow export.
+
+![Translate Repo Workbench — 4 i18n Formats and JSX/TSX Scanner](docs/screenshots/translate.png)
+
+### 3. Glass-Box `"Try to Break the Guard"` Sandbox (`/model#guard-sandbox`)
+Test BhashaKit's deterministic guardrail engine live against broken-LLM failure modes (*dropped `{{amount}}` placeholder*, *translated locked `UPI` glossary*, *Hinglish/Latin script leak*, *corrupted ICU plural syntax*, *3× button overflow*) or type your own adversarial string to inspect the 5-check safety trace in real time.
+
+![Try to Break the Guard — Deterministic i18n Safety Trace](docs/screenshots/guard-sandbox.png)
+
+### 4. Transparent 21-System Benchmarks & Per-Language Heatmap (`/model`)
+Includes a live **Single Model vs Multi-Model MBR Playground**, **Accuracy Progression** chart (`+29.52 chrF` lift from untuned 4B base), **Per-Language `chrF` Heatmap** (all 6 languages > 70 chrF, Kannada `79.26`), full 21-system leaderboard, and interactive collapsible held-out comparisons.
+
+![Accuracy Progression and Per-Language chrF Heatmap](docs/screenshots/benchmarks.png)
 
 ---
 
 ## Key Capabilities
 - **Multi-format i18n extraction & rebuild:** `i18next` / `next-intl` ICU JSON, **Flutter `.arb`** (preserving `@key.description` as LLM context), Android `res/values/strings.xml`, and XLIFF 1.2 (`.xlf` / `.xliff`).
-- **Placeholder & glossary protection:** Masks `{{var}}`, `%1$s`, `<xliff:g>`, HTML/Trans tags, URLs, emails, and newlines (`mask.py`), and enforces protected terms (`UPI`, `OTP`, brand names).
-- **Pre-flight i18n audit:** Detects concatenation/unmasked variable risks and suggests glossary terms before translation (`audit.py`).
+- **Placeholder, ICU & glossary protection:** Masks `{{var}}`, `%1$s`, `<xliff:g>`, HTML/Trans tags, URLs, emails, and newlines (`mask.py`), enforces protected terms (`UPI`, `OTP`, brand names), and validates ICU plural/select syntax.
+- **Pre-flight i18n audit & JSX scanner:** Detects concatenation/unmasked variable risks, auto-suggests glossary terms (`audit.py`), and scans raw React/Next.js JSX/TSX components for hardcoded English strings (`scan_jsx.py` + `/api/scan-code`).
 - **30k Hybrid BM25 few-shot retrieval:** Word + bigram + stem-prefix + placeholder-aware BM25 retrieval (`fewshot.py`) across 30,149 cleaned open-source Indic UI pairs.
 - **Multi-Model `chrF` MBR Consensus:** Runs parallel inference across Adaption models (`deepseek-v4-flash`, `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash-1017`, `qwen-SEA-LION-v5-397b-a17b-plus` in fast 5-model live mode at **72.68 chrF**, full 8-model pure Adaption MBR incl. `stack/bhashakit-indic-ui` at **72.96 chrF**, and 8-model hybrid Adaption + Sarvam-4B UI LoRA MBR at **73.26 chrF**).
-- **Automated verification & batched auto-fix:** Checks placeholder multisets, target Unicode script (`>= 60%` ignoring uppercase acronyms), non-English output, glossary terms, ICU plural categories, and UI length bounds, with per-string confidence scoring, batched retry, and fallback routing.
-- **Human-in-the-Loop Fuzzy TM & Exports:** SQLite/Postgres exact + fuzzy Translation Memory (`tm.py` + `/api/tm/stats` + `POST /api/tm/feedback`, prioritizing `human-verified` edits in future prompts), JSX/TSX hardcoded-string scanner (`scan-code`), stdio **MCP Server** (`python -m bhashakit.mcp_server`), live Cartly demo preview, `/model` live playground, `.zip` pack with `REPORT.md`, and GitHub PR creation.
+- **Automated verification & batched auto-fix:** Checks placeholder multisets, target Unicode script (`>= 60%` ignoring uppercase acronyms), non-English output, glossary terms, ICU plural categories, and UI length bounds, with per-string confidence scoring, batched retry, and safe English fallback.
+- **Human-in-the-Loop Fuzzy TM, CLI & MCP Server:** SQLite/Postgres exact + fuzzy Translation Memory (`tm.py` + `POST /api/tm/feedback`), diff-aware CLI sync (`.bhashakit-lock.json`), `+35%` Pseudo-L10n (`pseudoloc`), stdio **MCP Server** (`python -m bhashakit.mcp_server`), and one-click GitHub PR creation.
+- **Guided First-Time Experience:** Floating **`Guide (0/4)`** walkthrough checklist, dynamic `Step 1 / 2 / 3` workspace coaching bars, and the zero-latency **`Try to Break the Guard`** adversarial sandbox.
 
 ---
 
@@ -30,7 +57,7 @@ Mask Placeholders + 30k Hybrid BM25 Few-Shot Retrieval + Exact & Fuzzy TM Lookup
 Adaption Inference (Single Model / Multi-Model chrF MBR Consensus / Adaptive Stack)
   │
   ▼
-Automated Checks (Placeholder, Script, Glossary, ICU, Length) + Batched Auto-Fix
+Deterministic Guardrails (Placeholder, Script, Glossary, ICU, Length) + Batched Auto-Fix
   │
   ▼
 Live Preview (+ Pseudo-L10n +35%) / .zip + REPORT.md / GitHub PR / CLI CI Gate / MCP Server
@@ -38,7 +65,7 @@ Live Preview (+ Pseudo-L10n +35%) / .zip + REPORT.md / GitHub PR / CLI CI Gate /
 
 ---
 
-## How Adaption Is Used
+## How Adaption Is Used (5 Platform Surfaces)
 
 - **Hosted Inference & 5-Model MBR Consensus (`client.chat.completions`):**
   - `deepseek-v4-flash` (**71.40 chrF**), `glm-5.2` (**71.40 chrF**), `glm-5.3-flash` (**71.37 chrF**), `deepseek-v4.1-flash-1017` (**71.15 chrF**, **198.3 ms** p50), and `qwen-SEA-LION-v5-397b-a17b-plus` (**70.77 chrF**).
@@ -61,27 +88,27 @@ Live Preview (+ Pseudo-L10n +35%) / .zip + REPORT.md / GitHub PR / CLI CI Gate /
 
 | System | chrF (word_order=2) | Placeholder Safe | Script OK | Too Long | Median Latency | Credits / 1k |
 |---|---:|---:|---:|---:|---:|---:|
-| `bhashakit+mbr:8model-hybrid-consensus` (Adaption MBR + Stack + Sarvam-4B LoRA) | **73.26** | **100.0%** | **100.0%** | 5.7% | 23696.4 ms | — |
-| `bhashakit+mbr:8model-adaption-consensus` (8-model pure Adaption MBR incl. Stack) | 72.96 | **100.0%** | **100.0%** | 5.7% | 23696.4 ms | — |
-| `bhashakit+mbr:5model-consensus` (5-model fast live MBR) | 72.68 | **100.0%** | **100.0%** | 5.7% | 5848.6 ms | — |
-| `bhashakit+fewshot_t65:glm-5.2` | 71.42 | **100.0%** | **100.0%** | 5.7% | — | — |
-| `bhashakit+fewshot:deepseek-v4-flash` | 71.40 | **100.0%** | **100.0%** | 4.3% | 608.5 ms | 0.0118 |
-| `bhashakit+fewshot:glm-5.2` | 71.40 | **100.0%** | **100.0%** | 5.7% | — | — |
-| `bhashakit+fewshot:glm-5.3-flash` | 71.37 | **100.0%** | **100.0%** | 4.3% | — | — |
-| `bhashakit+fewshot:deepseek-v4.1-flash-1017` | 71.15 | **100.0%** | **100.0%** | 4.3% | **198.3 ms** | — |
-| `bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus` | 70.77 | **100.0%** | **100.0%** | 5.7% | 225.9 ms | — |
-| `bhashakit+fewshot:stack_bhashakit-indic-ui` (Adaptive Stack) | 68.94 | 99.7% | **100.0%** | 5.7% | 23696.4 ms | 0.0082 |
-| `bhashakit+fewshot:gemma-4-31b-it` | 68.62 | **100.0%** | **100.0%** | 4.3% | 387.1 ms | — |
-| `bhashakit+fewshot:gemma-4-26b-a4b-it` | 68.60 | **100.0%** | **100.0%** | 4.3% | — | — |
-| `bhashakit+fewshot:qwen3.5-397b` | 64.71 | **100.0%** | **100.0%** | 4.3% | 518.3 ms | 0.1616 |
-| `finetuned:sarvam-translate-4b` (BF16 UI LoRA, 18k pairs, zero few-shots) | 63.23 | **100.0%** | **100.0%** | 4.3% | 107.8 ms | — (GPU) |
-| `finetuned+fewshot:qwen3.5-4b` (AutoScientist 4B bf16 + BM25) | 62.93 | 99.7% | **100.0%** | 10.0% | 1061.3 ms | — (GPU) |
-| `finetuned+fewshot:qwen3.5-9b` (AutoScientist 9B 4-bit + BM25) | 56.54 | 99.7% | 99.3% | 4.3% | 1004.7 ms | — (GPU) |
-| `finetuned:qwen3.5-4b` (AutoScientist 4B zero-shot) | 56.41 | 99.7% | **100.0%** | **2.9%** | 993.0 ms | — (GPU) |
-| `naive:qwen3.5-397b` | 56.20 | 99.3% | **100.0%** | 7.1% | 3834.7 ms | 0.1027 |
-| `bhashakit+gpu:nllb-200-1.3b` (Meta NLLB-200 1.3B NMT) | 55.72 | 99.3% | **100.0%** | 4.3% | **53.9 ms** | — (GPU) |
-| `bhashakit+gpu:sarvam-translate` (Sarvam-Translate 4B zero-shot) | 55.18 | 98.0% | **100.0%** | 4.3% | 103.9 ms | — (GPU) |
-| `base:qwen3.5-4b` (untuned 4B) | 43.74 | 90.3% | **100.0%** | 8.6% | 708.2 ms | — (GPU) |
+| `bhashakit+mbr:8model-hybrid-consensus` (Adaption MBR + Stack + Sarvam-4B LoRA) | **73.26** | **100.0%** | **100.0%** | 5.7% | 23.7s | — |
+| `bhashakit+mbr:8model-adaption-consensus` (8-model pure Adaption MBR incl. Stack) | 72.96 | **100.0%** | **100.0%** | 5.7% | 23.7s | — |
+| `bhashakit+mbr:5model-consensus` (5-model fast live MBR) | 72.68 | **100.0%** | **100.0%** | 5.7% | 5.8s | — |
+| `bhashakit+fewshot_t65:glm-5.2` | 71.42 | **100.0%** | **100.0%** | 5.7% | 2.4s | 0.0037 |
+| `bhashakit+fewshot:deepseek-v4-flash` | 71.40 | **100.0%** | **100.0%** | 4.3% | 609 ms | 0.0118 |
+| `bhashakit+fewshot:glm-5.2` | 71.40 | **100.0%** | **100.0%** | 5.7% | 2.1s | 0.0020 |
+| `bhashakit+fewshot:glm-5.3-flash` | 71.37 | **100.0%** | **100.0%** | 4.3% | 5.8s | 0.0118 |
+| `bhashakit+fewshot:deepseek-v4.1-flash-1017` | 71.15 | **100.0%** | **100.0%** | 4.3% | **198 ms** | — |
+| `bhashakit+fewshot:qwen-SEA-LION-v5-397b-a17b-plus` | 70.77 | **100.0%** | **100.0%** | 5.7% | 226 ms | 0.0005 |
+| `bhashakit+fewshot:stack_bhashakit-indic-ui` (Adaptive Stack) | 68.94 | 99.7% | **100.0%** | 5.7% | 23.7s | 0.0082 |
+| `bhashakit+fewshot:gemma-4-31b-it` | 68.62 | **100.0%** | **100.0%** | 4.3% | 387 ms | 0.0007 |
+| `bhashakit+fewshot:gemma-4-26b-a4b-it` | 68.60 | **100.0%** | **100.0%** | 4.3% | 331 ms | 0.0270 |
+| `bhashakit+fewshot:qwen3.5-397b` | 64.71 | **100.0%** | **100.0%** | 4.3% | 518 ms | 0.1616 |
+| `finetuned:sarvam-translate-4b` (BF16 UI LoRA, 18k pairs, zero few-shots) | 63.23 | **100.0%** | **100.0%** | 4.3% | 108 ms | GPU |
+| `finetuned+fewshot:qwen3.5-4b` (AutoScientist 4B bf16 + BM25) | 62.93 | 99.7% | **100.0%** | 10.0% | 1.1s | GPU |
+| `finetuned+fewshot:qwen3.5-9b` (AutoScientist 9B 4-bit + BM25) | 56.54 | 99.7% | 99.3% | 4.3% | 1.0s | GPU |
+| `finetuned:qwen3.5-4b` (AutoScientist 4B zero-shot) | 56.41 | 99.7% | **100.0%** | **2.9%** | 993 ms | GPU |
+| `naive:qwen3.5-397b` | 56.20 | 99.3% | **100.0%** | 7.1% | 3.8s | 0.1027 |
+| `bhashakit+gpu:nllb-200-1.3b` (Meta NLLB-200 1.3B NMT) | 55.72 | 99.3% | **100.0%** | 4.3% | **54 ms** | GPU |
+| `bhashakit+gpu:sarvam-translate` (Sarvam-Translate 4B zero-shot) | 55.18 | 98.0% | **100.0%** | 4.3% | 104 ms | GPU |
+| `base:qwen3.5-4b` (untuned 4B) | 43.74 | 90.3% | **100.0%** | 8.6% | 708 ms | GPU |
 
 **Per-language `chrF` for `bhashakit+mbr:8model-hybrid-consensus` (all 6 languages > 70 chrF):** Hindi `70.08` · Bengali `74.86` · Marathi `71.89` · Telugu `71.15` · Tamil `71.55` · Kannada `79.26`.
 
@@ -89,7 +116,7 @@ Live Preview (+ Pseudo-L10n +35%) / .zip + REPORT.md / GitHub PR / CLI CI Gate /
 
 ## Developer CLI
 
-Run from `api/` via `python -m bhashakit`:
+Run from `api/` via `python -m bhashakit` (auto-loads `.env` via `python-dotenv`):
 
 ```bash
 cd api
@@ -153,30 +180,33 @@ python -m bhashakit.mcp_server
 | `POST` | `/api/repo/extract` | Fetch and extract a locale file from a public GitHub repo |
 | `POST` | `/api/translate` | Translate units (single model or `consensus: true` 5-model MBR) with TM cache & auto-fix |
 | `POST` | `/api/build` | Rebuild translated JSON / Flutter `.arb` / Android XML / XLIFF files |
-| `POST` | `/api/pr` | Open a localization Pull Request on the demo repository |
+| `POST` | `/api/pr` | Open a localization Pull Request on [`car-ui/bhashakit-demo-shop`](https://github.com/car-ui/bhashakit-demo-shop) |
 
 ---
 
 ## Tech Stack & Project Layout
 
-- **Frontend (`web/`):** Next.js 16 (App Router, TypeScript, Tailwind CSS), `i18next` / `react-i18next`, `jszip`, Playwright E2E
+- **Frontend (`web/`):** Next.js 16 (App Router, TypeScript, Tailwind CSS), `Plus Jakarta Sans` + `JetBrains Mono` + Noto Indic typography, `i18next` / `react-i18next`, `jszip`, Playwright E2E
 - **Backend (`api/`):** FastAPI, SQLAlchemy 2, `lxml`, `rank-bm25`, `PyGithub`, `httpx`
 - **ML & Eval (`ml/`):** Adaption SDK (`adaption==0.21.0`), AutoScientist LoRA configs, `eval_hosted.py`, `score.py`, `export_eval.py`
 
 ```text
 bhashakit/
 ├── api/
-│   ├── app/            # FastAPI routes, schemas, thread-safe rate limiter, /api/metrics
-│   ├── bhashakit/      # Extractors/builders (JSON/ARB/XML/XLIFF), mask, checks, fewshot, consensus, tm, scan_jsx, pseudoloc, mcp_server, cli
-│   └── tests/          # Pytest unit & integration suite (45 tests)
+│   ├── app/              # FastAPI routes, schemas, thread-safe rate limiter, /api/metrics
+│   ├── bhashakit/        # Extractors/builders (JSON/ARB/XML/XLIFF), mask, checks, fewshot, consensus, tm, scan_jsx, pseudoloc, mcp_server, cli
+│   └── tests/            # Pytest unit & integration suite (45 tests)
 ├── web/
-│   ├── src/app/        # Landing, /demo (+ Pseudo-L10n), /translate (+ Scan JSX), /model (+ Live Playground)
-│   ├── src/data/       # Exported eval.json (21 systems)
-│   └── e2e/            # Playwright E2E suite (5 tests)
+│   ├── src/app/          # Landing (interactive split diff), /demo (+ Pseudo-L10n & Open PR), /translate (+ Scan JSX), /model (+ Live Playground & Guard Sandbox)
+│   ├── src/components/   # JudgeGuide, GuardSandbox, LivePlayground, SampleComparisons, PhoneFrame, DiffPreview, ReviewTable
+│   ├── src/data/         # Exported eval.json (21 systems)
+│   └── e2e/              # Playwright E2E suite (5 tests, desktop 1280px & mobile 390px)
 ├── ml/
-│   ├── data/           # Cleaned datasets, eval.jsonl, runs.json, SOURCES.md
-│   └── out/            # Per-system 300-row prediction files (.jsonl)
-└── docker-compose.yml  # One-command full-stack container setup
+│   ├── data/             # Cleaned datasets, eval.jsonl, runs.json, SOURCES.md
+│   └── out/              # Per-system 300-row prediction files (.jsonl)
+├── docs/screenshots/     # 2× retina screenshots embedded in README
+├── demo-repo-template/   # Seed template pushed to car-ui/bhashakit-demo-shop for live PRs
+└── docker-compose.yml    # One-command full-stack container setup
 ```
 
 ---
@@ -191,7 +221,7 @@ FAKE_LLM=1 docker compose up --build
 ```
 
 ### Option B: Manual (API + Web)
-### 1. API
+#### 1. API
 ```bash
 cd api
 python -m venv ../.venv
@@ -199,18 +229,18 @@ python -m venv ../.venv
 # Linux/macOS: source ../.venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
 cp .env.example .env
-# Set FAKE_LLM=1 in .env for offline/deterministic mode, or set ADAPTION_API_KEY
+# Set FAKE_LLM=1 in .env for offline/deterministic mode, or set ADAPTION_API_KEY (+ optional GITHUB_TOKEN & DEMO_REPO)
 uvicorn app.main:app --port 8000
 ```
 
-### 2. Web
+#### 2. Web
 ```bash
 cd web
 pnpm install
 pnpm dev
 ```
 
-### 3. Tests & Build
+#### 3. Tests & Build
 ```bash
 # API tests (45 tests)
 cd api
