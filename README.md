@@ -48,7 +48,7 @@ Live Preview / Download .zip + REPORT.md / GitHub PR / CLI CI Gate
 - **AutoScientist LoRA Fine-Tuning:**
   - `v1` run `45b65f2e…` (`Qwen/Qwen3.5-4B`, `15,000` rows, `dataset_id: 05b615f8…`) succeeded at **64.06%** win rate (`56.41` zero-shot / **62.93** w/ BM25).
   - `v2` run `75aba836…` (`Qwen/Qwen3.5-9B`, `29,265` rows, `dataset_id: c5ace86b…`, Retrieval Index `status: succeeded`) succeeded (`2/2` iters, `56.54` in 4-bit).
-  - `v3` run `31111113…` (`Qwen/Qwen3.6-35B-A3B`, `29,265` rows, `recommend_hyperparams` LoRA) running on Adaption cloud.
+  - `v3` run `31111113…` (`Qwen/Qwen3.6-35B-A3B`, `29,265` rows, `recommend_hyperparams` LoRA) succeeded (`2/2` iters, `46.26%` win rate).
 - **Adaptive Data & Custom Evals (`client.datasets` + `client.datasets.custom_evals`):**
   - Audited 1k sample (`3ef11f8a…`, summary `C 5.0 -> B 8.1` vs raw percentile `B 8.2 -> B 8.1`); BhashaKit caught `104/1,000` placeholder mismatches in unvalidated enhanced output and applied its technical-term Visualize insight to `prompts.py`.
   - Registered domain-specific Adaption Custom Eval `bhashakit-indic-ui-placeholder-script-eval` (`22928f1f…`), which scored `9.58 -> 8.86` (`-7.5%`, 100 rows) — independently confirming why deterministic placeholder validation is mandatory before training on synthetic enhancements.

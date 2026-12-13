@@ -132,7 +132,7 @@
   },
   "v3_run_id": "31111113-3da0-488b-a119-3e7d6a03b7a8",
   "v3_base_model": "Qwen/Qwen3.6-35B-A3B",
-  "v3_run_status": "running",
+  "v3_run_status": "succeeded",
   "custom_eval": {
     "id": "22928f1f-cacb-450b-855e-3863a23e87f4",
     "dataset_id": "3ef11f8a-ea88-4ea4-b907-473503d84ea1",
@@ -142,5 +142,7 @@
     "score_after": 8.86,
     "improvement_percent": -7.5,
     "scored_rows": 100
-  }
+  },
+  "v3_iterations_completed": 2.0,
+  "v3_best_win_rate": 0.4626
 }
