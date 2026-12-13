@@ -1,5 +1,6 @@
 import evalData from "@/data/eval.json";
 import { LivePlayground } from "@/components/LivePlayground";
+import { GuardSandbox } from "@/components/GuardSandbox";
 import { EvalExample, SampleComparisons } from "@/components/SampleComparisons";
 
 interface EvalSystem {
@@ -107,6 +108,8 @@ export default function ModelPage() {
       </div>
 
       <LivePlayground />
+
+      <GuardSandbox />
 
       {/* Adaption Surfaces + Open-Source Dataset */}
       <div className="grid gap-6 md:grid-cols-2">

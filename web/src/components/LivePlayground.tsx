@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { INDIC_LANGUAGES, TranslateItemOut, getTmStatsApi, translateBatchApi } from "@/lib/api";
+import { markGuideStep } from "@/lib/guide";
 
 const PRESETS = [
   { label: "UPI Payment", text: "Pay ₹{{amount}} via UPI to {{merchant}}", glossary: "UPI" },
@@ -55,6 +56,7 @@ export function LivePlayground() {
       if (rMbr.r.results[0]) {
         setMbrOut({ item: rMbr.r.results[0], model: rMbr.r.model, ms: rMbr.ms });
       }
+      markGuideStep("mbr_compared");
       getTmStatsApi()
         .then((s) => setTmTotal(s.total))
         .catch(() => {});
@@ -66,7 +68,7 @@ export function LivePlayground() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E6E3DC] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+    <div id="playground" className="scroll-mt-20 rounded-2xl border border-[#E6E3DC] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C84B1F]">
