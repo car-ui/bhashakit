@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   INDIC_LANGUAGES,
   UnitIO,
@@ -8,6 +9,7 @@ import {
   extractFile,
   openSamplePrApi,
 } from "@/lib/api";
+import { markGuideStep } from "@/lib/guide";
 import { LangProgress, applyInlineEdit, runSamplePrecomputed, runTranslation } from "@/lib/runner";
 import { downloadLanguagePackZip } from "@/lib/zip";
 import { PhoneFrame } from "@/components/PhoneFrame";
@@ -84,6 +86,7 @@ export default function DemoPage() {
       await runSamplePrecomputed(units, selectedLangs, (lang, prog) => {
         setProgress((prev) => ({ ...prev, [lang]: prog }));
       });
+      markGuideStep("demo_localized");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load sample locales");
     } finally {
@@ -101,6 +104,7 @@ export default function DemoPage() {
       await runTranslation(units, selectedLangs, ["UPI", "OTP", "Cartly", "GPay", "PhonePe", "Paytm"], "sample", (lang, prog) => {
         setProgress((prev) => ({ ...prev, [lang]: prog }));
       });
+      markGuideStep("demo_localized");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Translation failed");
     } finally {
@@ -185,6 +189,7 @@ export default function DemoPage() {
 
   const handleDownload = async () => {
     const { translations, stats, flagged_keys } = buildTranslationPayload();
+    markGuideStep("pr_or_pack");
     try {
       const built = await buildOutputsApi("json", "locales/en.json", enRaw, translations, stats, flagged_keys);
       await downloadLanguagePackZip(built.files, built.report_md, "cartly-bhashakit-pack.zip");
@@ -205,6 +210,7 @@ export default function DemoPage() {
       const built = await buildOutputsApi("json", "locales/en.json", enRaw, translations, stats, flagged_keys);
       const pr = await openSamplePrApi(translations, built.report_md);
       setPrUrl(pr.pr_url);
+      markGuideStep("pr_or_pack");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not open PR");
     } finally {
@@ -229,6 +235,35 @@ export default function DemoPage() {
         <div className="flex items-center gap-2 font-mono text-[11px] text-[#7C7972]">
           <span className="rounded-md border border-[#E6E3DC] bg-white px-2.5 py-1">Glossary: UPI, OTP, Cartly</span>
         </div>
+      </div>
+
+      {/* Dynamic Next-Step Guidance Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6E3DC] bg-white px-4 py-2.5 text-xs">
+        <div className="flex items-center gap-2.5">
+          <span className="rounded-md bg-[#FDF2EE] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C84B1F] tabular-nums">
+            {prUrl ? "Step 3 / 3" : allDone ? "Step 2 / 3" : "Step 1 / 3"}
+          </span>
+          <span className="text-[#57554F]">
+            {prUrl ? (
+              <>
+                Live PR opened! Edit any string inline below to teach Translation Memory, or test the deterministic guardrails.
+              </>
+            ) : allDone ? (
+              <>
+                Switch the phone preview to <strong className="text-[#141413]">Tamil</strong> or{" "}
+                <strong className="text-[#141413]">Pseudo-L10n (+35%)</strong>, then click{" "}
+                <strong className="text-[#C84B1F]">Open PR</strong> to ship live to GitHub.
+              </>
+            ) : (
+              <>
+                Click <strong className="text-[#141413]">Make it Bharat-ready</strong> to localize all {units.length || 82} Cartly strings into your chosen languages.
+              </>
+            )}
+          </span>
+        </div>
+        <Link href="/model#guard-sandbox" className="shrink-0 font-mono text-[11px] font-semibold text-[#C84B1F] hover:underline">
+          Try to break the guard →
+        </Link>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
