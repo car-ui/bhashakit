@@ -1,5 +1,7 @@
 # BhashaKit — Make Any App Speak Bharat
 
+> **Live App:** [https://bhashakit.vercel.app](https://bhashakit.vercel.app) · **Live API:** [https://bhashakit-api.onrender.com/api/health](https://bhashakit-api.onrender.com/api/health) · **Live PR Target Repo:** [car-ui/bhashakit-demo-shop](https://github.com/car-ui/bhashakit-demo-shop)
+
 Make any web, Flutter, or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) in one click — with zero broken placeholders, automated script/glossary/ICU verification, human-in-the-loop fuzzy Translation Memory, an AI-agent MCP server, and Adaption multi-model `chrF` Minimum Bayes Risk (MBR) consensus reaching **73.26 chrF** (**100.0%** placeholder & script safe, all 6 languages > 70 chrF).
 
 ![BhashaKit Landing Page — Interactive 6-Language Localization Diff Preview](docs/screenshots/home.png)
