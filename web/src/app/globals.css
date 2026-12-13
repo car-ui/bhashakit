@@ -1,5 +1,63 @@
 @import "tailwindcss";
 
+:root {
+  --bg-canvas: #F8F7F4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2F0EA;
+  --border-hairline: #E6E3DC;
+  --ink-primary: #141413;
+  --ink-secondary: #57554F;
+  --ink-muted: #7C7972;
+  --accent-vermilion: #C84B1F;
+  --accent-vermilion-hover: #A93D17;
+  --accent-emerald: #0F6E56;
+}
+
 body {
-  font-family: var(--font-latin), var(--font-deva), var(--font-beng), var(--font-taml), var(--font-telu), var(--font-knda), system-ui, sans-serif;
+  font-family:
+    var(--font-latin),
+    var(--font-deva),
+    var(--font-beng),
+    var(--font-taml),
+    var(--font-telu),
+    var(--font-knda),
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono-code), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-architectural-grid {
+  background-image: radial-gradient(rgba(20, 20, 19, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom subtle scrollbars for dense code/table panes */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6D3CB;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B4AA;
 }

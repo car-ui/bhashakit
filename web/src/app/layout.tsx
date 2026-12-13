@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
 import {
-  Noto_Sans,
+  JetBrains_Mono,
   Noto_Sans_Bengali,
   Noto_Sans_Devanagari,
   Noto_Sans_Kannada,
   Noto_Sans_Tamil,
   Noto_Sans_Telugu,
+  Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 
-const notoSans = Noto_Sans({ subsets: ["latin"], variable: "--font-latin", weight: ["400", "500", "600", "700"] });
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-latin",
+  weight: ["400", "500", "600", "700", "800"],
+});
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono-code",
+  weight: ["400", "500", "600", "700"],
+});
 const notoDeva = Noto_Sans_Devanagari({ subsets: ["devanagari"], variable: "--font-deva", weight: ["400", "500", "600", "700"] });
 const notoBeng = Noto_Sans_Bengali({ subsets: ["bengali"], variable: "--font-beng", weight: ["400", "500", "600", "700"] });
 const notoTaml = Noto_Sans_Tamil({ subsets: ["tamil"], variable: "--font-taml", weight: ["400", "500", "600", "700"] });
@@ -19,18 +29,19 @@ const notoKnda = Noto_Sans_Kannada({ subsets: ["kannada"], variable: "--font-knd
 
 export const metadata: Metadata = {
   title: "BhashaKit — Make any app speak Bharat",
-  description: "One-click Indian language localization for web and Android apps with automated placeholder & script checks.",
+  description:
+    "Deterministic Indian language localization for web, Flutter, and Android apps with Adaption multi-model chrF MBR consensus and automated placeholder safety.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${notoSans.variable} ${notoDeva.variable} ${notoBeng.variable} ${notoTaml.variable} ${notoTelu.variable} ${notoKnda.variable}`}
+      className={`${jakarta.variable} ${jetbrains.variable} ${notoDeva.variable} ${notoBeng.variable} ${notoTaml.variable} ${notoTelu.variable} ${notoKnda.variable}`}
     >
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+      <body className="min-h-screen bg-[#F8F7F4] text-[#141413] antialiased selection:bg-[#C84B1F]/15 selection:text-[#141413]">
         <Navbar />
-        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>
+        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
       </body>
     </html>
   );
