@@ -244,7 +244,7 @@ export default function ModelPage() {
       {/* Accuracy Progression + Per-Language Heatmap */}
       {hasSystems && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-[#E6E3DC] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.03)] lg:col-span-6">
+          <div className="min-w-0 rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)] sm:p-6 lg:col-span-6">
             <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C84B1F]">
               +29.52 chrF Total Lift
             </div>
@@ -283,7 +283,7 @@ export default function ModelPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#E6E3DC] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.03)] lg:col-span-6">
+          <div className="min-w-0 rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)] sm:p-6 lg:col-span-6">
             <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0F6E56]">
               All 6 Languages &gt; 70 chrF
             </div>
@@ -344,7 +344,7 @@ export default function ModelPage() {
       )}
 
       {/* Full 21-System Leaderboard */}
-      <div className="rounded-2xl border border-[#E6E3DC] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+      <div className="min-w-0 rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)] sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">

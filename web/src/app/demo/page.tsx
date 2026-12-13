@@ -239,8 +239,8 @@ export default function DemoPage() {
 
       {/* Dynamic Next-Step Guidance Strip */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6E3DC] bg-white px-4 py-2.5 text-xs">
-        <div className="flex items-center gap-2.5">
-          <span className="rounded-md bg-[#FDF2EE] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C84B1F] tabular-nums">
+        <div className="flex items-start gap-2.5 sm:items-center">
+          <span className="shrink-0 whitespace-nowrap rounded-md bg-[#FDF2EE] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C84B1F] tabular-nums">
             {prUrl ? "Step 3 / 3" : allDone ? "Step 2 / 3" : "Step 1 / 3"}
           </span>
           <span className="text-[#57554F]">

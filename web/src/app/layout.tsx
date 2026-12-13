@@ -40,9 +40,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       className={`${jakarta.variable} ${jetbrains.variable} ${notoDeva.variable} ${notoBeng.variable} ${notoTaml.variable} ${notoTelu.variable} ${notoKnda.variable}`}
     >
-      <body className="min-h-screen bg-[#F8F7F4] text-[#141413] antialiased selection:bg-[#C84B1F]/15 selection:text-[#141413]">
+      <body className="min-h-screen overflow-x-clip bg-[#F8F7F4] text-[#141413] antialiased selection:bg-[#C84B1F]/15 selection:text-[#141413]">
         <Navbar />
-        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
+        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">{children}</main>
         <JudgeGuide />
       </body>
     </html>

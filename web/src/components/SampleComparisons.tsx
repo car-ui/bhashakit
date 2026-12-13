@@ -70,7 +70,7 @@ export function SampleComparisons({ examples }: { examples: EvalExample[] }) {
           const allEntries = Object.entries(ex.outputs);
           const summaryRows = KEY_SYSTEMS.filter((ks) => ex.outputs[ks.id] !== undefined);
           return (
-            <div key={`${ex.lang}-${idx}`} className="flex flex-col justify-between rounded-xl border border-[#E6E3DC] bg-[#FAFAF8] p-4 text-xs">
+            <div key={`${ex.lang}-${idx}`} className="flex min-w-0 flex-col justify-between rounded-xl border border-[#E6E3DC] bg-[#FAFAF8] p-4 text-xs">
               <div>
                 <div className="flex items-start justify-between gap-2 border-b border-[#ECEAE3] pb-2.5">
                   <div className="font-semibold text-[#141413]">{ex.en}</div>
