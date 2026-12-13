@@ -9,7 +9,7 @@ Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `t
 - **Placeholder & glossary protection:** Masks `{{var}}`, `%1$s`, `<xliff:g>`, HTML/Trans tags, URLs, emails, and newlines (`mask.py`), and enforces protected terms (`UPI`, `OTP`, brand names).
 - **Pre-flight i18n audit:** Detects concatenation/unmasked variable risks and suggests glossary terms before translation (`audit.py`).
 - **30k Hybrid BM25 few-shot retrieval:** Word + bigram + stem-prefix + placeholder-aware BM25 retrieval (`fewshot.py`) across 30,149 cleaned open-source Indic UI pairs.
-- **Multi-Model `chrF` MBR Consensus:** Runs parallel inference across Adaption models (`deepseek-v4-flash`, `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash-1017`, `qwen-SEA-LION-v5-397b-a17b-plus` in fast 5-model live mode at **72.68 chrF**, and full 8-model Adaption suite including `stack/bhashakit-indic-ui` at **72.96 chrF**).
+- **Multi-Model `chrF` MBR Consensus:** Runs parallel inference across Adaption models (`deepseek-v4-flash`, `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash-1017`, `qwen-SEA-LION-v5-397b-a17b-plus` in fast 5-model live mode at **72.68 chrF**, full 8-model pure Adaption MBR incl. `stack/bhashakit-indic-ui` at **72.96 chrF**, and 8-model hybrid Adaption + Sarvam-4B UI LoRA MBR at **73.26 chrF**).
 - **Automated verification & batched auto-fix:** Checks placeholder multisets, target Unicode script (`>= 60%` ignoring uppercase acronyms), non-English output, glossary terms, ICU plural categories, and UI length bounds, with per-string confidence scoring, batched retry, and fallback routing.
 - **Human-in-the-Loop Fuzzy TM & Exports:** SQLite/Postgres exact + fuzzy Translation Memory (`tm.py` + `/api/tm/stats` + `POST /api/tm/feedback`, prioritizing `human-verified` edits in future prompts), JSX/TSX hardcoded-string scanner (`scan-code`), stdio **MCP Server** (`python -m bhashakit.mcp_server`), live Cartly demo preview, `/model` live playground, `.zip` pack with `REPORT.md`, and GitHub PR creation.
 
@@ -18,22 +18,22 @@ Make any web or Android app speak 6 Indian languages (`hi`, `bn`, `mr`, `te`, `t
 ## Architecture
 
 ```text
-GitHub Repo / File Upload / Paste
+GitHub Repo / File Upload / Paste / Raw JSX-TSX
   │
   ▼
-Extractors (JSON / Android XML / XLIFF 1.2) + Pre-flight Audit
+Extractors (JSON / Flutter .arb / Android XML / XLIFF 1.2 / JSX Scanner) + Pre-flight Audit
   │
   ▼
-Mask Placeholders + 30k Hybrid BM25 Few-Shot Retrieval + TM Lookup
+Mask Placeholders + 30k Hybrid BM25 Few-Shot Retrieval + Exact & Fuzzy TM Lookup
   │
   ▼
-Adaption Inference (Single Model / 5-Model chrF MBR Consensus / Adaptive Stack)
+Adaption Inference (Single Model / Multi-Model chrF MBR Consensus / Adaptive Stack)
   │
   ▼
 Automated Checks (Placeholder, Script, Glossary, ICU, Length) + Batched Auto-Fix
   │
   ▼
-Live Preview / Download .zip + REPORT.md / GitHub PR / CLI CI Gate
+Live Preview (+ Pseudo-L10n +35%) / .zip + REPORT.md / GitHub PR / CLI CI Gate / MCP Server
 ```
 
 ---
@@ -145,11 +145,11 @@ python -m bhashakit.mcp_server
 | `POST` | `/api/tm/feedback` | Save verified human-in-the-loop edits into Translation Memory |
 | `POST` | `/api/scan-code` | Scan React/Next.js JSX/TSX source for hardcoded UI strings |
 | `GET` | `/api/sample` | Bundled Cartly sample `en.json` units |
-| `POST` | `/api/extract` | Parse JSON / Android XML / XLIFF + run pre-flight audit |
+| `POST` | `/api/extract` | Parse JSON / Flutter `.arb` / Android XML / XLIFF + run pre-flight audit |
 | `POST` | `/api/repo/scan` | Scan a public GitHub repo for locale files |
 | `POST` | `/api/repo/extract` | Fetch and extract a locale file from a public GitHub repo |
 | `POST` | `/api/translate` | Translate units (single model or `consensus: true` 5-model MBR) with TM cache & auto-fix |
-| `POST` | `/api/build` | Rebuild translated JSON / Android XML / XLIFF files |
+| `POST` | `/api/build` | Rebuild translated JSON / Flutter `.arb` / Android XML / XLIFF files |
 | `POST` | `/api/pr` | Open a localization Pull Request on the demo repository |
 
 ---
@@ -163,16 +163,17 @@ python -m bhashakit.mcp_server
 ```text
 bhashakit/
 ├── api/
-│   ├── app/            # FastAPI routes, schemas, rate limiter
-│   ├── bhashakit/      # Extractors, builders, mask, checks, fewshot, consensus, pipeline, tm, cli
+│   ├── app/            # FastAPI routes, schemas, thread-safe rate limiter, /api/metrics
+│   ├── bhashakit/      # Extractors/builders (JSON/ARB/XML/XLIFF), mask, checks, fewshot, consensus, tm, scan_jsx, pseudoloc, mcp_server, cli
 │   └── tests/          # Pytest unit & integration suite (45 tests)
 ├── web/
-│   ├── src/app/        # Landing, /demo, /translate, /model pages
+│   ├── src/app/        # Landing, /demo (+ Pseudo-L10n), /translate (+ Scan JSX), /model (+ Live Playground)
 │   ├── src/data/       # Exported eval.json (21 systems)
-│   └── e2e/            # Playwright E2E suite
-└── ml/
-    ├── data/           # Cleaned datasets, eval.jsonl, runs.json, SOURCES.md
-    └── out/            # Per-system 300-row prediction files (.jsonl)
+│   └── e2e/            # Playwright E2E suite (5 tests)
+├── ml/
+│   ├── data/           # Cleaned datasets, eval.jsonl, runs.json, SOURCES.md
+│   └── out/            # Per-system 300-row prediction files (.jsonl)
+└── docker-compose.yml  # One-command full-stack container setup
 ```
 
 ---
@@ -208,12 +209,13 @@ pnpm dev
 
 ### 3. Tests & Build
 ```bash
-# API tests (40 tests)
+# API tests (45 tests)
 cd api
 FAKE_LLM=1 pytest -v
 
-# Web production build & Playwright E2E (with API on :8000 and web on :3000)
+# Web lint, production build & Playwright E2E (with API on :8000 and web on :3000)
 cd ../web
+pnpm lint
 pnpm build
 BASE_URL=http://127.0.0.1:3000 pnpm exec playwright test --reporter=list
 ```
