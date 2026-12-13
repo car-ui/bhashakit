@@ -1,7 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { INDIC_LANGUAGES } from "@/lib/api";
+import { useEffect, useMemo, useState } from "react";
+import {
+  CheckApiResponse,
+  INDIC_LANGUAGES,
+  checkTranslationApi,
+  translateBatchApi,
+} from "@/lib/api";
 import { markGuideStep } from "@/lib/guide";
 
 interface AttackPreset {
@@ -22,7 +27,7 @@ const PRESETS: AttackPreset[] = [
     source: "Pay ₹{{amount}} via UPI",
     candidate: "UPI से भुगतान करें",
     glossary: "UPI",
-    maxLen: 40,
+    maxLen: 45,
   },
   {
     id: "glossary_leak",
@@ -93,10 +98,20 @@ interface CheckTrace {
   detail: string;
 }
 
-function evaluateGuard(source: string, candidate: string, lang: string, glossaryRaw: string, maxLen: number) {
+const CHECK_LABELS: Record<string, string> = {
+  placeholders_ok: "Placeholder Multiset",
+  script_ok: "Target Script",
+  glossary_kept: "Glossary Lock",
+  icu_syntax: "ICU MessageFormat",
+  too_long: "UI Length Bound",
+  not_empty: "Non-Empty Output",
+  not_english: "Non-English Translation",
+  newlines_ok: "Newline Integrity",
+};
+
+function evaluateGuardLocal(source: string, candidate: string, lang: string, glossaryRaw: string, maxLen: number) {
   const checks: CheckTrace[] = [];
 
-  // 1. Placeholders multiset
   const srcPh = extractPlaceholders(source);
   const candPh = extractPlaceholders(candidate);
   const phOk = srcPh.length === candPh.length && srcPh.every((p, i) => p === candPh[i]);
@@ -109,10 +124,9 @@ function evaluateGuard(source: string, candidate: string, lang: string, glossary
         ? "No interpolation tokens in source string."
         : phOk
           ? `Exact match: ${srcPh.join(", ")} preserved verbatim.`
-          : `Mismatch — expected [${srcPh.join(", ") || "none"}], got [${candPh.join(", ") || "none"}]. Shipping this would break runtime interpolation.`,
+          : `Mismatch — expected [${srcPh.join(", ") || "none"}], got [${candPh.join(", ") || "none"}].`,
   });
 
-  // 2. Target Indic Unicode script ratio (>= 60% of letters outside placeholders/glossary)
   const glossaryTerms = glossaryRaw
     .split(",")
     .map((s) => s.trim())
@@ -140,10 +154,9 @@ function evaluateGuard(source: string, candidate: string, lang: string, glossary
     severity: "hard",
     detail: scriptOk
       ? `${ratio}% ${range.name} characters (threshold ≥ 60%).`
-      : `Only ${ratio}% ${range.name} letters (need ≥ 60%) — catches untranslated English or Romanized Hinglish leaks.`,
+      : `Only ${ratio}% ${range.name} letters (need ≥ 60%).`,
   });
 
-  // 3. Glossary Lock
   const requiredTerms = glossaryTerms.filter((t) => source.includes(t));
   const missingTerms = requiredTerms.filter((t) => !candidate.includes(t));
   const glossaryOk = missingTerms.length === 0;
@@ -155,11 +168,10 @@ function evaluateGuard(source: string, candidate: string, lang: string, glossary
       requiredTerms.length === 0
         ? "No locked glossary terms present in source."
         : glossaryOk
-          ? `All locked brand/domain terms kept verbatim: ${requiredTerms.join(", ")}.`
-          : `Missing locked term(s): ${missingTerms.join(", ")} — LLM transliterated or dropped protected terms.`,
+          ? `All locked terms kept verbatim: ${requiredTerms.join(", ")}.`
+          : `Missing locked term(s): ${missingTerms.join(", ")}.`,
   });
 
-  // 4. ICU Plural / Select syntax
   const hasIcu = /\{[a-zA-Z0-9_]+,\s*(plural|select|selectordinal),/.test(source);
   if (hasIcu) {
     let depth = 0;
@@ -175,25 +187,24 @@ function evaluateGuard(source: string, candidate: string, lang: string, glossary
     const keywordOk = /\{[a-zA-Z0-9_]+,\s*(plural|select|selectordinal),/.test(candidate);
     const icuOk = balanced && keywordOk;
     checks.push({
-      name: "ICU MessageFormat Syntax",
+      name: "ICU MessageFormat",
       ok: icuOk,
       severity: "hard",
       detail: icuOk
-        ? "Balanced braces and preserved ICU plural/select keywords."
+        ? "Balanced braces and preserved ICU keywords."
         : !keywordOk
-          ? "ICU keyword (`plural`/`select`) was translated or corrupted — causes i18next/Intl parser crash."
-          : "Unbalanced `{` / `}` braces in ICU block — rejected before build.",
+          ? "ICU keyword (plural/select) was translated or corrupted."
+          : "Unbalanced ICU braces in translation.",
     });
   } else {
     checks.push({
-      name: "ICU MessageFormat Syntax",
+      name: "ICU MessageFormat",
       ok: true,
       severity: "hard",
-      detail: "Plain UI string (no ICU plural block required).",
+      detail: "Plain UI string (no ICU block required).",
     });
   }
 
-  // 5. UI Length Bound
   const len = candidate.trim().length;
   const lenOk = maxLen <= 0 || len <= maxLen;
   checks.push({
@@ -202,35 +213,15 @@ function evaluateGuard(source: string, candidate: string, lang: string, glossary
     severity: "warn",
     detail: lenOk
       ? `${len} / ${maxLen} chars — fits cleanly inside UI control.`
-      : `${len} chars exceeds ${maxLen}-char budget (+${Math.round(((len - maxLen) / maxLen) * 100)}%) — triggers concise retry & review flag.`,
+      : `${len} chars exceeds ${maxLen}-char budget — triggers concise retry.`,
   });
 
   const hardFails = checks.filter((c) => !c.ok && c.severity === "hard");
   const warnFails = checks.filter((c) => !c.ok && c.severity === "warn");
+  const status: "FLAGGED" | "WARN" | "PASS" =
+    hardFails.length > 0 ? "FLAGGED" : warnFails.length > 0 ? "WARN" : "PASS";
 
-  const verdict =
-    hardFails.length > 0
-      ? {
-          status: "FLAGGED" as const,
-          title: "Blocked by deterministic guard — Auto-fix retry triggered (English fallback kept if unresolved)",
-          tone: "border-rose-200 bg-rose-50 text-rose-950",
-          badge: "bg-rose-700 text-white",
-        }
-      : warnFails.length > 0
-        ? {
-            status: "WARN" as const,
-            title: "Safe to render, but flagged for UI truncation — concise retry suggested",
-            tone: "border-amber-200 bg-amber-50 text-amber-950",
-            badge: "bg-amber-600 text-white",
-          }
-        : {
-            status: "PASS" as const,
-            title: "All deterministic checks passed — Verified & ready to ship in PR",
-            tone: "border-emerald-200 bg-emerald-50 text-emerald-950",
-            badge: "bg-[#0F6E56] text-white",
-          };
-
-  return { checks, verdict };
+  return { checks, status };
 }
 
 export function GuardSandbox() {
@@ -241,6 +232,10 @@ export function GuardSandbox() {
   const [glossary, setGlossary] = useState<string>(PRESETS[0].glossary);
   const [maxLen, setMaxLen] = useState<number>(PRESETS[0].maxLen);
 
+  const [apiResult, setApiResult] = useState<CheckApiResponse | null>(null);
+  const [fixing, setFixing] = useState(false);
+  const [fixNote, setFixNote] = useState("");
+
   const selectPreset = (p: AttackPreset) => {
     setActivePreset(p.id);
     setLang(p.lang);
@@ -248,33 +243,159 @@ export function GuardSandbox() {
     setCandidate(p.candidate);
     setGlossary(p.glossary);
     setMaxLen(p.maxLen);
+    setFixNote("");
     markGuideStep("guard_tested");
   };
 
-  const { checks, verdict } = useMemo(
-    () => evaluateGuard(source, candidate, lang, glossary, maxLen),
+  // Call the real Python POST /api/check engine with subtle debounce; gracefully keep local mirror if offline
+  useEffect(() => {
+    const cleanSrc = source.trim();
+    if (!cleanSrc) return;
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => {
+      const gList = glossary
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      checkTranslationApi(lang, cleanSrc, candidate, gList, maxLen > 0 ? maxLen : null, ctrl.signal)
+        .then((res) => setApiResult(res))
+        .catch(() => setApiResult(null));
+    }, 150);
+    return () => {
+      window.clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [lang, source, candidate, glossary, maxLen]);
+
+  const localEval = useMemo(
+    () => evaluateGuardLocal(source, candidate, lang, glossary, maxLen),
     [source, candidate, lang, glossary, maxLen],
   );
+
+  // Use real Python checks when API responded, otherwise instant local mirror
+  const displayChecks: CheckTrace[] = useMemo(() => {
+    if (!apiResult) return localEval.checks;
+    const priorityOrder = ["placeholders_ok", "script_ok", "glossary_kept", "icu_syntax", "too_long"];
+    const byName = new Map(apiResult.checks.map((c) => [c.name, c]));
+    const picked: CheckTrace[] = [];
+    for (const key of priorityOrder) {
+      const c = byName.get(key);
+      if (c) {
+        picked.push({
+          name: CHECK_LABELS[key] || key,
+          ok: c.ok,
+          severity: c.severity === "warn" ? "warn" : "hard",
+          detail: c.detail || "Verified by Python checks.py.",
+        });
+      }
+    }
+    // Also surface any extra failing check (e.g. not_empty / not_english / newlines_ok)
+    for (const c of apiResult.checks) {
+      if (!priorityOrder.includes(c.name) && !c.ok) {
+        picked.push({
+          name: CHECK_LABELS[c.name] || c.name,
+          ok: false,
+          severity: c.severity === "warn" ? "warn" : "hard",
+          detail: c.detail || "Failed deterministic check.",
+        });
+      }
+    }
+    return picked.length > 0 ? picked : localEval.checks;
+  }, [apiResult, localEval.checks]);
+
+  const status: "FLAGGED" | "WARN" | "PASS" = apiResult
+    ? apiResult.status === "flagged"
+      ? "FLAGGED"
+      : apiResult.status === "warn"
+        ? "WARN"
+        : "PASS"
+    : localEval.status;
+
+  const verdict =
+    status === "FLAGGED"
+      ? {
+          title: "Blocked by deterministic guard — Auto-fix retry triggered (English fallback kept if unresolved)",
+          tone: "border-rose-200 bg-rose-50 text-rose-950",
+          badge: "bg-rose-700 text-white",
+        }
+      : status === "WARN"
+        ? {
+            title: "Safe to render, but flagged for UI truncation — concise retry suggested",
+            tone: "border-amber-200 bg-amber-50 text-amber-950",
+            badge: "bg-amber-600 text-white",
+          }
+        : {
+            title: "All deterministic checks passed — Verified & ready to ship in PR",
+            tone: "border-emerald-200 bg-emerald-50 text-emerald-950",
+            badge: "bg-[#0F6E56] text-white",
+          };
+
+  const handleAutoFix = async () => {
+    const cleanSrc = source.trim();
+    if (!cleanSrc) return;
+    setFixing(true);
+    setFixNote("");
+    const gList = glossary
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const t0 = performance.now();
+    try {
+      const res = await translateBatchApi(
+        lang,
+        [
+          {
+            key: "sandbox.repair",
+            path: ["sandbox", "repair"],
+            text: cleanSrc,
+            context: maxLen <= 20 ? "button" : "text",
+            max_len: maxLen > 0 ? maxLen : null,
+            icu: null,
+          },
+        ],
+        gList,
+        "real",
+      );
+      const repaired = res.results[0];
+      if (repaired && repaired.translation) {
+        const ms = Math.round(performance.now() - t0);
+        setCandidate(repaired.translation);
+        setActivePreset("repaired");
+        setFixNote(`Repaired live by ${repaired.model} in ${ms} ms`);
+        markGuideStep("guard_tested");
+      }
+    } catch (err) {
+      setFixNote(err instanceof Error ? `Auto-fix error: ${err.message}` : "Live API unavailable");
+    } finally {
+      setFixing(false);
+    }
+  };
 
   return (
     <section
       id="guard-sandbox"
-      className="scroll-mt-20 rounded-2xl border border-[#E6E3DC] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.03)]"
+      className="scroll-mt-20 rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)] sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C84B1F]">
-            Glass-Box Verification · Zero-Latency Sandbox
+            Glass-Box Verification · Real Backend Guard + Live Repair
           </div>
           <h2 className="mt-1 text-base font-bold text-[#141413]">
             Try to Break the Guard: Deterministic i18n Safety Trace
           </h2>
           <p className="mt-0.5 text-xs text-[#7C7972]">
-            Click a broken-LLM failure scenario or edit the candidate translation yourself to see why BhashaKit ships 100% placeholder-safe files.
+            Click a broken-LLM scenario or edit the translation yourself — then hit <strong>Auto-Fix with Adaption AI</strong> to watch BhashaKit repair it live.
           </p>
         </div>
-        <span className="rounded-lg border border-[#E6E3DC] bg-[#F8F7F4] px-2.5 py-1 font-mono text-[10px] font-medium text-[#57554F]">
-          Mirrors api/bhashakit/checks.py
+        <span
+          className={`rounded-lg border px-2.5 py-1 font-mono text-[10px] font-semibold ${
+            apiResult
+              ? "border-emerald-200 bg-emerald-50 text-[#0F6E56]"
+              : "border-[#E6E3DC] bg-[#F8F7F4] text-[#57554F]"
+          }`}
+        >
+          {apiResult ? "Live POST /api/check (Python)" : "Local mirror (checks.py)"}
         </span>
       </div>
 
@@ -311,6 +432,7 @@ export function GuardSandbox() {
             onChange={(e) => {
               setActivePreset("custom");
               setSource(e.target.value);
+              setFixNote("");
               markGuideStep("guard_tested");
             }}
             className="w-full rounded-xl border border-[#DCD8CF] bg-[#FAFAF8] px-3 py-2 font-mono text-xs text-[#141413] focus:border-[#141413] focus:bg-white focus:outline-none"
@@ -326,6 +448,7 @@ export function GuardSandbox() {
             onChange={(e) => {
               setActivePreset("custom");
               setCandidate(e.target.value);
+              setFixNote("");
               markGuideStep("guard_tested");
             }}
             className="w-full rounded-xl border border-[#DCD8CF] bg-[#FAFAF8] px-3 py-2 text-xs text-[#141413] focus:border-[#141413] focus:bg-white focus:outline-none"
@@ -339,6 +462,7 @@ export function GuardSandbox() {
             value={lang}
             onChange={(e) => {
               setLang(e.target.value);
+              setFixNote("");
               markGuideStep("guard_tested");
             }}
             className="w-full rounded-xl border border-[#DCD8CF] bg-[#FAFAF8] px-2.5 py-2 text-xs text-[#141413] focus:border-[#141413] focus:bg-white focus:outline-none"
@@ -352,22 +476,52 @@ export function GuardSandbox() {
         </div>
       </div>
 
-      {/* Verdict banner */}
-      <div className={`mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 text-xs ${verdict.tone}`}>
-        <div className="flex items-center gap-2.5">
-          <span className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider ${verdict.badge}`}>
-            {verdict.status}
+      {/* Verdict banner + Live Auto-Fix CTA */}
+      <div className={`mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs ${verdict.tone}`}>
+        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+          <span className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider ${verdict.badge}`}>
+            {status}
           </span>
           <span className="font-semibold">{verdict.title}</span>
+          {fixNote && (
+            <span className="rounded-md bg-white/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0F6E56]">
+              {fixNote}
+            </span>
+          )}
         </div>
-        <span className="font-mono text-[11px] opacity-80 tabular-nums">
-          {checks.filter((c) => c.ok).length}/{checks.length} checks passed
-        </span>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <span className="font-mono text-[11px] opacity-80 tabular-nums">
+            {displayChecks.filter((c) => c.ok).length}/{displayChecks.length} checks passed
+          </span>
+          {status !== "PASS" && (
+            <button
+              type="button"
+              onClick={handleAutoFix}
+              disabled={fixing}
+              className="rounded-lg bg-[#141413] px-3 py-1.5 font-mono text-[11px] font-semibold text-white transition-colors hover:bg-[#2B2B28] disabled:opacity-50"
+            >
+              {fixing ? "Repairing..." : "Auto-Fix with Adaption AI"}
+            </button>
+          )}
+        </div>
       </div>
+
+      {apiResult && apiResult.tokens.length > 0 && (
+        <div className="mt-2.5 flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#7C7972]">
+          <span>Masked form:</span>
+          <code className="rounded bg-[#F2F0EA] px-2 py-0.5 text-[#141413]">{apiResult.masked_source}</code>
+          <span>Locked tokens:</span>
+          {apiResult.tokens.map((tok, i) => (
+            <code key={i} className="rounded border border-[#F2CEC1] bg-[#FDF2EE] px-1.5 py-0.5 text-[#A93D17]">
+              {tok}
+            </code>
+          ))}
+        </div>
+      )}
 
       {/* Step-by-step deterministic trace */}
       <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
-        {checks.map((c) => (
+        {displayChecks.map((c) => (
           <div
             key={c.name}
             className={`rounded-xl border p-3 text-xs ${

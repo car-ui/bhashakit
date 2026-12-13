@@ -163,3 +163,27 @@ export async function scanCodeApi(
 }> {
   return postJson("/api/scan-code", { filename, content });
 }
+
+export interface CheckApiResponse {
+  ok: boolean;
+  status: "ok" | "warn" | "flagged";
+  confidence: number;
+  masked_source: string;
+  tokens: string[];
+  checks: CheckOut[];
+}
+
+export async function checkTranslationApi(
+  lang: string,
+  source_text: string,
+  translation: string,
+  glossary: string[] = [],
+  max_len: number | null = null,
+  signal?: AbortSignal,
+): Promise<CheckApiResponse> {
+  return postJson<CheckApiResponse>(
+    "/api/check",
+    { lang, source_text, translation, glossary, max_len },
+    signal,
+  );
+}

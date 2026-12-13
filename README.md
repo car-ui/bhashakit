@@ -19,7 +19,7 @@ Paste any public GitHub repo URL, upload or paste `i18next`/`next-intl` JSON, **
 ![Translate Repo Workbench — 4 i18n Formats and JSX/TSX Scanner](docs/screenshots/translate.png)
 
 ### 3. Glass-Box `"Try to Break the Guard"` Sandbox (`/model#guard-sandbox`)
-Test BhashaKit's deterministic guardrail engine live against broken-LLM failure modes (*dropped `{{amount}}` placeholder*, *translated locked `UPI` glossary*, *Hinglish/Latin script leak*, *corrupted ICU plural syntax*, *3× button overflow*) or type your own adversarial string to inspect the 5-check safety trace in real time.
+Test BhashaKit's real Python deterministic guardrail engine (`POST /api/check`) live against broken-LLM failure modes (*dropped `{{amount}}` placeholder*, *translated locked `UPI` glossary*, *Hinglish/Latin script leak*, *corrupted ICU plural syntax*, *3× button overflow*) — then click **Auto-Fix with Adaption AI** to watch BhashaKit repair the broken string and flip every check to `PASS` live.
 
 ![Try to Break the Guard — Deterministic i18n Safety Trace](docs/screenshots/guard-sandbox.png)
 
@@ -174,6 +174,7 @@ python -m bhashakit.mcp_server
 | `GET` | `/api/tm/stats` | Translation Memory entry count and per-language breakdown |
 | `POST` | `/api/tm/feedback` | Save verified human-in-the-loop edits into Translation Memory |
 | `POST` | `/api/scan-code` | Scan React/Next.js JSX/TSX source for hardcoded UI strings |
+| `POST` | `/api/check` | Run deterministic placeholder, Indic script, glossary, ICU, and length checks over HTTP |
 | `GET` | `/api/sample` | Bundled Cartly sample `en.json` units |
 | `POST` | `/api/extract` | Parse JSON / Flutter `.arb` / Android XML / XLIFF + run pre-flight audit |
 | `POST` | `/api/repo/scan` | Scan a public GitHub repo for locale files |
@@ -195,7 +196,7 @@ bhashakit/
 ├── api/
 │   ├── app/              # FastAPI routes, schemas, thread-safe rate limiter, /api/metrics
 │   ├── bhashakit/        # Extractors/builders (JSON/ARB/XML/XLIFF), mask, checks, fewshot, consensus, tm, scan_jsx, pseudoloc, mcp_server, cli
-│   └── tests/            # Pytest unit & integration suite (45 tests)
+│   └── tests/            # Pytest unit & integration suite (49 tests)
 ├── web/
 │   ├── src/app/          # Landing (interactive split diff), /demo (+ Pseudo-L10n & Open PR), /translate (+ Scan JSX), /model (+ Live Playground & Guard Sandbox)
 │   ├── src/components/   # JudgeGuide, GuardSandbox, LivePlayground, SampleComparisons, PhoneFrame, DiffPreview, ReviewTable
@@ -242,7 +243,7 @@ pnpm dev
 
 #### 3. Tests & Build
 ```bash
-# API tests (45 tests)
+# API tests (49 tests)
 cd api
 FAKE_LLM=1 pytest -v
 
