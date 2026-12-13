@@ -5,6 +5,8 @@ import os
 import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 from .audit import audit_units
 from .build_android import build_android
 from .build_arb import build_arb
@@ -343,6 +345,7 @@ def cmd_doctor(_args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    load_dotenv()
     parser = argparse.ArgumentParser(prog="bhashakit", description="BhashaKit Indic UI localization CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
