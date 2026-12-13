@@ -1,4 +1,5 @@
 import os
+import re
 import threading
 import time
 import uuid
@@ -17,7 +18,7 @@ from bhashakit.build_android import build_android, output_android_path
 from bhashakit.build_arb import build_arb, output_arb_path
 from bhashakit.build_json import build_json, output_json_path
 from bhashakit.build_xliff import build_xliff, output_xliff_path
-from bhashakit.checks import has_blocking_failure, run_checks
+from bhashakit.checks import compute_confidence, has_blocking_failure, has_too_long, run_checks
 from bhashakit.detect import UnsupportedFormat, detect_format
 from bhashakit.extract_android import extract_android
 from bhashakit.extract_arb import extract_arb
@@ -38,6 +39,8 @@ from .ratelimit import rate_limiter
 from .schemas import (
     BuildRequest,
     BuildResponse,
+    CheckRequest,
+    CheckResponse,
     ExtractRequest,
     ExtractResponse,
     PRRequest,
@@ -199,6 +202,74 @@ def tm_feedback_endpoint(req: TMFeedbackRequest) -> dict[str, Any]:
 @app.post("/api/scan-code")
 def scan_code_endpoint(req: ScanCodeRequest) -> dict[str, Any]:
     return scan_jsx_source(req.content, filename=req.filename)
+
+
+_ICU_HEADER_RE = re.compile(r"\{[A-Za-z0-9_]+,\s*(?:plural|select|selectordinal),")
+
+
+@app.post("/api/check", response_model=CheckResponse)
+def check_endpoint(req: CheckRequest) -> CheckResponse:
+    try:
+        get_language(req.lang)
+    except ValueError as exc:
+        raise APIError(422, "unsupported_language", str(exc)) from exc
+
+    m = mask(req.source_text)
+    tgt_masked = req.translation
+    if m.prefix and tgt_masked.startswith(m.prefix):
+        tgt_masked = tgt_masked[len(m.prefix) :]
+    for idx, tok in enumerate(m.tokens):
+        tgt_masked = tgt_masked.replace(tok, f"{{PH{idx}}}", 1)
+
+    clean_glossary = normalize_glossary(req.glossary)
+    checks = run_checks(
+        m.masked,
+        tgt_masked,
+        m.tokens,
+        m.prefix,
+        req.lang,
+        clean_glossary,
+        max_len=req.max_len,
+    )
+
+    if _ICU_HEADER_RE.search(req.source_text):
+        depth = 0
+        balanced = True
+        for ch in req.translation:
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth < 0:
+                    balanced = False
+        if depth != 0:
+            balanced = False
+        keyword_ok = bool(_ICU_HEADER_RE.search(req.translation))
+        icu_ok = balanced and keyword_ok
+        detail = ""
+        if not keyword_ok:
+            detail = "ICU keyword (plural/select) was translated or corrupted"
+        elif not balanced:
+            detail = "unbalanced ICU braces in translation"
+        checks.append({
+            "name": "icu_syntax",
+            "ok": icu_ok,
+            "severity": "block",
+            "detail": detail,
+        })
+
+    blocked = has_blocking_failure(checks)
+    warned = not blocked and has_too_long(checks)
+    status = "flagged" if blocked else ("warn" if warned else "ok")
+    conf = compute_confidence(checks, attempts=1, source="model", status="flagged" if blocked else "ok")
+    return CheckResponse(
+        ok=not blocked,
+        status=status,
+        confidence=conf,
+        masked_source=m.masked,
+        tokens=m.tokens,
+        checks=checks,  # type: ignore[arg-type]
+    )
 
 
 @app.get("/api/sample")

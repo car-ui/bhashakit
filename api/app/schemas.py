@@ -136,3 +136,20 @@ class TMFeedbackRequest(BaseModel):
 class ScanCodeRequest(BaseModel):
     filename: str = "Component.tsx"
     content: str = Field(..., min_length=1, max_length=200_000)
+
+
+class CheckRequest(BaseModel):
+    lang: str
+    source_text: str = Field(..., min_length=1, max_length=2000)
+    translation: str = Field(..., max_length=4000)
+    glossary: list[str] = Field(default_factory=list, max_length=50)
+    max_len: int | None = None
+
+
+class CheckResponse(BaseModel):
+    ok: bool
+    status: Literal["ok", "warn", "flagged"]
+    confidence: int
+    masked_source: str
+    tokens: list[str]
+    checks: list[CheckOut]
