@@ -10,6 +10,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
+import { JudgeGuide } from "@/components/JudgeGuide";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-screen bg-[#F8F7F4] text-[#141413] antialiased selection:bg-[#C84B1F]/15 selection:text-[#141413]">
         <Navbar />
         <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
+        <JudgeGuide />
       </body>
     </html>
   );

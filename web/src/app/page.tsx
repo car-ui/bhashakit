@@ -145,6 +145,12 @@ export default function HomePage() {
               >
                 21-System Eval &amp; Playground →
               </Link>
+              <Link
+                href="/model#guard-sandbox"
+                className="inline-flex items-center px-2 py-2.5 font-mono text-xs font-semibold text-[#57554F] underline decoration-[#D6D3CB] underline-offset-4 transition-colors hover:text-[#141413]"
+              >
+                Try to break the guard
+              </Link>
             </div>
 
             {/* Real CLI one-liner */}
