@@ -1,5 +1,6 @@
 import evalData from "@/data/eval.json";
 import { LivePlayground } from "@/components/LivePlayground";
+import { EvalExample, SampleComparisons } from "@/components/SampleComparisons";
 
 interface EvalSystem {
   id: string;
@@ -23,11 +24,10 @@ interface DatasetSource {
   url: string;
 }
 
-interface EvalExample {
-  lang: string;
-  en: string;
-  ref: string;
-  outputs: Record<string, string>;
+function formatLatency(ms?: number) {
+  if (!ms) return "—";
+  if (ms >= 1000) return `${(ms / 1000).toFixed(1)}s`;
+  return `${Math.round(ms)} ms`;
 }
 
 export default function ModelPage() {
@@ -53,147 +53,182 @@ export default function ModelPage() {
   const bestChrf = hasSystems ? Math.max(...systems.map((s) => s.overall.chrf || 0)) : null;
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Model, Dataset &amp; Evaluation</h1>
-        <p className="text-sm text-slate-600">
-          Transparent benchmark on {evalData.eval_set.size} held-out human UI translations ({evalData.eval_set.per_language} per language, zero overlap with training).
-        </p>
+    <div className="space-y-8 pb-8">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6E3DC] pb-5">
+        <div>
+          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C84B1F]">
+            Transparent Benchmark · {evalData.eval_set.size} Held-Out Strings · {systems.length} Systems
+          </div>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-[-0.025em] text-[#141413] sm:text-3xl">
+            Model, Dataset &amp; Evaluation
+          </h1>
+          <p className="mt-1 text-sm text-[#57554F]">
+            Held-out human UI translations ({evalData.eval_set.per_language} per language, zero English overlap with training or few-shot pools).
+          </p>
+        </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="text-xs font-medium text-slate-500">Pipeline Gain (Same Model)</div>
-          <div className="mt-1 text-2xl font-extrabold text-indigo-700">+8.5 chrF</div>
-          <div className="mt-1 text-[11px] text-slate-500">qwen3.5-397b: 56.20 → 64.71</div>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="text-xs font-medium text-slate-500">Fine-Tune Gain (4B)</div>
-          <div className="mt-1 text-2xl font-extrabold text-indigo-700">+12.7 chrF</div>
-          <div className="mt-1 text-[11px] text-slate-500">base 4B 43.74 → 56.41 (62.93 w/ BM25)</div>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="text-xs font-medium text-slate-500">Placeholder Safety (4B)</div>
-          <div className="mt-1 text-2xl font-extrabold text-emerald-700">90.3% → 99.7%</div>
-          <div className="mt-1 text-[11px] text-slate-500">100.0% on hosted deepseek-v4.1-flash-1017</div>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="text-xs font-medium text-slate-500">Best System (chrF)</div>
-          <div className="mt-1 text-2xl font-extrabold text-slate-900">
-            {bestChrf !== null ? bestChrf.toFixed(2) : "Eval running"}
+      {/* Hairline KPI Strip */}
+      <div className="overflow-hidden rounded-2xl border border-[#E6E3DC] bg-white shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+        <div className="grid divide-y divide-[#E6E3DC] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          <div className="p-5">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
+              Best System (chrF)
+            </div>
+            <div className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#C84B1F] tabular-nums">
+              {bestChrf !== null ? bestChrf.toFixed(2) : "Eval running"}
+            </div>
+            <div className="mt-1 text-[11px] text-[#57554F]">8-model Hybrid Adaption + LoRA MBR</div>
           </div>
-          <div className="mt-1 text-[11px] text-slate-500">Multi-model chrF MBR consensus + 30k few-shot</div>
+          <div className="p-5">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
+              Pipeline Gain (Same Model)
+            </div>
+            <div className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#141413] tabular-nums">+8.5</div>
+            <div className="mt-1 text-[11px] text-[#57554F]">qwen3.5-397b: 56.20 → 64.71 chrF</div>
+          </div>
+          <div className="p-5">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
+              Fine-Tune Gain (4B)
+            </div>
+            <div className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#141413] tabular-nums">+12.7</div>
+            <div className="mt-1 text-[11px] text-[#57554F]">base 4B 43.74 → 56.41 (62.93 w/ BM25)</div>
+          </div>
+          <div className="p-5">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
+              Placeholder Safety
+            </div>
+            <div className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#0F6E56] tabular-nums">
+              90.3% → 100%
+            </div>
+            <div className="mt-1 text-[11px] text-[#57554F]">100.0% on MBR, Sarvam LoRA &amp; hosted</div>
+          </div>
         </div>
       </div>
 
       <LivePlayground />
 
+      {/* Adaption Surfaces + Open-Source Dataset */}
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-bold text-slate-900">Adaption AutoScientist &amp; Stack Runs</h2>
-          <p className="mt-1 text-xs text-slate-500">
-            v1 LoRA (15,000 rows) and v2 LoRA (29,265 rows) trained via AutoScientist, plus our live Adaptive Stack (agentic memory + self-improvement).
+        <div className="min-w-0 rounded-2xl border border-[#E6E3DC] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C84B1F]">
+            5 Adaption AI Surfaces
+          </div>
+          <h2 className="mt-1 text-base font-bold text-[#141413]">Adaption AutoScientist &amp; Stack Runs</h2>
+          <p className="mt-1 text-xs text-[#7C7972]">
+            AutoScientist v1–v3 LoRA runs, Retrieval Index, Custom Eval Judge, and live Adaptive Stack with agentic memory.
           </p>
-          <dl className="mt-3 space-y-2 text-sm">
-            <div className="flex flex-wrap justify-between gap-x-3">
-              <dt className="text-slate-500">v1 Run ({evalData.adaption.base_model || "Qwen/Qwen3.5-4B"})</dt>
-              <dd className="font-semibold text-slate-900">
+          <dl className="mt-4 divide-y divide-[#EFECE6] text-xs">
+            <div className="flex flex-wrap justify-between gap-x-3 py-2">
+              <dt className="text-[#7C7972]">v1 Run ({evalData.adaption.base_model || "Qwen/Qwen3.5-4B"})</dt>
+              <dd className="font-semibold text-[#141413] tabular-nums">
                 {evalData.adaption.status} · {evalData.adaption.iterations_completed} iters ·{" "}
                 {evalData.adaption.best_win_rate !== null
                   ? `${(Number(evalData.adaption.best_win_rate) * 100).toFixed(2)}% win`
                   : "Pending"}
               </dd>
             </div>
-            <div className="flex flex-wrap justify-between gap-x-3">
-              <dt className="text-slate-500">v2 Run ({evalData.adaption.v2_base_model || "Qwen/Qwen3.5-9B"})</dt>
-              <dd className="font-semibold text-slate-900">
+            <div className="flex flex-wrap justify-between gap-x-3 py-2">
+              <dt className="text-[#7C7972]">v2 Run ({evalData.adaption.v2_base_model || "Qwen/Qwen3.5-9B"})</dt>
+              <dd className="font-semibold text-[#141413] tabular-nums">
                 {evalData.adaption.v2_status || "running"} · {(evalData.adaption.v2_dataset_rows || 29265).toLocaleString()} rows
               </dd>
             </div>
             {adaption.v3_run_id && (
-              <div className="flex flex-wrap justify-between gap-x-3">
-                <dt className="text-slate-500">v3 Run ({adaption.v3_base_model || "Qwen/Qwen3.6-35B-A3B"})</dt>
-                <dd className="font-semibold text-slate-900">
+              <div className="flex flex-wrap justify-between gap-x-3 py-2">
+                <dt className="text-[#7C7972]">v3 Run ({adaption.v3_base_model || "Qwen/Qwen3.6-35B-A3B"})</dt>
+                <dd className="font-semibold text-[#141413] tabular-nums">
                   {adaption.v3_status || "running"} · {(evalData.adaption.v2_dataset_rows || 29265).toLocaleString()} rows
                 </dd>
               </div>
             )}
-            <div className="flex flex-wrap justify-between gap-x-3">
-              <dt className="text-slate-500">Run IDs (v1 / v2{adaption.v3_run_id ? " / v3" : ""})</dt>
-              <dd className="font-mono text-[11px] text-slate-800">
+            <div className="flex flex-wrap justify-between gap-x-3 py-2">
+              <dt className="text-[#7C7972]">Run IDs (v1 / v2{adaption.v3_run_id ? " / v3" : ""})</dt>
+              <dd className="font-mono text-[11px] text-[#57554F]">
                 {(evalData.adaption.run_id || "").slice(0, 8)} / {(evalData.adaption.v2_run_id || "").slice(0, 8)}
                 {adaption.v3_run_id ? ` / ${adaption.v3_run_id.slice(0, 8)}` : ""}
               </dd>
             </div>
             {adaption.v2_retrieval_index?.status && (
-              <div className="flex flex-wrap justify-between gap-x-3">
-                <dt className="text-slate-500">Retrieval Index ({(adaption.v2_retrieval_index.dataset_id || "").slice(0, 8)})</dt>
-                <dd className="font-semibold text-emerald-700">{adaption.v2_retrieval_index.status}</dd>
+              <div className="flex flex-wrap justify-between gap-x-3 py-2">
+                <dt className="text-[#7C7972]">Retrieval Index ({(adaption.v2_retrieval_index.dataset_id || "").slice(0, 8)})</dt>
+                <dd className="font-mono font-semibold text-[#0F6E56]">{adaption.v2_retrieval_index.status}</dd>
               </div>
             )}
             {evalData.adaption.stack_model_id && (
-              <div className="flex flex-wrap justify-between gap-x-3">
-                <dt className="text-slate-500">Active Stack</dt>
-                <dd className="font-mono text-xs text-indigo-700">{evalData.adaption.stack_model_id}</dd>
-              </div>
-            )}
-            {adaption.custom_eval?.status && (
-              <div className="rounded-lg border border-indigo-100 bg-indigo-50/50 p-2 text-xs">
-                <div className="font-semibold text-indigo-900">
-                  Adaption Custom Eval ({(adaption.custom_eval.id || "").slice(0, 8)}):
-                </div>
-                <div className="mt-0.5 text-indigo-800">
-                  Placeholder &amp; Script Judge ({adaption.custom_eval.scored_rows} rows):{" "}
-                  <strong>{adaption.custom_eval.score_before} → {adaption.custom_eval.score_after}</strong> ({adaption.custom_eval.improvement_percent}%) — independently confirmed why BhashaKit&apos;s deterministic placeholder guard is required before training on synthetic enhancements.
-                </div>
-              </div>
-            )}
-            {evalData.adaption.adaptive_data_eval?.quality && (
-              <div className="rounded-lg border border-slate-100 bg-slate-50 p-2 text-xs">
-                <div className="font-semibold text-slate-700">Adaptive Data (1k audit):</div>
-                <div className="mt-0.5 text-slate-600">
-                  Summary: {evalData.adaption.adaptive_data_eval.quality.grade_before} ({evalData.adaption.adaptive_data_eval.quality.score_before}) →{" "}
-                  {evalData.adaption.adaptive_data_eval.quality.grade_after} ({evalData.adaption.adaptive_data_eval.quality.score_after}, +{evalData.adaption.adaptive_data_eval.quality.improvement_percent}%).
-                  Raw percentile: B (8.2) → B (8.1, -1.22%); BhashaKit caught 104/1,000 placeholder mismatches in unvalidated output, so verified human data was kept for SFT.
-                </div>
+              <div className="flex flex-wrap justify-between gap-x-3 py-2">
+                <dt className="text-[#7C7972]">Active Stack</dt>
+                <dd className="font-mono text-[11px] font-semibold text-[#C84B1F]">{evalData.adaption.stack_model_id}</dd>
               </div>
             )}
           </dl>
+
+          {adaption.custom_eval?.status && (
+            <div className="mt-3 rounded-xl border border-[#F2CEC1] bg-[#FDF2EE]/70 p-3 text-xs">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#A93D17]">
+                Adaption Custom Eval ({(adaption.custom_eval.id || "").slice(0, 8)})
+              </div>
+              <div className="mt-1 leading-relaxed text-[#57554F]">
+                Placeholder &amp; Script Judge ({adaption.custom_eval.scored_rows} rows):{" "}
+                <strong className="text-[#141413] tabular-nums">
+                  {adaption.custom_eval.score_before} → {adaption.custom_eval.score_after}
+                </strong>{" "}
+                ({adaption.custom_eval.improvement_percent}%) — independently confirmed why BhashaKit&apos;s deterministic placeholder guard is required before training on synthetic enhancements.
+              </div>
+            </div>
+          )}
+
+          {evalData.adaption.adaptive_data_eval?.quality && (
+            <div className="mt-2.5 rounded-xl border border-[#E6E3DC] bg-[#F8F7F4] p-3 text-xs">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#57554F]">
+                Adaptive Data Audit (1k rows)
+              </div>
+              <div className="mt-1 leading-relaxed text-[#57554F]">
+                Summary: {evalData.adaption.adaptive_data_eval.quality.grade_before} ({evalData.adaption.adaptive_data_eval.quality.score_before}) →{" "}
+                {evalData.adaption.adaptive_data_eval.quality.grade_after} ({evalData.adaption.adaptive_data_eval.quality.score_after}, +{evalData.adaption.adaptive_data_eval.quality.improvement_percent}%).
+                BhashaKit caught 104/1,000 placeholder mismatches in unvalidated output, so verified human data was kept for SFT.
+              </div>
+            </div>
+          )}
+
           <a
             href={evalData.adaption.leaderboard_url}
             target="_blank"
             rel="noreferrer"
-            className="mt-4 inline-block text-xs font-semibold text-indigo-700 hover:underline"
+            className="mt-4 inline-block font-mono text-xs font-semibold text-[#141413] hover:text-[#C84B1F]"
           >
             View AutoScientist Leaderboard →
           </a>
         </div>
 
-        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-bold text-slate-900">Open-Source Dataset &amp; Cleaning</h2>
-          <p className="mt-2 text-xs text-slate-600">
-            Collected from MIT and Apache-2.0 open-source repositories. Raw: <strong>{evalData.dataset.cleaning.raw.toLocaleString()}</strong> · Cleaned pool: <strong>{evalData.dataset.cleaning.kept.toLocaleString()}</strong> · Few-shot index: <strong>{(evalData.dataset.rows_fewshot || 30149).toLocaleString()}</strong> · v1 SFT (4B): <strong>{evalData.dataset.rows_sft.toLocaleString()}</strong> · v2 SFT (9B): <strong>{(evalData.dataset.rows_sft_v2 || 29265).toLocaleString()}</strong>.
+        <div className="min-w-0 rounded-2xl border border-[#E6E3DC] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
+            Permissive Corpus
+          </div>
+          <h2 className="mt-1 text-base font-bold text-[#141413]">Open-Source Dataset &amp; Cleaning</h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#57554F]">
+            Collected from MIT &amp; Apache-2.0 repositories. Raw: <strong className="text-[#141413] tabular-nums">{evalData.dataset.cleaning.raw.toLocaleString()}</strong> · Cleaned: <strong className="text-[#141413] tabular-nums">{evalData.dataset.cleaning.kept.toLocaleString()}</strong> · Few-shot index: <strong className="text-[#141413] tabular-nums">{(evalData.dataset.rows_fewshot || 30149).toLocaleString()}</strong> · v1 SFT (4B): <strong className="text-[#141413] tabular-nums">{evalData.dataset.rows_sft.toLocaleString()}</strong> · v2/v3 SFT: <strong className="text-[#141413] tabular-nums">{(evalData.dataset.rows_sft_v2 || 29265).toLocaleString()}</strong>.
           </p>
           {sources.length > 0 && (
-            <div className="mt-3 overflow-x-auto">
+            <div className="mt-4 overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 text-slate-500">
-                    <th className="py-1.5 pr-2">Repository</th>
-                    <th className="py-1.5 pr-2">Licence</th>
-                    <th className="py-1.5 text-right">Rows</th>
+                  <tr className="border-b border-[#E6E3DC] font-mono text-[10px] uppercase tracking-wider text-[#7C7972]">
+                    <th className="py-2 pr-2">Repository</th>
+                    <th className="py-2 pr-2">Licence</th>
+                    <th className="py-2 text-right">Rows</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#EFECE6]">
                   {sources.map((src) => (
-                    <tr key={src.name}>
-                      <td className="py-1.5 pr-2 font-mono text-[11px]">
-                        <a href={src.url} target="_blank" rel="noreferrer" className="text-indigo-700 hover:underline">
+                    <tr key={src.name} className="hover:bg-[#FAF9F6]">
+                      <td className="py-2 pr-2 font-mono text-[11px]">
+                        <a href={src.url} target="_blank" rel="noreferrer" className="text-[#141413] underline decoration-[#D6D3CB] underline-offset-2 hover:text-[#C84B1F]">
                           {src.name}
                         </a>
                       </td>
-                      <td className="py-1.5 pr-2 text-slate-700">{src.licence}</td>
-                      <td className="py-1.5 text-right font-semibold text-slate-900">{src.rows.toLocaleString()}</td>
+                      <td className="py-2 pr-2 text-[#57554F]">{src.licence}</td>
+                      <td className="py-2 text-right font-mono font-semibold text-[#141413] tabular-nums">{src.rows.toLocaleString()}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -203,24 +238,28 @@ export default function ModelPage() {
         </div>
       </div>
 
+      {/* Accuracy Progression + Per-Language Heatmap */}
       {hasSystems && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6">
-            <h2 className="text-base font-bold text-slate-900">Accuracy Progression (chrF)</h2>
-            <p className="mt-1 text-xs text-slate-500">
-              From untuned 4B &amp; open-source NMT baselines to Adaption + LoRA MBR consensus (+29.52 chrF).
+          <div className="rounded-2xl border border-[#E6E3DC] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.03)] lg:col-span-6">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C84B1F]">
+              +29.52 chrF Total Lift
+            </div>
+            <h2 className="mt-1 text-base font-bold text-[#141413]">Accuracy Progression (chrF)</h2>
+            <p className="mt-1 text-xs text-[#7C7972]">
+              From untuned 4B &amp; open-source NMT baselines to Adaption + LoRA MBR consensus.
             </p>
-            <div className="mt-4 space-y-2.5">
+            <div className="mt-4 space-y-3">
               {[
-                { id: "bhashakit+mbr:8model-hybrid-consensus", label: "8-Model Hybrid MBR (Adaption + Stack + LoRA)", color: "bg-indigo-700" },
-                { id: "bhashakit+mbr:5model-consensus", label: "5-Model Fast Live Adaption MBR", color: "bg-indigo-600" },
-                { id: "bhashakit+fewshot_t65:glm-5.2", label: "Top Single Adaption Model (glm-5.2)", color: "bg-indigo-500" },
-                { id: "bhashakit+fewshot:stack_bhashakit-indic-ui", label: "Adaption Stack (Memory + Self-Improvement)", color: "bg-violet-500" },
-                { id: "finetuned:sarvam-translate-4b", label: "BhashaKit Sarvam-4B BF16 UI LoRA (GPU)", color: "bg-emerald-600" },
-                { id: "naive:qwen3.5-397b", label: "Naive 397B LLM Prompt (No Pipeline)", color: "bg-slate-400" },
-                { id: "bhashakit+gpu:nllb-200-1.3b", label: "Meta NLLB-200 1.3B NMT Baseline", color: "bg-slate-400" },
-                { id: "bhashakit+gpu:sarvam-translate", label: "Sarvam-Translate 4B Zero-Shot", color: "bg-slate-400" },
-                { id: "base:qwen3.5-4b", label: "Untuned Qwen3.5-4B Base", color: "bg-slate-300" },
+                { id: "bhashakit+mbr:8model-hybrid-consensus", label: "8-Model Hybrid MBR (Adaption + Stack + LoRA)", color: "bg-[#C84B1F]" },
+                { id: "bhashakit+mbr:5model-consensus", label: "5-Model Fast Live Adaption MBR", color: "bg-[#141413]" },
+                { id: "bhashakit+fewshot_t65:glm-5.2", label: "Top Single Adaption Model (glm-5.2)", color: "bg-[#3F3E39]" },
+                { id: "bhashakit+fewshot:stack_bhashakit-indic-ui", label: "Adaption Stack (Memory + Self-Improvement)", color: "bg-[#615F59]" },
+                { id: "finetuned:sarvam-translate-4b", label: "BhashaKit Sarvam-4B BF16 UI LoRA (GPU)", color: "bg-[#0F6E56]" },
+                { id: "naive:qwen3.5-397b", label: "Naive 397B LLM Prompt (No Pipeline)", color: "bg-[#A8A49B]" },
+                { id: "bhashakit+gpu:nllb-200-1.3b", label: "Meta NLLB-200 1.3B NMT Baseline", color: "bg-[#B8B4AA]" },
+                { id: "bhashakit+gpu:sarvam-translate", label: "Sarvam-Translate 4B Zero-Shot", color: "bg-[#C8C4BA]" },
+                { id: "base:qwen3.5-4b", label: "Untuned Qwen3.5-4B Base", color: "bg-[#D8D4CA]" },
               ]
                 .map((item) => ({ ...item, sys: systems.find((s) => s.id === item.id) }))
                 .filter((item) => item.sys)
@@ -229,10 +268,10 @@ export default function ModelPage() {
                   return (
                     <div key={id} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="truncate pr-2 font-medium text-slate-700">{label}</span>
-                        <span className="font-mono font-bold text-slate-900">{val.toFixed(2)}</span>
+                        <span className="truncate pr-2 font-medium text-[#3F3E39]">{label}</span>
+                        <span className="font-mono font-bold text-[#141413] tabular-nums">{val.toFixed(2)}</span>
                       </div>
-                      <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-[#F2F0EA]">
                         <div className={`h-full rounded-full ${color}`} style={{ width: `${Math.min(100, val)}%` }} />
                       </div>
                     </div>
@@ -241,42 +280,46 @@ export default function ModelPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6">
-            <h2 className="text-base font-bold text-slate-900">Per-Language chrF Heatmap (Top 6 Systems)</h2>
-            <p className="mt-1 text-xs text-slate-500">
-              All 6 Indic languages exceed 70 chrF on the champion hybrid MBR ensemble (Kannada 79.26).
+          <div className="rounded-2xl border border-[#E6E3DC] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.03)] lg:col-span-6">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0F6E56]">
+              All 6 Languages &gt; 70 chrF
+            </div>
+            <h2 className="mt-1 text-base font-bold text-[#141413]">Per-Language chrF Heatmap (Top 6 Systems)</h2>
+            <p className="mt-1 text-xs text-[#7C7972]">
+              Consistent gains across Indo-Aryan (HI, BN, MR) and Dravidian (TE, TA, KN) scripts; Kannada reaches 79.26.
             </p>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full border-collapse text-center text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 text-slate-500">
+                  <tr className="border-b border-[#E6E3DC] font-mono text-[10px] uppercase tracking-wider text-[#7C7972]">
                     <th className="py-2 pr-2 text-left">System</th>
                     {(["hi", "bn", "mr", "te", "ta", "kn"] as const).map((lc) => (
-                      <th key={lc} className="px-1.5 py-2 uppercase">{lc}</th>
+                      <th key={lc} className="px-1.5 py-2">{lc}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {systems.slice(0, 6).map((s) => (
+                <tbody className="divide-y divide-[#EFECE6]">
+                  {systems.slice(0, 6).map((s, idx) => (
                     <tr key={s.id}>
-                      <td className="max-w-[165px] truncate py-2 pr-2 text-left font-mono text-[11px] font-semibold text-slate-800" title={s.label}>
+                      <td className="max-w-[165px] truncate py-2.5 pr-2 text-left font-mono text-[11px] font-semibold text-[#141413]" title={s.label}>
+                        {idx === 0 && <span className="mr-1 text-[#C84B1F]">★</span>}
                         {s.label.replace("bhashakit+", "")}
                       </td>
                       {(["hi", "bn", "mr", "te", "ta", "kn"] as const).map((lc) => {
                         const score = s.by_language?.[lc]?.chrf;
                         const tone =
                           score === undefined
-                            ? "bg-slate-50 text-slate-400"
+                            ? "bg-[#F8F7F4] text-[#A8A49B]"
                             : score >= 75
-                              ? "bg-emerald-600 text-white font-bold"
+                              ? "bg-[#0F6E56] text-white font-bold"
                               : score >= 71.5
-                                ? "bg-indigo-600 text-white font-semibold"
+                                ? "bg-[#141413] text-white font-semibold"
                                 : score >= 70
-                                  ? "bg-indigo-100 text-indigo-900 font-semibold"
-                                  : "bg-slate-100 text-slate-700";
+                                  ? "bg-[#FDF2EE] text-[#A93D17] font-semibold border border-[#F2CEC1]"
+                                  : "bg-[#F2F0EA] text-[#57554F]";
                         return (
                           <td key={lc} className="p-1">
-                            <span className={`inline-block w-12 rounded-md py-1 font-mono text-[11px] ${tone}`}>
+                            <span className={`inline-block w-12 rounded-md py-1 font-mono text-[11px] tabular-nums ${tone}`}>
                               {score !== undefined ? score.toFixed(1) : "—"}
                             </span>
                           </td>
@@ -287,90 +330,99 @@ export default function ModelPage() {
                 </tbody>
               </table>
             </div>
+            <div className="mt-4 flex flex-wrap items-center gap-3 font-mono text-[10px] text-[#7C7972]">
+              <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-[#0F6E56]" /> ≥ 75</span>
+              <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-[#141413]" /> 71.5–74.9</span>
+              <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm border border-[#F2CEC1] bg-[#FDF2EE]" /> 70.0–71.4</span>
+              <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-[#F2F0EA]" /> &lt; 70</span>
+            </div>
           </div>
         </div>
       )}
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-base font-bold text-slate-900">System Comparison (300 Held-Out Strings)</h2>
+      {/* Full 21-System Leaderboard */}
+      <div className="rounded-2xl border border-[#E6E3DC] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
+              Full Evaluation Matrix
+            </div>
+            <h2 className="mt-0.5 text-base font-bold text-[#141413]">System Comparison (300 Held-Out Strings)</h2>
+          </div>
+          <span className="font-mono text-[11px] text-[#7C7972]">Sorted by chrF (word_order=2)</span>
+        </div>
+
         {!hasSystems ? (
-          <p className="mt-3 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-[#7C7972]">
             Eval running — real benchmark numbers will appear here once the hosted and fine-tuned runs complete.
           </p>
         ) : (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 text-slate-500">
-                  <th className="py-2 pr-4">System</th>
-                  <th className="py-2 pr-4">chrF (word_order=2)</th>
-                  <th className="py-2 pr-4">Placeholder Safe</th>
-                  <th className="py-2 pr-4">Script OK</th>
-                  <th className="py-2 pr-4">Too Long</th>
-                  <th className="py-2 pr-4">Median Latency</th>
-                  <th className="py-2 pr-4">Credits / 1k</th>
+                <tr className="border-b border-[#E6E3DC] font-mono text-[10px] uppercase tracking-wider text-[#7C7972]">
+                  <th className="py-2.5 pr-3">#</th>
+                  <th className="py-2.5 pr-4">System</th>
+                  <th className="py-2.5 pr-4">chrF (w=2)</th>
+                  <th className="py-2.5 pr-4">Placeholder Safe</th>
+                  <th className="py-2.5 pr-4">Script OK</th>
+                  <th className="py-2.5 pr-4">Too Long</th>
+                  <th className="py-2.5 pr-4">p50 Latency</th>
+                  <th className="py-2.5 text-right">Credits / 1k</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
-                {systems.map((s) => (
-                  <tr key={s.id}>
-                    <td className="py-2.5 pr-4 font-semibold text-slate-900">{s.label}</td>
-                    <td className="py-2.5 pr-4">
-                      <div className="flex items-center gap-2">
-                        <div className="h-2 w-24 rounded-full bg-slate-100">
-                          <div
-                            className="h-full rounded-full bg-indigo-600"
-                            style={{ width: `${Math.min(100, s.overall.chrf)}%` }}
-                          />
+              <tbody className="divide-y divide-[#EFECE6] tabular-nums">
+                {systems.map((s, idx) => {
+                  const isChampion = idx === 0;
+                  return (
+                    <tr key={s.id} className={isChampion ? "bg-[#FDF2EE]/55" : "hover:bg-[#FAF9F6]"}>
+                      <td className="py-2.5 pr-3 font-mono text-[11px] text-[#7C7972]">{idx + 1}</td>
+                      <td className="py-2.5 pr-4 font-mono text-[11px] font-semibold text-[#141413]">
+                        {s.label}
+                        {isChampion && (
+                          <span className="ml-2 rounded bg-[#C84B1F] px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
+                            Best
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-2.5 pr-4">
+                        <div className="flex items-center gap-2">
+                          <div className="h-1.5 w-20 rounded-full bg-[#EFECE6]">
+                            <div
+                              className={`h-full rounded-full ${isChampion ? "bg-[#C84B1F]" : "bg-[#141413]"}`}
+                              style={{ width: `${Math.min(100, s.overall.chrf)}%` }}
+                            />
+                          </div>
+                          <span className="font-mono font-bold text-[#141413]">{s.overall.chrf.toFixed(2)}</span>
                         </div>
-                        <span className="font-semibold">{s.overall.chrf.toFixed(2)}</span>
-                      </div>
-                    </td>
-                    <td className="py-2.5 pr-4 font-semibold text-emerald-700">{s.overall.placeholder_safe}%</td>
-                    <td className="py-2.5 pr-4">{s.overall.script_ok}%</td>
-                    <td className="py-2.5 pr-4">{s.overall.too_long !== undefined ? `${s.overall.too_long}%` : "—"}</td>
-                    <td className="py-2.5 pr-4">{s.overall.latency_ms_p50 ? `${s.overall.latency_ms_p50} ms` : "—"}</td>
-                    <td className="py-2.5 pr-4">
-                      {s.kind === "base" || s.kind === "finetuned"
-                        ? "GPU"
-                        : s.overall.credits_per_1k !== null && s.overall.credits_per_1k !== undefined
-                          ? s.overall.credits_per_1k
-                          : "not measured"}
-                    </td>
-                  </tr>
-                ))}
+                      </td>
+                      <td className="py-2.5 pr-4 font-mono font-semibold text-[#0F6E56]">{s.overall.placeholder_safe}%</td>
+                      <td className="py-2.5 pr-4 font-mono text-[#57554F]">{s.overall.script_ok}%</td>
+                      <td className="py-2.5 pr-4 font-mono text-[#57554F]">{s.overall.too_long !== undefined ? `${s.overall.too_long}%` : "—"}</td>
+                      <td className="py-2.5 pr-4 font-mono text-[#57554F]">{formatLatency(s.overall.latency_ms_p50)}</td>
+                      <td className="py-2.5 text-right font-mono text-[#57554F]">
+                        {s.kind === "base" || s.kind === "finetuned"
+                          ? "GPU"
+                          : s.overall.credits_per_1k !== null && s.overall.credits_per_1k !== undefined
+                            ? s.overall.credits_per_1k
+                            : "—"}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
         )}
       </div>
 
-      {examples.length > 0 && (
-        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-bold text-slate-900">Sample Held-Out Comparisons</h2>
-          <div className="mt-4 space-y-3">
-            {examples.map((ex, i) => (
-              <div key={i} className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
-                <div className="mb-1 flex items-center gap-2">
-                  <span className="rounded bg-indigo-100 px-2 py-0.5 font-semibold text-indigo-800">{ex.lang}</span>
-                  <span className="font-semibold text-slate-900">{ex.en}</span>
-                </div>
-                <div className="text-slate-600"><strong>Human ref:</strong> {ex.ref}</div>
-                {Object.entries(ex.outputs).map(([sysId, pred]) => (
-                  <div key={sysId} className="mt-0.5 text-slate-800">
-                    <span className="font-mono text-[11px] text-slate-500">{sysId}:</span> {pred}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      {/* Interactive Qualitative Comparisons (no more 8000px wall of text!) */}
+      <SampleComparisons examples={examples} />
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-xs text-slate-600 shadow-sm">
-        <h2 className="mb-2 text-sm font-bold text-slate-900">Methodology &amp; Limitations</h2>
+      <div className="rounded-2xl border border-[#E6E3DC] bg-white p-6 text-xs leading-relaxed text-[#57554F] shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+        <h2 className="mb-1.5 text-sm font-bold text-[#141413]">Methodology &amp; Limitations</h2>
         <p>
-          Reference translations come from MIT and Apache-2.0 open-source Android and web applications (32,478 of 42,004 raw rows, or 77%, come from AOSP Settings; eval is in-domain on 300 held-out strings deduplicated with zero English overlap against training and few-shot splits). Automated metrics (chrF, placeholder multiset, Unicode script range, and UI length bounds) are measured directly across hosted Adaption API pipelines, the live Adaptive Stack, and both completed AutoScientist LoRA adapters on GPU.
+          Reference translations come from MIT and Apache-2.0 open-source Android and web applications (32,478 of 42,004 raw rows, or 77%, come from AOSP Settings; eval is in-domain on 300 held-out strings deduplicated with zero English overlap against training and few-shot splits). Automated metrics (chrF, placeholder multiset, Unicode script range, and UI length bounds) are measured directly across hosted Adaption API pipelines, the live Adaptive Stack, and completed GPU LoRA fine-tunes.
         </p>
       </div>
     </div>

@@ -230,17 +230,37 @@ export default function TranslatePage() {
     await downloadLanguagePackZip(built.files, built.report_md, "bhashakit-repo-pack.zip", includeCi);
   };
 
+  const loadSampleIntoPaste = (filename: string, content: string) => {
+    setTab("paste");
+    setPasteFilename(filename);
+    setPasteContent(content);
+    setError("");
+  };
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Translate Your App or Repo</h1>
-        <p className="text-sm text-slate-600">
-          Supports i18next / next-intl JSON, Flutter <code>.arb</code>, Android <code>res/values/strings.xml</code>, XLIFF <code>.xlf/.xliff</code>, and hardcoded JSX/TSX scanning (up to 500 strings, max 3 languages).
-        </p>
+    <div className="space-y-6 pb-8">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6E3DC] pb-5">
+        <div className="max-w-3xl">
+          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C84B1F]">
+            Localization Workbench · 4 Formats + JSX/TSX Scanner
+          </div>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-[-0.025em] text-[#141413] sm:text-3xl">
+            Translate Your App or Repo
+          </h1>
+          <p className="mt-1 text-sm text-[#57554F]">
+            Supports i18next / next-intl JSON, Flutter <code className="rounded bg-[#ECEAE3] px-1 py-0.5 text-xs text-[#141413]">.arb</code>, Android <code className="rounded bg-[#ECEAE3] px-1 py-0.5 text-xs text-[#141413]">res/values/strings.xml</code>, XLIFF <code className="rounded bg-[#ECEAE3] px-1 py-0.5 text-xs text-[#141413]">.xlf/.xliff</code>, and hardcoded JSX/TSX scanning (up to 500 strings, max 3 languages).
+          </p>
+        </div>
+        {tmTotal !== null && (
+          <span className="rounded-lg border border-[#E6E3DC] bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-[#57554F] tabular-nums">
+            TM Cache: <strong className="text-[#141413]">{tmTotal}</strong> strings
+          </span>
+        )}
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div className="mb-4 flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+      {/* Input Workbench */}
+      <div className="rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)] sm:p-6">
+        <div className="mb-5 flex flex-wrap items-center gap-1.5 border-b border-[#ECEAE3] pb-3.5">
           {(
             [
               ["repo", "GitHub repo"],
@@ -256,8 +276,10 @@ export default function TranslatePage() {
                 setTab(id);
                 setError("");
               }}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold ${
-                tab === id ? "bg-indigo-700 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                tab === id
+                  ? "bg-[#141413] text-white"
+                  : "border border-transparent bg-[#F8F7F4] text-[#57554F] hover:border-[#E6E3DC] hover:text-[#141413]"
               }`}
             >
               {label}
@@ -266,25 +288,25 @@ export default function TranslatePage() {
         </div>
 
         {tab === "repo" && (
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             <div className="flex flex-wrap gap-2">
               <input
                 type="url"
                 value={repoUrl}
                 onChange={(e) => setRepoUrl(e.target.value)}
                 placeholder="https://github.com/owner/repo"
-                className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                className="min-w-0 flex-1 rounded-xl border border-[#DCD8CF] bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-[#9E9A90] focus:border-[#141413] focus:bg-white focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleScan}
                 disabled={busy || !repoUrl.trim()}
-                className="rounded-xl bg-indigo-700 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
+                className="rounded-xl bg-[#141413] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2B2B28] disabled:opacity-45"
               >
-                Scan
+                {busy ? "Scanning..." : "Scan"}
               </button>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#7C7972]">
               <span>Try an example:</span>
               {[
                 { label: "excalidraw/excalidraw", url: "https://github.com/excalidraw/excalidraw" },
@@ -294,48 +316,54 @@ export default function TranslatePage() {
                   key={ex.url}
                   type="button"
                   onClick={() => setRepoUrl(ex.url)}
-                  className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-indigo-700 hover:bg-indigo-50"
+                  className="rounded-md border border-[#E6E3DC] bg-[#F8F7F4] px-2 py-0.5 font-mono text-[11px] text-[#C84B1F] transition-colors hover:border-[#F2CEC1] hover:bg-[#FDF2EE]"
                 >
                   {ex.label}
                 </button>
               ))}
               <button
                 type="button"
-                onClick={() => {
-                  setTab("paste");
-                  setPasteFilename("res/values/strings.xml");
-                  setPasteContent(
+                onClick={() =>
+                  loadSampleIntoPaste(
+                    "res/values/strings.xml",
                     `<resources>\n  <string name="app_name">Cartly</string>\n  <string name="pay_upi">Pay via UPI (GPay, PhonePe)</string>\n  <string name="greeting">Welcome back, %1$s!</string>\n</resources>`,
-                  );
-                  setError("");
-                }}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+                  )
+                }
+                className="rounded-md border border-[#E6E3DC] bg-[#F8F7F4] px-2 py-0.5 text-[11px] font-medium text-[#141413] transition-colors hover:bg-[#ECEAE3]"
               >
                 Sample Android strings.xml
               </button>
-              <span className="text-slate-400">· Public GitHub repos with JSON, strings.xml, or .xlf/.xliff</span>
+              <span className="text-[#9E9A90]">· Public GitHub repos with JSON, .arb, strings.xml, or .xlf/.xliff</span>
             </div>
 
             {candidates.length > 0 && (
-              <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
-                <div className="text-xs font-semibold text-slate-700">Found locale files:</div>
-                {candidates.map((c) => (
-                  <label key={c.path} className="flex cursor-pointer items-center gap-2 text-xs text-slate-800">
-                    <input
-                      type="radio"
-                      name="candidate"
-                      checked={selectedCandidate === c.path}
-                      onChange={() => setSelectedCandidate(c.path)}
-                    />
-                    <span className="font-mono">{c.path}</span>
-                    <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px]">{c.format}</span>
-                  </label>
-                ))}
+              <div className="space-y-2 rounded-xl border border-[#E6E3DC] bg-[#F8F7F4] p-4">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#7C7972]">
+                  Detected Locale Files ({candidates.length})
+                </div>
+                <div className="space-y-1.5">
+                  {candidates.map((c) => (
+                    <label
+                      key={c.path}
+                      className="flex cursor-pointer items-center gap-2 rounded-lg border border-transparent px-2 py-1 text-xs text-[#141413] hover:border-[#E6E3DC] hover:bg-white"
+                    >
+                      <input
+                        type="radio"
+                        name="candidate"
+                        checked={selectedCandidate === c.path}
+                        onChange={() => setSelectedCandidate(c.path)}
+                        className="accent-[#C84B1F]"
+                      />
+                      <span className="font-mono">{c.path}</span>
+                      <span className="rounded bg-[#ECEAE3] px-1.5 py-0.5 font-mono text-[10px] text-[#57554F]">{c.format}</span>
+                    </label>
+                  ))}
+                </div>
                 <button
                   type="button"
                   onClick={handleExtractRepo}
                   disabled={busy}
-                  className="mt-2 rounded-lg bg-slate-900 px-4 py-1.5 text-xs font-semibold text-white"
+                  className="mt-2 rounded-lg bg-[#141413] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#2B2B28]"
                 >
                   Extract selected file
                 </button>
@@ -345,25 +373,33 @@ export default function TranslatePage() {
         )}
 
         {tab === "upload" && (
-          <div className="space-y-2">
-            <input
-              type="file"
-              accept=".json,.arb,.xml,.xlf,.xliff"
-              onChange={(e) => handleFileUpload(e.target.files?.[0])}
-              className="block w-full text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100"
-            />
+          <div className="rounded-xl border border-dashed border-[#CFCBC1] bg-[#FAFAF8] p-6 text-center">
+            <div className="text-xs font-semibold text-[#141413]">
+              Upload a source locale file (.json, .arb, .xml, .xlf, .xliff)
+            </div>
+            <p className="mt-1 text-[11px] text-[#7C7972]">
+              Placeholders, ICU plurals, Flutter @key metadata, and XML escaping are detected automatically.
+            </p>
+            <div className="mt-4 flex justify-center">
+              <input
+                type="file"
+                accept=".json,.arb,.xml,.xlf,.xliff"
+                onChange={(e) => handleFileUpload(e.target.files?.[0])}
+                className="block w-full max-w-md text-xs text-[#57554F] file:mr-4 file:rounded-lg file:border-0 file:bg-[#141413] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-[#2B2B28]"
+              />
+            </div>
           </div>
         )}
 
         {tab === "paste" && (
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#7C7972]">
               <span>Quick load sample:</span>
               <button
                 type="button"
-                onClick={() => {
-                  setPasteFilename("locales/en.json");
-                  setPasteContent(
+                onClick={() =>
+                  loadSampleIntoPaste(
+                    "locales/en.json",
                     JSON.stringify(
                       {
                         checkout: {
@@ -375,17 +411,17 @@ export default function TranslatePage() {
                       null,
                       2,
                     ),
-                  );
-                }}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-indigo-700 hover:bg-indigo-50"
+                  )
+                }
+                className="rounded-md border border-[#E6E3DC] bg-[#F8F7F4] px-2.5 py-0.5 font-medium text-[#141413] hover:bg-[#ECEAE3]"
               >
                 React i18next JSON
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setPasteFilename("lib/l10n/app_en.arb");
-                  setPasteContent(
+                onClick={() =>
+                  loadSampleIntoPaste(
+                    "lib/l10n/app_en.arb",
                     JSON.stringify(
                       {
                         "@@locale": "en",
@@ -397,33 +433,33 @@ export default function TranslatePage() {
                       null,
                       2,
                     ),
-                  );
-                }}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-indigo-700 hover:bg-indigo-50"
+                  )
+                }
+                className="rounded-md border border-[#E6E3DC] bg-[#F8F7F4] px-2.5 py-0.5 font-medium text-[#141413] hover:bg-[#ECEAE3]"
               >
                 Flutter .arb
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setPasteFilename("res/values/strings.xml");
-                  setPasteContent(
+                onClick={() =>
+                  loadSampleIntoPaste(
+                    "res/values/strings.xml",
                     `<resources>\n  <string name="app_name">Cartly</string>\n  <string name="pay_upi">Pay via UPI (GPay, PhonePe)</string>\n  <string name="greeting">Welcome back, %1$s!</string>\n</resources>`,
-                  );
-                }}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-indigo-700 hover:bg-indigo-50"
+                  )
+                }
+                className="rounded-md border border-[#E6E3DC] bg-[#F8F7F4] px-2.5 py-0.5 font-medium text-[#141413] hover:bg-[#ECEAE3]"
               >
                 Android XML
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setPasteFilename("messages.xliff");
-                  setPasteContent(
+                onClick={() =>
+                  loadSampleIntoPaste(
+                    "messages.xliff",
                     `<?xml version="1.0" encoding="UTF-8"?>\n<xliff version="1.2">\n  <file source-language="en" datatype="plaintext" original="messages">\n    <body>\n      <trans-unit id="pay_btn"><source>Pay via UPI</source></trans-unit>\n      <trans-unit id="order_ok"><source>Order confirmed for {{name}}</source></trans-unit>\n    </body>\n  </file>\n</xliff>`,
-                  );
-                }}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-indigo-700 hover:bg-indigo-50"
+                  )
+                }
+                className="rounded-md border border-[#E6E3DC] bg-[#F8F7F4] px-2.5 py-0.5 font-medium text-[#141413] hover:bg-[#ECEAE3]"
               >
                 XLIFF 1.2
               </button>
@@ -433,20 +469,20 @@ export default function TranslatePage() {
               value={pasteFilename}
               onChange={(e) => setPasteFilename(e.target.value)}
               placeholder="en.json, app_en.arb, strings.xml, or messages.xliff"
-              className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-mono"
+              className="w-full rounded-xl border border-[#DCD8CF] bg-[#FAFAF8] px-3 py-2 font-mono text-xs text-[#141413] focus:border-[#141413] focus:bg-white focus:outline-none"
             />
             <textarea
               rows={6}
               value={pasteContent}
               onChange={(e) => setPasteContent(e.target.value)}
               placeholder='{"welcome": "Welcome to our app"}'
-              className="w-full rounded-xl border border-slate-300 p-3 font-mono text-xs"
+              className="w-full rounded-xl border border-[#DCD8CF] bg-[#FAFAF8] p-3 font-mono text-xs text-[#141413] focus:border-[#141413] focus:bg-white focus:outline-none"
             />
             <button
               type="button"
               onClick={handleExtractPaste}
               disabled={busy || !pasteContent.trim()}
-              className="rounded-xl bg-indigo-700 px-4 py-2 text-xs font-semibold text-white"
+              className="rounded-xl bg-[#141413] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2B2B28] disabled:opacity-45"
             >
               Extract strings
             </button>
@@ -460,20 +496,20 @@ export default function TranslatePage() {
               value={jsxFilename}
               onChange={(e) => setJsxFilename(e.target.value)}
               placeholder="CheckoutCard.tsx"
-              className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-mono"
+              className="w-full rounded-xl border border-[#DCD8CF] bg-[#FAFAF8] px-3 py-2 font-mono text-xs text-[#141413] focus:border-[#141413] focus:bg-white focus:outline-none"
             />
             <textarea
               rows={7}
               value={jsxContent}
               onChange={(e) => setJsxContent(e.target.value)}
               placeholder="Paste React/Next.js JSX or TSX component..."
-              className="w-full rounded-xl border border-slate-300 p-3 font-mono text-xs"
+              className="w-full rounded-xl border border-[#DCD8CF] bg-[#FAFAF8] p-3 font-mono text-xs text-[#141413] focus:border-[#141413] focus:bg-white focus:outline-none"
             />
             <button
               type="button"
               onClick={handleScanJsx}
               disabled={busy || !jsxContent.trim()}
-              className="rounded-xl bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
+              className="rounded-xl bg-[#141413] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2B2B28] disabled:opacity-45"
             >
               Scan JSX &amp; extract keys
             </button>
@@ -487,13 +523,49 @@ export default function TranslatePage() {
         )}
       </div>
 
+      {/* Helpful Format & CLI Reference when idle (eliminates empty whitespace on first load) */}
+      {!extracted && (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              fmt: "i18next / next-intl",
+              ext: "locales/en.json",
+              desc: "Nested JSON, {{vars}}, HTML tags, and ICU plural/select blocks.",
+            },
+            {
+              fmt: "Flutter ARB",
+              ext: "lib/l10n/app_en.arb",
+              desc: "Reads @key descriptions & placeholders for context-aware UI phrasing.",
+            },
+            {
+              fmt: "Android XML",
+              ext: "res/values/strings.xml",
+              desc: "Preserves %1$s, <xliff:g>, plurals, and Android apostrophe escaping.",
+            },
+            {
+              fmt: "XLIFF 1.2 & JSX",
+              ext: "messages.xliff / .tsx",
+              desc: "Enterprise XLIFF target injection or instant hardcoded JSX string extraction.",
+            },
+          ].map((card) => (
+            <div key={card.fmt} className="rounded-xl border border-[#E6E3DC] bg-white p-4">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#C84B1F]">
+                {card.ext}
+              </div>
+              <div className="mt-1 text-sm font-bold text-[#141413]">{card.fmt}</div>
+              <p className="mt-1 text-xs leading-relaxed text-[#57554F]">{card.desc}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
       {extracted && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)] sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-            <div>
-              Extracted <strong>{extracted.count}</strong> strings from{" "}
-              <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">{extracted.file_path}</code>{" "}
-              <span className="rounded bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700">
+            <div className="text-[#141413]">
+              Extracted <strong className="tabular-nums">{extracted.count}</strong> strings from{" "}
+              <code className="rounded bg-[#F2F0EA] px-1.5 py-0.5 text-xs">{extracted.file_path}</code>{" "}
+              <span className="rounded-md border border-[#F2CEC1] bg-[#FDF2EE] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#A93D17]">
                 {extracted.format}
               </span>
             </div>
@@ -507,42 +579,45 @@ export default function TranslatePage() {
 
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <div>
-              <div className="mb-2 text-xs font-semibold text-slate-700">Target languages (max 3)</div>
+              <div className="mb-2 text-xs font-semibold text-[#141413]">Target languages (max 3)</div>
               <div className="flex flex-wrap gap-1.5">
-                {INDIC_LANGUAGES.map((l) => (
-                  <button
-                    key={l.code}
-                    type="button"
-                    onClick={() => toggleLang(l.code)}
-                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
-                      selectedLangs.includes(l.code)
-                        ? "border-indigo-700 bg-indigo-50 text-indigo-800"
-                        : "border-slate-200 text-slate-700"
-                    }`}
-                  >
-                    {l.name} ({l.native})
-                  </button>
-                ))}
+                {INDIC_LANGUAGES.map((l) => {
+                  const active = selectedLangs.includes(l.code);
+                  return (
+                    <button
+                      key={l.code}
+                      type="button"
+                      onClick={() => toggleLang(l.code)}
+                      className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                        active
+                          ? "border-[#141413] bg-[#141413] text-white"
+                          : "border-[#E6E3DC] bg-[#FAFAF8] text-[#57554F] hover:border-[#CFCBC1] hover:text-[#141413]"
+                      }`}
+                    >
+                      {l.name} ({l.native})
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             <div>
-              <div className="mb-2 text-xs font-semibold text-slate-700">Protected glossary terms (comma-separated)</div>
+              <div className="mb-2 text-xs font-semibold text-[#141413]">Protected glossary terms (comma-separated)</div>
               <input
                 type="text"
                 value={glossaryInput}
                 onChange={(e) => setGlossaryInput(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs"
+                className="w-full rounded-xl border border-[#DCD8CF] bg-[#FAFAF8] px-3 py-1.5 text-xs text-[#141413] focus:border-[#141413] focus:bg-white focus:outline-none"
               />
               {extracted.audit && extracted.audit.suggested_glossary.length > 0 && (
                 <div className="mt-2 flex flex-wrap items-center gap-1">
-                  <span className="text-[11px] text-slate-500">Auto-detected:</span>
+                  <span className="text-[11px] text-[#7C7972]">Auto-detected:</span>
                   {extracted.audit.suggested_glossary.slice(0, 6).map((term) => (
                     <button
                       key={term}
                       type="button"
                       onClick={() => addGlossaryTerm(term)}
-                      className="rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700 hover:bg-indigo-100"
+                      className="rounded-md border border-[#F2CEC1] bg-[#FDF2EE] px-2 py-0.5 font-mono text-[11px] font-medium text-[#A93D17] hover:bg-[#FAE3DA]"
                     >
                       + {term}
                     </button>
@@ -553,17 +628,17 @@ export default function TranslatePage() {
           </div>
 
           {extracted.audit && (
-            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-900">Pre-flight i18n Audit</span>
-                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 font-semibold text-emerald-800">
+            <div className="mt-4 rounded-xl border border-[#E6E3DC] bg-[#F8F7F4] p-3.5 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-[#141413]">Pre-flight i18n Audit</span>
+                <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0F6E56] tabular-nums">
                   Source Health: {extracted.audit.score}/100
                 </span>
               </div>
               {extracted.audit.issues.length === 0 ? (
-                <p className="mt-1 text-slate-600">Clean source strings—no mixed placeholders or formatting issues found.</p>
+                <p className="mt-1 text-[#57554F]">Clean source strings—no mixed placeholders or formatting issues found.</p>
               ) : (
-                <ul className="mt-1.5 space-y-1 text-slate-700">
+                <ul className="mt-1.5 space-y-1 text-[#57554F]">
                   {extracted.audit.issues.map((iss, i) => (
                     <li key={i}>• {iss.message}</li>
                   ))}
@@ -573,25 +648,20 @@ export default function TranslatePage() {
           )}
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-1.5 text-xs font-medium text-indigo-900">
+            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#F2CEC1] bg-[#FDF2EE]/80 px-3 py-2 text-xs font-semibold text-[#141413]">
               <input
                 type="checkbox"
                 checked={useConsensus}
                 onChange={(e) => setUseConsensus(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-indigo-300 text-indigo-700"
+                className="h-3.5 w-3.5 rounded accent-[#C84B1F]"
               />
               <span>5-Model chrF MBR Consensus (72.68 chrF)</span>
             </label>
-            {tmTotal !== null && (
-              <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700">
-                TM Cache: {tmTotal} strings
-              </span>
-            )}
             <button
               type="button"
               onClick={handleRun}
               disabled={busy}
-              className="rounded-xl bg-indigo-700 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
+              className="rounded-xl bg-[#141413] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2B2B28] disabled:opacity-45"
             >
               {busy ? "Translating..." : "Run translation"}
             </button>
@@ -600,16 +670,16 @@ export default function TranslatePage() {
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-600"
+                  className="rounded-xl bg-[#C84B1F] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#A93D17]"
                 >
                   Download language pack
                 </button>
-                <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-600">
+                <label className="flex cursor-pointer items-center gap-1.5 text-xs text-[#57554F]">
                   <input
                     type="checkbox"
                     checked={includeCi}
                     onChange={(e) => setIncludeCi(e.target.checked)}
-                    className="rounded border-slate-300 text-indigo-700"
+                    className="rounded accent-[#C84B1F]"
                   />
                   Include GitHub CI check workflow
                 </label>
