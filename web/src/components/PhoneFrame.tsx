@@ -391,7 +391,7 @@ export function PhoneFrame({
       </div>
 
       <div className="rounded-xl bg-[#F4F2EC] bg-architectural-grid py-5">
-        <div className="mx-auto w-full max-w-[344px] overflow-hidden rounded-[32px] border-[7px] border-[#181816] bg-[#181816] shadow-[0_18px_40px_rgba(20,20,19,0.18)]">
+        <div className="mx-auto w-full max-w-[350px] overflow-hidden rounded-[32px] border-[7px] border-[#181816] bg-[#181816] shadow-[0_18px_40px_rgba(20,20,19,0.18)] xl:max-w-[380px]">
           {/* Status bar */}
           <div className="flex items-center justify-between bg-[#0F4C3A] px-5 pb-1 pt-2 font-mono text-[10px] text-white/85">
             <span>9:41</span>

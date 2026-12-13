@@ -24,7 +24,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#E6E3DC] bg-[#F8F7F4]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
+      <div className="mx-auto flex max-w-[1380px] flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3 lg:px-8 xl:px-10">
         <div className="flex items-center justify-between gap-2">
           <Link href="/" className="group flex shrink-0 items-center gap-2.5 text-[#141413]">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#141413] shadow-[0_1px_2px_rgba(20,20,19,0.2)] transition-transform duration-150 group-hover:scale-[1.03]">
