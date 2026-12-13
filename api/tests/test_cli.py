@@ -51,3 +51,8 @@ def test_cli_audit_check_and_translate(tmp_path, monkeypatch, capsys):
     assert main(["sync", "--config", str(cfg_path)]) == 0
     sync_log = capsys.readouterr().out
     assert "reused 2, ok 1" in sync_log
+
+    assert main(["doctor"]) == 0
+    doc_out = capsys.readouterr().out
+    assert "Few-shot BM25 index:" in doc_out
+    assert "arb (Flutter)" in doc_out

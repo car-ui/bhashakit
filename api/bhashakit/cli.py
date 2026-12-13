@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -15,12 +16,14 @@ from .extract_android import extract_android
 from .extract_arb import extract_arb
 from .extract_json import extract_json
 from .extract_xliff import extract_xliff
+from .fewshot import _load_index
 from .glossary import normalize_glossary
-from .languages import get_language
+from .languages import LANGUAGES, get_language
 from .mask import mask
 from .pipeline import translate_batch, translate_batch_consensus
 from .pseudoloc import pseudolocalize
 from .scan_jsx import scan_jsx_path
+from .tm import get_tm_stats
 
 
 def _extract_file(path: Path):
@@ -317,6 +320,28 @@ def cmd_pseudoloc(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_doctor(_args: argparse.Namespace) -> int:
+    print(f"Python: {sys.version.split()[0]}")
+    try:
+        import adaption  # type: ignore[import-untyped]
+        print(f"Adaption SDK: {getattr(adaption, '__version__', 'installed')}")
+    except ImportError:
+        print("Adaption SDK: not installed")
+    key_set = bool(os.getenv("ADAPTION_API_KEY", "").strip())
+    fake_mode = os.getenv("FAKE_LLM", "0") == "1"
+    print(f"ADAPTION_API_KEY: {'configured' if key_set else 'missing'} (FAKE_LLM={'1' if fake_mode else '0'})")
+
+    fs_counts: dict[str, int] = {}
+    for lc in LANGUAGES:
+        loaded = _load_index(lc)
+        fs_counts[lc] = len(loaded[0]) if loaded else 0
+    print(f"Few-shot BM25 index: {sum(fs_counts.values())} rows ({fs_counts})")
+    tm = get_tm_stats()
+    print(f"Translation Memory: {tm.get('total', 0)} cached strings ({tm.get('by_language', {})})")
+    print("Supported formats: json, arb (Flutter), android (strings.xml), xliff (1.2), jsx/tsx scan-code")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bhashakit", description="BhashaKit Indic UI localization CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -368,6 +393,9 @@ def main(argv: list[str] | None = None) -> int:
     p_pseudo.add_argument("--expansion", type=float, default=0.35, help="Expansion ratio (default 0.35)")
     p_pseudo.add_argument("--glossary", default="UPI,OTP", help="Comma-separated protected terms")
     p_pseudo.set_defaults(func=cmd_pseudoloc)
+
+    p_doc = sub.add_parser("doctor", help="Check Adaption SDK, API key, few-shot indices, and TM health")
+    p_doc.set_defaults(func=cmd_doctor)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

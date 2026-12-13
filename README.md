@@ -114,7 +114,10 @@ python -m bhashakit scan-code ../web/src/components --out suggested_en.json
 # 6. Generate +35% expanded pseudo-localized file to catch UI overflow before translating
 python -m bhashakit pseudoloc ../web/public/sample/en.json --out ./out/pseudo.json
 
-# 7. Run BhashaKit MCP Server (stdio JSON-RPC 2.0 for OxCode / Cursor / Claude Code / Antigravity)
+# 7. Check environment, Adaption SDK, 30k BM25 index, and TM cache health
+python -m bhashakit doctor
+
+# 8. Run BhashaKit MCP Server (stdio JSON-RPC 2.0 for OxCode / Cursor / Claude Code / Antigravity)
 python -m bhashakit.mcp_server
 ```
 
