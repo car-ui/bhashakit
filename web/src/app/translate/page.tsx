@@ -357,11 +357,82 @@ export default function TranslatePage() {
 
         {tab === "paste" && (
           <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+              <span>Quick load sample:</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setPasteFilename("locales/en.json");
+                  setPasteContent(
+                    JSON.stringify(
+                      {
+                        checkout: {
+                          title: "Express UPI Checkout",
+                          pay_button: "Pay ₹{{amount}} via UPI",
+                          items: "{count, plural, =0{Cart is empty} one{1 item} other{{count} items}}",
+                        },
+                      },
+                      null,
+                      2,
+                    ),
+                  );
+                }}
+                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-indigo-700 hover:bg-indigo-50"
+              >
+                React i18next JSON
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPasteFilename("lib/l10n/app_en.arb");
+                  setPasteContent(
+                    JSON.stringify(
+                      {
+                        "@@locale": "en",
+                        payNow: "Pay {amount} via UPI",
+                        "@payNow": { description: "Primary UPI checkout button" },
+                        otpHint: "Enter the 6-digit OTP sent to {phone}",
+                        "@otpHint": { description: "OTP verification input hint" },
+                      },
+                      null,
+                      2,
+                    ),
+                  );
+                }}
+                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-indigo-700 hover:bg-indigo-50"
+              >
+                Flutter .arb
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPasteFilename("res/values/strings.xml");
+                  setPasteContent(
+                    `<resources>\n  <string name="app_name">Cartly</string>\n  <string name="pay_upi">Pay via UPI (GPay, PhonePe)</string>\n  <string name="greeting">Welcome back, %1$s!</string>\n</resources>`,
+                  );
+                }}
+                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-indigo-700 hover:bg-indigo-50"
+              >
+                Android XML
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPasteFilename("messages.xliff");
+                  setPasteContent(
+                    `<?xml version="1.0" encoding="UTF-8"?>\n<xliff version="1.2">\n  <file source-language="en" datatype="plaintext" original="messages">\n    <body>\n      <trans-unit id="pay_btn"><source>Pay via UPI</source></trans-unit>\n      <trans-unit id="order_ok"><source>Order confirmed for {{name}}</source></trans-unit>\n    </body>\n  </file>\n</xliff>`,
+                  );
+                }}
+                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-indigo-700 hover:bg-indigo-50"
+              >
+                XLIFF 1.2
+              </button>
+            </div>
             <input
               type="text"
               value={pasteFilename}
               onChange={(e) => setPasteFilename(e.target.value)}
-              placeholder="en.json, app_en.arb, or strings.xml"
+              placeholder="en.json, app_en.arb, strings.xml, or messages.xliff"
               className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-mono"
             />
             <textarea

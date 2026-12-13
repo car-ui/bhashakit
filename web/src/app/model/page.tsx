@@ -203,6 +203,94 @@ export default function ModelPage() {
         </div>
       </div>
 
+      {hasSystems && (
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6">
+            <h2 className="text-base font-bold text-slate-900">Accuracy Progression (chrF)</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              From untuned 4B &amp; open-source NMT baselines to Adaption + LoRA MBR consensus (+29.52 chrF).
+            </p>
+            <div className="mt-4 space-y-2.5">
+              {[
+                { id: "bhashakit+mbr:8model-hybrid-consensus", label: "8-Model Hybrid MBR (Adaption + Stack + LoRA)", color: "bg-indigo-700" },
+                { id: "bhashakit+mbr:5model-consensus", label: "5-Model Fast Live Adaption MBR", color: "bg-indigo-600" },
+                { id: "bhashakit+fewshot_t65:glm-5.2", label: "Top Single Adaption Model (glm-5.2)", color: "bg-indigo-500" },
+                { id: "bhashakit+fewshot:stack_bhashakit-indic-ui", label: "Adaption Stack (Memory + Self-Improvement)", color: "bg-violet-500" },
+                { id: "finetuned:sarvam-translate-4b", label: "BhashaKit Sarvam-4B BF16 UI LoRA (GPU)", color: "bg-emerald-600" },
+                { id: "naive:qwen3.5-397b", label: "Naive 397B LLM Prompt (No Pipeline)", color: "bg-slate-400" },
+                { id: "bhashakit+gpu:nllb-200-1.3b", label: "Meta NLLB-200 1.3B NMT Baseline", color: "bg-slate-400" },
+                { id: "bhashakit+gpu:sarvam-translate", label: "Sarvam-Translate 4B Zero-Shot", color: "bg-slate-400" },
+                { id: "base:qwen3.5-4b", label: "Untuned Qwen3.5-4B Base", color: "bg-slate-300" },
+              ]
+                .map((item) => ({ ...item, sys: systems.find((s) => s.id === item.id) }))
+                .filter((item) => item.sys)
+                .map(({ id, label, color, sys }) => {
+                  const val = sys!.overall.chrf;
+                  return (
+                    <div key={id} className="space-y-1">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="truncate pr-2 font-medium text-slate-700">{label}</span>
+                        <span className="font-mono font-bold text-slate-900">{val.toFixed(2)}</span>
+                      </div>
+                      <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                        <div className={`h-full rounded-full ${color}`} style={{ width: `${Math.min(100, val)}%` }} />
+                      </div>
+                    </div>
+                  );
+                })}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6">
+            <h2 className="text-base font-bold text-slate-900">Per-Language chrF Heatmap (Top 6 Systems)</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              All 6 Indic languages exceed 70 chrF on the champion hybrid MBR ensemble (Kannada 79.26).
+            </p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full border-collapse text-center text-xs">
+                <thead>
+                  <tr className="border-b border-slate-200 text-slate-500">
+                    <th className="py-2 pr-2 text-left">System</th>
+                    {(["hi", "bn", "mr", "te", "ta", "kn"] as const).map((lc) => (
+                      <th key={lc} className="px-1.5 py-2 uppercase">{lc}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {systems.slice(0, 6).map((s) => (
+                    <tr key={s.id}>
+                      <td className="max-w-[165px] truncate py-2 pr-2 text-left font-mono text-[11px] font-semibold text-slate-800" title={s.label}>
+                        {s.label.replace("bhashakit+", "")}
+                      </td>
+                      {(["hi", "bn", "mr", "te", "ta", "kn"] as const).map((lc) => {
+                        const score = s.by_language?.[lc]?.chrf;
+                        const tone =
+                          score === undefined
+                            ? "bg-slate-50 text-slate-400"
+                            : score >= 75
+                              ? "bg-emerald-600 text-white font-bold"
+                              : score >= 71.5
+                                ? "bg-indigo-600 text-white font-semibold"
+                                : score >= 70
+                                  ? "bg-indigo-100 text-indigo-900 font-semibold"
+                                  : "bg-slate-100 text-slate-700";
+                        return (
+                          <td key={lc} className="p-1">
+                            <span className={`inline-block w-12 rounded-md py-1 font-mono text-[11px] ${tone}`}>
+                              {score !== undefined ? score.toFixed(1) : "—"}
+                            </span>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="text-base font-bold text-slate-900">System Comparison (300 Held-Out Strings)</h2>
         {!hasSystems ? (
