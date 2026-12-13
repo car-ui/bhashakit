@@ -45,7 +45,6 @@ export default function DemoPage() {
         const ex = await extractFile("en.json", raw);
         setUnits(ex.units);
       } catch {
-        // Fallback: parse locally if API is stopped
         const res = await fetch("/sample/en.json").catch(() => null);
         if (res && res.ok) {
           const raw = await res.text();
@@ -190,7 +189,6 @@ export default function DemoPage() {
       const built = await buildOutputsApi("json", "locales/en.json", enRaw, translations, stats, flagged_keys);
       await downloadLanguagePackZip(built.files, built.report_md, "cartly-bhashakit-pack.zip");
     } catch {
-      // Offline/API-stopped fallback: package translated JSON directly
       const files = Object.entries(translatedLocales).map(([lang, obj]) => ({
         path: `locales/${lang}.json`,
         content: JSON.stringify(obj, null, 2) + "\n",
@@ -215,18 +213,32 @@ export default function DemoPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Sample App Demo — Cartly</h1>
-        <p className="text-sm text-slate-600">
-          Pick up to 3 Indian languages and translate Cartly&apos;s {units.length || 82} UI strings live.
-        </p>
+    <div className="space-y-6 pb-8">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6E3DC] pb-5">
+        <div>
+          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C84B1F]">
+            Interactive Sample · {units.length || 82} UI Strings · 5 Screens
+          </div>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-[-0.025em] text-[#141413] sm:text-3xl">
+            Sample App Demo — Cartly
+          </h1>
+          <p className="mt-1 text-sm text-[#57554F]">
+            Pick up to 3 Indian languages, preview every localized screen + Pseudo-L10n stress test, and open a real GitHub PR.
+          </p>
+        </div>
+        <div className="flex items-center gap-2 font-mono text-[11px] text-[#7C7972]">
+          <span className="rounded-md border border-[#E6E3DC] bg-white px-2.5 py-1">Glossary: UPI, OTP, Cartly</span>
+        </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-sm font-bold text-slate-900">Select Languages (max 3)</h2>
+          <div className="rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold text-[#141413]">Select Languages (max 3)</h2>
+              <span className="font-mono text-[11px] text-[#7C7972] tabular-nums">{selectedLangs.length}/3 selected</span>
+            </div>
+
             <div className="mt-3 grid grid-cols-2 gap-2">
               {INDIC_LANGUAGES.map((l) => {
                 const active = selectedLangs.includes(l.code);
@@ -235,14 +247,20 @@ export default function DemoPage() {
                     key={l.code}
                     type="button"
                     onClick={() => toggleLang(l.code)}
-                    className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${
+                    className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-left transition-all ${
                       active
-                        ? "border-indigo-700 bg-indigo-50 text-indigo-800"
-                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                        ? "border-[#141413] bg-[#141413] text-white shadow-[0_1px_2px_rgba(20,20,19,0.15)]"
+                        : "border-[#E6E3DC] bg-[#FAFAF8] text-[#141413] hover:border-[#CFCBC1] hover:bg-white"
                     }`}
                   >
-                    <div>{l.name}</div>
-                    <div className="text-[11px] font-normal opacity-80">{l.native}</div>
+                    <div>
+                      <div className="text-xs font-semibold">{l.name}</div>
+                      <div className={`text-[12px] ${active ? "text-[#D6D3CB]" : "text-[#7C7972]"}`}>{l.native}</div>
+                    </div>
+                    <span
+                      className={`h-2 w-2 rounded-full ${active ? "bg-[#D45224]" : "border border-[#CFCBC1] bg-transparent"}`}
+                      aria-hidden="true"
+                    />
                   </button>
                 );
               })}
@@ -253,7 +271,7 @@ export default function DemoPage() {
                 type="button"
                 onClick={handleRunCached}
                 disabled={running || units.length === 0}
-                className="w-full rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800 disabled:opacity-50"
+                className="w-full rounded-xl bg-[#141413] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,20,19,0.2)] transition-colors hover:bg-[#2B2B28] disabled:opacity-45"
               >
                 {running ? "Translating & Checking..." : "Make it Bharat-ready"}
               </button>
@@ -261,7 +279,7 @@ export default function DemoPage() {
                 type="button"
                 onClick={handleRunLive}
                 disabled={running || units.length === 0}
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                className="w-full rounded-xl border border-[#D6D3CB] bg-white px-4 py-2 text-xs font-semibold text-[#141413] transition-colors hover:border-[#B8B4AA] hover:bg-[#F8F7F4] disabled:opacity-45"
               >
                 Translate live now
               </button>
@@ -281,7 +299,7 @@ export default function DemoPage() {
               <button
                 type="button"
                 onClick={handleDownload}
-                className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+                className="flex-1 rounded-xl border border-[#D6D3CB] bg-white px-4 py-2.5 text-xs font-semibold text-[#141413] transition-colors hover:border-[#B8B4AA] hover:bg-[#F8F7F4]"
               >
                 Download language pack
               </button>
@@ -289,7 +307,7 @@ export default function DemoPage() {
                 type="button"
                 onClick={handleOpenPr}
                 disabled={prLoading}
-                className="flex-1 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-semibold text-white hover:bg-amber-600 disabled:opacity-50"
+                className="flex-1 rounded-xl bg-[#C84B1F] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_1px_2px_rgba(200,75,31,0.25)] transition-colors hover:bg-[#A93D17] disabled:opacity-50"
               >
                 {prLoading ? "Opening PR..." : "Open PR"}
               </button>
@@ -297,9 +315,11 @@ export default function DemoPage() {
           )}
 
           {prUrl && (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
-              Pull Request opened:{" "}
-              <a href={prUrl} target="_blank" rel="noreferrer" className="font-semibold underline">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-950">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+                GitHub Pull Request Live
+              </div>
+              <a href={prUrl} target="_blank" rel="noreferrer" className="mt-1 block break-all font-semibold underline">
                 {prUrl}
               </a>
             </div>

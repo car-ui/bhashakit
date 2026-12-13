@@ -79,62 +79,74 @@ function CartlyScreens({
   const hl = (key: string) => {
     if (!highlightEnabled) return "";
     const st = highlightMap[key];
-    if (st === "fixed") return "ring-2 ring-amber-400 bg-amber-50 rounded px-1";
-    if (st === "flagged") return "ring-2 ring-rose-400 bg-rose-50 rounded px-1";
-    if (st === "ok" || st === "cached") return "bg-indigo-50 ring-1 ring-indigo-300 rounded px-1";
+    if (st === "fixed") return "ring-2 ring-amber-400 bg-amber-50 rounded px-1 text-[#141413]";
+    if (st === "flagged") return "ring-2 ring-rose-400 bg-rose-50 rounded px-1 text-[#141413]";
+    if (st === "ok" || st === "cached") return "bg-[#FDF2EE] ring-1 ring-[#C84B1F]/40 rounded px-1 text-[#141413]";
     return "";
   };
 
   return (
-    <div lang={activeLang} className="flex h-[520px] flex-col bg-slate-50 text-xs text-slate-800">
-      <div className="bg-indigo-700 px-3.5 py-2.5 text-white">
-        <div className="flex flex-col gap-0.5">
-          <span className={`text-sm font-bold leading-tight ${hl("common.appName")}`}>{t("common.appName")}</span>
-          <span className={`text-[10px] leading-snug text-indigo-100 ${hl("common.tagline")}`}>{t("common.tagline")}</span>
+    <div lang={activeLang} className="flex h-[520px] flex-col bg-[#F6F5F1] text-xs text-[#1F1F1D]">
+      {/* Authentic quick-commerce header */}
+      <div className="bg-[#0F4C3A] px-3.5 py-2.5 text-white">
+        <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-0.5">
+            <span className={`text-sm font-bold tracking-tight leading-tight ${hl("common.appName")}`}>
+              {t("common.appName")}
+            </span>
+            <span className={`text-[10px] leading-snug text-emerald-100/90 ${hl("common.tagline")}`}>
+              {t("common.tagline")}
+            </span>
+          </div>
+          <span className="rounded-md bg-white/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-emerald-50">
+            {activeLang}
+          </span>
         </div>
         <input
           readOnly
           placeholder={t("common.searchHint")}
-          className="mt-2 w-full rounded-lg bg-white/95 px-2.5 py-1.5 text-[11px] text-slate-800 placeholder:text-slate-400"
+          className="mt-2 w-full rounded-lg bg-white px-2.5 py-1.5 text-[11px] text-[#141413] placeholder:text-[#7C7972]"
         />
       </div>
 
       <div className="flex-1 space-y-2.5 overflow-y-auto p-3">
         {activeTab === "home" && (
           <>
-            <div className="rounded-xl bg-white p-3 shadow-sm">
-              <div className={`text-sm font-bold text-slate-900 ${hl("home.title")}`}>{t("home.title")}</div>
-              <div className={`text-[11px] text-indigo-700 ${hl("home.subtitle")}`}>{t("home.subtitle", { count: 15 })}</div>
-              <div className={`mt-1 text-[11px] text-slate-600 ${hl("common.welcome_user")}`}>
+            <div className="rounded-xl border border-[#E6E3DC] bg-white p-3">
+              <div className={`text-sm font-bold text-[#141413] ${hl("home.title")}`}>{t("home.title")}</div>
+              <div className={`text-[11px] font-medium text-[#0F6E56] ${hl("home.subtitle")}`}>
+                {t("home.subtitle", { count: 15 })}
+              </div>
+              <div className={`mt-1 text-[11px] text-[#57554F] ${hl("common.welcome_user")}`}>
                 {t("common.welcome_user", { name: "Ananya" })}
               </div>
-              <p className={`mt-1.5 text-[11px] leading-relaxed text-slate-600 ${hl("common.marketing_banner")}`}>
+              <p className={`mt-1.5 text-[11px] leading-relaxed text-[#57554F] ${hl("common.marketing_banner")}`}>
                 {t("common.marketing_banner")}
               </p>
-              <div className="mt-2 flex gap-2">
-                <button type="button" className="rounded-lg bg-indigo-700 px-2.5 py-1 text-[11px] font-semibold text-white">
+              <div className="mt-2.5 flex gap-2">
+                <button type="button" className="rounded-lg bg-[#0F4C3A] px-2.5 py-1 text-[11px] font-semibold text-white">
                   {t("home.explore_button")}
                 </button>
-                <button type="button" className="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
+                <button type="button" className="rounded-lg border border-[#DCD8CF] px-2.5 py-1 text-[11px] font-semibold text-[#141413]">
                   {t("home.view_all_button")}
                 </button>
               </div>
             </div>
 
-            <div className="rounded-xl bg-white p-3 shadow-sm">
+            <div className="rounded-xl border border-[#E6E3DC] bg-white p-3">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-slate-900">{t("home.deals_heading")}</span>
-                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                <span className="font-semibold text-[#141413]">{t("home.deals_heading")}</span>
+                <span className="rounded-md bg-[#FDF2EE] px-2 py-0.5 text-[10px] font-semibold text-[#C84B1F]">
                   {t("home.featured_badge")}
                 </span>
               </div>
-              <div className="mt-1 text-[11px] text-slate-600">{t("home.categories_heading")}</div>
-              <div className="mt-1 text-[11px] text-emerald-700">{t("home.free_delivery", { price: "₹499" })}</div>
-              <div className="mt-0.5 text-[11px] text-slate-500">{t("home.delivery_eta", { date: "14 Dec" })}</div>
-              <div className="mt-2 whitespace-pre-line text-[10px] text-slate-500">{t("common.support_line")}</div>
-              <div className="mt-1 text-[10px] text-slate-500">
+              <div className="mt-1 text-[11px] text-[#57554F]">{t("home.categories_heading")}</div>
+              <div className="mt-1 text-[11px] font-medium text-[#0F6E56]">{t("home.free_delivery", { price: "₹499" })}</div>
+              <div className="mt-0.5 text-[11px] text-[#7C7972]">{t("home.delivery_eta", { date: "14 Dec" })}</div>
+              <div className="mt-2 whitespace-pre-line text-[10px] text-[#7C7972]">{t("common.support_line")}</div>
+              <div className="mt-1 text-[10px] text-[#7C7972]">
                 <Trans i18nKey="common.terms_agree">
-                  By continuing, you agree to our <span className="underline text-indigo-700">terms of service</span> and privacy policy.
+                  By continuing, you agree to our <span className="underline text-[#0F4C3A]">terms of service</span> and privacy policy.
                 </Trans>
               </div>
             </div>
@@ -142,69 +154,69 @@ function CartlyScreens({
         )}
 
         {activeTab === "product" && (
-          <div className="space-y-2 rounded-xl bg-white p-3 shadow-sm">
-            <div className="text-sm font-bold text-slate-900">{t("product.title")}</div>
+          <div className="space-y-2 rounded-xl border border-[#E6E3DC] bg-white p-3">
+            <div className="text-sm font-bold text-[#141413]">{t("product.title")}</div>
             <div className="flex items-center justify-between text-[11px]">
-              <span>{t("product.rating_label")}: 4.8 ★</span>
-              <span className="text-slate-500">{t("product.reviews", { count: 1 })} · {t("product.reviews", { count: 42 })}</span>
+              <span className="font-medium text-[#141413]">{t("product.rating_label")}: 4.8 ★</span>
+              <span className="text-[#7C7972]">{t("product.reviews", { count: 1 })} · {t("product.reviews", { count: 42 })}</span>
             </div>
-            <div className="text-[11px] font-semibold text-slate-900">
-              {t("product.price_label")}: {inr(12799)} <span className="font-normal text-slate-500">{t("product.mrp_note", { price: inr(14999) })}</span>
+            <div className="text-[11px] font-semibold text-[#141413] tabular-nums">
+              {t("product.price_label")}: {inr(12799)} <span className="font-normal text-[#7C7972]">{t("product.mrp_note", { price: inr(14999) })}</span>
             </div>
-            <div className="text-[11px] text-amber-700">{t("product.stock_left", { count: 3 })}</div>
-            <div className="text-[11px] text-slate-600">{t("product.seller_label", { name: "Kaveri Mart" })}</div>
+            <div className="text-[11px] font-medium text-[#C84B1F]">{t("product.stock_left", { count: 3 })}</div>
+            <div className="text-[11px] text-[#57554F]">{t("product.seller_label", { name: "Kaveri Mart" })}</div>
             <div className="flex gap-1.5 pt-1">
-              <input readOnly placeholder={t("product.pincode_hint")} className="flex-1 rounded border border-slate-200 px-2 py-1 text-[11px]" />
-              <button type="button" className="rounded bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-white">
+              <input readOnly placeholder={t("product.pincode_hint")} className="flex-1 rounded-md border border-[#DCD8CF] px-2 py-1 text-[11px]" />
+              <button type="button" className="rounded-md bg-[#141413] px-2.5 py-1 text-[11px] font-semibold text-white">
                 {t("product.check_pincode_button")}
               </button>
             </div>
             <div className="flex gap-1.5 pt-1">
-              <button type="button" className="flex-1 rounded-lg bg-indigo-700 py-1.5 font-semibold text-white">
+              <button type="button" className="flex-1 rounded-lg bg-[#0F4C3A] py-1.5 font-semibold text-white">
                 {t("product.add_to_cart_button")}
               </button>
-              <button type="button" className="flex-1 rounded-lg bg-amber-500 py-1.5 font-semibold text-white">
+              <button type="button" className="flex-1 rounded-lg bg-[#C84B1F] py-1.5 font-semibold text-white">
                 {t("product.buy_now_button")}
               </button>
             </div>
-            <button type="button" className="w-full rounded-lg border border-slate-200 py-1 text-[11px] font-medium text-slate-700">
+            <button type="button" className="w-full rounded-lg border border-[#DCD8CF] py-1 text-[11px] font-medium text-[#141413]">
               {t("product.wishlist_button")}
             </button>
-            <div className="text-[10px] text-slate-500">
+            <div className="text-[10px] text-[#7C7972]">
               <Trans i18nKey="product.delivery_guarantee">
-                100% genuine product with <span className="underline text-indigo-700">easy returns</span> within 7 days.
+                100% genuine product with <span className="underline text-[#0F4C3A]">easy returns</span> within 7 days.
               </Trans>
             </div>
           </div>
         )}
 
         {activeTab === "cart" && (
-          <div className="space-y-2 rounded-xl bg-white p-3 shadow-sm">
+          <div className="space-y-2 rounded-xl border border-[#E6E3DC] bg-white p-3">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-slate-900">{t("cart.title")}</span>
-              <span className="text-[11px] text-indigo-700">{t("cart.items", { count: 2 })}</span>
+              <span className="text-sm font-bold text-[#141413]">{t("cart.title")}</span>
+              <span className="text-[11px] font-semibold text-[#0F6E56]">{t("cart.items", { count: 2 })}</span>
             </div>
-            <div className="rounded-lg bg-slate-50 p-2 text-[11px]">
-              <div className="font-semibold">{t("cart.empty_title")}</div>
-              <div className="text-slate-500">{t("cart.empty_subtitle")}</div>
+            <div className="rounded-lg bg-[#F8F7F4] p-2 text-[11px]">
+              <div className="font-semibold text-[#141413]">{t("cart.empty_title")}</div>
+              <div className="text-[#7C7972]">{t("cart.empty_subtitle")}</div>
             </div>
             <div className="flex gap-1.5">
-              <input readOnly placeholder={t("cart.coupon_hint")} className="flex-1 rounded border border-slate-200 px-2 py-1 text-[11px]" />
-              <button type="button" className="rounded bg-indigo-700 px-2.5 py-1 font-semibold text-white">
+              <input readOnly placeholder={t("cart.coupon_hint")} className="flex-1 rounded-md border border-[#DCD8CF] px-2 py-1 text-[11px]" />
+              <button type="button" className="rounded-md bg-[#141413] px-2.5 py-1 font-semibold text-white">
                 {t("cart.apply_coupon_button")}
               </button>
             </div>
-            <div className="space-y-1 border-t border-slate-100 pt-2 text-[11px]">
+            <div className="space-y-1 border-t border-[#ECEAE3] pt-2 text-[11px] tabular-nums">
               <div className="flex justify-between"><span>{t("cart.subtotal_label")}</span><span>₹799</span></div>
               <div className="flex justify-between"><span>{t("cart.delivery_fee_label")}</span><span>₹40</span></div>
-              <div className="flex justify-between text-emerald-700"><span>{t("cart.discount_label")}</span><span>-₹50</span></div>
-              <div className="flex justify-between font-bold text-slate-900"><span>{t("cart.total_label")}</span><span>₹789</span></div>
+              <div className="flex justify-between text-[#0F6E56]"><span>{t("cart.discount_label")}</span><span>-₹50</span></div>
+              <div className="flex justify-between font-bold text-[#141413]"><span>{t("cart.total_label")}</span><span>₹789</span></div>
             </div>
             <div className="flex gap-2 pt-1">
-              <button type="button" className="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] text-rose-700">
+              <button type="button" className="rounded-lg border border-[#DCD8CF] px-2.5 py-1 text-[11px] text-rose-700">
                 {t("cart.remove_button")}
               </button>
-              <button type="button" className="flex-1 rounded-lg bg-indigo-700 py-1.5 font-semibold text-white">
+              <button type="button" className="flex-1 rounded-lg bg-[#0F4C3A] py-1.5 font-semibold text-white">
                 {t("cart.checkout_button")}
               </button>
             </div>
@@ -212,40 +224,40 @@ function CartlyScreens({
         )}
 
         {activeTab === "checkout" && (
-          <div className="space-y-2 rounded-xl bg-white p-3 shadow-sm">
-            <div className="text-sm font-bold text-slate-900">{t("checkout.title")}</div>
-            <div className="text-[11px] font-semibold text-slate-700">{t("checkout.address_heading")}</div>
-            <input readOnly placeholder={t("checkout.address_hint")} className="w-full rounded border border-slate-200 px-2 py-1 text-[11px]" />
-            <input readOnly placeholder={t("checkout.phone_hint")} className="w-full rounded border border-slate-200 px-2 py-1 text-[11px]" />
-            <div className="text-[11px] font-semibold text-slate-700">{t("checkout.payment_heading")}</div>
-            <div className="rounded border border-indigo-200 bg-indigo-50 p-2 text-[11px]">
-              <div className="font-medium text-indigo-900">{t("checkout.upi_option")}</div>
-              <input readOnly placeholder={t("checkout.upi_id_hint")} className="mt-1 w-full rounded border border-indigo-200 bg-white px-2 py-1 text-[11px]" />
+          <div className="space-y-2 rounded-xl border border-[#E6E3DC] bg-white p-3">
+            <div className="text-sm font-bold text-[#141413]">{t("checkout.title")}</div>
+            <div className="text-[11px] font-semibold text-[#57554F]">{t("checkout.address_heading")}</div>
+            <input readOnly placeholder={t("checkout.address_hint")} className="w-full rounded-md border border-[#DCD8CF] px-2 py-1 text-[11px]" />
+            <input readOnly placeholder={t("checkout.phone_hint")} className="w-full rounded-md border border-[#DCD8CF] px-2 py-1 text-[11px]" />
+            <div className="text-[11px] font-semibold text-[#57554F]">{t("checkout.payment_heading")}</div>
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-2 text-[11px]">
+              <div className="font-medium text-emerald-950">{t("checkout.upi_option")}</div>
+              <input readOnly placeholder={t("checkout.upi_id_hint")} className="mt-1 w-full rounded-md border border-emerald-200 bg-white px-2 py-1 text-[11px]" />
             </div>
-            <div className="text-[11px] text-slate-700">{t("checkout.cod_option")}</div>
-            <div className="text-[11px] text-slate-600">{t("checkout.otp_label", { phone: "+91 98***210" })}</div>
+            <div className="text-[11px] text-[#57554F]">{t("checkout.cod_option")}</div>
+            <div className="text-[11px] text-[#7C7972]">{t("checkout.otp_label", { phone: "+91 98***210" })}</div>
             <div className="flex gap-1.5">
-              <button type="button" className="rounded bg-slate-800 px-2 py-1 text-[11px] text-white">{t("checkout.send_otp_button")}</button>
-              <button type="button" className="rounded bg-emerald-600 px-2 py-1 text-[11px] text-white">{t("checkout.verify_otp_button")}</button>
+              <button type="button" className="rounded-md bg-[#141413] px-2 py-1 text-[11px] text-white">{t("checkout.send_otp_button")}</button>
+              <button type="button" className="rounded-md bg-[#0F6E56] px-2 py-1 text-[11px] text-white">{t("checkout.verify_otp_button")}</button>
             </div>
             <div className="flex gap-1.5">
-              <button type="button" className="flex-1 rounded-lg bg-indigo-700 py-1.5 font-semibold text-white">
+              <button type="button" className="flex-1 rounded-lg bg-[#0F4C3A] py-1.5 font-semibold text-white">
                 {t("checkout.pay_now_button", { price: inr(12789) })}
               </button>
-              <button type="button" className="rounded-lg border border-slate-200 px-2 py-1.5 font-semibold text-slate-700">
+              <button type="button" className="rounded-lg border border-[#DCD8CF] px-2 py-1.5 font-semibold text-[#141413]">
                 {t("checkout.place_order_button")}
               </button>
             </div>
-            <div className="text-[10px] text-slate-500">{t("checkout.orders", { count: 1 })}</div>
-            <div className="rounded bg-emerald-50 p-1.5 text-[10px] text-emerald-800">
+            <div className="text-[10px] text-[#7C7972]">{t("checkout.orders", { count: 1 })}</div>
+            <div className="rounded-md bg-emerald-50 p-1.5 text-[10px] text-emerald-900">
               {t("checkout.order_confirmed", { name: "Ananya", date: "14 Dec" })}
             </div>
           </div>
         )}
 
         {activeTab === "errors" && (
-          <div className="space-y-1.5 rounded-xl bg-white p-3 shadow-sm">
-            <div className="text-sm font-bold text-slate-900">{t("errors.title")}</div>
+          <div className="space-y-1.5 rounded-xl border border-[#E6E3DC] bg-white p-3">
+            <div className="text-sm font-bold text-[#141413]">{t("errors.title")}</div>
             {[
               t("errors.network_error"),
               t("errors.server_error"),
@@ -258,24 +270,24 @@ function CartlyScreens({
               t("errors.invalid_coupon_error"),
               t("errors.min_order_warning", { price: "₹120" }),
             ].map((msg, i) => (
-              <div key={i} className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] text-rose-800">
+              <div key={i} className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] text-rose-900">
                 {msg}
               </div>
             ))}
             <div className="flex flex-wrap gap-1 pt-1 text-[10px]">
-              <span className="rounded bg-slate-100 px-1.5 py-0.5">{t("common.loading", { item: "Cart" })}</span>
-              <span className="rounded bg-slate-100 px-1.5 py-0.5">{t("common.save_button")}</span>
-              <span className="rounded bg-slate-100 px-1.5 py-0.5">{t("common.cancel_button")}</span>
-              <span className="rounded bg-slate-100 px-1.5 py-0.5">{t("common.confirm_button")}</span>
-              <span className="rounded bg-slate-100 px-1.5 py-0.5">{t("common.back_button")}</span>
-              <span className="rounded bg-slate-100 px-1.5 py-0.5">{t("common.close_button")}</span>
-              <span className="rounded bg-slate-100 px-1.5 py-0.5">{t("common.retry_button")}</span>
+              <span className="rounded bg-[#F2F0EA] px-1.5 py-0.5">{t("common.loading", { item: "Cart" })}</span>
+              <span className="rounded bg-[#F2F0EA] px-1.5 py-0.5">{t("common.save_button")}</span>
+              <span className="rounded bg-[#F2F0EA] px-1.5 py-0.5">{t("common.cancel_button")}</span>
+              <span className="rounded bg-[#F2F0EA] px-1.5 py-0.5">{t("common.confirm_button")}</span>
+              <span className="rounded bg-[#F2F0EA] px-1.5 py-0.5">{t("common.back_button")}</span>
+              <span className="rounded bg-[#F2F0EA] px-1.5 py-0.5">{t("common.close_button")}</span>
+              <span className="rounded bg-[#F2F0EA] px-1.5 py-0.5">{t("common.retry_button")}</span>
             </div>
           </div>
         )}
       </div>
 
-      <div className="grid grid-cols-5 border-t border-slate-200 bg-white text-[10px] font-medium">
+      <div className="grid grid-cols-5 border-t border-[#E6E3DC] bg-white text-[10px] font-medium">
         {(
           [
             ["home", t("home.tab_home")],
@@ -289,8 +301,8 @@ function CartlyScreens({
             key={id}
             type="button"
             onClick={() => setActiveTab(id)}
-            className={`py-2 text-center ${
-              activeTab === id ? "border-t-2 border-indigo-700 font-bold text-indigo-700" : "text-slate-500"
+            className={`py-2 text-center transition-colors ${
+              activeTab === id ? "border-t-2 border-[#0F4C3A] font-bold text-[#0F4C3A]" : "text-[#7C7972] hover:text-[#141413]"
             }`}
           >
             {label}
@@ -337,8 +349,8 @@ export function PhoneFrame({
   }, [i18nInst, safeLang]);
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div className="rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#ECEAE3] pb-3.5">
         <div className="flex flex-wrap gap-1.5">
           {availableLangs.map((code) => {
             const meta = INDIC_LANGUAGES.find((l) => l.code === code);
@@ -355,10 +367,10 @@ export function PhoneFrame({
                 key={code}
                 type="button"
                 onClick={() => setActiveLang(code)}
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
                   safeLang === code
-                    ? "bg-indigo-700 text-white"
-                    : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    ? "bg-[#141413] text-white"
+                    : "border border-[#E6E3DC] bg-[#F8F7F4] text-[#57554F] hover:border-[#CFCBC1] hover:text-[#141413]"
                 }`}
               >
                 {label}
@@ -367,37 +379,44 @@ export function PhoneFrame({
           })}
         </div>
 
-        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-600">
+        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-[#57554F]">
           <input
             type="checkbox"
             checked={highlightEnabled}
             onChange={(e) => setHighlightEnabled(e.target.checked)}
-            className="rounded border-slate-300 text-indigo-700"
+            className="rounded border-[#CFCBC1] accent-[#C84B1F]"
           />
           Highlight changed strings
         </label>
       </div>
 
-      <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-[28px] border-[6px] border-slate-900 bg-slate-900 shadow-lg">
-        <div className="flex justify-center bg-slate-900 py-1.5">
-          <div className="h-1.5 w-16 rounded-full bg-slate-700" />
-        </div>
-        <div data-testid="phone-screen" className="overflow-hidden rounded-b-[20px] bg-white">
-          <I18nextProvider i18n={i18nInst}>
-            <CartlyScreens
-              activeTab={activeTab}
-              setActiveTab={setActiveTab}
-              highlightMap={highlightMapByLang[safeLang] || {}}
-              highlightEnabled={highlightEnabled}
-              activeLang={safeLang}
-            />
-          </I18nextProvider>
+      <div className="rounded-xl bg-[#F4F2EC] bg-architectural-grid py-5">
+        <div className="mx-auto w-full max-w-[344px] overflow-hidden rounded-[32px] border-[7px] border-[#181816] bg-[#181816] shadow-[0_18px_40px_rgba(20,20,19,0.18)]">
+          {/* Status bar */}
+          <div className="flex items-center justify-between bg-[#0F4C3A] px-5 pb-1 pt-2 font-mono text-[10px] text-white/85">
+            <span>9:41</span>
+            <div className="h-3.5 w-16 rounded-full bg-[#181816]" />
+            <span>5G · 98%</span>
+          </div>
+          <div data-testid="phone-screen" className="overflow-hidden rounded-b-[24px] bg-white">
+            <I18nextProvider i18n={i18nInst}>
+              <CartlyScreens
+                activeTab={activeTab}
+                setActiveTab={setActiveTab}
+                highlightMap={highlightMapByLang[safeLang] || {}}
+                highlightEnabled={highlightEnabled}
+                activeLang={safeLang}
+              />
+            </I18nextProvider>
+          </div>
         </div>
       </div>
 
       {safeLang !== "en" && enJson && translatedLocales[safeLang] && (
-        <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
-          <div className="mb-2 font-semibold text-slate-800">Side-by-Side Preview (English → {safeLang.toUpperCase()})</div>
+        <div className="mt-4 rounded-xl border border-[#E6E3DC] bg-[#F8F7F4] p-3.5 text-xs">
+          <div className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#7C7972]">
+            Side-by-Side Preview (English → {safeLang.toUpperCase()})
+          </div>
           <div className="grid gap-1.5">
             {(["home.title", "cart.checkout_button", "checkout.upi_option", "errors.upi_failed_error"] as const).map((k) => {
               const [sec, leaf] = k.split(".");
@@ -405,12 +424,12 @@ export function PhoneFrame({
               const trVal = (((translatedLocales[safeLang][sec]) as Record<string, string> | undefined)?.[leaf]) || "";
               const isFlagged = highlightMapByLang[safeLang]?.[k] === "flagged";
               return (
-                <div key={k} className="grid grid-cols-2 gap-2 rounded-lg bg-white px-2.5 py-1.5 border border-slate-200">
-                  <span className="text-slate-600">{enVal}</span>
+                <div key={k} className="grid grid-cols-2 gap-3 rounded-lg border border-[#E6E3DC] bg-white px-3 py-2">
+                  <span className="text-[#57554F]">{enVal}</span>
                   {isFlagged ? (
                     <span className="font-medium text-rose-700">Flagged for review (English kept)</span>
                   ) : (
-                    <span className="font-medium text-indigo-900">{trVal}</span>
+                    <span className="font-semibold text-[#141413]">{trVal}</span>
                   )}
                 </div>
               );
