@@ -31,6 +31,10 @@ test("2. Demo runs cache-first hi + ta, switches to Tamil, downloads zip, and su
   const phoneText = await page.getByTestId("phone-screen").innerText();
   expect(/[\u0B80-\u0BFF]/.test(phoneText)).toBe(true);
 
+  await page.getByRole("button", { name: "Pseudo-L10n (+35%)" }).click();
+  const pseudoText = await page.getByTestId("phone-screen").innerText();
+  expect(pseudoText).toContain("[!!");
+
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download language pack" }).click(),
@@ -71,6 +75,11 @@ test("4. Translate upload Android strings.xml -> kn zip", async ({ page }) => {
   const zip = await JSZip.loadAsync(fs.readFileSync(dlPath!));
   expect(zip.file("res/values-kn/strings.xml")).toBeTruthy();
   expect(zip.file(".github/workflows/bhashakit-check.yml")).toBeTruthy();
+
+  // Also verify live Scan JSX/TSX tab extracts hardcoded React strings
+  await page.getByRole("button", { name: "Scan JSX/TSX" }).click();
+  await page.getByRole("button", { name: /Scan JSX & extract keys/ }).click();
+  await expect(page.getByText(/Extracted 4 strings/)).toBeVisible();
 });
 
 test("5. Model page renders without NaN or undefined and runs Live Playground", async ({ page }) => {
