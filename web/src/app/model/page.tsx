@@ -417,7 +417,7 @@ export default function ModelPage() {
 
           <div className="mt-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs">
             <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0F6E56]">
-              Round-2 Adaption Expansion · Meaning Guard Stack &amp; AutoScientist v4
+              Round-2 Adaption Expansion · Dual Stacks &amp; AutoScientist v4–v5 (#7 Global Language)
             </div>
             <div className="mt-1 leading-relaxed text-[#57554F]">
               Active <strong className="text-[#141413]">Dual Adaptive Stacks</strong>:{" "}
