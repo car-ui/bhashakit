@@ -10,7 +10,7 @@ from .fewshot import retrieve_fewshot
 from .glossary import normalize_glossary
 from .languages import get_language
 from .llm import LLMUnavailable, _parse_json_reply, call_chat, get_fake_llm, is_fake_mode
-from .mask import mask, unmask
+from .mask import mask, needs_translation, unmask
 from .meaning import check_meaning_batch, meaning_to_check
 from .prompts import build_batch_user_message, build_retry_message, build_system_prompt
 from .tm import lookup_tm, lookup_tm_fuzzy, save_tm
@@ -100,6 +100,31 @@ def translate_batch(
     for idx, unit in enumerate(units):
         m = mask(unit.text, icu_branch=unit.icu is not None)
         masked_units.append(m)
+        if not needs_translation(m.masked):
+            pt_meaning = {
+                "reads_as": unit.text,
+                "verdict": "same",
+                "reason": "No translatable English words outside placeholders/symbols",
+                "checked": True,
+                "model": "deterministic",
+            }
+            pt_checks = [
+                {"name": "not_empty", "ok": bool(unit.text.strip()), "severity": "block", "detail": ""},
+                {"name": "placeholders_ok", "ok": True, "severity": "block", "detail": ""},
+                {"name": "meaning_ok", "ok": True, "severity": "block", "detail": ""},
+            ]
+            results[idx] = {
+                "key": unit.key,
+                "translation": unit.text,
+                "status": "ok",
+                "checks": pt_checks,
+                "meaning": pt_meaning,
+                "source": "source_copy",
+                "model": "deterministic",
+                "attempts": 0,
+                "confidence": 100,
+            }
+            continue
         if use_tm:
             hit = lookup_tm(lang, unit.context, m.masked, require_meaning_checked=True)
             if hit is not None:

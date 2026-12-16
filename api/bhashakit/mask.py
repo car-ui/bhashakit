@@ -2,19 +2,30 @@ import re
 from dataclasses import dataclass
 
 _COMBINED_PATTERN = re.compile(
-    r"<xliff:g\b[^>]*>.*?</xliff:g>"
+    r"<!--.*?-->"
+    r"|<xliff:g\b[^>]*>.*?</xliff:g>"
     r"|\{\{[^{}]+\}\}"
+    r"|\$\{[^}]+\}"
     r"|\$t\([^)]*\)"
     r"|</?[A-Za-z0-9][^<>]*?/?>"
     r"|%(?:\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[sdifuxXoeEgGcb@]|%%"
     r"|\{\s*[A-Za-z0-9_]+\s*\}"
     r"|https?://[^\s<>\"]+"
     r"|[\w.+-]+@[\w-]+\.[\w.]+"
+    r"|&(?:[A-Za-z]+|#\d+|#x[0-9A-Fa-f]+);"
     r"|\n",
     re.DOTALL,
 )
 
 _ICU_HASH_RE = re.compile(r"#")
+_TOKEN_ID_RE = re.compile(r"\{(?:PH|QX)\d+\}")
+_LATIN_WORD_RE = re.compile(r"[A-Za-z]{2,}")
+
+
+def needs_translation(masked_text: str) -> bool:
+    """Return False for strings with no translatable English words outside code/tokens (e.g. '₹499', '%s', '{{count}}')."""
+    plain = _TOKEN_ID_RE.sub(" ", masked_text)
+    return bool(_LATIN_WORD_RE.search(plain))
 
 
 @dataclass

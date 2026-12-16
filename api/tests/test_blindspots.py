@@ -107,3 +107,52 @@ def test_github_step_summary_written_by_cli_check(tmp_path, monkeypatch):
     assert sarif["version"] == "2.1.0"
     assert sarif["runs"][0]["results"][0]["level"] == "error"
     assert "Payment successful" in sarif["runs"][0]["results"][0]["message"]["text"]
+
+
+def test_mask_preserves_html_entities_template_vars_and_emails():
+    from bhashakit.mask import mask, needs_translation, unmask
+
+    src = "Pay ${amount}&nbsp;&mdash; help at support@shop.in"
+    m = mask(src)
+    assert "${amount}" in m.tokens
+    assert "&nbsp;" in m.tokens
+    assert "&mdash;" in m.tokens
+    assert "support@shop.in" in m.tokens
+    assert unmask(m.masked, m.tokens, prefix=m.prefix) == src
+    assert needs_translation(m.masked) is True
+    assert needs_translation(mask("₹499").masked) is False
+    assert needs_translation(mask("{{count}}").masked) is False
+
+
+def test_chatty_llm_preamble_blocked_by_checks():
+    from bhashakit.checks import has_blocking_failure, run_checks
+    from bhashakit.mask import mask
+
+    m = mask("Payment failed.")
+    checks = run_checks(m.masked, "Here is the translation: भुगतान विफल रहा।", m.tokens, m.prefix, "hi", [])
+    assert has_blocking_failure(checks) is True
+    pre = next(c for c in checks if c["name"] == "no_preamble")
+    assert pre["ok"] is False
+
+
+def test_non_translatable_string_short_circuits_without_llm(monkeypatch):
+    from bhashakit.pipeline import translate_batch
+    from bhashakit.units import Unit
+
+    monkeypatch.setenv("FAKE_LLM", "1")
+    res = translate_batch(
+        [
+            Unit(key="price", path=["price"], text="₹499", context="text"),
+            Unit(key="badge", path=["badge"], text="{{count}}", context="text"),
+        ],
+        "hi",
+        use_tm=False,
+    )
+    assert len(res["results"]) == 2
+    for item in res["results"]:
+        assert item["status"] == "ok"
+        assert item["source"] == "source_copy"
+        assert item["attempts"] == 0
+        assert item["confidence"] == 100
+    assert res["results"][0]["translation"] == "₹499"
+    assert res["results"][1]["translation"] == "{{count}}"

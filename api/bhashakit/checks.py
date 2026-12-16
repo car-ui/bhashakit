@@ -7,6 +7,10 @@ from .mask import extract_token_ids, unmask
 
 _TOKEN_STRIP_RE = re.compile(r"\{(?:PH|QX)\d+\}")
 _ACRONYM_RE = re.compile(r"(?<![A-Za-z0-9_])[A-Z][A-Z0-9]{1,}(?![A-Za-z0-9_])")
+_PREAMBLE_RE = re.compile(
+    r"^\s*(?:here(?:'s| is)\b|sure[,!:]|translation\s*:|translated\s*:|in\s+(?:hindi|bengali|marathi|telugu|tamil|kannada)\s*:)",
+    re.IGNORECASE,
+)
 
 
 def compute_confidence(
@@ -170,6 +174,15 @@ def run_checks(
             "severity": "block",
             "detail": "" if plural_ok else f"plural category '{branch}' not valid for {lang.name}",
         })
+
+    # 7b. no_preamble (block chatty LLM wrapper text like "Here is the translation:")
+    has_preamble = bool(_PREAMBLE_RE.match(masked_output)) and not bool(_PREAMBLE_RE.match(masked_source))
+    results.append({
+        "name": "no_preamble",
+        "ok": not has_preamble,
+        "severity": "block",
+        "detail": "" if not has_preamble else "output contains chatty LLM preamble instead of pure UI text",
+    })
 
     # 8. too_long (warn only)
     if max_len is not None and ph_ok:
