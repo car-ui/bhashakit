@@ -15,6 +15,10 @@ from typing import Any
 
 import httpx
 
+from .build_android import build_android
+from .build_arb import build_arb
+from .build_json import build_json
+from .build_xliff import build_xliff
 from .checks import compute_confidence, has_blocking_failure, run_checks
 from .detect import UnsupportedFormat, detect_format
 from .extract_android import extract_android
@@ -23,7 +27,7 @@ from .extract_json import extract_json
 from .extract_xliff import extract_xliff
 from .github_repo import RepoError
 from .glossary import normalize_glossary
-from .languages import LANGUAGES
+from .languages import LANGUAGES, get_language
 from .mask import mask
 from .meaning import check_meaning_batch, meaning_to_check
 from .pipeline import translate_batch
@@ -283,21 +287,387 @@ def audit_github_pr(
     total_blocked = sum(1 for f in findings if f["status"] == "blocked")
     total_warn = sum(1 for f in findings if f["status"] == "warn")
     total_passed = sum(1 for f in findings if f["status"] == "passed")
+    verdict = "blocked" if total_blocked > 0 else ("warn" if total_warn > 0 else "passed")
+    summary = {
+        "files_checked": len(audited_files),
+        "strings_checked": len(findings),
+        "blocked": total_blocked,
+        "warnings": total_warn,
+        "passed": total_passed,
+    }
+    pr_title = str(pr_data.get("title", ""))
 
     return {
         "repo": f"{owner}/{repo}",
         "pr_number": number,
         "pr_url": f"https://github.com/{owner}/{repo}/pull/{number}",
-        "pr_title": str(pr_data.get("title", "")),
+        "pr_title": pr_title,
         "pr_state": str(pr_data.get("state", "open")),
-        "verdict": "blocked" if total_blocked > 0 else ("warn" if total_warn > 0 else "passed"),
-        "summary": {
-            "files_checked": len(audited_files),
-            "strings_checked": len(findings),
-            "blocked": total_blocked,
-            "warnings": total_warn,
-            "passed": total_passed,
-        },
+        "verdict": verdict,
+        "summary": summary,
         "files": audited_files,
         "findings": findings,
+        "sarif_json": build_sarif_report(findings),
+        "markdown_report": build_markdown_audit_report(
+            title=f"BhashaKit PR Audit — {owner}/{repo}#{number}",
+            subtitle=pr_title or f"https://github.com/{owner}/{repo}/pull/{number}",
+            findings=findings,
+            summary=summary,
+            verdict=verdict,
+        ),
+    }
+
+
+def _classify_sarif_rule(finding: dict[str, Any]) -> tuple[str, str]:
+    """Map a finding to a specific SARIF 2.1.0 ruleId and concise detail text."""
+    status = finding.get("status", "passed")
+    if status == "missing":
+        return "bhashakit/missing-translation", "Missing translation key in target locale file."
+
+    checks = finding.get("checks") or []
+    failed = [c for c in checks if not c.get("ok")]
+    block_failed = [c for c in failed if c.get("severity") == "block"]
+    relevant = block_failed or failed
+    detail = "; ".join(str(c.get("detail", "")).strip() for c in relevant if c.get("detail"))
+    if not detail:
+        m = finding.get("meaning") or {}
+        detail = str(m.get("reason") or "Localization check failed")
+
+    if status == "warn":
+        return "bhashakit/localization-warning", detail
+
+    names = {str(c.get("name", "")) for c in relevant}
+    detail_lower = detail.lower()
+    if any(k in detail_lower for k in ("currency mismatch", "number mismatch", "amount mismatch", "time unit")):
+        return "bhashakit/number-or-time-mismatch", detail
+    if any(n in ("meaning", "meaning_ok") for n in names):
+        return "bhashakit/meaning-reversed", detail
+    return "bhashakit/placeholder-or-script-guard", detail
+
+
+def build_sarif_report(findings: list[dict[str, Any]]) -> dict[str, Any]:
+    """Build a SARIF 2.1.0 document compatible with GitHub Code Scanning."""
+    results: list[dict[str, Any]] = []
+    for f in findings:
+        status = f.get("status", "passed")
+        if status == "passed":
+            continue
+        rule_id, detail = _classify_sarif_rule(f)
+        if status == "warn" and "not checked" in detail.lower():
+            continue
+        level = "error" if status in ("blocked", "missing") else "warning"
+        m = f.get("meaning") or {}
+        reads_as = str(m.get("reads_as", "")).strip()
+        msg_parts = [f"{f.get('key', '')}: {detail}"]
+        if reads_as:
+            msg_parts.append(f'Your user reads: "{reads_as}".')
+        if f.get("suggested_fix"):
+            label = "Verified fix" if f.get("suggested_fix_verified") else "Suggested fix"
+            msg_parts.append(f"{label}: {f['suggested_fix']}")
+
+        results.append({
+            "ruleId": rule_id,
+            "level": level,
+            "message": {"text": " ".join(msg_parts)},
+            "locations": [{
+                "physicalLocation": {
+                    "artifactLocation": {"uri": str(f.get("file", "target.json"))},
+                    "region": {"startLine": max(1, int(f.get("line", 1)))},
+                }
+            }],
+            "properties": {
+                "key": f.get("key", ""),
+                "lang": f.get("lang", ""),
+                "english": f.get("english", ""),
+                "translation": f.get("translation", ""),
+                "reads_as": reads_as,
+                "suggested_fix": f.get("suggested_fix"),
+                "suggested_fix_verified": bool(f.get("suggested_fix_verified", False)),
+            },
+        })
+
+    return {
+        "version": "2.1.0",
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "runs": [{
+            "tool": {
+                "driver": {
+                    "name": "BhashaKit",
+                    "informationUri": "https://github.com/car-ui/bhashakit",
+                    "rules": [
+                        {
+                            "id": "bhashakit/meaning-reversed",
+                            "shortDescription": {"text": "Translation changes or reverses the English meaning"},
+                            "help": {"text": "A cross-family semantic verifier detected that the Indian-language translation communicates a different or opposite meaning to users."},
+                        },
+                        {
+                            "id": "bhashakit/number-or-time-mismatch",
+                            "shortDescription": {"text": "Swapped amount, currency symbol, or time unit"},
+                            "help": {"text": "Deterministic checks detected mismatched digits, currency symbols (e.g. ₹ vs $), or time units (e.g. minutes vs hours)."},
+                        },
+                        {
+                            "id": "bhashakit/placeholder-or-script-guard",
+                            "shortDescription": {"text": "Broken placeholder, protected glossary term, or wrong Indic script"},
+                            "help": {"text": "Technical localization guard caught a corrupted placeholder, translated brand/glossary term, or invalid target script."},
+                        },
+                        {
+                            "id": "bhashakit/missing-translation",
+                            "shortDescription": {"text": "Missing key in target locale file"},
+                            "help": {"text": "A key present in the English source locale file is missing from the target Indian-language file."},
+                        },
+                        {
+                            "id": "bhashakit/localization-warning",
+                            "shortDescription": {"text": "Localization review warning"},
+                            "help": {"text": "Non-blocking warning such as length expansion or uncertain meaning requiring human review."},
+                        },
+                    ],
+                }
+            },
+            "results": results,
+        }],
+    }
+
+
+def _md_escape(text: str, limit: int = 160) -> str:
+    return str(text or "").replace("|", "\\|").replace("\r", " ").replace("\n", " ").strip()[:limit]
+
+
+def build_markdown_audit_report(
+    title: str,
+    subtitle: str,
+    findings: list[dict[str, Any]],
+    summary: dict[str, Any],
+    verdict: str,
+) -> str:
+    """Build a crisp GitHub-ready Markdown audit report."""
+    verdict_badge = "❌ BLOCKED" if verdict == "blocked" else ("⚠️ WARNINGS" if verdict == "warn" else "✅ PASSED")
+    order = {"blocked": 0, "missing": 1, "warn": 2, "passed": 3}
+    ordered = sorted(findings, key=lambda r: (order.get(str(r.get("status", "passed")), 9), str(r.get("key", ""))))
+    has_fixes = any(r.get("suggested_fix") for r in ordered)
+
+    lines = [
+        f"## {title} — {verdict_badge}",
+        "",
+        f"> {subtitle}",
+        "",
+        (
+            f"- **Strings checked:** {summary.get('strings_checked', len(ordered))}  \n"
+            f"- **Blocked:** {summary.get('blocked', 0)} · "
+            f"**Missing:** {summary.get('missing', 0)} · "
+            f"**Warnings:** {summary.get('warnings', 0)} · "
+            f"**Passed:** {summary.get('passed', 0)}"
+        ),
+        "",
+        "| Key | Status | English Source | Translation | Your User Reads | Detail |"
+        + (" Verified Fix |" if has_fixes else ""),
+        "|---|---|---|---|---|---|" + ("---|" if has_fixes else ""),
+    ]
+
+    for f in ordered[:100]:
+        st = str(f.get("status", "passed"))
+        badge = (
+            "❌ BLOCKED"
+            if st == "blocked"
+            else ("❌ MISSING" if st == "missing" else ("⚠️ WARN" if st == "warn" else "✅ PASSED"))
+        )
+        m = f.get("meaning") or {}
+        reads_as = str(m.get("reads_as", "")).strip()
+        if st == "passed":
+            detail = "Verified"
+            reads_as = reads_as or str(f.get("english", ""))
+        else:
+            _, detail = _classify_sarif_rule(f)
+        fix_col = ""
+        if has_fixes:
+            fix = str(f.get("suggested_fix") or "")
+            fix_col = f" {_md_escape(fix)} |" if fix else " — |"
+        lines.append(
+            f"| `{_md_escape(str(f.get('key', '')), 80)}` | {badge} | "
+            f"{_md_escape(str(f.get('english', '')))} | {_md_escape(str(f.get('translation', '')))} | "
+            f"{_md_escape(reads_as)} | {_md_escape(detail)} |{fix_col}"
+        )
+
+    lines.append("")
+    lines.append("_Generated by [BhashaKit](https://github.com/car-ui/bhashakit) — cross-family semantic meaning, Indic digit/time, and placeholder guard._")
+    return "\n".join(lines) + "\n"
+
+
+def _rebuild_target_file(fmt: str, source_content: str, merged_map: dict[str, str], lang: str) -> str:
+    if fmt == "json":
+        return build_json(source_content, merged_map)
+    if fmt == "arb":
+        return build_arb(source_content, merged_map, lang=lang)
+    if fmt == "android":
+        return build_android(source_content, merged_map)
+    return build_xliff(source_content, merged_map, lang=lang)
+
+
+def audit_locale_pair(
+    source_filename: str,
+    source_content: str,
+    target_filename: str,
+    target_content: str,
+    lang: str,
+    glossary: list[str] | None = None,
+    suggest_fixes: bool = True,
+    check_meaning: bool = True,
+    max_strings: int = 50,
+) -> dict[str, Any]:
+    """Audit an uploaded English source file against a target Indic locale file."""
+    get_language(lang)
+    clean_glossary = normalize_glossary(glossary or ["UPI", "OTP"])
+
+    src_fmt = detect_format(source_filename, source_content)
+    src_units, _ = _extract_map(source_filename, source_content)
+    _, tgt_map = _extract_map(target_filename, target_content)
+
+    truncated = len(src_units) > max_strings
+    slice_units = src_units[:max_strings]
+
+    meaning_map: dict[str, dict[str, Any]] = {}
+    if check_meaning:
+        present = [{"id": u.key, "en": u.text, "t": tgt_map[u.key]} for u in slice_units if u.key in tgt_map]
+        if present:
+            meaning_map, _ = check_meaning_batch(present, lang)
+
+    findings: list[dict[str, Any]] = []
+    needing_fix: list[tuple[dict[str, Any], Unit]] = []
+
+    for u in slice_units:
+        t_text = tgt_map.get(u.key)
+        if t_text is None:
+            row = {
+                "file": target_filename,
+                "source_file": source_filename,
+                "line": 1,
+                "lang": lang,
+                "key": u.key,
+                "english": u.text,
+                "translation": "",
+                "status": "missing",
+                "confidence": 0,
+                "meaning": None,
+                "checks": [
+                    {"name": "missing_key", "ok": False, "severity": "block", "detail": f"Missing translation for key '{u.key}'"}
+                ],
+                "suggested_fix": None,
+                "suggested_fix_verified": False,
+            }
+            findings.append(row)
+            if suggest_fixes and len(needing_fix) < 10:
+                needing_fix.append((row, u))
+            continue
+
+        m_src = mask(u.text, icu_branch=u.icu is not None)
+        tgt_masked = t_text
+        if m_src.prefix and tgt_masked.startswith(m_src.prefix):
+            tgt_masked = tgt_masked[len(m_src.prefix) :]
+        for ti, tok in enumerate(m_src.tokens):
+            tgt_masked = tgt_masked.replace(tok, f"{{PH{ti}}}", 1)
+
+        checks = run_checks(m_src.masked, tgt_masked, m_src.tokens, m_src.prefix, lang, clean_glossary, u.max_len, u.icu)
+        m_res = meaning_map.get(u.key)
+        if m_res is not None:
+            checks.append(meaning_to_check(m_res))
+        elif not check_meaning:
+            checks.append(
+                {
+                    "name": "meaning",
+                    "ok": False,
+                    "severity": "warn",
+                    "detail": "Meaning not checked (offline check mode)",
+                }
+            )
+
+        is_blocked = has_blocking_failure(checks)
+        is_warn = not is_blocked and any(not c["ok"] and c["severity"] == "warn" for c in checks)
+        status = "blocked" if is_blocked else ("warn" if is_warn else "passed")
+        conf = compute_confidence(checks, 1, "model", "flagged" if is_blocked else "ok", meaning=m_res)
+
+        row = {
+            "file": target_filename,
+            "source_file": source_filename,
+            "line": _find_key_line(target_content, u.key),
+            "lang": lang,
+            "key": u.key,
+            "english": u.text,
+            "translation": t_text,
+            "status": status,
+            "confidence": conf,
+            "meaning": m_res,
+            "checks": checks,
+            "suggested_fix": None,
+            "suggested_fix_verified": False,
+        }
+        findings.append(row)
+        if is_blocked and suggest_fixes and len(needing_fix) < 10:
+            needing_fix.append((row, u))
+
+    # Generate and independently re-verify fixes for blocked / missing keys
+    patched_map = dict(tgt_map)
+    verified_fix_count = 0
+    if needing_fix:
+        try:
+            fix_res = translate_batch(
+                [u for _, u in needing_fix],
+                lang,
+                glossary=clean_glossary,
+                use_tm=False,
+                check_meaning=check_meaning,
+            )
+            by_key = {item["key"]: item for item in fix_res.get("results", [])}
+            for row, u in needing_fix:
+                repaired = by_key.get(u.key)
+                if repaired and repaired.get("status") != "flagged" and repaired.get("translation"):
+                    row["suggested_fix"] = repaired["translation"]
+                    m_fix = repaired.get("meaning") or {}
+                    is_verified = bool(m_fix.get("checked") and m_fix.get("verdict") == "same")
+                    row["suggested_fix_verified"] = is_verified
+                    if is_verified or not check_meaning:
+                        patched_map[u.key] = repaired["translation"]
+                        verified_fix_count += 1
+        except Exception:
+            pass
+
+    fixed_target_content: str | None = None
+    if verified_fix_count > 0:
+        try:
+            fixed_target_content = _rebuild_target_file(src_fmt, source_content, patched_map, lang)
+        except Exception:
+            fixed_target_content = None
+
+    total_blocked = sum(1 for f in findings if f["status"] == "blocked")
+    total_missing = sum(1 for f in findings if f["status"] == "missing")
+    total_warn = sum(1 for f in findings if f["status"] == "warn")
+    total_passed = sum(1 for f in findings if f["status"] == "passed")
+    verdict = "blocked" if (total_blocked + total_missing) > 0 else ("warn" if total_warn > 0 else "passed")
+
+    summary = {
+        "strings_checked": len(findings),
+        "blocked": total_blocked,
+        "missing": total_missing,
+        "warnings": total_warn,
+        "passed": total_passed,
+        "fixes_verified": verified_fix_count,
+        "truncated": truncated,
+        "total_source_strings": len(src_units),
+    }
+
+    return {
+        "source_file": source_filename,
+        "target_file": target_filename,
+        "format": src_fmt,
+        "lang": lang,
+        "verdict": verdict,
+        "summary": summary,
+        "findings": findings,
+        "sarif_json": build_sarif_report(findings),
+        "markdown_report": build_markdown_audit_report(
+            title=f"BhashaKit Locale Pair Audit ({lang})",
+            subtitle=f"`{source_filename}` → `{target_filename}` ({src_fmt})",
+            findings=findings,
+            summary=summary,
+            verdict=verdict,
+        ),
+        "fixed_target_content": fixed_target_content,
     }

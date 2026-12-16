@@ -92,6 +92,107 @@ def test_check_pr_endpoint_blocks_bad_hindi_and_suggests_verified_fix(monkeypatc
     assert "successful" in bad["meaning"]["reads_as"].lower()
     assert bad["suggested_fix"]
     assert bad["suggested_fix_verified"] is True
+    assert data["sarif_json"]["version"] == "2.1.0"
+    assert len(data["sarif_json"]["runs"][0]["results"]) == 1
+    assert "Verified Fix" in data["markdown_report"]
+
+
+def test_check_pair_endpoint_json_sarif_markdown_and_fixed_file(monkeypatch):
+    monkeypatch.setenv("FAKE_LLM", "1")
+    en_json = json.dumps(
+        {
+            "payment_failed": "Payment failed. Do not pay again.",
+            "pay_upi": "Pay ₹500 via UPI",
+            "missing_refund": "Refund of ₹250 processed.",
+        },
+        indent=2,
+    )
+    hi_json = json.dumps(
+        {
+            "payment_failed": "भुगतान सफल रहा। कृपया दोबारा भुगतान करें।",
+            "pay_upi": "UPI से ₹५०० का भुगतान करें",
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+
+    resp = client.post(
+        "/api/check-pair",
+        json={
+            "source_filename": "en.json",
+            "source_content": en_json,
+            "target_filename": "hi.json",
+            "target_content": hi_json,
+            "lang": "hi",
+            "glossary": ["UPI", "OTP"],
+            "suggest_fixes": True,
+        },
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["verdict"] == "blocked"
+    assert data["format"] == "json"
+    assert data["summary"]["blocked"] == 1
+    assert data["summary"]["missing"] == 1
+    assert data["summary"]["passed"] == 1
+    assert data["summary"]["fixes_verified"] >= 1
+
+    # SARIF 2.1.0 validation
+    sarif = data["sarif_json"]
+    assert sarif["version"] == "2.1.0"
+    results = sarif["runs"][0]["results"]
+    rule_ids = {r["ruleId"] for r in results}
+    assert "bhashakit/meaning-reversed" in rule_ids
+    assert "bhashakit/missing-translation" in rule_ids
+
+    # Markdown report + rebuilt patched JSON target file
+    assert "BhashaKit Locale Pair Audit (hi)" in data["markdown_report"]
+    assert "Verified Fix" in data["markdown_report"]
+    assert data["fixed_target_content"]
+    rebuilt = json.loads(data["fixed_target_content"])
+    assert rebuilt["pay_upi"] == "UPI से ₹५०० का भुगतान करें"
+    assert rebuilt["payment_failed"] != "भुगतान सफल रहा। कृपया दोबारा भुगतान करें।"
+    assert "missing_refund" in rebuilt
+
+
+def test_check_pair_endpoint_android_xml_swapped_time_unit(monkeypatch):
+    monkeypatch.setenv("FAKE_LLM", "1")
+    en_xml = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        "<resources>\n"
+        '  <string name="otp_expiry">OTP expires in 10 minutes.</string>\n'
+        '  <string name="amount_due">Pay ₹500 via UPI</string>\n'
+        "</resources>\n"
+    )
+    te_xml = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        "<resources>\n"
+        '  <string name="otp_expiry">OTP 10 గంటల్లో గడువు ముగుస్తుంది.</string>\n'
+        '  <string name="amount_due">UPI ద్వారా ₹5000 చెల్లించండి</string>\n'
+        "</resources>\n"
+    )
+
+    resp = client.post(
+        "/api/check-pair",
+        json={
+            "source_filename": "values/strings.xml",
+            "source_content": en_xml,
+            "target_filename": "values-te/strings.xml",
+            "target_content": te_xml,
+            "lang": "te",
+            "glossary": ["UPI", "OTP"],
+            "suggest_fixes": True,
+        },
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["format"] == "android"
+    assert data["verdict"] == "blocked"
+    assert data["summary"]["blocked"] == 2
+    rule_ids = {r["ruleId"] for r in data["sarif_json"]["runs"][0]["results"]}
+    assert "bhashakit/number-or-time-mismatch" in rule_ids
+    assert data["fixed_target_content"] is not None
+    assert "<resources>" in data["fixed_target_content"]
 
 
 def test_cli_check_suggest_fixes_adds_verified_fix_to_step_summary(tmp_path, monkeypatch):

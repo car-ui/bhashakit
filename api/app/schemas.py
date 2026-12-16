@@ -170,3 +170,14 @@ class CheckPRRequest(BaseModel):
     pr_url: str = Field(..., min_length=10, max_length=400)
     glossary: list[str] = Field(default_factory=lambda: ["UPI", "OTP"], max_length=50)
     suggest_fixes: bool = True
+
+
+class CheckPairRequest(BaseModel):
+    source_filename: str = Field("en.json", min_length=1, max_length=255)
+    source_content: str = Field(..., min_length=2, max_length=300_000)
+    target_filename: str = Field("hi.json", min_length=1, max_length=255)
+    target_content: str = Field(..., min_length=2, max_length=300_000)
+    lang: str = Field(..., min_length=2, max_length=5)
+    glossary: list[str] = Field(default_factory=lambda: ["UPI", "OTP"], max_length=50)
+    suggest_fixes: bool = True
+    check_meaning: bool = True

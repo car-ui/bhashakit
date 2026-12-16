@@ -33,7 +33,7 @@ from bhashakit.llm import LLMUnavailable, is_fake_mode
 from bhashakit.mask import mask
 from bhashakit.meaning import check_meaning_batch, check_meaning_single, meaning_to_check
 from bhashakit.pipeline import translate_batch, translate_batch_consensus
-from bhashakit.pr_audit import audit_github_pr
+from bhashakit.pr_audit import audit_github_pr, audit_locale_pair
 from bhashakit.scan_jsx import scan_jsx_source
 from bhashakit.tm import get_tm_stats, init_tm, save_tm
 from bhashakit.units import Unit
@@ -43,6 +43,7 @@ from .schemas import (
     BuildRequest,
     BuildResponse,
     CheckPRRequest,
+    CheckPairRequest,
     CheckRequest,
     CheckResponse,
     ExtractRequest,
@@ -315,6 +316,28 @@ def check_pr_endpoint(req: CheckPRRequest, request: Request) -> dict[str, Any]:
         return audit_github_pr(req.pr_url, glossary=req.glossary, suggest_fixes=req.suggest_fixes)
     except RepoError as exc:
         raise APIError(exc.status_code, exc.code, exc.message) from exc
+
+
+@app.post("/api/check-pair")
+def check_pair_endpoint(req: CheckPairRequest, request: Request) -> dict[str, Any]:
+    ip = _client_ip(request)
+    if not rate_limiter.check_ip(ip, per_min=30, per_hour=180):
+        raise APIError(429, "rate_limited", "Too many locale pair audit requests; slow down and retry.")
+    try:
+        return audit_locale_pair(
+            source_filename=req.source_filename,
+            source_content=req.source_content,
+            target_filename=req.target_filename,
+            target_content=req.target_content,
+            lang=req.lang,
+            glossary=req.glossary,
+            suggest_fixes=req.suggest_fixes,
+            check_meaning=req.check_meaning,
+        )
+    except ValueError as exc:
+        raise APIError(422, "unsupported_language", str(exc)) from exc
+    except UnsupportedFormat as exc:
+        raise APIError(400, "unsupported_format", str(exc)) from exc
 
 
 @app.get("/api/sample")
