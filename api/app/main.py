@@ -33,6 +33,7 @@ from bhashakit.llm import LLMUnavailable, is_fake_mode
 from bhashakit.mask import mask
 from bhashakit.meaning import check_meaning_batch, check_meaning_single, meaning_to_check
 from bhashakit.pipeline import translate_batch, translate_batch_consensus
+from bhashakit.pr_audit import audit_github_pr
 from bhashakit.scan_jsx import scan_jsx_source
 from bhashakit.tm import get_tm_stats, init_tm, save_tm
 from bhashakit.units import Unit
@@ -41,6 +42,7 @@ from .ratelimit import rate_limiter
 from .schemas import (
     BuildRequest,
     BuildResponse,
+    CheckPRRequest,
     CheckRequest,
     CheckResponse,
     ExtractRequest,
@@ -302,6 +304,17 @@ def check_endpoint(req: CheckRequest) -> CheckResponse:
         checks=checks,  # type: ignore[arg-type]
         meaning=meaning,  # type: ignore[arg-type]
     )
+
+
+@app.post("/api/check-pr")
+def check_pr_endpoint(req: CheckPRRequest, request: Request) -> dict[str, Any]:
+    ip = _client_ip(request)
+    if not rate_limiter.check_ip(ip, per_min=20, per_hour=120):
+        raise APIError(429, "rate_limited", "Too many PR audit requests; slow down and retry.")
+    try:
+        return audit_github_pr(req.pr_url, glossary=req.glossary, suggest_fixes=req.suggest_fixes)
+    except RepoError as exc:
+        raise APIError(exc.status_code, exc.code, exc.message) from exc
 
 
 @app.get("/api/sample")

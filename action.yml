@@ -55,4 +55,5 @@ runs:
         python -m bhashakit check "${{ inputs.source }}" "${{ inputs.target }}" \
           --lang "${{ inputs.lang }}" \
           --glossary "${{ inputs.glossary }}" \
-          --github-annotations
+          --github-annotations \
+          --suggest-fixes

@@ -164,3 +164,9 @@ class CheckResponse(BaseModel):
     tokens: list[str]
     checks: list[CheckOut]
     meaning: MeaningOut | None = None
+
+
+class CheckPRRequest(BaseModel):
+    pr_url: str = Field(..., min_length=10, max_length=400)
+    glossary: list[str] = Field(default_factory=lambda: ["UPI", "OTP"], max_length=50)
+    suggest_fixes: bool = True
