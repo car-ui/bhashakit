@@ -194,10 +194,11 @@ export async function checkTranslationApi(
   max_len: number | null = null,
   signal?: AbortSignal,
   check_meaning = true,
+  use_adaptive_stack = false,
 ): Promise<CheckApiResponse> {
   return postJson<CheckApiResponse>(
     "/api/check",
-    { lang, source_text, translation, glossary, max_len, check_meaning },
+    { lang, source_text, translation, glossary, max_len, check_meaning, use_adaptive_stack },
     signal,
   );
 }

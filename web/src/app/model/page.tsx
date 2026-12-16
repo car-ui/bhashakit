@@ -415,6 +415,19 @@ export default function ModelPage() {
             </div>
           )}
 
+          <div className="mt-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0F6E56]">
+              Round-2 Adaption Expansion · Meaning Guard Stack &amp; AutoScientist v4
+            </div>
+            <div className="mt-1 leading-relaxed text-[#57554F]">
+              Active <strong className="text-[#141413]">Dual Adaptive Stacks</strong>:{" "}
+              <code className="rounded bg-white px-1">stack/bhashakit-indic-ui</code> (translation) +{" "}
+              <code className="rounded bg-white px-1">stack/bhashakit-meaning-guard</code> (<code className="text-[#141413]">glm-5.2</code>,{" "}
+              <code>agentic_memory=True</code>, <code>self_improvement=True</code> — toggleable live in the Guard Sandbox above).
+              Trained <strong className="text-[#141413]">AutoScientist v4</strong> (<code>43e19814</code>, Qwen3.5-4B) on 2,400 zero-leakage Meaning Guard pairs (<code>23c06cbc</code>) with Retrieval Index &amp; Semantic Faithfulness Custom Eval Judge (<code>a043de2c</code>).
+            </div>
+          </div>
+
           <a
             href={evalData.adaption.leaderboard_url}
             target="_blank"

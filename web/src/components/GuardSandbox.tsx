@@ -235,6 +235,7 @@ export function GuardSandbox() {
 
   const [apiResult, setApiResult] = useState<CheckApiResponse | null>(null);
   const [simulateMeaningOff, setSimulateMeaningOff] = useState(false);
+  const [useAdaptiveStack, setUseAdaptiveStack] = useState(false);
   const [fixing, setFixing] = useState(false);
   const [fixNote, setFixNote] = useState("");
 
@@ -259,7 +260,16 @@ export function GuardSandbox() {
         .split(",")
         .map((s) => s.trim())
         .filter(Boolean);
-      checkTranslationApi(lang, cleanSrc, candidate, gList, maxLen > 0 ? maxLen : null, ctrl.signal, !simulateMeaningOff)
+      checkTranslationApi(
+        lang,
+        cleanSrc,
+        candidate,
+        gList,
+        maxLen > 0 ? maxLen : null,
+        ctrl.signal,
+        !simulateMeaningOff,
+        !simulateMeaningOff && useAdaptiveStack,
+      )
         .then((res) => setApiResult(res))
         .catch(() => setApiResult(null));
     }, 150);
@@ -267,7 +277,7 @@ export function GuardSandbox() {
       window.clearTimeout(timer);
       ctrl.abort();
     };
-  }, [lang, source, candidate, glossary, maxLen, simulateMeaningOff]);
+  }, [lang, source, candidate, glossary, maxLen, simulateMeaningOff, useAdaptiveStack]);
 
   const localEval = useMemo(
     () => evaluateGuardLocal(source, candidate, lang, glossary, maxLen),
@@ -394,6 +404,16 @@ export function GuardSandbox() {
           <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E6E3DC] bg-[#F8F7F4] px-2.5 py-1 text-[11px] font-medium text-[#57554F]">
             <input
               type="checkbox"
+              checked={useAdaptiveStack && !simulateMeaningOff}
+              disabled={simulateMeaningOff}
+              onChange={(e) => setUseAdaptiveStack(e.target.checked)}
+              className="rounded border-[#CFCBC1] accent-[#0F6E56]"
+            />
+            Adaptive Stack (agentic memory)
+          </label>
+          <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E6E3DC] bg-[#F8F7F4] px-2.5 py-1 text-[11px] font-medium text-[#57554F]">
+            <input
+              type="checkbox"
               checked={simulateMeaningOff}
               onChange={(e) => setSimulateMeaningOff(e.target.checked)}
               className="rounded border-[#CFCBC1] accent-[#C84B1F]"
@@ -407,7 +427,9 @@ export function GuardSandbox() {
                 : "border-[#E6E3DC] bg-[#F8F7F4] text-[#57554F]"
             }`}
           >
-            {apiResult ? `Live /api/check · ${apiResult.confidence}/100` : "Local mirror (checks.py)"}
+            {apiResult
+              ? `Live /api/check · ${apiResult.confidence}/100${apiResult.meaning?.model ? ` · ${apiResult.meaning.model}` : ""}`
+              : "Local mirror (checks.py)"}
           </span>
         </div>
       </div>
