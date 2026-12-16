@@ -11,7 +11,7 @@ jobs:
   check-locales:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check Hindi localization (meaning, numbers, placeholders)
         uses: car-ui/bhashakit@main
         with:

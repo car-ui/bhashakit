@@ -56,7 +56,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: car-ui/bhashakit@main
         with:
           source: 'locales/en.json'
@@ -261,7 +261,8 @@ Live OpenAPI Swagger docs: [`https://bhashakit-api.onrender.com/docs`](https://b
 | `GET` | `/api/languages` · `/api/sample` | Indic language metadata & bundled Cartly sample `en.json` |
 | `POST` | `/api/extract` · `/api/scan-code` | Parse JSON / Flutter `.arb` / Android XML / XLIFF + Pre-flight Audit, or scan JSX/TSX |
 | `POST` | `/api/repo/scan` · `/api/repo/extract` | Discover & extract locale files from any public GitHub repository |
-| `POST` | `/api/translate` · `/api/check` | Translate (single model or `consensus: true` 5-model MBR) & run deterministic HTTP checks |
+| `POST` | `/api/translate` · `/api/check` | Translate (single model or `consensus: true` 5-model MBR) & run deterministic + semantic meaning checks |
+| `POST` | `/api/check-pr` · `/api/check-pair` | Audit any public GitHub PR or uploaded English+Indic locale pair; export **SARIF 2.1.0**, Markdown, and verified fixed target files |
 | `POST` | `/api/build` · `/api/pr` | Rebuild target locale files + `REPORT.md`, or open a live PR on [`car-ui/bhashakit-demo-shop`](https://github.com/car-ui/bhashakit-demo-shop) |
 | `GET` / `POST` | `/api/tm/stats` · `/api/tm/feedback` | Inspect Translation Memory and persist verified human-in-the-loop edits |
 
@@ -299,7 +300,7 @@ cd ../web && pnpm install && pnpm dev
 
 ```bash
 # Automated Verification Suite
-cd api && FAKE_LLM=1 pytest -v                                        # 49 pytest tests
+cd api && FAKE_LLM=1 pytest -v                                        # 65 pytest tests
 cd ../web && pnpm lint && pnpm build                                  # 0 errors, 8 static routes
 BASE_URL=http://127.0.0.1:3000 pnpm exec playwright test --reporter=list  # 5 E2E tests (1280px & 390px)
 ```

@@ -113,7 +113,41 @@ def main() -> int:
     st, html_m = _req("GET", f"{web}/model")
     check("Web /model renders sealed 92.0% / 2.7% results", st == 200 and "Sealed Meaning Evaluation" in html_m and "92.0" in html_m and "2.7" in html_m, f"status={st}")
 
-    print(f"\nSmoke test summary: {10 - len(failures)}/10 passed.")
+    # 9. Live PR audit + SARIF 2.1.0
+    st, body = _req("POST", f"{api}/api/check-pr", {
+        "pr_url": "https://github.com/car-ui/bhashakit-demo-shop/pull/6",
+        "glossary": ["UPI", "OTP"],
+        "suggest_fixes": True,
+    }, timeout=60)
+    d = json.loads(body) if st == 200 else {}
+    check(
+        "Live /api/check-pr blocks Red PR #6 with SARIF 2.1.0",
+        st == 200 and d.get("verdict") == "blocked" and (d.get("sarif_json") or {}).get("version") == "2.1.0",
+        f"status={st}, verdict={d.get('verdict')}, blocked={(d.get('summary') or {}).get('blocked')}",
+    )
+
+    # 10. Live locale pair audit + SARIF/Markdown/Fixed file
+    st, body = _req("POST", f"{api}/api/check-pair", {
+        "source_filename": "en.json",
+        "source_content": json.dumps({"payment_failed": "Payment failed. Do not pay again.", "pay_upi": "Pay ₹500 via UPI"}),
+        "target_filename": "hi.json",
+        "target_content": json.dumps({"payment_failed": "भुगतान सफल रहा। कृपया दोबारा भुगतान करें।", "pay_upi": "UPI से ₹५०० का भुगतान करें"}, ensure_ascii=False),
+        "lang": "hi",
+        "glossary": ["UPI", "OTP"],
+        "suggest_fixes": True,
+    }, timeout=60)
+    d = json.loads(body) if st == 200 else {}
+    check(
+        "Live /api/check-pair blocks reversed Hindi & exports SARIF + fixed file",
+        st == 200
+        and d.get("verdict") == "blocked"
+        and (d.get("sarif_json") or {}).get("version") == "2.1.0"
+        and bool(d.get("fixed_target_content")),
+        f"status={st}, verdict={d.get('verdict')}, fixes={(d.get('summary') or {}).get('fixes_verified')}",
+    )
+
+    total_checks = 12
+    print(f"\nSmoke test summary: {total_checks - len(failures)}/{total_checks} passed.")
     return 1 if failures else 0
 
 

@@ -386,7 +386,7 @@ def cmd_init(args: argparse.Namespace) -> int:
             "  check:\n"
             "    runs-on: ubuntu-latest\n"
             "    steps:\n"
-            "      - uses: actions/checkout@v4\n"
+            "      - uses: actions/checkout@v7\n"
             + "\n".join(step_blocks)
             + "\n",
             encoding="utf-8",
