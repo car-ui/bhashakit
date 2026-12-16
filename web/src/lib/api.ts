@@ -210,7 +210,7 @@ export interface PRFinding {
   key: string;
   english: string;
   translation: string;
-  status: "blocked" | "warn" | "passed";
+  status: "blocked" | "missing" | "warn" | "passed";
   confidence: number;
   meaning?: MeaningOut | null;
   checks: CheckOut[];
@@ -234,6 +234,8 @@ export interface CheckPRResponse {
   };
   files: { file: string; source_file: string; lang: string; checked: number; blocked: number; warnings: number }[];
   findings: PRFinding[];
+  sarif_json?: Record<string, unknown>;
+  markdown_report?: string;
 }
 
 export async function checkPrApi(
@@ -242,4 +244,44 @@ export async function checkPrApi(
   suggest_fixes = true,
 ): Promise<CheckPRResponse> {
   return postJson<CheckPRResponse>("/api/check-pr", { pr_url, glossary, suggest_fixes });
+}
+
+export interface CheckPairResponse {
+  source_file: string;
+  target_file: string;
+  format: "json" | "arb" | "android" | "xliff";
+  lang: string;
+  verdict: "blocked" | "warn" | "passed";
+  summary: {
+    strings_checked: number;
+    blocked: number;
+    missing: number;
+    warnings: number;
+    passed: number;
+    fixes_verified: number;
+    truncated: boolean;
+    total_source_strings: number;
+  };
+  findings: PRFinding[];
+  sarif_json: Record<string, unknown>;
+  markdown_report: string;
+  fixed_target_content?: string | null;
+}
+
+export async function checkPairApi(params: {
+  source_filename: string;
+  source_content: string;
+  target_filename: string;
+  target_content: string;
+  lang: string;
+  glossary?: string[];
+  suggest_fixes?: boolean;
+  check_meaning?: boolean;
+}): Promise<CheckPairResponse> {
+  return postJson<CheckPairResponse>("/api/check-pair", {
+    glossary: ["UPI", "OTP"],
+    suggest_fixes: true,
+    check_meaning: true,
+    ...params,
+  });
 }

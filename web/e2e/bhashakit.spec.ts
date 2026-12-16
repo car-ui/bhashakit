@@ -135,3 +135,26 @@ test("5. Responsive checks & screenshots at 1366x768, 1920x1080, and 390x844", a
     }
   }
 });
+
+test("6. Audit Locale Pair blocks buggy Hindi JSON and exports SARIF 2.1.0, Markdown, and fixed file", async ({ page }) => {
+  await page.goto("/translate");
+  await page.getByRole("button", { name: "Audit Locale Pair" }).click();
+  await page.getByRole("button", { name: "Audit Locale Pair", exact: true }).last().click();
+
+  await expect(page.getByText("AUDIT BLOCKED")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(/Payment successful/i).first()).toBeVisible();
+
+  // Verify SARIF 2.1.0 download
+  const [sarifDownload] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: /Download SARIF 2\.1\.0/ }).click(),
+  ]);
+  const sarifPath = await sarifDownload.path();
+  expect(sarifPath).toBeTruthy();
+  const sarifObj = JSON.parse(fs.readFileSync(sarifPath!, "utf-8"));
+  expect(sarifObj.version).toBe("2.1.0");
+  expect(sarifObj.runs[0].results.length).toBeGreaterThanOrEqual(2);
+
+  // Verify fixed target JSON download button is visible
+  await expect(page.getByRole("button", { name: /Download Fixed hi\.json/ })).toBeVisible();
+});

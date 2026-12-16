@@ -17,10 +17,11 @@ import { LangProgress, applyInlineEdit, runTranslation } from "@/lib/runner";
 import { BHASHAKIT_CI_WORKFLOW, downloadLanguagePackZip } from "@/lib/zip";
 import { DiffPreview } from "@/components/DiffPreview";
 import { PRAuditPanel } from "@/components/PRAuditPanel";
+import { PairAuditPanel } from "@/components/PairAuditPanel";
 import { ProgressPanel } from "@/components/ProgressPanel";
 import { ReviewTable } from "@/components/ReviewTable";
 
-type SourceTab = "pr" | "repo" | "upload" | "paste" | "scan";
+type SourceTab = "pr" | "pair" | "repo" | "upload" | "paste" | "scan";
 
 export default function TranslatePage() {
   const [tab, setTab] = useState<SourceTab>("pr");
@@ -259,29 +260,31 @@ export default function TranslatePage() {
         )}
       </div>
 
-      {/* Dynamic Next-Step Guidance Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6E3DC] bg-white px-4 py-2.5 text-xs">
-        <div className="flex items-start gap-2.5 sm:items-center">
-          <span className="shrink-0 whitespace-nowrap rounded-md bg-[#FDF2EE] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C84B1F] tabular-nums">
-            {allDone ? "Step 3 / 3" : extracted ? "Step 2 / 3" : "Step 1 / 3"}
-          </span>
-          <span className="text-[#57554F]">
-            {allDone ? (
-              <>
-                Inspect generated locale files &amp; <code className="rounded bg-[#F2F0EA] px-1">REPORT.md</code> below, edit any row inline (persists to TM), or download the .zip pack.
-              </>
-            ) : extracted ? (
-              <>
-                Review the <strong className="text-[#141413]">Pre-flight Audit</strong>, optionally enable <strong className="text-[#141413]">5-Model chrF MBR Consensus</strong>, and click <strong className="text-[#141413]">Run translation</strong>.
-              </>
-            ) : (
-              <>
-                Paste a public GitHub repo URL, upload a JSON / <code className="rounded bg-[#F2F0EA] px-1">.arb</code> / XML / XLIFF file, or scan hardcoded React JSX/TSX.
-              </>
-            )}
-          </span>
+      {/* Dynamic Next-Step Guidance Strip (for translation tabs) */}
+      {tab !== "pr" && tab !== "pair" && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6E3DC] bg-white px-4 py-2.5 text-xs">
+          <div className="flex items-start gap-2.5 sm:items-center">
+            <span className="shrink-0 whitespace-nowrap rounded-md bg-[#FDF2EE] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C84B1F] tabular-nums">
+              {allDone ? "Step 3 / 3" : extracted ? "Step 2 / 3" : "Step 1 / 3"}
+            </span>
+            <span className="text-[#57554F]">
+              {allDone ? (
+                <>
+                  Inspect generated locale files &amp; <code className="rounded bg-[#F2F0EA] px-1">REPORT.md</code> below, edit any row inline (persists to TM), or download the .zip pack.
+                </>
+              ) : extracted ? (
+                <>
+                  Review the <strong className="text-[#141413]">Pre-flight Audit</strong>, optionally enable <strong className="text-[#141413]">5-Model chrF MBR Consensus</strong>, and click <strong className="text-[#141413]">Run translation</strong>.
+                </>
+              ) : (
+                <>
+                  Paste a public GitHub repo URL, upload a JSON / <code className="rounded bg-[#F2F0EA] px-1">.arb</code> / XML / XLIFF file, or scan hardcoded React JSX/TSX.
+                </>
+              )}
+            </span>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Input Workbench */}
       <div className="rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)] sm:p-6">
@@ -289,6 +292,7 @@ export default function TranslatePage() {
           {(
             [
               ["pr", "Audit Pull Request"],
+              ["pair", "Audit Locale Pair"],
               ["repo", "GitHub repo"],
               ["upload", "Upload file"],
               ["paste", "Paste"],
@@ -314,6 +318,7 @@ export default function TranslatePage() {
         </div>
 
         {tab === "pr" && <PRAuditPanel />}
+        {tab === "pair" && <PairAuditPanel />}
 
         {tab === "repo" && (
           <div className="space-y-3.5">

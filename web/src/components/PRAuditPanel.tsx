@@ -39,6 +39,18 @@ export function PRAuditPanel() {
     window.setTimeout(() => setCopiedKey(""), 2000);
   };
 
+  const downloadText = (filename: string, content: string, mime: string) => {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-4">
       <div className="rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
@@ -142,10 +154,42 @@ export function PRAuditPanel() {
               </div>
               <div className="mt-1 text-sm font-bold">{report.pr_title}</div>
             </div>
-            <div className="flex flex-wrap gap-3 font-mono text-xs tabular-nums">
-              <span>Checked: <strong>{report.summary.strings_checked}</strong></span>
-              <span className="text-rose-700">Blocked: <strong>{report.summary.blocked}</strong></span>
-              <span className="text-[#0F6E56]">Passed: <strong>{report.summary.passed}</strong></span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap gap-3 font-mono text-xs tabular-nums">
+                <span>Checked: <strong>{report.summary.strings_checked}</strong></span>
+                <span className="text-rose-700">Blocked: <strong>{report.summary.blocked}</strong></span>
+                <span className="text-[#0F6E56]">Passed: <strong>{report.summary.passed}</strong></span>
+              </div>
+              {report.sarif_json && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadText(
+                      `bhashakit-pr-${report.pr_number}.sarif`,
+                      JSON.stringify(report.sarif_json, null, 2) + "\n",
+                      "application/sarif+json;charset=utf-8",
+                    )
+                  }
+                  className="rounded-lg border border-[#141413]/20 bg-white px-2.5 py-1 font-mono text-[10px] font-semibold text-[#141413] hover:bg-[#F5F4F0]"
+                >
+                  SARIF 2.1.0
+                </button>
+              )}
+              {report.markdown_report && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadText(
+                      `bhashakit-pr-${report.pr_number}-audit.md`,
+                      report.markdown_report!,
+                      "text/markdown;charset=utf-8",
+                    )
+                  }
+                  className="rounded-lg border border-[#141413]/20 bg-white px-2.5 py-1 font-mono text-[10px] font-semibold text-[#141413] hover:bg-[#F5F4F0]"
+                >
+                  Markdown (.md)
+                </button>
+              )}
             </div>
           </div>
 
