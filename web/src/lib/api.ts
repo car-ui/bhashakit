@@ -1,8 +1,8 @@
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
 export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL || "https://github.com/car-ui/bhashakit";
 export const DEMO_REPO_URL = "https://github.com/car-ui/bhashakit-demo-shop";
-export const RED_PR_URL = process.env.NEXT_PUBLIC_RED_PR_URL || "https://github.com/car-ui/bhashakit-demo-shop/pulls";
-export const GREEN_PR_URL = process.env.NEXT_PUBLIC_GREEN_PR_URL || "https://github.com/car-ui/bhashakit-demo-shop/pulls";
+export const RED_PR_URL = process.env.NEXT_PUBLIC_RED_PR_URL || "https://github.com/car-ui/bhashakit-demo-shop/pull/6";
+export const GREEN_PR_URL = process.env.NEXT_PUBLIC_GREEN_PR_URL || "https://github.com/car-ui/bhashakit-demo-shop/pull/7";
 
 export interface UnitIO {
   key: string;

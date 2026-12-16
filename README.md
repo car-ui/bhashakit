@@ -69,6 +69,7 @@ jobs:
 - Marks the exact failing line in PR diffs with `::error file=...,line=...` and the plain-English `"Reads as ..."` message.
 - Uses `on: pull_request` (never `pull_request_target`).
 - Works even without `ADAPTION_API_KEY` (runs technical + deterministic number/time checks and notes that meaning was not checked).
+- **Live demo PRs on [`car-ui/bhashakit-demo-shop`](https://github.com/car-ui/bhashakit-demo-shop):** [Red PR #6 (wrong Hindi payment meaning)](https://github.com/car-ui/bhashakit-demo-shop/pull/6) · [Green PR #7 (fixed verified Hindi)](https://github.com/car-ui/bhashakit-demo-shop/pull/7).
 
 ---
 
