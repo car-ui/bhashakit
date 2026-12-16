@@ -114,8 +114,24 @@ def test_translate_validation_and_build(monkeypatch, tmp_path):
     assert r_tm.status_code == 200
     assert r_tm.json()["total"] >= 1
 
+    # Anonymous TM feedback must be rejected (401)
+    r_fb_anon = client.post(
+        "/api/tm/feedback",
+        json={
+            "lang": "hi",
+            "source_text": "Save {{name}}",
+            "translation": "सहेजें {{name}}",
+            "context": "button",
+        },
+    )
+    assert r_fb_anon.status_code == 401
+    assert r_fb_anon.json()["error"] == "unauthorized"
+
+    # Authorized TM feedback succeeds
+    monkeypatch.setenv("TM_FEEDBACK_TOKEN", "test-secret-token")
     r_fb = client.post(
         "/api/tm/feedback",
+        headers={"X-BhashaKit-Admin-Key": "test-secret-token"},
         json={
             "lang": "hi",
             "source_text": "Save {{name}}",
@@ -198,20 +214,37 @@ def test_repo_scan_mocked(monkeypatch):
 
 
 def test_pr_mocked(monkeypatch):
+    monkeypatch.setenv("FAKE_LLM", "1")
     captured = {}
 
     def fake_open_sample_pr(files, langs, report_md):
         captured["paths"] = [f["path"] for f in files]
+        captured["report_md"] = report_md
         return {"pr_url": "https://github.com/o/demo/pull/1", "branch": "bhashakit/ta-1"}
 
     monkeypatch.setattr(app_main, "open_sample_pr", fake_open_sample_pr)
+
+    # Unknown sample key must be rejected
+    r_bad_key = client.post(
+        "/api/pr",
+        json={
+            "translations": {"ta": {"injected.fake_key": "சேமி"}},
+            "report_md": "INJECTED_REPORT",
+        },
+    )
+    assert r_bad_key.status_code == 422
+    assert r_bad_key.json()["error"] == "unknown_sample_key"
+
+    # Known sample key succeeds and builds report server-side (ignores client report_md)
     r = client.post(
         "/api/pr",
         json={
-            "translations": {"ta": {"common.save_button": "சேமி"}},
-            "report_md": "# Report",
+            "translations": {"ta": {"common.back_button": "பின்செல்"}},
+            "report_md": "CLIENT_INJECTED_REPORT_DO_NOT_USE",
         },
     )
     assert r.status_code == 200
     assert captured["paths"] == ["locales/ta.json"]
+    assert "CLIENT_INJECTED_REPORT_DO_NOT_USE" not in captured["report_md"]
+    assert "server-verified" in captured["report_md"]
     assert r.json()["pr_url"] == "https://github.com/o/demo/pull/1"

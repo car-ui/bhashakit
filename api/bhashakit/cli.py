@@ -22,6 +22,7 @@ from .fewshot import _load_index
 from .glossary import normalize_glossary
 from .languages import LANGUAGES, get_language
 from .mask import mask
+from .meaning import check_meaning_batch, meaning_to_check
 from .pipeline import translate_batch, translate_batch_consensus
 from .pseudoloc import pseudolocalize
 from .scan_jsx import scan_jsx_path
@@ -98,34 +99,78 @@ def _load_target_map(tgt_path: Path) -> dict[str, str]:
     return {u.key: u.text for u in tgt_units}
 
 
+def _find_key_line(raw_text: str, key: str) -> int:
+    """Locate approximate 1-based line number of a translation key in JSON/ARB/XML/XLIFF."""
+    leaf = key.split(".")[-1].split("[")[0]
+    needles = [f'"{leaf}"', f'name="{key}"', f'name="{leaf}"', f'id="{key}"', f'id="{leaf}"']
+    for lineno, line in enumerate(raw_text.splitlines(), start=1):
+        if any(n in line for n in needles):
+            return lineno
+    return 1
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     get_language(args.lang)
     src_path = Path(args.source)
     tgt_path = Path(args.target)
     try:
         _fmt_s, _raw_s, src_units, _ = _extract_file(src_path)
+        raw_tgt = tgt_path.read_text(encoding="utf-8")
         tgt_map = _load_target_map(tgt_path)
     except (OSError, UnsupportedFormat) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
     glossary = normalize_glossary([g.strip() for g in (args.glossary or "").split(",") if g.strip()])
+    no_meaning = bool(getattr(args, "no_meaning", False))
+    gh_annotations = bool(getattr(args, "github_annotations", False)) or os.getenv("GITHUB_ACTIONS") == "true"
+
+    present_units = [(u, tgt_map[u.key]) for u in src_units if u.key in tgt_map]
+    meaning_map: dict[str, dict] = {}
+    if not no_meaning and present_units:
+        meaning_map, _ = check_meaning_batch(
+            [{"id": u.key, "en": u.text, "t": t_text} for u, t_text in present_units],
+            args.lang,
+        )
+        if any(m.get("verdict") == "unchecked" for m in meaning_map.values()):
+            print("  [note] Meaning not checked (set ADAPTION_API_KEY for semantic meaning verification); technical & number/time checks ran.")
+
     failures = 0
+    warnings = 0
     missing = 0
     for u in src_units:
         t_text = tgt_map.get(u.key)
         if t_text is None:
             missing += 1
             print(f"  [missing] {u.key}")
+            if gh_annotations:
+                print(f"::error file={tgt_path.as_posix()},line=1::Missing translation for key '{u.key}'")
             continue
         m_src = mask(u.text, icu_branch=u.icu is not None)
-        m_tgt = mask(t_text, icu_branch=u.icu is not None)
-        checks = run_checks(m_src.masked, m_tgt.masked, m_src.tokens, m_src.prefix, args.lang, glossary, u.max_len, u.icu)
+        tgt_masked = t_text
+        if m_src.prefix and tgt_masked.startswith(m_src.prefix):
+            tgt_masked = tgt_masked[len(m_src.prefix) :]
+        for ti, tok in enumerate(m_src.tokens):
+            tgt_masked = tgt_masked.replace(tok, f"{{PH{ti}}}", 1)
+        checks = run_checks(m_src.masked, tgt_masked, m_src.tokens, m_src.prefix, args.lang, glossary, u.max_len, u.icu)
+        m_res = meaning_map.get(u.key)
+        if m_res is not None:
+            checks.append(meaning_to_check(m_res))
         if has_blocking_failure(checks):
             failures += 1
             details = "; ".join(c["detail"] for c in checks if not c["ok"] and c["severity"] == "block")
             print(f"  [fail] {u.key}: {details}")
+            if gh_annotations:
+                line_no = _find_key_line(raw_tgt, u.key)
+                print(f"::error file={tgt_path.as_posix()},line={line_no}::{u.key}: {details}")
+        elif any(not c["ok"] and c["severity"] == "warn" for c in checks):
+            warnings += 1
+            w_details = "; ".join(c["detail"] for c in checks if not c["ok"] and c["severity"] == "warn")
+            print(f"  [warn] {u.key}: {w_details}")
+            if gh_annotations and "not checked" not in w_details.lower():
+                line_no = _find_key_line(raw_tgt, u.key)
+                print(f"::warning file={tgt_path.as_posix()},line={line_no}::{u.key}: {w_details}")
 
-    print(f"Checked {len(src_units)} strings ({args.lang}): {failures} failed, {missing} missing")
+    print(f"Checked {len(src_units)} strings ({args.lang}): {failures} failed, {warnings} warnings, {missing} missing")
     return 1 if (failures > 0 or missing > 0) else 0
 
 
@@ -191,23 +236,38 @@ def cmd_init(args: argparse.Namespace) -> int:
     cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Created {cfg_path} (format={fmt}, languages={','.join(langs)}, glossary={len(cfg['glossary'])} terms)")
     if getattr(args, "ci", False):
-        wf_path = cfg_path.parent / ".github" / "workflows" / "bhashakit-sync.yml"
+        wf_path = cfg_path.parent / ".github" / "workflows" / "bhashakit-check.yml"
         wf_path.parent.mkdir(parents=True, exist_ok=True)
+        ext = ".json" if fmt == "json" else ".arb" if fmt == "arb" else ".xml" if fmt == "android" else ".xliff"
+        out_dir_posix = Path(args.out).as_posix().rstrip("/")
+        glossary_csv = ",".join(cfg["glossary"])
+        step_blocks: list[str] = []
+        for lc in langs:
+            tgt_posix = f"{out_dir_posix}/{lc}{ext}"
+            step_blocks.append(
+                f"      - name: Check {lc} localization\n"
+                f"        uses: car-ui/bhashakit@main\n"
+                f"        with:\n"
+                f"          source: '{src_path.as_posix()}'\n"
+                f"          target: '{tgt_posix}'\n"
+                f"          lang: '{lc}'\n"
+                f"          glossary: '{glossary_csv}'\n"
+                f"          adaption_api_key: ${{{{ secrets.ADAPTION_API_KEY }}}}"
+            )
         wf_path.write_text(
-            "name: BhashaKit i18n Sync\n"
+            "name: BhashaKit Localization Check\n"
             "on:\n"
             "  pull_request:\n"
-            f"    paths:\n      - '{src_path.as_posix()}'\n"
+            "    paths:\n"
+            f"      - '{src_path.as_posix()}'\n"
+            f"      - '{out_dir_posix}/**'\n"
             "jobs:\n"
-            "  sync:\n"
+            "  check:\n"
             "    runs-on: ubuntu-latest\n"
             "    steps:\n"
             "      - uses: actions/checkout@v4\n"
-            "      - uses: actions/setup-python@v5\n"
-            "        with:\n          python-version: '3.12'\n"
-            "      - run: pip install -r api/requirements.txt\n"
-            "      - env:\n          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}\n"
-            "        run: PYTHONPATH=api python -m bhashakit sync --config bhashakit.config.json\n",
+            + "\n".join(step_blocks)
+            + "\n",
             encoding="utf-8",
         )
         print(f"Created {wf_path}")
@@ -354,11 +414,13 @@ def main(argv: list[str] | None = None) -> int:
     p_audit.add_argument("--strict", action="store_true", help="Exit non-zero on audit warnings")
     p_audit.set_defaults(func=cmd_audit)
 
-    p_check = sub.add_parser("check", help="Verify a translated locale file against source")
+    p_check = sub.add_parser("check", help="Verify a translated locale file against source (technical + meaning)")
     p_check.add_argument("source", help="Source English locale file")
     p_check.add_argument("target", help="Translated target locale file")
     p_check.add_argument("--lang", required=True, help="Target language code (hi, bn, mr, te, ta, kn)")
     p_check.add_argument("--glossary", default="", help="Comma-separated protected terms")
+    p_check.add_argument("--no-meaning", action="store_true", help="Skip LLM meaning check (technical checks only)")
+    p_check.add_argument("--github-annotations", action="store_true", help="Emit ::error file=...,line=... annotations for GitHub Actions")
     p_check.set_defaults(func=cmd_check)
 
     p_tr = sub.add_parser("translate", help="Translate a locale file into Indic languages")

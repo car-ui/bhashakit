@@ -36,7 +36,13 @@ def test_cli_audit_check_and_translate(tmp_path, monkeypatch, capsys):
     sync_out = tmp_path / "synced"
     assert main(["init", str(en_file), "--lang", "hi,ta", "--out", str(sync_out), "--config", str(cfg_path), "--ci"]) == 0
     assert cfg_path.exists()
-    assert (tmp_path / ".github" / "workflows" / "bhashakit-sync.yml").exists()
+    wf_file = tmp_path / ".github" / "workflows" / "bhashakit-check.yml"
+    assert wf_file.exists()
+    wf_text = wf_file.read_text(encoding="utf-8")
+    assert "uses: car-ui/bhashakit@main" in wf_text
+    assert "pull_request:" in wf_text
+    assert "pull_request_target" not in wf_text
+    assert "api/requirements.txt" not in wf_text
     assert main(["sync", "--config", str(cfg_path)]) == 0
     assert (sync_out / "hi.json").exists()
     assert (sync_out / "ta.json").exists()

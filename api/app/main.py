@@ -1,3 +1,4 @@
+import hmac
 import os
 import re
 import threading
@@ -30,6 +31,7 @@ from bhashakit.glossary import normalize_glossary
 from bhashakit.languages import LANGUAGES, get_language
 from bhashakit.llm import LLMUnavailable, is_fake_mode
 from bhashakit.mask import mask
+from bhashakit.meaning import check_meaning_batch, check_meaning_single, meaning_to_check
 from bhashakit.pipeline import translate_batch, translate_batch_consensus
 from bhashakit.scan_jsx import scan_jsx_source
 from bhashakit.tm import get_tm_stats, init_tm, save_tm
@@ -176,7 +178,19 @@ def metrics_endpoint() -> dict[str, Any]:
 
 
 @app.post("/api/tm/feedback")
-def tm_feedback_endpoint(req: TMFeedbackRequest) -> dict[str, Any]:
+def tm_feedback_endpoint(req: TMFeedbackRequest, request: Request) -> dict[str, Any]:
+    expected_token = os.getenv("TM_FEEDBACK_TOKEN", "").strip()
+    auth_header = request.headers.get("authorization", "").strip()
+    provided = request.headers.get("x-bhashakit-admin-key", "").strip()
+    if not provided and auth_header.lower().startswith("bearer "):
+        provided = auth_header[7:].strip()
+    if not expected_token or not provided or not hmac.compare_digest(provided, expected_token):
+        raise APIError(
+            401,
+            "unauthorized",
+            "Anonymous writes to shared translation memory are disabled.",
+        )
+
     try:
         get_language(req.lang)
     except ValueError as exc:
@@ -191,11 +205,16 @@ def tm_feedback_endpoint(req: TMFeedbackRequest) -> dict[str, Any]:
 
     clean_glossary = normalize_glossary(req.glossary)
     checks = run_checks(m.masked, tgt_masked, m.tokens, m.prefix, req.lang, clean_glossary)
+    meaning = check_meaning_single(req.source_text, req.translation, req.lang)
+    checks.append(meaning_to_check(meaning))
     if has_blocking_failure(checks):
         failed = "; ".join(c["detail"] for c in checks if not c["ok"] and c["severity"] == "block")
         raise APIError(422, "invalid_feedback", f"Edit failed verification checks: {failed}")
 
-    save_tm(req.lang, req.context, m.masked, tgt_masked, "human-verified")
+    meaning_passed = bool(meaning.get("checked") and meaning.get("verdict") == "same")
+    if not meaning_passed:
+        raise APIError(422, "meaning_not_verified", "Cannot save to shared TM without passing semantic meaning verification.")
+    save_tm(req.lang, req.context, m.masked, tgt_masked, "human-verified", meaning_checked=True)
     return {"saved": True, "tm_stats": get_tm_stats()}
 
 
@@ -258,10 +277,22 @@ def check_endpoint(req: CheckRequest) -> CheckResponse:
             "detail": detail,
         })
 
+    if req.check_meaning:
+        meaning = check_meaning_single(req.source_text, req.translation, req.lang)
+    else:
+        meaning = {
+            "reads_as": "",
+            "verdict": "unchecked",
+            "reason": "Meaning not checked",
+            "checked": False,
+            "model": "",
+        }
+    checks.append(meaning_to_check(meaning))
+
     blocked = has_blocking_failure(checks)
-    warned = not blocked and has_too_long(checks)
+    warned = not blocked and any(not c["ok"] and c["severity"] == "warn" for c in checks)
     status = "flagged" if blocked else ("warn" if warned else "ok")
-    conf = compute_confidence(checks, attempts=1, source="model", status="flagged" if blocked else "ok")
+    conf = compute_confidence(checks, attempts=1, source="model", status="flagged" if blocked else "ok", meaning=meaning)
     return CheckResponse(
         ok=not blocked,
         status=status,
@@ -269,6 +300,7 @@ def check_endpoint(req: CheckRequest) -> CheckResponse:
         masked_source=m.masked,
         tokens=m.tokens,
         checks=checks,  # type: ignore[arg-type]
+        meaning=meaning,  # type: ignore[arg-type]
     )
 
 
@@ -494,16 +526,89 @@ def pr_endpoint(req: PRRequest) -> PRResponse:
         raise APIError(404, "sample_missing", "Sample en.json not found")
 
     sample_content = SAMPLE_PATH.read_text(encoding="utf-8")
+    sample_units, _ = extract_json(sample_content)
+    sample_map = {u.key: u for u in sample_units}
+    sample_glossary = normalize_glossary(["UPI", "OTP", "Cartly"])
+
     langs: list[str] = []
     files: list[dict[str, str]] = []
+    verified_translations: dict[str, dict[str, str]] = {}
+    server_stats: dict[str, dict[str, Any]] = {}
+
     for lang_code, tmap in req.translations.items():
         try:
             get_language(lang_code)
         except ValueError as exc:
             raise APIError(422, "unsupported_language", str(exc)) from exc
+
+        unknown_keys = [k for k in tmap if k not in sample_map]
+        if unknown_keys:
+            raise APIError(
+                422,
+                "unknown_sample_key",
+                f"Only known sample app keys are allowed in demo PRs (rejected: {', '.join(unknown_keys[:5])}).",
+            )
+
+        non_empty_items = [
+            {"id": k, "en": sample_map[k].text, "t": str(v)}
+            for k, v in tmap.items()
+            if str(v).strip()
+        ]
+        meaning_map: dict[str, dict[str, Any]] = {}
+        if non_empty_items:
+            meaning_map, _ = check_meaning_batch(non_empty_items, lang_code)
+
+        clean_tmap: dict[str, str] = {}
+        omit: set[str] = set()
+        flagged_items: list[dict[str, str]] = []
+        too_long_count = 0
+        confidences: list[int] = []
+
+        for k, raw_val in tmap.items():
+            val = str(raw_val)
+            if not val.strip():
+                omit.add(k)
+                continue
+            unit = sample_map[k]
+            m = mask(unit.text, icu_branch=unit.icu is not None)
+            tgt_masked = val
+            if m.prefix and tgt_masked.startswith(m.prefix):
+                tgt_masked = tgt_masked[len(m.prefix) :]
+            for ti, tok in enumerate(m.tokens):
+                tgt_masked = tgt_masked.replace(tok, f"{{PH{ti}}}", 1)
+            checks = run_checks(m.masked, tgt_masked, m.tokens, m.prefix, lang_code, sample_glossary, unit.max_len, unit.icu)
+            m_res = meaning_map.get(k)
+            if m_res is not None:
+                checks.append(meaning_to_check(m_res))
+            if has_blocking_failure(checks):
+                omit.add(k)
+                reason = "; ".join(c["detail"] for c in checks if not c["ok"] and c["severity"] == "block")
+                flagged_items.append({"key": k, "reason": reason or "check failed"})
+            else:
+                clean_tmap[k] = val
+                if has_too_long(checks):
+                    too_long_count += 1
+                confidences.append(compute_confidence(checks, attempts=1, source="model", status="ok", meaning=m_res))
+
+        if not clean_tmap:
+            raise APIError(
+                422,
+                "no_verified_translations",
+                f"No verified translations passed server-side checks for '{lang_code}'.",
+            )
+
         langs.append(lang_code)
-        omit = {k for k, v in tmap.items() if not str(v).strip()}
-        clean_tmap = {k: v for k, v in tmap.items() if k not in omit}
+        verified_translations[lang_code] = clean_tmap
+        server_stats[lang_code] = {
+            "total": len(tmap),
+            "ok": len(clean_tmap),
+            "fixed": 0,
+            "flagged": len(flagged_items),
+            "cached": 0,
+            "too_long": too_long_count,
+            "avg_confidence": round(sum(confidences) / len(confidences)) if confidences else 0,
+            "flagged_items": flagged_items,
+        }
         files.append({
             "path": f"locales/{lang_code}.json",
             "content": build_json(sample_content, clean_tmap, omit_keys=omit),
@@ -512,8 +617,15 @@ def pr_endpoint(req: PRRequest) -> PRResponse:
     if not files:
         raise APIError(422, "empty_translations", "Select at least one language before opening a PR.")
 
+    # Always generate report_md server-side from verified results (never trust client report_md)
+    server_report_md = _build_report_md(
+        verified_translations,
+        server_stats,
+        models_used=["server-verified (technical + cross-family meaning check)"],
+    )
+
     try:
-        res = open_sample_pr(files, langs, req.report_md)
+        res = open_sample_pr(files, langs, server_report_md)
     except GitHubUnavailable as exc:
         raise APIError(503, "github_unavailable", str(exc)) from exc
 

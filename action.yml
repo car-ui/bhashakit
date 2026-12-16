@@ -1,0 +1,58 @@
+name: "BhashaKit Localization & Meaning Check"
+description: "Block broken placeholders, wrong Indic scripts, swapped numbers/time units, and reversed-meaning translations on pull requests."
+author: "BhashaKit"
+
+branding:
+  icon: "shield"
+  color: "orange"
+
+inputs:
+  source:
+    description: "Path to the English source locale file (JSON, Flutter ARB, Android strings.xml, or XLIFF 1.2)"
+    required: true
+  target:
+    description: "Path to the translated target locale file to verify"
+    required: true
+  lang:
+    description: "Target Indian language code: hi, bn, mr, te, ta, or kn"
+    required: true
+  glossary:
+    description: "Optional comma-separated protected terms (e.g. UPI,OTP,KYC)"
+    required: false
+    default: ""
+  adaption_api_key:
+    description: "Optional Adaption API key for cross-family semantic meaning checks. If omitted, technical and deterministic number/time checks still run."
+    required: false
+    default: ""
+  meaning_model:
+    description: "Optional Adaption model override for semantic meaning checks (default: glm-5.2)"
+    required: false
+    default: "glm-5.2"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install BhashaKit checker dependencies
+      shell: bash
+      run: python -m pip install --quiet --disable-pip-version-check -r "${{ github.action_path }}/api/requirements-action.txt"
+
+    - name: Run BhashaKit check
+      shell: bash
+      env:
+        PYTHONPATH: "${{ github.action_path }}/api"
+        ADAPTION_API_KEY: "${{ inputs.adaption_api_key }}"
+        MEANING_MODEL: "${{ inputs.meaning_model }}"
+        GITHUB_ACTIONS: "true"
+      run: |
+        if [ -z "${ADAPTION_API_KEY}" ]; then
+          echo "::warning::ADAPTION_API_KEY secret is not set — running technical and deterministic number/time checks only (Meaning not checked)."
+        fi
+        python -m bhashakit check "${{ inputs.source }}" "${{ inputs.target }}" \
+          --lang "${{ inputs.lang }}" \
+          --glossary "${{ inputs.glossary }}" \
+          --github-annotations
