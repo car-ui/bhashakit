@@ -340,7 +340,7 @@ export default function ModelPage() {
           </div>
           <h2 className="mt-1 text-base font-bold text-[#141413]">Adaption AutoScientist &amp; Stack Runs</h2>
           <p className="mt-1 text-xs text-[#7C7972]">
-            AutoScientist v1–v3 LoRA runs, Retrieval Index, Custom Eval Judge, and live Adaptive Stack with agentic memory.
+            AutoScientist v1–v5 LoRA runs (#7 global in Language), 2 Retrieval Indexes, 2 Custom Eval Judges, and Dual Live Adaptive Stacks with agentic memory.
           </p>
           <dl className="mt-4 divide-y divide-[#EFECE6] text-xs">
             <div className="flex flex-wrap justify-between gap-x-3 py-2">
