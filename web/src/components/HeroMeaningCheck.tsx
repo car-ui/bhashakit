@@ -90,6 +90,7 @@ export function HeroMeaningCheck() {
 
   const [checking, setChecking] = useState<boolean>(false);
   const [fixing, setFixing] = useState<boolean>(false);
+  const [speaking, setSpeaking] = useState<boolean>(false);
   const [reverifiedNote, setReverifiedNote] = useState<string>("");
   const reqSeqRef = useRef<number>(0);
   const [result, setResult] = useState<CheckApiResponse | null>({
@@ -277,6 +278,18 @@ export function HeroMeaningCheck() {
     mode === "signal"
       ? translation.replace("%1$s", "Ananya").replace("%2$s", "Rohan")
       : translation;
+
+  const handleSpeak = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(phoneDisplayMessage);
+    utter.lang = `${lang}-IN`;
+    utter.rate = 0.95;
+    utter.onstart = () => setSpeaking(true);
+    utter.onend = () => setSpeaking(false);
+    utter.onerror = () => setSpeaking(false);
+    window.speechSynthesis.speak(utter);
+  };
 
   return (
     <div className="space-y-4">
@@ -511,9 +524,19 @@ export function HeroMeaningCheck() {
                     {mode !== "custom" ? EXAMPLES[mode].screenLabel : `${activeLangMeta.name} UI preview`}
                   </div>
                 </div>
-                <span className="rounded bg-[#ECEAE3] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#141413]">
-                  {lang}
-                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={handleSpeak}
+                    title="Hear what your user hears (browser Indic TTS)"
+                    className="rounded border border-[#DDD9D0] bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-[#141413] transition-colors hover:border-[#141413]"
+                  >
+                    {speaking ? "Speaking..." : "Listen"}
+                  </button>
+                  <span className="rounded bg-[#ECEAE3] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#141413]">
+                    {lang}
+                  </span>
+                </div>
               </div>
 
               {/* Message Card on User's Phone */}
