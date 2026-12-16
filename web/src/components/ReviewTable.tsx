@@ -158,13 +158,26 @@ export function ReviewTable({
                       </div>
                     ) : res ? (
                       <div className="flex items-start justify-between gap-2">
-                        <span>
-                          {res.status === "flagged" ? (
-                            <span className="italic text-rose-700">Omitted (flagged — fallback to English)</span>
-                          ) : (
-                            renderWithTokenPills(res.translation)
+                        <div>
+                          <span>
+                            {res.status === "flagged" ? (
+                              <span className="italic text-rose-700">Omitted (flagged — fallback to English)</span>
+                            ) : (
+                              renderWithTokenPills(res.translation)
+                            )}
+                          </span>
+                          {res.meaning?.reads_as && (
+                            <div
+                              className={`mt-0.5 text-[10.5px] ${
+                                res.meaning.verdict === "different"
+                                  ? "font-semibold text-rose-700"
+                                  : "text-[#0F6E56]"
+                              }`}
+                            >
+                              Reads as: “{res.meaning.reads_as}”
+                            </div>
                           )}
-                        </span>
+                        </div>
                         {onEditTranslation && (
                           <button
                             type="button"

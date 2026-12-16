@@ -201,3 +201,45 @@ export async function checkTranslationApi(
     signal,
   );
 }
+
+export interface PRFinding {
+  file: string;
+  source_file: string;
+  line: number;
+  lang: string;
+  key: string;
+  english: string;
+  translation: string;
+  status: "blocked" | "warn" | "passed";
+  confidence: number;
+  meaning?: MeaningOut | null;
+  checks: CheckOut[];
+  suggested_fix?: string | null;
+  suggested_fix_verified?: boolean;
+}
+
+export interface CheckPRResponse {
+  repo: string;
+  pr_number: number;
+  pr_url: string;
+  pr_title: string;
+  pr_state: string;
+  verdict: "blocked" | "warn" | "passed";
+  summary: {
+    files_checked: number;
+    strings_checked: number;
+    blocked: number;
+    warnings: number;
+    passed: number;
+  };
+  files: { file: string; source_file: string; lang: string; checked: number; blocked: number; warnings: number }[];
+  findings: PRFinding[];
+}
+
+export async function checkPrApi(
+  pr_url: string,
+  glossary: string[] = ["UPI", "OTP"],
+  suggest_fixes = true,
+): Promise<CheckPRResponse> {
+  return postJson<CheckPRResponse>("/api/check-pr", { pr_url, glossary, suggest_fixes });
+}

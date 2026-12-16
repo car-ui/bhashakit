@@ -186,55 +186,68 @@ export async function runTranslation(
 
   const runOneLang = async (lang: string) => {
     const prog = stateMap[lang];
-    for (let i = 0; i < units.length; i += 25) {
-      if (mode === "sample" && Date.now() - startTime > 60_000) {
-        const { textMap, metaMap } = await fetchSampleCache(lang);
-        for (const u of units.slice(i)) {
-          const item = buildOfflineItem(u, textMap, metaMap, "cache");
-          prog.results.push(item);
-          prog.done += 1;
-          if (item.status === "flagged") prog.flagged += 1;
-          else if (item.status === "fixed") prog.fixed += 1;
-          else if (item.status === "cached") prog.cached += 1;
-        }
-        prog.usedCacheFallback = true;
-        onProgress(lang, { ...prog, results: [...prog.results] });
-        return;
-      }
+    const chunkSize = 10;
+    const chunks: { start: number; batch: UnitIO[] }[] = [];
+    for (let i = 0; i < units.length; i += chunkSize) {
+      chunks.push({ start: i, batch: units.slice(i, i + chunkSize) });
+    }
 
-      const batch = units.slice(i, i + 25);
-      try {
-        const res = await callWithTimeoutAndRetry(lang, batch, glossary, mode, consensus);
-        prog.model = res.model;
-        for (const item of res.results) {
-          prog.results.push(item);
-          prog.done += 1;
-          if (item.status === "fixed") prog.fixed += 1;
-          if (item.status === "flagged") prog.flagged += 1;
-          if (item.status === "cached") prog.cached += 1;
-          const phCheck = item.checks.find((c) => c.name === "placeholders_ok");
-          if (phCheck && phCheck.ok) prog.placeholdersSafe += 1;
-          const lenCheck = item.checks.find((c) => c.name === "too_long");
-          if (lenCheck && !lenCheck.ok) prog.tooLong += 1;
+    const slotResults: (TranslateItemOut | undefined)[] = new Array(units.length);
+    let cursor = 0;
+    let abortedToCache = false;
+
+    const rebuildProgress = () => {
+      const doneItems = slotResults.filter((x): x is TranslateItemOut => x !== undefined);
+      prog.results = doneItems;
+      prog.done = doneItems.length;
+      prog.fixed = doneItems.filter((it) => it.status === "fixed").length;
+      prog.flagged = doneItems.filter((it) => it.status === "flagged").length;
+      prog.cached = doneItems.filter((it) => it.status === "cached").length;
+      prog.placeholdersSafe = doneItems.filter((it) => it.checks.find((c) => c.name === "placeholders_ok")?.ok).length;
+      prog.tooLong = doneItems.filter((it) => {
+        const len = it.checks.find((c) => c.name === "too_long");
+        return Boolean(len && !len.ok);
+      }).length;
+      onProgress(lang, { ...prog, results: [...doneItems] });
+    };
+
+    const chunkWorkers = Array.from({ length: Math.min(3, chunks.length) }, async () => {
+      while (!abortedToCache) {
+        const idx = cursor++;
+        if (idx >= chunks.length) break;
+        const { start, batch } = chunks[idx];
+        if (mode === "sample" && Date.now() - startTime > 60_000) {
+          abortedToCache = true;
+          break;
         }
-        onProgress(lang, { ...prog, results: [...prog.results] });
-      } catch (err) {
-        if (mode === "sample") {
-          const { textMap, metaMap } = await fetchSampleCache(lang);
-          for (const u of units.slice(i)) {
-            const item = buildOfflineItem(u, textMap, metaMap, "cache");
-            prog.results.push(item);
-            prog.done += 1;
-            if (item.status === "flagged") prog.flagged += 1;
-            else if (item.status === "fixed") prog.fixed += 1;
-            else if (item.status === "cached") prog.cached += 1;
+        try {
+          const res = await callWithTimeoutAndRetry(lang, batch, glossary, mode, consensus);
+          prog.model = res.model;
+          res.results.forEach((item, offset) => {
+            slotResults[start + offset] = item;
+          });
+          rebuildProgress();
+        } catch (err) {
+          if (mode === "sample") {
+            abortedToCache = true;
+            break;
           }
-          prog.usedCacheFallback = true;
-          onProgress(lang, { ...prog, results: [...prog.results] });
-          return;
+          throw err;
         }
-        throw err;
       }
+    });
+
+    await Promise.all(chunkWorkers);
+
+    if (abortedToCache && mode === "sample") {
+      const { textMap, metaMap } = await fetchSampleCache(lang);
+      for (let i = 0; i < units.length; i++) {
+        if (!slotResults[i]) {
+          slotResults[i] = buildOfflineItem(units[i], textMap, metaMap, "cache");
+        }
+      }
+      prog.usedCacheFallback = true;
+      rebuildProgress();
     }
   };
 

@@ -16,13 +16,14 @@ import {
 import { LangProgress, applyInlineEdit, runTranslation } from "@/lib/runner";
 import { BHASHAKIT_CI_WORKFLOW, downloadLanguagePackZip } from "@/lib/zip";
 import { DiffPreview } from "@/components/DiffPreview";
+import { PRAuditPanel } from "@/components/PRAuditPanel";
 import { ProgressPanel } from "@/components/ProgressPanel";
 import { ReviewTable } from "@/components/ReviewTable";
 
-type SourceTab = "repo" | "upload" | "paste" | "scan";
+type SourceTab = "pr" | "repo" | "upload" | "paste" | "scan";
 
 export default function TranslatePage() {
-  const [tab, setTab] = useState<SourceTab>("repo");
+  const [tab, setTab] = useState<SourceTab>("pr");
   const [repoUrl, setRepoUrl] = useState("");
   const [candidates, setCandidates] = useState<RepoCandidate[]>([]);
   const [selectedCandidate, setSelectedCandidate] = useState<string>("");
@@ -287,6 +288,7 @@ export default function TranslatePage() {
         <div className="mb-5 flex flex-wrap items-center gap-1.5 border-b border-[#ECEAE3] pb-3.5">
           {(
             [
+              ["pr", "Audit Pull Request"],
               ["repo", "GitHub repo"],
               ["upload", "Upload file"],
               ["paste", "Paste"],
@@ -310,6 +312,8 @@ export default function TranslatePage() {
             </button>
           ))}
         </div>
+
+        {tab === "pr" && <PRAuditPanel />}
 
         {tab === "repo" && (
           <div className="space-y-3.5">
