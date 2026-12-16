@@ -424,7 +424,7 @@ export default function ModelPage() {
               <code className="rounded bg-white px-1">stack/bhashakit-indic-ui</code> (translation) +{" "}
               <code className="rounded bg-white px-1">stack/bhashakit-meaning-guard</code> (<code className="text-[#141413]">glm-5.2</code>,{" "}
               <code>agentic_memory=True</code>, <code>self_improvement=True</code> — toggleable live in the Guard Sandbox above).
-              Completed <strong className="text-[#141413]">AutoScientist v4</strong> (<code>43e19814</code>, Qwen3.5-4B, <code>40.74%</code> win-rate ablation on 2,400 zero-leakage Meaning Guard pairs <code>23c06cbc</code> — validating why production keeps cross-family <code>glm-5.2</code>), Retrieval Index #2, Custom Eval Judge #2 (<code>a043de2c</code>, <code>9.74 → 9.62</code>), and launched <strong className="text-[#141413]">AutoScientist v5</strong> (<code>7e63c33a</code>, <code>NVIDIA-Nemotron-3-Super-120B-A12B-BF16</code>).
+              Completed <strong className="text-[#141413]">AutoScientist v4</strong> (<code>43e19814</code>, Qwen3.5-4B on 2,400 zero-leakage Meaning Guard pairs <code>23c06cbc</code> — ranked <strong className="text-[#0F6E56]">#7 global in Language</strong>, <code>62.0%</code> Domain Win, <code>+0.41</code>, 72nd pct), Retrieval Index #2, Custom Eval Judge #2 (<code>a043de2c</code>, <code>9.74 → 9.62</code>), and <strong className="text-[#141413]">AutoScientist v5</strong> (<code>7e63c33a</code>, <code>NVIDIA-Nemotron-3-Super-120B-A12B-BF16</code>, <code>53.21%</code> Task Win).
             </div>
           </div>
 
