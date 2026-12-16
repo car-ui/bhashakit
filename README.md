@@ -12,7 +12,7 @@
 
 BhashaKit checks **semantic meaning**, **numbers & Indic digits (`५०० = 500`)**, **time units**, and **placeholders** across **6 Indian languages** (`हिन्दी`, `বাংলা`, `मराठी`, `తెలుగు`, `தமிழ்`, `ಕನ್ನಡ`) on every pull request — showing developers in plain English what their users will actually read.
 
-[Sealed Meaning Eval](#sealed-unseen-meaning-evaluation-300-pairs) · [GitHub Action](#github-action-runs-in-any-repo) · [Product Showcase](#product-showcase) · [Architecture](#architecture) · [5 Adaption Surfaces](#how-adaption-is-used-5-platform-surfaces) · [Benchmarks](#evaluation-300-held-out-human-strings) · [Run Locally](#run-locally--verify)
+[Sealed Meaning Eval](#sealed-unseen-meaning-evaluation-300-pairs) · [Research & Ablations](docs/RESEARCH.md) · [GitHub Action](#github-action-runs-in-any-repo) · [Product Showcase](#product-showcase) · [Architecture](#architecture) · [5 Adaption Surfaces](#how-adaption-is-used-5-platform-surfaces) · [Benchmarks](#evaluation-300-held-out-human-strings) · [Run Locally](#run-locally--verify)
 
 </div>
 

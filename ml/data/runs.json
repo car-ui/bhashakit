@@ -209,5 +209,10 @@
     "simpo_gamma": null
   },
   "v5_download_available": true,
-  "v5_completed_at": "2026-12-16 16:40:46.286000+00:00"
+  "v5_completed_at": "2026-12-16 16:40:46.286000+00:00",
+  "v6_dataset_id": "d67bc69b-22a9-4856-b19a-aa9fe9a6d57e",
+  "v6_dataset_rows": 12000,
+  "v6_run_id": "4d6fb2e5-1879-44ae-bd3b-a75accca8233",
+  "v6_base_model": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+  "v6_run_status": "running"
 }
