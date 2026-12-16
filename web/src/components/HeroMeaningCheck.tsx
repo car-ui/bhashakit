@@ -155,11 +155,19 @@ export function HeroMeaningCheck() {
   // Wake backend silently on mount & support one-click URL hash presets (#example=payment|signal|amount|time)
   useEffect(() => {
     fetch(`${API_URL}/api/health`).catch(() => {});
-    const rawHash = window.location.hash.replace(/^#/, "");
-    const match = rawHash.match(/example=(payment|signal|amount|time)/);
-    if (match) {
-      selectExample(match[1] as "payment" | "signal" | "amount" | "time");
-    }
+    const applyHash = () => {
+      const rawHash = window.location.hash.replace(/^#/, "");
+      const match = rawHash.match(/example=(payment|signal|amount|time)/);
+      if (match) {
+        selectExample(match[1] as "payment" | "signal" | "amount" | "time");
+      }
+    };
+    const t = window.setTimeout(applyHash, 0);
+    window.addEventListener("hashchange", applyHash);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("hashchange", applyHash);
+    };
   }, []);
 
   // Live check via real backend POST /api/check with monotonic sequence guard against stale responses
