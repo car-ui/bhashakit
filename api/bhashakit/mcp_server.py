@@ -14,6 +14,7 @@ from .extract_json import extract_json
 from .extract_xliff import extract_xliff
 from .glossary import normalize_glossary
 from .mask import mask
+from .meaning import check_meaning_batch, meaning_to_check
 from .pipeline import translate_batch, translate_batch_consensus
 from .scan_jsx import scan_jsx_source
 from .tm import get_tm_stats
@@ -118,18 +119,26 @@ def _call_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
 
     if name == "bhashakit_check":
         glossary = normalize_glossary(args.get("glossary") or [])
+        pairs = args["pairs"]
+        meaning_map, _ = check_meaning_batch(
+            [{"id": p["key"], "en": p["en"], "t": p["translation"]} for p in pairs],
+            args["lang"],
+        )
         results = []
         failures = 0
-        for p in args["pairs"]:
+        for p in pairs:
             m = mask(p["en"])
             tgt_m = p["translation"]
             for i, tok in enumerate(m.tokens):
                 tgt_m = tgt_m.replace(tok, f"{{PH{i}}}", 1)
             checks = run_checks(m.masked, tgt_m, m.tokens, m.prefix, args["lang"], glossary)
+            m_res = meaning_map.get(p["key"])
+            if m_res is not None:
+                checks.append(meaning_to_check(m_res))
             blocked = has_blocking_failure(checks)
             if blocked:
                 failures += 1
-            results.append({"key": p["key"], "ok": not blocked, "checks": checks})
+            results.append({"key": p["key"], "ok": not blocked, "checks": checks, "meaning": m_res})
         return {"checked": len(results), "failures": failures, "results": results}
 
     if name == "bhashakit_scan_jsx":

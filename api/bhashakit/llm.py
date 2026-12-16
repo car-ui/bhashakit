@@ -105,7 +105,7 @@ def _get_adaption_client() -> Any:
     global _CLIENT_SINGLETON
     if _CLIENT_SINGLETON is None:
         from adaption import Adaption
-        _CLIENT_SINGLETON = Adaption(timeout=25.0, max_retries=1)
+        _CLIENT_SINGLETON = Adaption(timeout=45.0, max_retries=2)
     return _CLIENT_SINGLETON
 
 
@@ -163,6 +163,8 @@ def call_chat(
     model: str,
     n_items: int = 1,
     json_mode: bool = True,
+    temperature: float = 0.2,
+    max_tokens: int | None = None,
 ) -> tuple[str, dict[str, int]]:
     from adaption import APIConnectionError, BadRequestError, InternalServerError, RateLimitError
 
@@ -173,8 +175,8 @@ def call_chat(
     kwargs: dict[str, Any] = {
         "model": model,
         "messages": messages,
-        "temperature": 0.2,
-        "max_tokens": 256 + 80 * n_items,
+        "temperature": temperature,
+        "max_tokens": max_tokens if max_tokens is not None else 256 + 80 * n_items,
     }
     if json_mode and "response_format" not in disabled:
         kwargs["response_format"] = {"type": "json_object"}

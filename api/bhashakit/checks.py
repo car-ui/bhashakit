@@ -9,7 +9,13 @@ _TOKEN_STRIP_RE = re.compile(r"\{(?:PH|QX)\d+\}")
 _ACRONYM_RE = re.compile(r"(?<![A-Za-z0-9_])[A-Z][A-Z0-9]{1,}(?![A-Za-z0-9_])")
 
 
-def compute_confidence(checks: list[dict], attempts: int, source: str, status: str) -> int:
+def compute_confidence(
+    checks: list[dict],
+    attempts: int,
+    source: str,
+    status: str,
+    meaning: dict | None = None,
+) -> int:
     if status == "flagged":
         return 0
     if status == "cached" and not checks:
@@ -19,9 +25,20 @@ def compute_confidence(checks: list[dict], attempts: int, source: str, status: s
         score -= min(20, 8 * (attempts - 1))
     if source == "fallback":
         score -= 10
+    meaning_unchecked = False
     for c in checks:
+        if c.get("name") == "meaning_ok" and not c.get("ok") and "not checked" in str(c.get("detail", "")).lower():
+            meaning_unchecked = True
         if not c.get("ok"):
             score -= 10 if c.get("severity") == "warn" else 50
+    if meaning is not None:
+        verdict = str(meaning.get("verdict", "unchecked"))
+        if verdict == "unchecked" or not meaning.get("checked", False):
+            meaning_unchecked = True
+        elif verdict == "unsure":
+            score = min(score, 85)
+    if meaning_unchecked:
+        score = min(score, 75)
     return max(0, min(100, score))
 
 

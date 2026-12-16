@@ -44,6 +44,14 @@ def test_pipeline_llm_down_fallback_and_unavailable(monkeypatch, tmp_path):
         raise LLMUnavailable("down")
 
     monkeypatch.setattr(pipeline, "call_chat", fake_call_chat)
+    monkeypatch.setattr(
+        pipeline,
+        "check_meaning_batch",
+        lambda items, lang, model_override=None: (
+            {it["id"]: {"reads_as": it["en"], "verdict": "same", "reason": "ok", "checked": True, "model": "mock"} for it in items},
+            {"prompt_tokens": 0, "completion_tokens": 0},
+        ),
+    )
     u = Unit(key="k1", path=["k1"], text="Save changes", context="button")
     with pytest.raises(LLMUnavailable):
         pipeline.translate_batch([u], "ta", glossary=[], use_tm=False)
@@ -65,6 +73,14 @@ def test_pipeline_fallback_succeeds_when_primary_fails(monkeypatch, tmp_path):
         return '{"items":[{"id":"u0","t":"மாற்றங்களைச் சேமி"}]}', {"prompt_tokens": 10, "completion_tokens": 5}
 
     monkeypatch.setattr(pipeline, "call_chat", fake_call_chat)
+    monkeypatch.setattr(
+        pipeline,
+        "check_meaning_batch",
+        lambda items, lang, model_override=None: (
+            {it["id"]: {"reads_as": it["en"], "verdict": "same", "reason": "ok", "checked": True, "model": "mock"} for it in items},
+            {"prompt_tokens": 0, "completion_tokens": 0},
+        ),
+    )
     u = Unit(key="k1", path=["k1"], text="Save changes", context="button")
     res = pipeline.translate_batch([u], "ta", glossary=[], use_tm=False)
     assert seen_models == ["qwen3.5-397b", "deepseek-v4-flash"]
@@ -123,6 +139,14 @@ def test_consensus_mbr_selects_agreed_candidate(monkeypatch, tmp_path):
         return '{"items":[{"id":"u0","t":"संपूर्ण अलग अनुवाद"}]}', {"prompt_tokens": 5, "completion_tokens": 5}
 
     monkeypatch.setattr(pipeline, "call_chat", fake_call_chat)
+    monkeypatch.setattr(
+        pipeline,
+        "check_meaning_batch",
+        lambda items, lang, model_override=None: (
+            {it["id"]: {"reads_as": it["en"], "verdict": "same", "reason": "ok", "checked": True, "model": "mock"} for it in items},
+            {"prompt_tokens": 0, "completion_tokens": 0},
+        ),
+    )
     u = Unit(key="save_file", path=["save_file"], text="Save file", context="button")
     res = pipeline.translate_batch_consensus([u], "hi", glossary=[], models=("m1", "m2", "m3"), use_tm=False)
     assert res["results"][0]["translation"] in ("फ़ाइल सहेजें", "फ़ाइल सहेजें।")

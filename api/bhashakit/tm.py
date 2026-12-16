@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from sqlalchemy import Column, DateTime, MetaData, String, Table, Text, create_engine, func, select
+from sqlalchemy import Column, DateTime, Integer, MetaData, String, Table, Text, create_engine, func, inspect, select, text
 from sqlalchemy.engine import Engine
 
 logger = logging.getLogger(__name__)
@@ -23,6 +23,7 @@ tm_table = Table(
     Column("tgt_masked", Text, nullable=False),
     Column("model", String(128), nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("meaning_checked", Integer, nullable=False, server_default="0"),
 )
 
 _ENGINE: Engine | None = None
@@ -41,13 +42,24 @@ def resolve_database_url() -> str:
     return url
 
 
+def _ensure_schema(engine: Engine) -> None:
+    metadata.create_all(engine)
+    try:
+        cols = {col["name"] for col in inspect(engine).get_columns("tm")}
+        if "meaning_checked" not in cols:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE tm ADD COLUMN meaning_checked INTEGER NOT NULL DEFAULT 0"))
+    except Exception as exc:
+        logger.warning("TM schema migration check failed: %s", exc)
+
+
 def get_engine() -> Engine:
     global _ENGINE, _ENGINE_URL
     url = resolve_database_url()
     if _ENGINE is None or _ENGINE_URL != url:
-        _ENGINE = create_engine(url, future=True)
+        _ENGINE = create_engine(url, future=True, pool_pre_ping=True)
         _ENGINE_URL = url
-        metadata.create_all(_ENGINE)
+        _ensure_schema(_ENGINE)
     return _ENGINE
 
 
@@ -63,14 +75,20 @@ def make_tm_id(lang: str, ctx: str, src_masked: str) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
-def lookup_tm(lang: str, ctx: str, src_masked: str) -> tuple[str, str] | None:
+def lookup_tm(
+    lang: str,
+    ctx: str,
+    src_masked: str,
+    require_meaning_checked: bool = True,
+) -> tuple[str, str] | None:
     try:
         engine = get_engine()
         key_id = make_tm_id(lang, ctx, src_masked)
         with engine.connect() as conn:
-            row = conn.execute(
-                select(tm_table.c.tgt_masked, tm_table.c.model).where(tm_table.c.id == key_id)
-            ).first()
+            stmt = select(tm_table.c.tgt_masked, tm_table.c.model).where(tm_table.c.id == key_id)
+            if require_meaning_checked:
+                stmt = stmt.where(tm_table.c.meaning_checked == 1)
+            row = conn.execute(stmt).first()
             if row is not None:
                 return str(row[0]), str(row[1])
     except Exception as exc:
@@ -78,11 +96,19 @@ def lookup_tm(lang: str, ctx: str, src_masked: str) -> tuple[str, str] | None:
     return None
 
 
-def save_tm(lang: str, ctx: str, src_masked: str, tgt_masked: str, model: str) -> None:
+def save_tm(
+    lang: str,
+    ctx: str,
+    src_masked: str,
+    tgt_masked: str,
+    model: str,
+    meaning_checked: bool = False,
+) -> None:
     try:
         engine = get_engine()
         key_id = make_tm_id(lang, ctx, src_masked)
         now = datetime.now(timezone.utc)
+        mc_val = 1 if meaning_checked else 0
         with engine.begin() as conn:
             existing = conn.execute(select(tm_table.c.id).where(tm_table.c.id == key_id)).first()
             if existing is None:
@@ -95,25 +121,33 @@ def save_tm(lang: str, ctx: str, src_masked: str, tgt_masked: str, model: str) -
                         tgt_masked=tgt_masked,
                         model=model,
                         created_at=now,
+                        meaning_checked=mc_val,
                     )
                 )
             else:
                 conn.execute(
                     tm_table.update()
                     .where(tm_table.c.id == key_id)
-                    .values(tgt_masked=tgt_masked, model=model, created_at=now)
+                    .values(
+                        tgt_masked=tgt_masked,
+                        model=model,
+                        created_at=now,
+                        meaning_checked=mc_val,
+                    )
                 )
     except Exception as exc:
         logger.warning("TM save failed: %s", exc)
 
 
 def get_tm_stats() -> dict[str, object]:
-    """Return total and per-language Translation Memory entry counts."""
+    """Return total and per-language verified Translation Memory entry counts."""
     try:
         engine = get_engine()
         with engine.connect() as conn:
             rows = conn.execute(
-                select(tm_table.c.lang, func.count(tm_table.c.id)).group_by(tm_table.c.lang)
+                select(tm_table.c.lang, func.count(tm_table.c.id))
+                .where(tm_table.c.meaning_checked == 1)
+                .group_by(tm_table.c.lang)
             ).all()
             by_lang = {str(r[0]): int(r[1]) for r in rows}
             return {"total": sum(by_lang.values()), "by_language": by_lang}
@@ -127,19 +161,21 @@ def lookup_tm_fuzzy(
     query_texts: list[str],
     min_sim: float = 0.65,
     limit: int = 4,
+    require_meaning_checked: bool = True,
 ) -> list[dict[str, str]]:
-    """Retrieve fuzzy Translation Memory matches (prioritizing human-verified edits)."""
+    """Retrieve fuzzy Translation Memory matches (ignoring entries not verified for meaning)."""
     cleaned_queries = [q.strip().casefold() for q in query_texts if q and q.strip()]
     if not cleaned_queries:
         return []
     try:
         engine = get_engine()
         with engine.connect() as conn:
-            rows = conn.execute(
-                select(tm_table.c.src_masked, tm_table.c.tgt_masked, tm_table.c.model)
-                .where(tm_table.c.lang == lang)
-                .limit(500)
-            ).all()
+            stmt = select(tm_table.c.src_masked, tm_table.c.tgt_masked, tm_table.c.model).where(
+                tm_table.c.lang == lang
+            )
+            if require_meaning_checked:
+                stmt = stmt.where(tm_table.c.meaning_checked == 1)
+            rows = conn.execute(stmt.limit(500)).all()
     except Exception as exc:
         logger.warning("TM fuzzy lookup failed: %s", exc)
         return []

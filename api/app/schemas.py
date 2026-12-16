@@ -77,11 +77,20 @@ class CheckOut(BaseModel):
     detail: str
 
 
+class MeaningOut(BaseModel):
+    reads_as: str = ""
+    verdict: Literal["same", "different", "unsure", "unchecked"] = "unchecked"
+    reason: str = ""
+    checked: bool = False
+    model: str = ""
+
+
 class TranslateItemOut(BaseModel):
     key: str
     translation: str
     status: Literal["ok", "fixed", "flagged", "cached"]
     checks: list[CheckOut]
+    meaning: MeaningOut | None = None
     source: Literal["tm", "model", "fallback", "source_copy"]
     model: str
     attempts: int
@@ -116,7 +125,7 @@ class BuildResponse(BaseModel):
 
 class PRRequest(BaseModel):
     translations: dict[str, dict[str, str]]
-    report_md: str
+    report_md: str = ""
 
 
 class PRResponse(BaseModel):
@@ -144,6 +153,7 @@ class CheckRequest(BaseModel):
     translation: str = Field(..., max_length=4000)
     glossary: list[str] = Field(default_factory=list, max_length=50)
     max_len: int | None = None
+    check_meaning: bool = True
 
 
 class CheckResponse(BaseModel):
@@ -153,3 +163,4 @@ class CheckResponse(BaseModel):
     masked_source: str
     tokens: list[str]
     checks: list[CheckOut]
+    meaning: MeaningOut | None = None

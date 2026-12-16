@@ -17,8 +17,8 @@ def test_fuzzy_tm_prioritizes_human_verified(tmp_path, monkeypatch):
     tm_mod._ENGINE = None
     tm_mod._ENGINE_URL = None
     init_tm()
-    save_tm("hi", "button", "Save profile changes", "प्रोफ़ाइल बदलाव सहेजें", "human-verified")
-    save_tm("hi", "button", "Save account changes", "खाता सहेजें", "deepseek-v4-flash")
+    save_tm("hi", "button", "Save profile changes", "प्रोफ़ाइल बदलाव सहेजें", "human-verified", meaning_checked=True)
+    save_tm("hi", "button", "Save account changes", "खाता सहेजें", "deepseek-v4-flash", meaning_checked=True)
 
     hits = lookup_tm_fuzzy("hi", ["Save settings changes"], min_sim=0.55, limit=3)
     assert len(hits) == 2

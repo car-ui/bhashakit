@@ -5,12 +5,13 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from .checks import compute_confidence, has_blocking_failure, has_too_long, run_checks
-from .consensus import select_mbr_candidate
+from .consensus import rank_mbr_candidates
 from .fewshot import retrieve_fewshot
 from .glossary import normalize_glossary
 from .languages import get_language
 from .llm import LLMUnavailable, _parse_json_reply, call_chat, get_fake_llm, is_fake_mode
 from .mask import mask, unmask
+from .meaning import check_meaning_batch, meaning_to_check
 from .prompts import build_batch_user_message, build_retry_message, build_system_prompt
 from .tm import lookup_tm, lookup_tm_fuzzy, save_tm
 from .units import Unit
@@ -35,12 +36,50 @@ def _call_model_batch(
     return _parse_json_reply(raw), usage
 
 
+def _attach_meaning_check(checks: list[dict[str, Any]], meaning: dict[str, Any]) -> list[dict[str, Any]]:
+    filtered = [c for c in checks if c.get("name") != "meaning_ok"]
+    filtered.append(meaning_to_check(meaning))
+    return filtered
+
+
+def _apply_meaning_to_states(
+    states: list[dict[str, Any]],
+    lang: str,
+) -> dict[str, int]:
+    """Run batched cross-family meaning checks on technically-valid states."""
+    to_check: list[tuple[dict[str, Any], str]] = []
+    for s in states:
+        if s["blocked"] or not s["candidate"].strip():
+            continue
+        try:
+            unmasked = unmask(s["candidate"], s["m"].tokens, prefix=s["m"].prefix)
+        except ValueError:
+            continue
+        to_check.append((s, unmasked))
+
+    if not to_check:
+        return {"prompt_tokens": 0, "completion_tokens": 0}
+
+    payload = [{"id": s["uid"], "en": s["unit"].text, "t": unmasked} for s, unmasked in to_check]
+    meaning_map, usage = check_meaning_batch(payload, lang)
+    for s, _ in to_check:
+        m_res = meaning_map.get(
+            s["uid"],
+            {"reads_as": "", "verdict": "unchecked", "reason": "Meaning not checked", "checked": False, "model": ""},
+        )
+        s["meaning"] = m_res
+        s["checks"] = _attach_meaning_check(s["checks"], m_res)
+        s["blocked"] = has_blocking_failure(s["checks"])
+    return usage
+
+
 def translate_batch(
     units: list[Unit],
     lang: str,
     glossary: list[str] | None = None,
     use_tm: bool = True,
     model_override: str | None = None,
+    check_meaning: bool = True,
 ) -> dict[str, Any]:
     get_language(lang)
     if not (1 <= len(units) <= 25):
@@ -62,7 +101,7 @@ def translate_batch(
         m = mask(unit.text, icu_branch=unit.icu is not None)
         masked_units.append(m)
         if use_tm:
-            hit = lookup_tm(lang, unit.context, m.masked)
+            hit = lookup_tm(lang, unit.context, m.masked, require_meaning_checked=True)
             if hit is not None:
                 tgt_masked, tm_model = hit
                 checks = run_checks(
@@ -77,15 +116,24 @@ def translate_batch(
                 )
                 if not has_blocking_failure(checks):
                     unmasked = unmask(tgt_masked, m.tokens, prefix=m.prefix)
+                    tm_meaning = {
+                        "reads_as": unit.text,
+                        "verdict": "same",
+                        "reason": "Verified in translation memory",
+                        "checked": True,
+                        "model": tm_model,
+                    }
+                    checks = _attach_meaning_check(checks, tm_meaning)
                     results[idx] = {
                         "key": unit.key,
                         "translation": unmasked,
                         "status": "cached",
                         "checks": checks,
+                        "meaning": tm_meaning,
                         "source": "tm",
                         "model": tm_model,
                         "attempts": 0,
-                        "confidence": compute_confidence(checks, 0, "tm", "cached"),
+                        "confidence": compute_confidence(checks, 0, "tm", "cached", meaning=tm_meaning),
                     }
                     continue
         misses.append((idx, unit, m))
@@ -137,12 +185,16 @@ def translate_batch(
                 "candidate": candidate,
                 "attempts": 1,
                 "checks": checks,
+                "meaning": None,
                 "blocked": has_blocking_failure(checks),
                 "cur_source": source_tag,
                 "cur_model": active_model,
             })
 
-        # Batched retries (up to 2 rounds) for all blocked strings together, bounded by 28s budget
+        if check_meaning:
+            _apply_meaning_to_states(states, lang)
+
+        # Batched retries (up to 2 rounds) for all blocked strings (technical or meaning), bounded by 28s budget
         retry_history = list(base_messages)
         for _ in range(2):
             blocked_states = [s for s in states if s["blocked"]]
@@ -174,11 +226,14 @@ def translate_batch(
                     if s["uid"] in retry_map:
                         s["candidate"] = retry_map[s["uid"]]
                     s["attempts"] += 1
+                    s["meaning"] = None
                     s["checks"] = run_checks(
                         s["m"].masked, s["candidate"], s["m"].tokens, s["m"].prefix,
                         lang, clean_glossary, s["unit"].max_len, s["unit"].icu,
                     )
                     s["blocked"] = has_blocking_failure(s["checks"])
+                if check_meaning:
+                    _apply_meaning_to_states(blocked_states, lang)
             except LLMUnavailable:
                 break
 
@@ -199,11 +254,14 @@ def translate_batch(
                     s["attempts"] += 1
                     s["cur_model"] = model_fallback
                     s["cur_source"] = "fallback"
+                    s["meaning"] = None
                     s["checks"] = run_checks(
                         s["m"].masked, s["candidate"], s["m"].tokens, s["m"].prefix,
                         lang, clean_glossary, s["unit"].max_len, s["unit"].icu,
                     )
                     s["blocked"] = has_blocking_failure(s["checks"])
+                if check_meaning:
+                    _apply_meaning_to_states(still_blocked, lang)
             except LLMUnavailable:
                 pass
 
@@ -233,6 +291,7 @@ def translate_batch(
             try:
                 s_map, s_usage = _call_model_batch(shorten_msgs, active_model, shorten_items, lang, clean_glossary)
                 _add_usage(total_usage, s_usage)
+                shorten_candidates: list[dict[str, Any]] = []
                 for s in too_long_states:
                     s_cand = s_map.get(s["uid"], "")
                     if not s_cand:
@@ -242,8 +301,24 @@ def translate_batch(
                         lang, clean_glossary, s["unit"].max_len, s["unit"].icu,
                     )
                     if not has_blocking_failure(s_checks):
-                        s["candidate"] = s_cand
-                        s["checks"] = s_checks
+                        shorten_candidates.append({
+                            "orig_state": s,
+                            "uid": s["uid"],
+                            "unit": s["unit"],
+                            "m": s["m"],
+                            "candidate": s_cand,
+                            "checks": s_checks,
+                            "meaning": None,
+                            "blocked": False,
+                        })
+                if check_meaning and shorten_candidates:
+                    _apply_meaning_to_states(shorten_candidates, lang)
+                for sc in shorten_candidates:
+                    if not sc["blocked"]:
+                        s = sc["orig_state"]
+                        s["candidate"] = sc["candidate"]
+                        s["checks"] = sc["checks"]
+                        s["meaning"] = sc["meaning"]
                         s["attempts"] += 1
             except LLMUnavailable:
                 pass
@@ -252,12 +327,22 @@ def translate_batch(
             orig_idx = s["orig_idx"]
             unit = s["unit"]
             m = s["m"]
+            meaning_obj = s["meaning"]
+            if meaning_obj is None and check_meaning:
+                meaning_obj = {
+                    "reads_as": "",
+                    "verdict": "unchecked",
+                    "reason": "Meaning not checked",
+                    "checked": False,
+                    "model": "",
+                }
             if s["blocked"]:
                 results[orig_idx] = {
                     "key": unit.key,
                     "translation": "",
                     "status": "flagged",
                     "checks": s["checks"],
+                    "meaning": meaning_obj,
                     "source": "source_copy",
                     "model": s["cur_model"],
                     "attempts": s["attempts"],
@@ -266,17 +351,24 @@ def translate_batch(
             else:
                 unmasked = unmask(s["candidate"], m.tokens, prefix=m.prefix)
                 status = "ok" if s["attempts"] == 1 else "fixed"
-                if use_tm:
-                    save_tm(lang, unit.context, m.masked, s["candidate"], s["cur_model"])
+                meaning_passed = bool(
+                    meaning_obj
+                    and meaning_obj.get("checked")
+                    and meaning_obj.get("verdict") == "same"
+                )
+                # Save to TM ONLY after semantic meaning verification passes
+                if use_tm and meaning_passed:
+                    save_tm(lang, unit.context, m.masked, s["candidate"], s["cur_model"], meaning_checked=True)
                 results[orig_idx] = {
                     "key": unit.key,
                     "translation": unmasked,
                     "status": status,
                     "checks": s["checks"],
+                    "meaning": meaning_obj,
                     "source": s["cur_source"],
                     "model": s["cur_model"],
                     "attempts": s["attempts"],
-                    "confidence": compute_confidence(s["checks"], s["attempts"], s["cur_source"], status),
+                    "confidence": compute_confidence(s["checks"], s["attempts"], s["cur_source"], status, meaning=meaning_obj),
                 }
 
     return {
@@ -306,36 +398,154 @@ def translate_batch_consensus(
     glossary: list[str] | None = None,
     models: tuple[str, ...] | list[str] = DEFAULT_CONSENSUS_MODELS,
     use_tm: bool = True,
+    check_meaning: bool = True,
 ) -> dict[str, Any]:
-    """Run multiple Adaption models in parallel and pick per-string chrF MBR consensus."""
+    """Run multiple Adaption models in parallel, pick per-string chrF MBR consensus,
+    and verify meaning on the final winner only (falling back to the next candidate if it fails).
+    """
     model_list = list(models)
-    with ThreadPoolExecutor(max_workers=len(model_list)) as pool:
-        runs = list(
-            pool.map(
-                lambda m: translate_batch(units, lang, glossary=glossary, use_tm=use_tm and m == model_list[0], model_override=m),
-                model_list,
-            )
-        )
+    clean_glossary = normalize_glossary(glossary)
+    final_results: list[dict[str, Any] | None] = [None] * len(units)
+    miss_indices: list[int] = []
+    miss_units: list[Unit] = []
+    masked_by_idx: dict[int, Any] = {}
 
-    total_usage = {
-        "prompt_tokens": sum(r["usage"]["prompt_tokens"] for r in runs),
-        "completion_tokens": sum(r["usage"]["completion_tokens"] for r in runs),
-    }
-    chosen_results: list[dict[str, Any]] = []
-    for idx in range(len(units)):
-        per_model_items = [r["results"][idx] for r in runs]
-        valid = [it for it in per_model_items if it["status"] != "flagged" and it["translation"].strip()]
-        if not valid:
-            chosen_results.append(per_model_items[0])
-            continue
-        win_i = select_mbr_candidate([it["translation"] for it in valid])
-        winner = dict(valid[win_i])
-        winner["model"] = f"mbr:{winner['model']}"
-        chosen_results.append(winner)
+    for idx, unit in enumerate(units):
+        m = mask(unit.text, icu_branch=unit.icu is not None)
+        masked_by_idx[idx] = m
+        if use_tm:
+            hit = lookup_tm(lang, unit.context, m.masked, require_meaning_checked=True)
+            if hit is not None:
+                tgt_masked, tm_model = hit
+                checks = run_checks(
+                    m.masked, tgt_masked, m.tokens, m.prefix, lang, clean_glossary, unit.max_len, unit.icu
+                )
+                if not has_blocking_failure(checks):
+                    tm_meaning = {
+                        "reads_as": unit.text,
+                        "verdict": "same",
+                        "reason": "Verified in translation memory",
+                        "checked": True,
+                        "model": tm_model,
+                    }
+                    checks = _attach_meaning_check(checks, tm_meaning)
+                    final_results[idx] = {
+                        "key": unit.key,
+                        "translation": unmask(tgt_masked, m.tokens, prefix=m.prefix),
+                        "status": "cached",
+                        "checks": checks,
+                        "meaning": tm_meaning,
+                        "source": "tm",
+                        "model": tm_model,
+                        "attempts": 0,
+                        "confidence": compute_confidence(checks, 0, "tm", "cached", meaning=tm_meaning),
+                    }
+                    continue
+        miss_indices.append(idx)
+        miss_units.append(unit)
+
+    total_usage = {"prompt_tokens": 0, "completion_tokens": 0}
+    if miss_units:
+        with ThreadPoolExecutor(max_workers=len(model_list)) as pool:
+            runs = list(
+                pool.map(
+                    lambda m: translate_batch(
+                        miss_units,
+                        lang,
+                        glossary=glossary,
+                        use_tm=False,
+                        model_override=m,
+                        check_meaning=False,
+                    ),
+                    model_list,
+                )
+            )
+        total_usage = {
+            "prompt_tokens": sum(r["usage"]["prompt_tokens"] for r in runs),
+            "completion_tokens": sum(r["usage"]["completion_tokens"] for r in runs),
+        }
+
+        # Build ranked candidate lists per miss unit
+        ranked_per_pos: list[list[dict[str, Any]]] = []
+        fallback_flagged: list[dict[str, Any]] = []
+        for pos in range(len(miss_units)):
+            per_model_items = [r["results"][pos] for r in runs]
+            valid = [it for it in per_model_items if it["status"] != "flagged" and it["translation"].strip()]
+            fallback_flagged.append(per_model_items[0])
+            if not valid:
+                ranked_per_pos.append([])
+            else:
+                order = rank_mbr_candidates([it["translation"] for it in valid])
+                ranked_per_pos.append([valid[i] for i in order])
+
+        # Check meaning on the #1 MBR winner first; if any fails, try next candidate in rank order
+        chosen: dict[int, dict[str, Any]] = {}
+        pending_positions = [pos for pos, cands in enumerate(ranked_per_pos) if cands]
+        attempt_rank: dict[int, int] = {pos: 0 for pos in pending_positions}
+
+        if not check_meaning:
+            for pos in pending_positions:
+                winner = dict(ranked_per_pos[pos][0])
+                winner["model"] = f"mbr:{winner['model']}"
+                chosen[pos] = winner
+        else:
+            while pending_positions:
+                batch_payload = []
+                for pos in pending_positions:
+                    cand = ranked_per_pos[pos][attempt_rank[pos]]
+                    batch_payload.append({"id": f"p{pos}", "en": miss_units[pos].text, "t": cand["translation"]})
+                meaning_map, _ = check_meaning_batch(batch_payload, lang)
+
+                next_pending: list[int] = []
+                for pos in pending_positions:
+                    r_idx = attempt_rank[pos]
+                    cand = dict(ranked_per_pos[pos][r_idx])
+                    m_res = meaning_map.get(
+                        f"p{pos}",
+                        {"reads_as": "", "verdict": "unchecked", "reason": "Meaning not checked", "checked": False, "model": ""},
+                    )
+                    cand["meaning"] = m_res
+                    cand["checks"] = _attach_meaning_check(list(cand["checks"]), m_res)
+                    if has_blocking_failure(cand["checks"]):
+                        if r_idx + 1 < len(ranked_per_pos[pos]):
+                            attempt_rank[pos] = r_idx + 1
+                            next_pending.append(pos)
+                        else:
+                            cand["translation"] = ""
+                            cand["status"] = "flagged"
+                            cand["source"] = "source_copy"
+                            cand["confidence"] = 0
+                            cand["model"] = f"mbr:{cand['model']}"
+                            chosen[pos] = cand
+                    else:
+                        cand["model"] = f"mbr:{cand['model']}"
+                        cand["confidence"] = compute_confidence(
+                            cand["checks"], cand["attempts"], cand["source"], cand["status"], meaning=m_res
+                        )
+                        chosen[pos] = cand
+                pending_positions = next_pending
+
+        for pos, orig_idx in enumerate(miss_indices):
+            unit = units[orig_idx]
+            m = masked_by_idx[orig_idx]
+            winner = chosen.get(pos)
+            if winner is None:
+                winner = dict(fallback_flagged[pos])
+            elif use_tm and winner["status"] != "flagged":
+                m_obj = winner.get("meaning")
+                if m_obj and m_obj.get("checked") and m_obj.get("verdict") == "same":
+                    # Re-mask winner translation for TM storage
+                    tgt_masked = winner["translation"]
+                    if m.prefix and tgt_masked.startswith(m.prefix):
+                        tgt_masked = tgt_masked[len(m.prefix) :]
+                    for ti, tok in enumerate(m.tokens):
+                        tgt_masked = tgt_masked.replace(tok, f"{{PH{ti}}}", 1)
+                    save_tm(lang, unit.context, m.masked, tgt_masked, winner["model"], meaning_checked=True)
+            final_results[orig_idx] = winner
 
     return {
         "lang": lang,
-        "results": chosen_results,
+        "results": [r for r in final_results if r is not None],
         "usage": total_usage,
         "model": f"mbr:{'+'.join(model_list)}",
     }
