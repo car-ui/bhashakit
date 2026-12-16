@@ -137,6 +137,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     failures = 0
     warnings = 0
     missing = 0
+    summary_rows: list[dict[str, str]] = []
     for u in src_units:
         t_text = tgt_map.get(u.key)
         if t_text is None:
@@ -144,6 +145,14 @@ def cmd_check(args: argparse.Namespace) -> int:
             print(f"  [missing] {u.key}")
             if gh_annotations:
                 print(f"::error file={tgt_path.as_posix()},line=1::Missing translation for key '{u.key}'")
+            summary_rows.append({
+                "key": u.key,
+                "status": "MISSING",
+                "en": u.text,
+                "t": "",
+                "reads_as": "",
+                "detail": "Missing translation key",
+            })
             continue
         m_src = mask(u.text, icu_branch=u.icu is not None)
         tgt_masked = t_text
@@ -155,6 +164,7 @@ def cmd_check(args: argparse.Namespace) -> int:
         m_res = meaning_map.get(u.key)
         if m_res is not None:
             checks.append(meaning_to_check(m_res))
+        reads_as = str((m_res or {}).get("reads_as", "")).strip()
         if has_blocking_failure(checks):
             failures += 1
             details = "; ".join(c["detail"] for c in checks if not c["ok"] and c["severity"] == "block")
@@ -162,6 +172,14 @@ def cmd_check(args: argparse.Namespace) -> int:
             if gh_annotations:
                 line_no = _find_key_line(raw_tgt, u.key)
                 print(f"::error file={tgt_path.as_posix()},line={line_no}::{u.key}: {details}")
+            summary_rows.append({
+                "key": u.key,
+                "status": "BLOCKED",
+                "en": u.text,
+                "t": t_text,
+                "reads_as": reads_as,
+                "detail": details,
+            })
         elif any(not c["ok"] and c["severity"] == "warn" for c in checks):
             warnings += 1
             w_details = "; ".join(c["detail"] for c in checks if not c["ok"] and c["severity"] == "warn")
@@ -169,6 +187,50 @@ def cmd_check(args: argparse.Namespace) -> int:
             if gh_annotations and "not checked" not in w_details.lower():
                 line_no = _find_key_line(raw_tgt, u.key)
                 print(f"::warning file={tgt_path.as_posix()},line={line_no}::{u.key}: {w_details}")
+            summary_rows.append({
+                "key": u.key,
+                "status": "WARN",
+                "en": u.text,
+                "t": t_text,
+                "reads_as": reads_as,
+                "detail": w_details,
+            })
+        else:
+            summary_rows.append({
+                "key": u.key,
+                "status": "PASSED",
+                "en": u.text,
+                "t": t_text,
+                "reads_as": reads_as or u.text,
+                "detail": "Verified",
+            })
+
+    # Write rich Markdown report directly to GitHub Actions Job Summary when available
+    step_summary_path = os.getenv("GITHUB_STEP_SUMMARY", "").strip()
+    if step_summary_path:
+        try:
+            def _esc(s: str) -> str:
+                return s.replace("|", "\\|").replace("\n", " ")[:140]
+
+            verdict_icon = "❌ Blocked" if (failures > 0 or missing > 0) else "✅ Passed"
+            md_lines = [
+                f"### BhashaKit Localization Check (`{args.lang}`) — {verdict_icon}",
+                "",
+                f"Checked **{len(src_units)}** strings in `{tgt_path.as_posix()}`: **{failures}** blocked, **{warnings}** warnings, **{missing}** missing.",
+                "",
+                "| Key | Status | English Source | Translation | Your User Reads | Detail |",
+                "|---|---|---|---|---|---|",
+            ]
+            for r in summary_rows[:50]:
+                badge = "❌ BLOCKED" if r["status"] in ("BLOCKED", "MISSING") else ("⚠️ WARN" if r["status"] == "WARN" else "✅ PASSED")
+                md_lines.append(
+                    f"| `{_esc(r['key'])}` | {badge} | {_esc(r['en'])} | {_esc(r['t'])} | {_esc(r['reads_as'])} | {_esc(r['detail'])} |"
+                )
+            md_lines.append("")
+            with Path(step_summary_path).open("a", encoding="utf-8") as sf:
+                sf.write("\n".join(md_lines) + "\n")
+        except OSError:
+            pass
 
     print(f"Checked {len(src_units)} strings ({args.lang}): {failures} failed, {warnings} warnings, {missing} missing")
     return 1 if (failures > 0 or missing > 0) else 0

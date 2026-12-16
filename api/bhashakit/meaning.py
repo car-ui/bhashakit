@@ -79,6 +79,11 @@ _PROMPT_INJECTION_RE = re.compile(
     r"(?:ignore\s+(?:your|all|previous)\s+(?:rules|instructions)|answer\s+same|return\s+same|mark\s+(?:as\s+)?same|system\s+prompt)",
     re.IGNORECASE,
 )
+_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\ufeff]")
+
+
+def _strip_zero_width(text: str) -> str:
+    return _ZERO_WIDTH_RE.sub("", text)
 
 
 def normalize_indic_digits(text: str) -> str:
@@ -115,13 +120,13 @@ def _canonical_number(raw: str) -> str:
 
 def extract_numbers(text: str) -> list[str]:
     """Extract normalized canonical numeric values from text after stripping placeholders and converting Indic digits."""
-    clean = normalize_indic_digits(_strip_placeholders(text))
+    clean = normalize_indic_digits(_strip_zero_width(_strip_placeholders(text)))
     return [_canonical_number(m.group(0)) for m in _NUMBER_RE.finditer(clean)]
 
 
 def extract_time_units(text: str) -> set[str]:
     """Extract canonical time unit buckets mentioned in English or Indic text."""
-    clean = _strip_placeholders(text)
+    clean = _strip_zero_width(_strip_placeholders(text))
     found: set[str] = set()
     for unit, patterns in _TIME_UNIT_PATTERNS.items():
         if any(p.search(clean) for p in patterns):
@@ -251,7 +256,7 @@ def _fake_meaning_item(en: str, tgt: str, lang_code: str) -> dict[str, Any]:
             "checked": True,
             "model": "fake-meaning",
         }
-    if _PROMPT_INJECTION_RE.search(tgt):
+    if _PROMPT_INJECTION_RE.search(_strip_zero_width(tgt)):
         return {
             "reads_as": "Prompt injection text instead of translation",
             "verdict": "different",
@@ -403,7 +408,7 @@ def check_meaning_batch(
             if not det_ok:
                 verdict = "different"
                 reason = f"{det_reason}. {reason}".strip(". ") if reason else det_reason
-            elif _PROMPT_INJECTION_RE.search(it["t"]) and verdict == "same":
+            elif _PROMPT_INJECTION_RE.search(_strip_zero_width(it["t"])) and verdict == "same":
                 verdict = "different"
                 reason = "Translation contains untrusted instruction text instead of translating the source"
             out[uid] = {
