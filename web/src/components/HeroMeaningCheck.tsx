@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  API_URL,
   CheckApiResponse,
   INDIC_LANGUAGES,
   RED_PR_URL,
@@ -11,7 +12,7 @@ import {
 } from "@/lib/api";
 
 interface ExampleCase {
-  id: "payment" | "signal" | "custom";
+  id: "payment" | "signal" | "amount" | "time" | "custom";
   tabLabel: string;
   appTitle: string;
   screenLabel: string;
@@ -25,7 +26,7 @@ interface ExampleCase {
   footnote?: string;
 }
 
-const EXAMPLES: Record<"payment" | "signal", ExampleCase> = {
+const EXAMPLES: Record<"payment" | "signal" | "amount" | "time", ExampleCase> = {
   payment: {
     id: "payment",
     tabLabel: "Payment bug (Hindi)",
@@ -53,16 +54,44 @@ const EXAMPLES: Record<"payment" | "signal", ExampleCase> = {
     fixedReadsAs: "%1$s denied the request to join the group from %2$s.",
     footnote: "Real string found in Signal's public Android repository (AGPL-3.0).",
   },
+  amount: {
+    id: "amount",
+    tabLabel: "Amount swap (₹500 → ₹5000)",
+    appTitle: "Cartly · UPI Checkout",
+    screenLabel: "Deterministic digit guard",
+    lang: "hi",
+    source: "Pay ₹500 via UPI",
+    brokenTranslation: "UPI से ₹5000 का भुगतान करें",
+    fixedTranslation: "UPI से ₹५०० का भुगतान करें",
+    brokenReadsAs: "Pay ₹5000 via UPI",
+    brokenReason: "Number mismatch: English has 500, translation has 5000 (caught deterministically in code).",
+    fixedReadsAs: "Pay ₹500 via UPI",
+  },
+  time: {
+    id: "time",
+    tabLabel: "Time swap (min → hr)",
+    appTitle: "Cartly · OTP Security",
+    screenLabel: "Deterministic time-unit guard",
+    lang: "hi",
+    source: "OTP expires in 10 minutes.",
+    brokenTranslation: "OTP 10 घंटे में समाप्त हो जाएगा।",
+    fixedTranslation: "OTP 10 मिनट में समाप्त हो जाएगा।",
+    brokenReadsAs: "OTP expires in 10 hours.",
+    brokenReason: "Time unit mismatch: English says minute, translation says hour (caught deterministically in code).",
+    fixedReadsAs: "OTP expires in 10 minutes.",
+  },
 };
 
 export function HeroMeaningCheck() {
-  const [mode, setMode] = useState<"payment" | "signal" | "custom">("payment");
+  const [mode, setMode] = useState<"payment" | "signal" | "amount" | "time" | "custom">("payment");
   const [lang, setLang] = useState<string>(EXAMPLES.payment.lang);
   const [source, setSource] = useState<string>(EXAMPLES.payment.source);
   const [translation, setTranslation] = useState<string>(EXAMPLES.payment.brokenTranslation);
 
   const [checking, setChecking] = useState<boolean>(false);
   const [fixing, setFixing] = useState<boolean>(false);
+  const [reverifiedNote, setReverifiedNote] = useState<string>("");
+  const reqSeqRef = useRef<number>(0);
   const [result, setResult] = useState<CheckApiResponse | null>({
     ok: false,
     status: "flagged",
@@ -86,8 +115,9 @@ export function HeroMeaningCheck() {
     },
   });
 
-  const selectExample = (nextMode: "payment" | "signal" | "custom") => {
+  const selectExample = (nextMode: "payment" | "signal" | "amount" | "time" | "custom") => {
     setMode(nextMode);
+    setReverifiedNote("");
     if (nextMode === "custom") {
       setLang("hi");
       setSource("OTP expires in 10 minutes.");
@@ -122,25 +152,40 @@ export function HeroMeaningCheck() {
     });
   };
 
-  // Live check via real backend POST /api/check whenever inputs change
+  // Wake backend silently on mount & support one-click URL hash presets (#example=payment|signal|amount|time)
+  useEffect(() => {
+    fetch(`${API_URL}/api/health`).catch(() => {});
+    const rawHash = window.location.hash.replace(/^#/, "");
+    const match = rawHash.match(/example=(payment|signal|amount|time)/);
+    if (match) {
+      selectExample(match[1] as "payment" | "signal" | "amount" | "time");
+    }
+  }, []);
+
+  // Live check via real backend POST /api/check with monotonic sequence guard against stale responses
   useEffect(() => {
     const cleanSrc = source.trim();
     const cleanTgt = translation.trim();
     if (!cleanSrc || !cleanTgt) return;
+    const mySeq = ++reqSeqRef.current;
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => {
       setChecking(true);
       checkTranslationApi(lang, cleanSrc, cleanTgt, ["UPI", "OTP"], null, ctrl.signal, true)
         .then((res) => {
-          setResult(res);
+          if (reqSeqRef.current === mySeq) {
+            setResult(res);
+          }
         })
         .catch(() => {
           // Keep current state if aborted or offline
         })
         .finally(() => {
-          if (!ctrl.signal.aborted) setChecking(false);
+          if (reqSeqRef.current === mySeq && !ctrl.signal.aborted) {
+            setChecking(false);
+          }
         });
-    }, 350);
+    }, 320);
     return () => {
       window.clearTimeout(timer);
       ctrl.abort();
@@ -148,14 +193,19 @@ export function HeroMeaningCheck() {
   }, [lang, source, translation]);
 
   const handleFix = async () => {
+    setReverifiedNote("");
     if (mode !== "custom") {
       const ex = EXAMPLES[mode];
       if (source === ex.source && translation === ex.brokenTranslation) {
         setFixing(true);
         setTranslation(ex.fixedTranslation);
+        const mySeq = ++reqSeqRef.current;
         try {
           const verified = await checkTranslationApi(ex.lang, ex.source, ex.fixedTranslation, ["UPI", "OTP"], null, undefined, true);
-          setResult(verified);
+          if (reqSeqRef.current === mySeq) {
+            setResult(verified);
+            if (verified.ok) setReverifiedNote("Fix re-checked & verified live");
+          }
         } catch {
           setResult({
             ok: true,
@@ -179,7 +229,7 @@ export function HeroMeaningCheck() {
       }
     }
 
-    // Live translation repair for any custom string
+    // Live translation repair + independent re-verification for any custom string
     setFixing(true);
     try {
       const res = await translateBatchApi(
@@ -191,6 +241,9 @@ export function HeroMeaningCheck() {
       const item = res.results[0];
       if (item && item.translation) {
         setTranslation(item.translation);
+        const verified = await checkTranslationApi(lang, source.trim(), item.translation, ["UPI", "OTP"], null, undefined, true);
+        setResult(verified);
+        if (verified.ok) setReverifiedNote("Fix re-checked & verified live");
       }
     } catch {
       // Keep current text if backend is unavailable
@@ -415,9 +468,16 @@ export function HeroMeaningCheck() {
             </div>
 
             {result && (
-              <span className="font-mono text-[11px] text-[#7C7972] tabular-nums">
-                Score: <strong className="text-[#141413]">{result.confidence}/100</strong>
-              </span>
+              <div className="flex items-center gap-2 font-mono text-[11px] text-[#7C7972] tabular-nums">
+                {reverifiedNote && (
+                  <span className="rounded bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-[#0F6E56]">
+                    {reverifiedNote}
+                  </span>
+                )}
+                <span>
+                  Score: <strong className="text-[#141413]">{result.confidence}/100</strong>
+                </span>
+              </div>
             )}
           </div>
         </div>
@@ -437,18 +497,10 @@ export function HeroMeaningCheck() {
               <div className="flex items-center justify-between border-b border-[#E6E3DC] pb-2.5">
                 <div>
                   <div className="text-xs font-bold text-[#141413]">
-                    {mode === "signal"
-                      ? EXAMPLES.signal.appTitle
-                      : mode === "payment"
-                        ? EXAMPLES.payment.appTitle
-                        : "Your App · Live Preview"}
+                    {mode !== "custom" ? EXAMPLES[mode].appTitle : "Your App · Live Preview"}
                   </div>
                   <div className="font-mono text-[10px] text-[#7C7972]">
-                    {mode === "signal"
-                      ? EXAMPLES.signal.screenLabel
-                      : mode === "payment"
-                        ? EXAMPLES.payment.screenLabel
-                        : `${activeLangMeta.name} UI preview`}
+                    {mode !== "custom" ? EXAMPLES[mode].screenLabel : `${activeLangMeta.name} UI preview`}
                   </div>
                 </div>
                 <span className="rounded bg-[#ECEAE3] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#141413]">

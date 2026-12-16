@@ -234,6 +234,7 @@ export function GuardSandbox() {
   const [maxLen, setMaxLen] = useState<number>(PRESETS[0].maxLen);
 
   const [apiResult, setApiResult] = useState<CheckApiResponse | null>(null);
+  const [simulateMeaningOff, setSimulateMeaningOff] = useState(false);
   const [fixing, setFixing] = useState(false);
   const [fixNote, setFixNote] = useState("");
 
@@ -258,7 +259,7 @@ export function GuardSandbox() {
         .split(",")
         .map((s) => s.trim())
         .filter(Boolean);
-      checkTranslationApi(lang, cleanSrc, candidate, gList, maxLen > 0 ? maxLen : null, ctrl.signal)
+      checkTranslationApi(lang, cleanSrc, candidate, gList, maxLen > 0 ? maxLen : null, ctrl.signal, !simulateMeaningOff)
         .then((res) => setApiResult(res))
         .catch(() => setApiResult(null));
     }, 150);
@@ -266,7 +267,7 @@ export function GuardSandbox() {
       window.clearTimeout(timer);
       ctrl.abort();
     };
-  }, [lang, source, candidate, glossary, maxLen]);
+  }, [lang, source, candidate, glossary, maxLen, simulateMeaningOff]);
 
   const localEval = useMemo(
     () => evaluateGuardLocal(source, candidate, lang, glossary, maxLen),
@@ -389,15 +390,26 @@ export function GuardSandbox() {
             Click a broken-LLM scenario or edit the translation yourself — then hit <strong>Auto-Fix with Adaption AI</strong> to watch BhashaKit repair it live.
           </p>
         </div>
-        <span
-          className={`rounded-lg border px-2.5 py-1 font-mono text-[10px] font-semibold ${
-            apiResult
-              ? "border-emerald-200 bg-emerald-50 text-[#0F6E56]"
-              : "border-[#E6E3DC] bg-[#F8F7F4] text-[#57554F]"
-          }`}
-        >
-          {apiResult ? "Live POST /api/check (Python)" : "Local mirror (checks.py)"}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E6E3DC] bg-[#F8F7F4] px-2.5 py-1 text-[11px] font-medium text-[#57554F]">
+            <input
+              type="checkbox"
+              checked={simulateMeaningOff}
+              onChange={(e) => setSimulateMeaningOff(e.target.checked)}
+              className="rounded border-[#CFCBC1] accent-[#C84B1F]"
+            />
+            Simulate meaning model offline
+          </label>
+          <span
+            className={`rounded-lg border px-2.5 py-1 font-mono text-[10px] font-semibold ${
+              apiResult
+                ? "border-emerald-200 bg-emerald-50 text-[#0F6E56]"
+                : "border-[#E6E3DC] bg-[#F8F7F4] text-[#57554F]"
+            }`}
+          >
+            {apiResult ? `Live /api/check · ${apiResult.confidence}/100` : "Local mirror (checks.py)"}
+          </span>
+        </div>
       </div>
 
       {/* Adversarial scenario chips */}

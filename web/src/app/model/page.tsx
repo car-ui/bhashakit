@@ -283,6 +283,49 @@ export default function ModelPage() {
             </li>
           </ul>
         </div>
+
+        {/* Radical Transparency: Inspect Actual False Alarms & Missed Catches */}
+        <details className="mt-4 rounded-xl border border-[#E6E3DC] bg-[#FAF9F6] p-4 text-xs">
+          <summary className="cursor-pointer font-mono text-[11px] font-bold uppercase tracking-wider text-[#141413]">
+            Inspect actual errors from the 300-pair sealed run ({meaningSealed.false_alarm_examples.length} false alarms · {meaningSealed.missed_examples.length} sample misses)
+          </summary>
+          <div className="mt-3 grid gap-4 lg:grid-cols-2">
+            <div>
+              <div className="mb-1.5 font-mono text-[10px] font-bold uppercase text-amber-800">
+                All False Alarms ({meaningSealed.false_alarm_examples.length}/150 correct pairs)
+              </div>
+              <div className="space-y-1.5">
+                {meaningSealed.false_alarm_examples.map((ex) => (
+                  <div key={ex.id} className="rounded-lg border border-[#E6E3DC] bg-white p-2.5">
+                    <div className="flex items-center justify-between font-mono text-[10px] text-[#7C7972]">
+                      <span>{ex.id} ({ex.source_app})</span>
+                      <span className="text-amber-700">false alarm</span>
+                    </div>
+                    <div className="mt-1 text-[11px] text-[#141413]">Reads as: “{ex.reads_as}”</div>
+                    <div className="mt-0.5 text-[10.5px] text-[#57554F]">{ex.reason}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="mb-1.5 font-mono text-[10px] font-bold uppercase text-rose-800">
+                Sample Missed Flips (first {meaningSealed.missed_examples.length} of 12/150 wrong pairs)
+              </div>
+              <div className="space-y-1.5">
+                {meaningSealed.missed_examples.slice(0, 6).map((ex) => (
+                  <div key={ex.id} className="rounded-lg border border-[#E6E3DC] bg-white p-2.5">
+                    <div className="flex items-center justify-between font-mono text-[10px] text-[#7C7972]">
+                      <span>{ex.id} ({ex.source_app})</span>
+                      <span className="text-rose-700">{ex.error_type}</span>
+                    </div>
+                    <div className="mt-1 text-[11px] text-[#141413]">Reads as: “{ex.reads_as}”</div>
+                    <div className="mt-0.5 text-[10.5px] text-[#57554F]">{ex.reason}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </details>
       </section>
 
       <GuardSandbox />
