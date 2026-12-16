@@ -154,6 +154,7 @@ class CheckRequest(BaseModel):
     glossary: list[str] = Field(default_factory=list, max_length=50)
     max_len: int | None = None
     check_meaning: bool = True
+    use_adaptive_stack: bool = False
 
 
 class CheckResponse(BaseModel):

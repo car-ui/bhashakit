@@ -29,7 +29,7 @@ from bhashakit.github_pr import GitHubUnavailable, open_sample_pr
 from bhashakit.github_repo import RepoError, fetch_repo_file, scan_repo
 from bhashakit.glossary import normalize_glossary
 from bhashakit.languages import LANGUAGES, get_language
-from bhashakit.llm import LLMUnavailable, is_fake_mode
+from bhashakit.llm import LLMUnavailable, get_adaption_telemetry, is_fake_mode
 from bhashakit.mask import mask
 from bhashakit.meaning import check_meaning_batch, check_meaning_single, meaning_to_check
 from bhashakit.pipeline import translate_batch, translate_batch_consensus
@@ -176,6 +176,7 @@ def metrics_endpoint() -> dict[str, Any]:
         "requests": counts,
         "budget": rate_limiter.snapshot(),
         "tm": get_tm_stats(),
+        "adaption": get_adaption_telemetry(),
         "fake_mode": is_fake_mode(),
     }
 
@@ -281,7 +282,14 @@ def check_endpoint(req: CheckRequest) -> CheckResponse:
         })
 
     if req.check_meaning:
-        meaning = check_meaning_single(req.source_text, req.translation, req.lang)
+        stack_model = (
+            os.getenv("ADAPTION_MEANING_STACK", "stack/bhashakit-meaning-guard").strip()
+            if req.use_adaptive_stack
+            else None
+        )
+        meaning = check_meaning_single(req.source_text, req.translation, req.lang, model_override=stack_model)
+        if stack_model and not meaning.get("checked") and meaning.get("verdict") == "unchecked":
+            meaning = check_meaning_single(req.source_text, req.translation, req.lang)
     else:
         meaning = {
             "reads_as": "",
