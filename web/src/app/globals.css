@@ -15,6 +15,12 @@
 
 html {
   font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.025em;
 }
 
 @media (min-width: 1280px) {

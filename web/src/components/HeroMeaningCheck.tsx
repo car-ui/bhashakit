@@ -292,15 +292,15 @@ export function HeroMeaningCheck() {
   };
 
   return (
-    <div className="space-y-4">
-      {/* Compact Headline — fits cleanly above fold at 1366x768 */}
-      <div className="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
+    <section data-testid="hero-section" className="space-y-4">
+      {/* Compact Editorial Headline — fits cleanly above fold at 1366x768 */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-3xl">
-          <h1 className="text-[22px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#141413] sm:text-[28px] lg:text-[31px]">
+          <h1 className="font-serif-display text-[26px] font-medium leading-[1.1] text-[#141413] sm:text-[34px] lg:text-[38px]">
             Your app told a Hindi user the payment went through.{" "}
-            <span className="whitespace-nowrap text-[#C84B1F]">It had failed.</span>
+            <span className="whitespace-nowrap italic text-[#C84B1F]">It had failed.</span>
           </h1>
-          <p className="mt-1 text-[13.5px] text-[#57554F] sm:text-[15px]">
+          <p className="mt-1.5 text-[14px] text-[#57554F] sm:text-[15.5px]">
             BhashaKit stops wrong Indian-language translations on every pull request — before they ship.
           </p>
         </div>
@@ -611,6 +611,6 @@ export function HeroMeaningCheck() {
           </Link>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

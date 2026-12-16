@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   JetBrains_Mono,
+  Newsreader,
   Noto_Sans_Bengali,
   Noto_Sans_Devanagari,
   Noto_Sans_Kannada,
@@ -15,6 +16,12 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-latin",
   weight: ["400", "500", "600", "700", "800"],
+});
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
 });
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
@@ -37,7 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${jetbrains.variable} ${notoDeva.variable} ${notoBeng.variable} ${notoTaml.variable} ${notoTelu.variable} ${notoKnda.variable}`}
+      className={`${jakarta.variable} ${newsreader.variable} ${jetbrains.variable} ${notoDeva.variable} ${notoBeng.variable} ${notoTaml.variable} ${notoTelu.variable} ${notoKnda.variable}`}
     >
       <body className="min-h-screen overflow-x-clip bg-[#F8F7F4] text-[#141413] antialiased selection:bg-[#C84B1F]/15 selection:text-[#141413]">
         <Navbar />

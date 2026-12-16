@@ -17,15 +17,21 @@ test("1. Landing opens on payment bug, fixes live, switches to Signal bug, and f
   expect(bodyText).not.toMatch(/\bMBR\b/);
   expect(bodyText).not.toMatch(/\bconsensus\b/i);
 
-  // Verify fits 1366x768 without vertical overflow
-  const overflow = await page.evaluate(() => ({
-    scrollH: document.documentElement.scrollHeight,
-    clientH: document.documentElement.clientHeight,
-    scrollW: document.documentElement.scrollWidth,
-    clientW: document.documentElement.clientWidth,
-  }));
-  expect(overflow.scrollW).toBeLessThanOrEqual(overflow.clientW + 2);
-  expect(overflow.scrollH).toBeLessThanOrEqual(overflow.clientH + 40);
+  // Verify hero section fits above fold at 1366x768 with zero horizontal overflow,
+  // and full editorial landing sections render below the fold
+  const layout = await page.evaluate(() => {
+    const hero = document.querySelector('[data-testid="hero-section"]');
+    return {
+      heroBottom: hero ? hero.getBoundingClientRect().bottom : 9999,
+      clientH: document.documentElement.clientHeight,
+      scrollW: document.documentElement.scrollWidth,
+      clientW: document.documentElement.clientWidth,
+    };
+  });
+  expect(layout.scrollW).toBeLessThanOrEqual(layout.clientW + 2);
+  expect(layout.heroBottom).toBeLessThanOrEqual(layout.clientH + 60);
+  await expect(page.getByRole("heading", { name: /Built for the localization bugs/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Add a meaning gate to any repository/ })).toBeVisible();
 
   // Click Fix it -> Hindi updates and turns green (Passed)
   await page.getByRole("button", { name: "Fix it" }).click();
