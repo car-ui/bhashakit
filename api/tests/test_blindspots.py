@@ -95,9 +95,15 @@ def test_github_step_summary_written_by_cli_check(tmp_path, monkeypatch):
         encoding="utf-8",
     )
 
-    rc = cli_main(["check", str(en), str(hi), "--lang", "hi"])
+    sarif_file = tmp_path / "bhashakit.sarif"
+    rc = cli_main(["check", str(en), str(hi), "--lang", "hi", "--sarif", str(sarif_file)])
     assert rc == 1
     md = summary_file.read_text(encoding="utf-8")
     assert "### BhashaKit Localization Check (`hi`) — ❌ Blocked" in md
     assert "Your User Reads" in md
     assert "Payment successful. Please pay again." in md
+
+    sarif = json.loads(sarif_file.read_text(encoding="utf-8"))
+    assert sarif["version"] == "2.1.0"
+    assert sarif["runs"][0]["results"][0]["level"] == "error"
+    assert "Payment successful" in sarif["runs"][0]["results"][0]["message"]["text"]

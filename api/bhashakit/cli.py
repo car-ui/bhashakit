@@ -232,6 +232,44 @@ def cmd_check(args: argparse.Namespace) -> int:
         except OSError:
             pass
 
+    # Optional SARIF 2.1.0 report for GitHub Code Scanning / enterprise CI
+    sarif_out = getattr(args, "sarif", "")
+    if sarif_out:
+        sarif_results = []
+        for r in summary_rows:
+            if r["status"] in ("BLOCKED", "MISSING", "WARN") and "not checked" not in r["detail"].lower():
+                line_no = 1 if r["status"] == "MISSING" else _find_key_line(raw_tgt, r["key"])
+                level = "error" if r["status"] in ("BLOCKED", "MISSING") else "warning"
+                sarif_results.append({
+                    "ruleId": "bhashakit/meaning-or-i18n-guard",
+                    "level": level,
+                    "message": {"text": f"{r['key']}: {r['detail']}"},
+                    "locations": [{
+                        "physicalLocation": {
+                            "artifactLocation": {"uri": tgt_path.as_posix()},
+                            "region": {"startLine": line_no},
+                        }
+                    }],
+                })
+        sarif_doc = {
+            "version": "2.1.0",
+            "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+            "runs": [{
+                "tool": {
+                    "driver": {
+                        "name": "BhashaKit",
+                        "informationUri": "https://github.com/car-ui/bhashakit",
+                        "rules": [{
+                            "id": "bhashakit/meaning-or-i18n-guard",
+                            "shortDescription": {"text": "Indic localization meaning, number, time-unit, and placeholder check"},
+                        }],
+                    }
+                },
+                "results": sarif_results,
+            }],
+        }
+        Path(sarif_out).write_text(json.dumps(sarif_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
     print(f"Checked {len(src_units)} strings ({args.lang}): {failures} failed, {warnings} warnings, {missing} missing")
     return 1 if (failures > 0 or missing > 0) else 0
 
@@ -483,6 +521,7 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--glossary", default="", help="Comma-separated protected terms")
     p_check.add_argument("--no-meaning", action="store_true", help="Skip LLM meaning check (technical checks only)")
     p_check.add_argument("--github-annotations", action="store_true", help="Emit ::error file=...,line=... annotations for GitHub Actions")
+    p_check.add_argument("--sarif", default="", help="Optional path to write SARIF 2.1.0 report for GitHub Code Scanning")
     p_check.set_defaults(func=cmd_check)
 
     p_tr = sub.add_parser("translate", help="Translate a locale file into Indic languages")
