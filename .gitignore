@@ -9,6 +9,7 @@ __pycache__/
 .pytest_cache/
 ml/data/raw/
 ml/data/clean/
+ml/data/sft/*.csv
 ml/out/*.tar*
 ml/out/*.zst
 .build/

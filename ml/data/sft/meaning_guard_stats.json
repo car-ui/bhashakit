@@ -1,0 +1,41 @@
+{
+  "total": 2400,
+  "per_language": {
+    "hi": {
+      "same": 200,
+      "different": 200
+    },
+    "bn": {
+      "same": 200,
+      "different": 200
+    },
+    "mr": {
+      "same": 200,
+      "different": 200
+    },
+    "te": {
+      "same": 200,
+      "different": 200
+    },
+    "ta": {
+      "same": 200,
+      "different": 200
+    },
+    "kn": {
+      "same": 200,
+      "different": 200
+    }
+  },
+  "negative_categories": {
+    "action_reversal": 660,
+    "polarity_flip": 134,
+    "number_swap": 118,
+    "visibility_flip": 92,
+    "negation_drop": 82,
+    "temporal_flip": 58,
+    "time_unit_swap": 36,
+    "direction_flip": 20
+  },
+  "sealed_eval_overlap": 0,
+  "held_out_eval_overlap": 0
+}

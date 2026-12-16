@@ -144,5 +144,17 @@
     "scored_rows": 100
   },
   "v3_iterations_completed": 2.0,
-  "v3_best_win_rate": 0.4626
+  "v3_best_win_rate": 0.4626,
+  "meaning_dataset_id": "23c06cbc-3b63-4901-b63f-207f9a0de576",
+  "meaning_dataset_status": "succeeded",
+  "meaning_dataset_rows": 2400,
+  "meaning_run_id": "43e19814-f38e-4d9b-a5af-e7ccb0d88836",
+  "meaning_base_model": "Qwen/Qwen3.5-4B",
+  "meaning_run_status": "running",
+  "meaning_custom_eval_id": "a043de2c-f6ce-4003-9cdb-943909b190f2",
+  "meaning_best_win_rate": null,
+  "meaning_stack_id": "81a9f63a-e3ac-4875-89c0-3f83ea40087f",
+  "meaning_stack_model": "stack/bhashakit-meaning-guard",
+  "meaning_retrieval_indexed": true,
+  "meaning_custom_eval_dataset_id": "3ef11f8a-ea88-4ea4-b907-473503d84ea1"
 }
