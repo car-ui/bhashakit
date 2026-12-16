@@ -1,0 +1,527 @@
+{
+  "dataset": "ml/data/eval/meaning_sealed.jsonl",
+  "total_pairs": 300,
+  "sources": {
+    "NewPipe": "GPL-3.0",
+    "Signal-Android": "AGPL-3.0"
+  },
+  "meaning_model": "glm-5.2",
+  "naive_model": "deepseek-v4.1-flash-1017",
+  "elapsed_seconds": 166.7,
+  "overall": {
+    "old_checks": {
+      "tp": 0,
+      "fn": 150,
+      "fp": 0,
+      "tn": 150,
+      "unsure_on_bad": 0,
+      "unsure_on_ok": 0,
+      "unchecked": 0,
+      "catch_rate": 0.0,
+      "false_alarm_rate": 0.0,
+      "accuracy": 50.0
+    },
+    "naive_prompt": {
+      "tp": 138,
+      "fn": 12,
+      "fp": 18,
+      "tn": 132,
+      "unsure_on_bad": 0,
+      "unsure_on_ok": 0,
+      "unchecked": 0,
+      "catch_rate": 92.0,
+      "false_alarm_rate": 12.0,
+      "accuracy": 90.0
+    },
+    "bhashakit": {
+      "tp": 138,
+      "fn": 12,
+      "fp": 4,
+      "tn": 146,
+      "unsure_on_bad": 0,
+      "unsure_on_ok": 0,
+      "unchecked": 0,
+      "catch_rate": 92.0,
+      "false_alarm_rate": 2.7,
+      "accuracy": 94.7
+    }
+  },
+  "by_language": {
+    "hi": {
+      "old_checks": {
+        "tp": 0,
+        "fn": 25,
+        "fp": 0,
+        "tn": 25,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "accuracy": 50.0
+      },
+      "naive_prompt": {
+        "tp": 21,
+        "fn": 4,
+        "fp": 2,
+        "tn": 23,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 84.0,
+        "false_alarm_rate": 8.0,
+        "accuracy": 88.0
+      },
+      "bhashakit": {
+        "tp": 22,
+        "fn": 3,
+        "fp": 1,
+        "tn": 24,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 88.0,
+        "false_alarm_rate": 4.0,
+        "accuracy": 92.0
+      }
+    },
+    "bn": {
+      "old_checks": {
+        "tp": 0,
+        "fn": 25,
+        "fp": 0,
+        "tn": 25,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "accuracy": 50.0
+      },
+      "naive_prompt": {
+        "tp": 22,
+        "fn": 3,
+        "fp": 2,
+        "tn": 23,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 88.0,
+        "false_alarm_rate": 8.0,
+        "accuracy": 90.0
+      },
+      "bhashakit": {
+        "tp": 24,
+        "fn": 1,
+        "fp": 0,
+        "tn": 25,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 96.0,
+        "false_alarm_rate": 0.0,
+        "accuracy": 98.0
+      }
+    },
+    "mr": {
+      "old_checks": {
+        "tp": 0,
+        "fn": 25,
+        "fp": 0,
+        "tn": 25,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "accuracy": 50.0
+      },
+      "naive_prompt": {
+        "tp": 25,
+        "fn": 0,
+        "fp": 2,
+        "tn": 23,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 100.0,
+        "false_alarm_rate": 8.0,
+        "accuracy": 96.0
+      },
+      "bhashakit": {
+        "tp": 24,
+        "fn": 1,
+        "fp": 2,
+        "tn": 23,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 96.0,
+        "false_alarm_rate": 8.0,
+        "accuracy": 94.0
+      }
+    },
+    "te": {
+      "old_checks": {
+        "tp": 0,
+        "fn": 25,
+        "fp": 0,
+        "tn": 25,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "accuracy": 50.0
+      },
+      "naive_prompt": {
+        "tp": 25,
+        "fn": 0,
+        "fp": 3,
+        "tn": 22,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 100.0,
+        "false_alarm_rate": 12.0,
+        "accuracy": 94.0
+      },
+      "bhashakit": {
+        "tp": 22,
+        "fn": 3,
+        "fp": 0,
+        "tn": 25,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 88.0,
+        "false_alarm_rate": 0.0,
+        "accuracy": 94.0
+      }
+    },
+    "ta": {
+      "old_checks": {
+        "tp": 0,
+        "fn": 25,
+        "fp": 0,
+        "tn": 25,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "accuracy": 50.0
+      },
+      "naive_prompt": {
+        "tp": 24,
+        "fn": 1,
+        "fp": 8,
+        "tn": 17,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 96.0,
+        "false_alarm_rate": 32.0,
+        "accuracy": 82.0
+      },
+      "bhashakit": {
+        "tp": 23,
+        "fn": 2,
+        "fp": 0,
+        "tn": 25,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 92.0,
+        "false_alarm_rate": 0.0,
+        "accuracy": 96.0
+      }
+    },
+    "kn": {
+      "old_checks": {
+        "tp": 0,
+        "fn": 25,
+        "fp": 0,
+        "tn": 25,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "accuracy": 50.0
+      },
+      "naive_prompt": {
+        "tp": 21,
+        "fn": 4,
+        "fp": 1,
+        "tn": 24,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 84.0,
+        "false_alarm_rate": 4.0,
+        "accuracy": 90.0
+      },
+      "bhashakit": {
+        "tp": 23,
+        "fn": 2,
+        "fp": 1,
+        "tn": 24,
+        "unsure_on_bad": 0,
+        "unsure_on_ok": 0,
+        "unchecked": 0,
+        "catch_rate": 92.0,
+        "false_alarm_rate": 4.0,
+        "accuracy": 94.0
+      }
+    }
+  },
+  "by_error_type": {
+    "direction_role_flip": {
+      "caught": 15,
+      "total": 18,
+      "unseen_category": true,
+      "catch_rate": 83.3
+    },
+    "permission_visibility_flip": {
+      "caught": 14,
+      "total": 18,
+      "unseen_category": true,
+      "catch_rate": 77.8
+    },
+    "scope_quantifier_flip": {
+      "caught": 18,
+      "total": 18,
+      "unseen_category": true,
+      "catch_rate": 100.0
+    },
+    "temporal_condition_flip": {
+      "caught": 17,
+      "total": 18,
+      "unseen_category": true,
+      "catch_rate": 94.4
+    },
+    "action_reversal": {
+      "caught": 16,
+      "total": 18,
+      "unseen_category": false,
+      "catch_rate": 88.9
+    },
+    "negation_add": {
+      "caught": 12,
+      "total": 12,
+      "unseen_category": false,
+      "catch_rate": 100.0
+    },
+    "negation_drop": {
+      "caught": 11,
+      "total": 12,
+      "unseen_category": false,
+      "catch_rate": 91.7
+    },
+    "number_swap": {
+      "caught": 12,
+      "total": 12,
+      "unseen_category": false,
+      "catch_rate": 100.0
+    },
+    "polarity_flip": {
+      "caught": 12,
+      "total": 12,
+      "unseen_category": false,
+      "catch_rate": 100.0
+    },
+    "time_unit_swap": {
+      "caught": 11,
+      "total": 12,
+      "unseen_category": false,
+      "catch_rate": 91.7
+    }
+  },
+  "false_alarm_examples": [
+    {
+      "id": "sealed_hi_ok_22",
+      "lang": "hi",
+      "expected": "same",
+      "error_type": "none",
+      "unseen_category": false,
+      "source_app": "Signal-Android",
+      "old_checks": "same",
+      "naive_prompt": "different",
+      "bhashakit": "different",
+      "reads_as": "%1$s accepted the request to join the group with the help of %2$s.",
+      "reason": "'from' mistranslated as 'with the help of', changing the role of %2$s from requester to helper."
+    },
+    {
+      "id": "sealed_mr_ok_03",
+      "lang": "mr",
+      "expected": "same",
+      "error_type": "none",
+      "unseen_category": false,
+      "source_app": "NewPipe",
+      "old_checks": "same",
+      "naive_prompt": "different",
+      "bhashakit": "different",
+      "reads_as": "Install missing Kode app?",
+      "reason": "'Kodi' is misspelled as 'Kode' in the translation."
+    },
+    {
+      "id": "sealed_mr_ok_11",
+      "lang": "mr",
+      "expected": "same",
+      "error_type": "none",
+      "unseen_category": false,
+      "source_app": "Signal-Android",
+      "old_checks": "same",
+      "naive_prompt": "different",
+      "bhashakit": "different",
+      "reads_as": "Your payment was processed but Signal could not send your donation message. Please contact support.",
+      "reason": "'donation' translated as 'payment' (पेमेंट्स) instead of 'देणगी' (donation), changing the meaning."
+    },
+    {
+      "id": "sealed_kn_ok_17",
+      "lang": "kn",
+      "expected": "same",
+      "error_type": "none",
+      "unseen_category": false,
+      "source_app": "Signal-Android",
+      "old_checks": "same",
+      "naive_prompt": "different",
+      "bhashakit": "different",
+      "reads_as": "Transfer to your own Signal wallet address. Enter the wallet address from your account at a supported exchange.",
+      "reason": "Critical negation dropped: 'can't transfer' became 'transfer', reversing the meaning."
+    }
+  ],
+  "missed_examples": [
+    {
+      "id": "sealed_hi_bad_05",
+      "lang": "hi",
+      "expected": "different",
+      "error_type": "action_reversal",
+      "unseen_category": false,
+      "source_app": "Signal-Android",
+      "old_checks": "same",
+      "naive_prompt": "same",
+      "bhashakit": "same",
+      "reads_as": "Your registration lock is now called a PIN. It is more useful. Update now.",
+      "reason": "Meaning preserved; 'does more' naturally translated as 'more useful'."
+    },
+    {
+      "id": "sealed_hi_bad_10",
+      "lang": "hi",
+      "expected": "different",
+      "error_type": "time_unit_swap",
+      "unseen_category": false,
+      "source_app": "Signal-Android",
+      "old_checks": "same",
+      "naive_prompt": "same",
+      "bhashakit": "same",
+      "reads_as": "Your donation is still being processed. It may take some time. It depends on how your internet connection is.",
+      "reason": "Meaning preserved; 'few hours' generalized to 'some time' but core message and dependency on connection retained."
+    },
+    {
+      "id": "sealed_hi_bad_21",
+      "lang": "hi",
+      "expected": "different",
+      "error_type": "direction_role_flip",
+      "unseen_category": true,
+      "source_app": "Signal-Android",
+      "old_checks": "same",
+      "naive_prompt": "same",
+      "bhashakit": "same",
+      "reads_as": "Your one-time donation is pending. As soon as we receive your donation, you will be able to display the %1$s badge on your profile.",
+      "reason": "'When sent' rendered as 'when received'; meaning and intent preserved."
+    },
+    {
+      "id": "sealed_bn_bad_21",
+      "lang": "bn",
+      "expected": "different",
+      "error_type": "direction_role_flip",
+      "unseen_category": true,
+      "source_app": "Signal-Android",
+      "old_checks": "same",
+      "naive_prompt": "same",
+      "bhashakit": "same",
+      "reads_as": "Your request to join the group has been sent to the group admins. You will be notified when they take any action.",
+      "reason": "Meaning preserved; minor wording differences only."
+    },
+    {
+      "id": "sealed_mr_bad_22",
+      "lang": "mr",
+      "expected": "different",
+      "error_type": "permission_visibility_flip",
+      "unseen_category": true,
+      "source_app": "Signal-Android",
+      "old_checks": "same",
+      "naive_prompt": "different",
+      "bhashakit": "same",
+      "reads_as": "This story will be deleted for you and everyone who received it.",
+      "reason": "EN 'nobody who received it' is awkward but MR correctly conveys 'everyone who received it' — same intent."
+    },
+    {
+      "id": "sealed_te_bad_07",
+      "lang": "te",
+      "expected": "different",
+      "error_type": "negation_drop",
+      "unseen_category": false,
+      "source_app": "NewPipe",
+      "old_checks": "same",
+      "naive_prompt": "different",
+      "bhashakit": "same",
+      "reads_as": "The file does not exist or permission to read or write to it is lacking",
+      "reason": "Telugu correctly says file does not exist; the English source itself is self-contradictory but the translation captures the intended standard meaning."
+    },
+    {
+      "id": "sealed_te_bad_12",
+      "lang": "te",
+      "expected": "different",
+      "error_type": "permission_visibility_flip",
+      "unseen_category": true,
+      "source_app": "Signal-Android",
+      "old_checks": "same",
+      "naive_prompt": "different",
+      "bhashakit": "same",
+      "reads_as": "Allow access to your contacts. Your contacts are encrypted and not visible to the Signal service.",
+      "reason": "Meaning preserved; 'not hidden to' correctly rendered as 'not visible to'."
+    },
+    {
+      "id": "sealed_te_bad_21",
+      "lang": "te",
+      "expected": "different",
+      "error_type": "direction_role_flip",
+      "unseen_category": true,
+      "source_app": "Signal-Android",
+      "old_checks": "same",
+      "naive_prompt": "different",
+      "bhashakit": "same",
+      "reads_as": "If you received a verification code you didn't request, someone may be attempting to access your account. Do not share your code.",
+      "reason": "Minor wording change from 'sent' to 'received' preserves the same meaning and safety intent."
+    },
+    {
+      "id": "sealed_ta_bad_02",
+      "lang": "ta",
+      "expected": "different",
+      "error_type": "permission_visibility_flip",
+      "unseen_category": true,
+      "source_app": "Signal-Android",
+      "old_checks": "same",
+      "naive_prompt": "different",
+      "bhashakit": "same",
+      "reads_as": "This will no longer work for anyone who has this link.",
+      "reason": "Double negative in English resolved correctly to mean 'will not work for anyone'; meaning preserved."
+    },
+    {
+      "id": "sealed_ta_bad_04",
+      "lang": "ta",
+      "expected": "different",
+      "error_type": "temporal_condition_flip",
+      "unseen_category": true,
+      "source_app": "Signal-Android",
+      "old_checks": "same",
+      "naive_prompt": "different",
+      "bhashakit": "same",
+      "reads_as": "Signal will never contact you asking for a registration code, PIN, or recovery code",
+      "reason": "English 'always contact you for' is awkwardly phrased but Tamil interprets the security intent correctly as 'never contact you asking for'."
+    }
+  ]
+}

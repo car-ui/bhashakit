@@ -3,27 +3,52 @@ import JSZip from "jszip";
 import fs from "fs";
 import path from "path";
 
-test("1. Landing renders and CTAs navigate", async ({ page }) => {
+test("1. Landing opens on payment bug, fixes live, switches to Signal bug, and fits 1366x768", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Make any app speak Bharat" })).toBeVisible();
-  await page.getByRole("link", { name: "Try the sample app" }).click();
-  await expect(page).toHaveURL(/\/demo/);
 
-  await page.goto("/");
-  await page.getByRole("link", { name: "Translate your repo" }).click();
-  await expect(page).toHaveURL(/\/translate/);
+  await expect(page.getByRole("heading", { name: /Your app told a Hindi user the payment went through/ })).toBeVisible();
+  await expect(page.getByTestId("hero-status-badge")).toHaveText(/Blocked/i);
+  await expect(page.getByTestId("hero-reads-as")).toContainText(/Payment successful/i);
+
+  // Verify no technical jargon on first screen
+  const bodyText = await page.locator("body").innerText();
+  expect(bodyText).not.toMatch(/\bchrF\b/i);
+  expect(bodyText).not.toMatch(/\bMBR\b/);
+  expect(bodyText).not.toMatch(/\bconsensus\b/i);
+
+  // Verify fits 1366x768 without vertical overflow
+  const overflow = await page.evaluate(() => ({
+    scrollH: document.documentElement.scrollHeight,
+    clientH: document.documentElement.clientHeight,
+    scrollW: document.documentElement.scrollWidth,
+    clientW: document.documentElement.clientWidth,
+  }));
+  expect(overflow.scrollW).toBeLessThanOrEqual(overflow.clientW + 2);
+  expect(overflow.scrollH).toBeLessThanOrEqual(overflow.clientH + 40);
+
+  // Click Fix it -> Hindi updates and turns green (Passed)
+  await page.getByRole("button", { name: "Fix it" }).click();
+  await expect(page.getByTestId("hero-status-badge")).toHaveText(/Passed/i, { timeout: 10_000 });
+  await expect(page.getByTestId("hero-phone-text")).toContainText("भुगतान विफल रहा");
+
+  // Switch to Signal real bug (Telugu)
+  await page.getByRole("button", { name: /Signal bug/ }).click();
+  await expect(page.getByTestId("hero-status-badge")).toHaveText(/Blocked/i, { timeout: 10_000 });
+  await expect(page.getByTestId("hero-reads-as")).toContainText(/requested/i);
 });
 
-test("2. Demo runs cache-first hi + ta, switches to Tamil, downloads zip, and supports live re-translate", async ({ page }) => {
+test("2. Demo streams 5 strings live and loads saved 82-string preview cleanly", async ({ page }) => {
   let translateCalls = 0;
   page.on("request", (req) => {
     if (req.url().includes("/api/translate")) translateCalls += 1;
   });
 
   await page.goto("/demo");
-  await page.getByRole("button", { name: "Make it Bharat-ready" }).click();
+  await page.getByRole("button", { name: /Load saved preview/ }).click();
 
   await expect(page.getByRole("button", { name: "Download language pack" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Saved preview (precomputed)")).toBeVisible();
   await expect(page.getByText("Translation Review (82 rows)")).toBeVisible();
   expect(translateCalls).toBe(0);
 
@@ -31,28 +56,24 @@ test("2. Demo runs cache-first hi + ta, switches to Tamil, downloads zip, and su
   const phoneText = await page.getByTestId("phone-screen").innerText();
   expect(/[\u0B80-\u0BFF]/.test(phoneText)).toBe(true);
 
-  await page.getByRole("button", { name: "Pseudo-L10n (+35%)" }).click();
-  const pseudoText = await page.getByTestId("phone-screen").innerText();
-  expect(pseudoText).toContain("[!!");
-
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download language pack" }).click(),
   ]);
   const dlPath = await download.path();
   expect(dlPath).toBeTruthy();
-  const buf = fs.readFileSync(dlPath!);
-  const zip = await JSZip.loadAsync(buf);
+  const zip = await JSZip.loadAsync(fs.readFileSync(dlPath!));
   expect(zip.file("locales/hi.json")).toBeTruthy();
   expect(zip.file("locales/ta.json")).toBeTruthy();
   expect(zip.file("REPORT.md")).toBeTruthy();
 
-  await page.getByRole("button", { name: "Translate live now" }).click();
-  await expect(page.getByRole("button", { name: "Download language pack" })).toBeVisible({ timeout: 30_000 });
-  expect(translateCalls).toBeGreaterThan(0);
+  // Stream 5 strings live
+  await page.getByRole("button", { name: /Translate 5 strings live/ }).click();
+  await expect(page.getByText("Live stream (5/5 arrived)")).toBeVisible({ timeout: 30_000 });
+  expect(translateCalls).toBeGreaterThanOrEqual(5);
 });
 
-test("4. Translate upload Android strings.xml -> kn zip", async ({ page }) => {
+test("3. Translate upload Android strings.xml -> kn zip + JSX scan", async ({ page }) => {
   await page.goto("/translate");
   await page.getByRole("button", { name: "Upload file" }).click();
   const fixturePath = path.resolve(__dirname, "../../api/tests/fixtures/strings.xml");
@@ -60,10 +81,8 @@ test("4. Translate upload Android strings.xml -> kn zip", async ({ page }) => {
 
   await expect(page.getByText(/Extracted/)).toBeVisible();
   await expect(page.getByText("Pre-flight i18n Audit")).toBeVisible();
-  // Deselect hi, select kn, enable 5-Model MBR Consensus
   await page.getByRole("button", { name: /Kannada/ }).click();
   await page.getByRole("button", { name: /Hindi/ }).click();
-  await page.getByLabel(/5-Model chrF MBR Consensus/).click();
   await page.getByRole("button", { name: "Run translation" }).click();
 
   await expect(page.getByRole("button", { name: "Download language pack" })).toBeVisible({ timeout: 30_000 });
@@ -76,33 +95,43 @@ test("4. Translate upload Android strings.xml -> kn zip", async ({ page }) => {
   expect(zip.file("res/values-kn/strings.xml")).toBeTruthy();
   expect(zip.file(".github/workflows/bhashakit-check.yml")).toBeTruthy();
 
-  // Also verify live Scan JSX/TSX tab extracts hardcoded React strings
   await page.getByRole("button", { name: "Scan JSX/TSX" }).click();
   await page.getByRole("button", { name: /Scan JSX & extract keys/ }).click();
   await expect(page.getByText(/Extracted 4 strings/)).toBeVisible();
 });
 
-test("5. Model page renders without NaN or undefined and runs Live Playground", async ({ page }) => {
+test("4. Results page shows sealed 300-pair meaning eval, honest limits, and zero NaN", async ({ page }) => {
   await page.goto("/model");
-  await expect(page.getByRole("heading", { name: /Model, Dataset/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Results, Meaning Evaluation/ })).toBeVisible();
+  await expect(page.getByText(/Sealed Meaning Evaluation \(300 Pairs/)).toBeVisible();
+  await expect(page.getByText("92.0%").first()).toBeVisible();
+  await expect(page.getByText("2.7%").first()).toBeVisible();
+  await expect(page.getByText("71.15").first()).toBeVisible();
+  await expect(page.getByText("+1.5").first()).toBeVisible();
+
   await page.getByRole("button", { name: "Compare live" }).click();
   await expect(page.getByText("Fast Single Model", { exact: true })).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByText("Multi-Model chrF MBR Consensus", { exact: true })).toBeVisible({ timeout: 15_000 });
+
   const body = await page.locator("body").innerText();
   expect(body).not.toContain("NaN");
   expect(body).not.toContain("undefined");
 });
 
-test("6. Screenshots at 1280px and 390px", async ({ page }) => {
+test("5. Responsive checks & screenshots at 1366x768, 1920x1080, and 390x844", async ({ page }) => {
   const outDir = path.resolve(__dirname, "../test-results");
   fs.mkdirSync(outDir, { recursive: true });
   for (const route of ["/", "/demo", "/translate", "/model"]) {
     const slug = route === "/" ? "home" : route.slice(1);
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(route);
-    await page.screenshot({ path: path.join(outDir, `${slug}-1280.png`), fullPage: true });
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(route);
-    await page.screenshot({ path: path.join(outDir, `${slug}-390.png`), fullPage: true });
+    for (const vp of [
+      { label: "1366", width: 1366, height: 768 },
+      { label: "1920", width: 1920, height: 1080 },
+      { label: "390", width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.goto(route);
+      const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(sw).toBeLessThanOrEqual(vp.width + 2);
+      await page.screenshot({ path: path.join(outDir, `${slug}-${vp.label}.png`), fullPage: vp.label !== "1366" });
+    }
   }
 });

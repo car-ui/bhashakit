@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import { REPO_URL } from "@/lib/api";
 
 const LINKS = [
-  { href: "/", label: "Overview", short: "Overview" },
+  { href: "/", label: "Check", short: "Check" },
   { href: "/demo", label: "Sample App", short: "Demo" },
-  { href: "/translate", label: "Translate Repo", short: "Translate" },
-  { href: "/model", label: "Model & Eval", short: "Model & Eval" },
+  { href: "/translate", label: "Translate Repo", short: "Repo" },
+  { href: "/model", label: "Results & Eval", short: "Results" },
 ];
 
 function GitHubIcon() {

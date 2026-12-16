@@ -1,5 +1,8 @@
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
 export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL || "https://github.com/car-ui/bhashakit";
+export const DEMO_REPO_URL = "https://github.com/car-ui/bhashakit-demo-shop";
+export const RED_PR_URL = process.env.NEXT_PUBLIC_RED_PR_URL || "https://github.com/car-ui/bhashakit-demo-shop/pulls";
+export const GREEN_PR_URL = process.env.NEXT_PUBLIC_GREEN_PR_URL || "https://github.com/car-ui/bhashakit-demo-shop/pulls";
 
 export interface UnitIO {
   key: string;
@@ -17,11 +20,20 @@ export interface CheckOut {
   detail: string;
 }
 
+export interface MeaningOut {
+  reads_as: string;
+  verdict: "same" | "different" | "unsure" | "unchecked";
+  reason: string;
+  checked: boolean;
+  model: string;
+}
+
 export interface TranslateItemOut {
   key: string;
   translation: string;
   status: "ok" | "fixed" | "flagged" | "cached";
   checks: CheckOut[];
+  meaning?: MeaningOut | null;
   source: "tm" | "model" | "fallback" | "source_copy";
   model: string;
   attempts: number;
@@ -171,6 +183,7 @@ export interface CheckApiResponse {
   masked_source: string;
   tokens: string[];
   checks: CheckOut[];
+  meaning?: MeaningOut | null;
 }
 
 export async function checkTranslationApi(
@@ -180,10 +193,11 @@ export async function checkTranslationApi(
   glossary: string[] = [],
   max_len: number | null = null,
   signal?: AbortSignal,
+  check_meaning = true,
 ): Promise<CheckApiResponse> {
   return postJson<CheckApiResponse>(
     "/api/check",
-    { lang, source_text, translation, glossary, max_len },
+    { lang, source_text, translation, glossary, max_len, check_meaning },
     signal,
   );
 }

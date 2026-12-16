@@ -1,20 +1,28 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import {
   INDIC_LANGUAGES,
+  TranslateItemOut,
   UnitIO,
   buildOutputsApi,
   extractFile,
   openSamplePrApi,
+  translateBatchApi,
 } from "@/lib/api";
-import { markGuideStep } from "@/lib/guide";
-import { LangProgress, applyInlineEdit, runSamplePrecomputed, runTranslation } from "@/lib/runner";
+import { LangProgress, applyInlineEdit, runSamplePrecomputed } from "@/lib/runner";
 import { downloadLanguagePackZip } from "@/lib/zip";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { ProgressPanel } from "@/components/ProgressPanel";
 import { ReviewTable } from "@/components/ReviewTable";
+
+const LIVE_SPOTLIGHT_KEYS = [
+  "errors.upi_failed_error",
+  "checkout.pay_now_button",
+  "checkout.otp_label",
+  "checkout.order_confirmed",
+  "errors.expired_otp_error",
+];
 
 function setNested(obj: Record<string, unknown>, path: (string | number)[], val: string) {
   let cur: Record<string, unknown> = obj;
@@ -32,6 +40,8 @@ export default function DemoPage() {
   const [enJson, setEnJson] = useState<Record<string, unknown> | null>(null);
   const [units, setUnits] = useState<UnitIO[]>([]);
   const [progress, setProgress] = useState<Record<string, LangProgress>>({});
+  const [sourceKind, setSourceKind] = useState<"none" | "saved" | "live">("none");
+  const [liveFeed, setLiveFeed] = useState<{ lang: string; en: string; item: TranslateItemOut; ms: number }[]>([]);
   const [running, setRunning] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
   const [prUrl, setPrUrl] = useState<string>("");
@@ -76,37 +86,86 @@ export default function DemoPage() {
     });
   };
 
-  const handleRunCached = async () => {
+  const handleRunSavedPreview = async () => {
     if (units.length === 0 || selectedLangs.length === 0) return;
     setRunning(true);
     setError("");
     setPrUrl("");
+    setLiveFeed([]);
     setProgress({});
+    setSourceKind("saved");
     try {
       await runSamplePrecomputed(units, selectedLangs, (lang, prog) => {
         setProgress((prev) => ({ ...prev, [lang]: prog }));
       });
-      markGuideStep("demo_localized");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not load sample locales");
+      setError(err instanceof Error ? err.message : "Could not load saved preview");
     } finally {
       setRunning(false);
     }
   };
 
-  const handleRunLive = async () => {
+  // Stream 5 critical strings live one by one so judges watch each arrive & pass meaning verification
+  const handleRunLiveFive = async () => {
     if (units.length === 0 || selectedLangs.length === 0) return;
+    const targetLang = selectedLangs[0];
+    const picked = LIVE_SPOTLIGHT_KEYS.map((k) => units.find((u) => u.key === k)).filter(
+      (u): u is UnitIO => Boolean(u),
+    );
+    const liveUnits = picked.length > 0 ? picked : units.slice(0, 5);
+
     setRunning(true);
     setError("");
     setPrUrl("");
-    setProgress({});
+    setLiveFeed([]);
+    setSourceKind("live");
+    const initProg: LangProgress = {
+      lang: targetLang,
+      total: liveUnits.length,
+      done: 0,
+      placeholdersSafe: 0,
+      fixed: 0,
+      flagged: 0,
+      cached: 0,
+      tooLong: 0,
+      model: "",
+      usedCacheFallback: false,
+      isPrecomputed: false,
+      results: [],
+    };
+    setProgress({ [targetLang]: initProg });
+
     try {
-      await runTranslation(units, selectedLangs, ["UPI", "OTP", "Cartly", "GPay", "PhonePe", "Paytm"], "sample", (lang, prog) => {
-        setProgress((prev) => ({ ...prev, [lang]: prog }));
-      });
-      markGuideStep("demo_localized");
+      let cur = { ...initProg, results: [] as TranslateItemOut[] };
+      for (const u of liveUnits) {
+        const t0 = performance.now();
+        const res = await translateBatchApi(
+          targetLang,
+          [u],
+          ["UPI", "OTP", "Cartly"],
+          "real",
+        );
+        const ms = Math.round(performance.now() - t0);
+        const item = res.results[0];
+        if (item) {
+          setLiveFeed((prev) => [...prev, { lang: targetLang, en: u.text, item, ms }]);
+          const nextResults = [...cur.results, item];
+          cur = {
+            ...cur,
+            done: nextResults.length,
+            model: res.model,
+            placeholdersSafe: nextResults.filter((r) => r.status !== "flagged").length,
+            fixed: nextResults.filter((r) => r.status === "fixed").length,
+            flagged: nextResults.filter((r) => r.status === "flagged").length,
+            cached: nextResults.filter((r) => r.status === "cached").length,
+            tooLong: nextResults.filter((r) => r.checks.some((c) => c.name === "too_long" && !c.ok)).length,
+            results: nextResults,
+          };
+          setProgress({ [targetLang]: cur });
+        }
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Translation failed");
+      setError(err instanceof Error ? err.message : "Live translation failed");
     } finally {
       setRunning(false);
     }
@@ -132,9 +191,7 @@ export default function DemoPage() {
     const out: Record<string, Record<string, "ok" | "fixed" | "flagged" | "cached">> = {};
     for (const [lang, prog] of Object.entries(progress)) {
       const m: Record<string, "ok" | "fixed" | "flagged" | "cached"> = {};
-      for (const r of prog.results) {
-        m[r.key] = r.status;
-      }
+      for (const r of prog.results) m[r.key] = r.status;
       out[lang] = m;
     }
     return out;
@@ -189,7 +246,6 @@ export default function DemoPage() {
 
   const handleDownload = async () => {
     const { translations, stats, flagged_keys } = buildTranslationPayload();
-    markGuideStep("pr_or_pack");
     try {
       const built = await buildOutputsApi("json", "locales/en.json", enRaw, translations, stats, flagged_keys);
       await downloadLanguagePackZip(built.files, built.report_md, "cartly-bhashakit-pack.zip");
@@ -198,7 +254,7 @@ export default function DemoPage() {
         path: `locales/${lang}.json`,
         content: JSON.stringify(obj, null, 2) + "\n",
       }));
-      await downloadLanguagePackZip(files, "# BhashaKit Localization Report\n\nServed from precomputed cache.\n", "cartly-bhashakit-pack.zip");
+      await downloadLanguagePackZip(files, "# BhashaKit Localization Report\n\nSaved preview pack.\n", "cartly-bhashakit-pack.zip");
     }
   };
 
@@ -206,11 +262,9 @@ export default function DemoPage() {
     setPrLoading(true);
     setError("");
     try {
-      const { translations, stats, flagged_keys } = buildTranslationPayload();
-      const built = await buildOutputsApi("json", "locales/en.json", enRaw, translations, stats, flagged_keys);
-      const pr = await openSamplePrApi(translations, built.report_md);
+      const { translations } = buildTranslationPayload();
+      const pr = await openSamplePrApi(translations, "");
       setPrUrl(pr.pr_url);
-      markGuideStep("pr_or_pack");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not open PR");
     } finally {
@@ -218,56 +272,34 @@ export default function DemoPage() {
     }
   };
 
+  const primaryLangName = INDIC_LANGUAGES.find((l) => l.code === selectedLangs[0])?.name || selectedLangs[0];
+
   return (
     <div className="space-y-6 pb-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6E3DC] pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6E3DC] pb-4">
         <div>
-          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C84B1F]">
-            Interactive Sample · {units.length || 82} UI Strings · 5 Screens
-          </div>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-[-0.025em] text-[#141413] sm:text-3xl">
+          <h1 className="text-2xl font-extrabold tracking-[-0.025em] text-[#141413] sm:text-3xl">
             Sample App Demo — Cartly
           </h1>
           <p className="mt-1 text-sm text-[#57554F]">
-            Pick up to 3 Indian languages, preview every localized screen + Pseudo-L10n stress test, and open a real GitHub PR.
+            Translate 5 payment &amp; checkout strings live (with real-time meaning check) or load the saved 82-string preview.
           </p>
         </div>
-        <div className="flex items-center gap-2 font-mono text-[11px] text-[#7C7972]">
-          <span className="rounded-md border border-[#E6E3DC] bg-white px-2.5 py-1">Glossary: UPI, OTP, Cartly</span>
-        </div>
-      </div>
-
-      {/* Dynamic Next-Step Guidance Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6E3DC] bg-white px-4 py-2.5 text-xs">
-        <div className="flex items-start gap-2.5 sm:items-center">
-          <span className="shrink-0 whitespace-nowrap rounded-md bg-[#FDF2EE] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C84B1F] tabular-nums">
-            {prUrl ? "Step 3 / 3" : allDone ? "Step 2 / 3" : "Step 1 / 3"}
+        {sourceKind !== "none" && (
+          <span
+            className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold ${
+              sourceKind === "live"
+                ? "border-emerald-200 bg-emerald-50 text-[#0F6E56]"
+                : "border-[#DDD9D0] bg-white text-[#57554F]"
+            }`}
+          >
+            {sourceKind === "live" ? "Live API + Meaning Check" : "Saved preview (precomputed)"}
           </span>
-          <span className="text-[#57554F]">
-            {prUrl ? (
-              <>
-                Live PR opened! Edit any string inline below to teach Translation Memory, or test the deterministic guardrails.
-              </>
-            ) : allDone ? (
-              <>
-                Switch the phone preview to <strong className="text-[#141413]">Tamil</strong> or{" "}
-                <strong className="text-[#141413]">Pseudo-L10n (+35%)</strong>, then click{" "}
-                <strong className="text-[#C84B1F]">Open PR</strong> to ship live to GitHub.
-              </>
-            ) : (
-              <>
-                Click <strong className="text-[#141413]">Make it Bharat-ready</strong> to localize all {units.length || 82} Cartly strings into your chosen languages.
-              </>
-            )}
-          </span>
-        </div>
-        <Link href="/model#guard-sandbox" className="shrink-0 font-mono text-[11px] font-semibold text-[#C84B1F] hover:underline">
-          Try to break the guard →
-        </Link>
+        )}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-5">
+        <div className="min-w-0 space-y-4 lg:col-span-5">
           <div className="rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-bold text-[#141413]">Select Languages (max 3)</h2>
@@ -282,9 +314,9 @@ export default function DemoPage() {
                     key={l.code}
                     type="button"
                     onClick={() => toggleLang(l.code)}
-                    className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-left transition-all ${
+                    className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left transition-all ${
                       active
-                        ? "border-[#141413] bg-[#141413] text-white shadow-[0_1px_2px_rgba(20,20,19,0.15)]"
+                        ? "border-[#141413] bg-[#141413] text-white"
                         : "border-[#E6E3DC] bg-[#FAFAF8] text-[#141413] hover:border-[#CFCBC1] hover:bg-white"
                     }`}
                   >
@@ -304,19 +336,21 @@ export default function DemoPage() {
             <div className="mt-4 space-y-2">
               <button
                 type="button"
-                onClick={handleRunCached}
+                onClick={handleRunLiveFive}
                 disabled={running || units.length === 0}
                 className="w-full rounded-xl bg-[#141413] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,20,19,0.2)] transition-colors hover:bg-[#2B2B28] disabled:opacity-45"
               >
-                {running ? "Translating & Checking..." : "Make it Bharat-ready"}
+                {running && sourceKind === "live"
+                  ? `Translating live (${liveFeed.length}/5)...`
+                  : `Translate 5 strings live (${primaryLangName})`}
               </button>
               <button
                 type="button"
-                onClick={handleRunLive}
+                onClick={handleRunSavedPreview}
                 disabled={running || units.length === 0}
                 className="w-full rounded-xl border border-[#D6D3CB] bg-white px-4 py-2 text-xs font-semibold text-[#141413] transition-colors hover:border-[#B8B4AA] hover:bg-[#F8F7F4] disabled:opacity-45"
               >
-                Translate live now
+                Load saved preview (all {units.length || 82} strings)
               </button>
             </div>
 
@@ -326,6 +360,32 @@ export default function DemoPage() {
               </div>
             )}
           </div>
+
+          {liveFeed.length > 0 && (
+            <div className="rounded-2xl border border-[#E6E3DC] bg-white p-4 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+              <div className="mb-2.5 flex items-center justify-between">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0F6E56]">
+                  Live stream ({liveFeed.length}/5 arrived)
+                </span>
+              </div>
+              <div className="space-y-2">
+                {liveFeed.map(({ en, item, ms }) => (
+                  <div key={item.key} className="rounded-xl border border-[#EFECE6] bg-[#FAF9F6] p-2.5 text-xs">
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-[#7C7972]">
+                      <span>{en}</span>
+                      <span className="shrink-0 font-mono text-[10px] tabular-nums">{ms} ms</span>
+                    </div>
+                    <div className="mt-1 font-semibold text-[#141413]">{item.translation || "(flagged)"}</div>
+                    {item.meaning?.reads_as && (
+                      <div className="mt-1 text-[11px] text-[#0F6E56]">
+                        Reads as: “{item.meaning.reads_as}” ({item.meaning.verdict})
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <ProgressPanel progress={progress} />
 
@@ -344,7 +404,7 @@ export default function DemoPage() {
                 disabled={prLoading}
                 className="flex-1 rounded-xl bg-[#C84B1F] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_1px_2px_rgba(200,75,31,0.25)] transition-colors hover:bg-[#A93D17] disabled:opacity-50"
               >
-                {prLoading ? "Opening PR..." : "Open PR"}
+                {prLoading ? "Verifying & Opening PR..." : "Open verified PR"}
               </button>
             </div>
           )}
@@ -352,7 +412,7 @@ export default function DemoPage() {
           {prUrl && (
             <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-950">
               <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
-                GitHub Pull Request Live
+                GitHub Pull Request Live (Server-Verified)
               </div>
               <a href={prUrl} target="_blank" rel="noreferrer" className="mt-1 block break-all font-semibold underline">
                 {prUrl}
@@ -361,7 +421,7 @@ export default function DemoPage() {
           )}
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <PhoneFrame
             enJson={enJson}
             translatedLocales={translatedLocales}

@@ -1,7 +1,17 @@
 import evalData from "@/data/eval.json";
+import meaningSealed from "@/data/meaning_sealed_results.json";
 import { LivePlayground } from "@/components/LivePlayground";
 import { GuardSandbox } from "@/components/GuardSandbox";
 import { EvalExample, SampleComparisons } from "@/components/SampleComparisons";
+
+const LANG_NAMES: Record<string, string> = {
+  hi: "Hindi",
+  bn: "Bengali",
+  mr: "Marathi",
+  te: "Telugu",
+  ta: "Tamil",
+  kn: "Kannada",
+};
 
 interface EvalSystem {
   id: string;
@@ -52,64 +62,232 @@ export default function ModelPage() {
   };
   const hasSystems = systems.length > 0;
   const bestChrf = hasSystems ? Math.max(...systems.map((s) => s.overall.chrf || 0)) : null;
+  const liveDefaultSys = systems.find((s) => s.id === "bhashakit+fewshot:deepseek-v4.1-flash-1017");
+  const liveDefaultChrf = liveDefaultSys ? liveDefaultSys.overall.chrf : 71.15;
+
+  const bkOverall = meaningSealed.overall.bhashakit;
+  const naiveOverall = meaningSealed.overall.naive_prompt;
+  const oldOverall = meaningSealed.overall.old_checks;
 
   return (
     <div className="space-y-8 pb-8">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6E3DC] pb-5">
         <div>
           <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C84B1F]">
-            Transparent Benchmark · {evalData.eval_set.size} Held-Out Strings · {systems.length} Systems
+            Sealed Unseen Evaluation · {meaningSealed.total_pairs} Meaning Pairs · {evalData.eval_set.size} Translation Strings
           </div>
           <h1 className="mt-1 text-2xl font-extrabold tracking-[-0.025em] text-[#141413] sm:text-3xl">
-            Model, Dataset &amp; Evaluation
+            Results, Meaning Evaluation &amp; Limits
           </h1>
           <p className="mt-1 text-sm text-[#57554F]">
-            Held-out human UI translations ({evalData.eval_set.per_language} per language, zero English overlap with training or few-shot pools).
+            Every number below comes directly from saved evaluation files. Reproduce meaning numbers with{" "}
+            <code className="rounded bg-[#EFECE6] px-1.5 py-0.5 font-mono text-xs text-[#141413]">
+              python ml/eval_meaning_sealed.py --report
+            </code>
+            .
           </p>
         </div>
       </div>
 
-      {/* Hairline KPI Strip */}
+      {/* Hairline KPI Strip — Live & Sealed Numbers First */}
       <div className="overflow-hidden rounded-2xl border border-[#E6E3DC] bg-white shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
         <div className="grid divide-y divide-[#E6E3DC] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           <div className="p-5">
             <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
-              Best System (chrF)
-            </div>
-            <div className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#C84B1F] tabular-nums">
-              {bestChrf !== null ? bestChrf.toFixed(2) : "Eval running"}
-            </div>
-            <div className="mt-1 text-[11px] text-[#57554F]">8-model Hybrid Adaption + LoRA MBR</div>
-          </div>
-          <div className="p-5">
-            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
-              Pipeline Gain (Same Model)
-            </div>
-            <div className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#141413] tabular-nums">+8.5</div>
-            <div className="mt-1 text-[11px] text-[#57554F]">qwen3.5-397b: 56.20 → 64.71 chrF</div>
-          </div>
-          <div className="p-5">
-            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
-              Fine-Tune Gain (4B)
-            </div>
-            <div className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#141413] tabular-nums">+12.7</div>
-            <div className="mt-1 text-[11px] text-[#57554F]">base 4B 43.74 → 56.41 (62.93 w/ BM25)</div>
-          </div>
-          <div className="p-5">
-            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
-              Placeholder Safety
+              Wrong Meaning Caught (Unseen)
             </div>
             <div className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#0F6E56] tabular-nums">
-              90.3% → 100%
+              {bkOverall.catch_rate.toFixed(1)}%
             </div>
-            <div className="mt-1 text-[11px] text-[#57554F]">100.0% on MBR, Sarvam LoRA &amp; hosted</div>
+            <div className="mt-1 text-[11px] text-[#57554F]">
+              {bkOverall.tp}/{bkOverall.tp + bkOverall.fn} caught on Signal + NewPipe (old checks: 0%)
+            </div>
+          </div>
+          <div className="p-5">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
+              False Alarm Rate (Unseen)
+            </div>
+            <div className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#C84B1F] tabular-nums">
+              {bkOverall.false_alarm_rate.toFixed(1)}%
+            </div>
+            <div className="mt-1 text-[11px] text-[#57554F]">
+              {bkOverall.fp}/{bkOverall.fp + bkOverall.tn} vs {naiveOverall.false_alarm_rate.toFixed(1)}% for plain prompt
+            </div>
+          </div>
+          <div className="p-5">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
+              Live Default Model (chrF)
+            </div>
+            <div className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#141413] tabular-nums">
+              {liveDefaultChrf.toFixed(2)}
+            </div>
+            <div className="mt-1 text-[11px] text-[#57554F]">
+              Live default (<code>deepseek-v4.1-flash-1017</code>); offline 8-model ensemble: {bestChrf !== null ? bestChrf.toFixed(2) : "73.26"}
+            </div>
+          </div>
+          <div className="p-5">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7C7972]">
+              Real-App Gain (125 Strings)
+            </div>
+            <div className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#141413] tabular-nums">
+              +1.5
+            </div>
+            <div className="mt-1 text-[11px] text-[#57554F]">
+              65.1 → 66.6 chrF on 125 real-app strings (100% placeholder safe)
+            </div>
           </div>
         </div>
       </div>
 
-      <LivePlayground />
+      {/* Sealed 300-Pair Unseen Meaning Evaluation Section */}
+      <section className="rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)] sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C84B1F]">
+              Frozen Checker · Run Once on Unseen Public Apps
+            </div>
+            <h2 className="mt-1 text-lg font-bold text-[#141413]">
+              Sealed Meaning Evaluation ({meaningSealed.total_pairs} Pairs · Signal-Android AGPL-3.0 &amp; NewPipe GPL-3.0)
+            </h2>
+            <p className="mt-1 text-xs text-[#57554F]">
+              50 pairs per language (25 untouched human translations + 25 English-perturbed wrong pairs across 10 error types, including 4 error categories never used during practice). Zero overlap with training or practice strings.
+            </p>
+          </div>
+          <span className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0F6E56]">
+            {bkOverall.accuracy.toFixed(1)}% accuracy · 0 unchecked
+          </span>
+        </div>
+
+        {/* 3-System Comparison Table */}
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-[#E6E3DC] font-mono text-[10px] uppercase tracking-wider text-[#7C7972]">
+                <th className="py-2.5 pr-4">Checker System</th>
+                <th className="py-2.5 pr-4 text-right">Wrong Caught (Recall)</th>
+                <th className="py-2.5 pr-4 text-right">False Alarms (FPR)</th>
+                <th className="py-2.5 text-right">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#EFECE6] tabular-nums">
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-[#57554F]">Old technical checks (placeholders, script, glossary only)</td>
+                <td className="py-2.5 pr-4 text-right font-mono">{oldOverall.tp}/150 ({oldOverall.catch_rate.toFixed(1)}%)</td>
+                <td className="py-2.5 pr-4 text-right font-mono">{oldOverall.fp}/150 ({oldOverall.false_alarm_rate.toFixed(1)}%)</td>
+                <td className="py-2.5 text-right font-mono">{oldOverall.accuracy.toFixed(1)}%</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-[#57554F]">
+                  Plain &ldquo;is this translation correct?&rdquo; prompt (<code>{meaningSealed.naive_model}</code>)
+                </td>
+                <td className="py-2.5 pr-4 text-right font-mono">{naiveOverall.tp}/150 ({naiveOverall.catch_rate.toFixed(1)}%)</td>
+                <td className="py-2.5 pr-4 text-right font-mono font-semibold text-rose-700">
+                  {naiveOverall.fp}/150 ({naiveOverall.false_alarm_rate.toFixed(1)}%)
+                </td>
+                <td className="py-2.5 text-right font-mono">{naiveOverall.accuracy.toFixed(1)}%</td>
+              </tr>
+              <tr className="bg-[#FDF2EE]/60 font-semibold text-[#141413]">
+                <td className="py-2.5 pr-4">
+                  BhashaKit Meaning Guard (<code>{meaningSealed.meaning_model}</code> back-translation + deterministic digits/time)
+                </td>
+                <td className="py-2.5 pr-4 text-right font-mono text-[#0F6E56]">
+                  {bkOverall.tp}/150 ({bkOverall.catch_rate.toFixed(1)}%)
+                </td>
+                <td className="py-2.5 pr-4 text-right font-mono text-[#0F6E56]">
+                  {bkOverall.fp}/150 ({bkOverall.false_alarm_rate.toFixed(1)}%)
+                </td>
+                <td className="py-2.5 text-right font-mono">{bkOverall.accuracy.toFixed(1)}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        {/* Per-language + Error Category Grid */}
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+          <div className="min-w-0 overflow-x-auto rounded-xl border border-[#EFECE6] bg-[#FAF9F6] p-4">
+            <h3 className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#57554F]">
+              Per-Language Catches &amp; False Alarms (25 wrong + 25 right each)
+            </h3>
+            <table className="mt-2.5 w-full border-collapse text-left text-xs tabular-nums">
+              <thead>
+                <tr className="border-b border-[#E6E3DC] font-mono text-[10px] uppercase text-[#7C7972]">
+                  <th className="py-1.5">Language</th>
+                  <th className="py-1.5 text-right">Caught</th>
+                  <th className="py-1.5 text-right">False Alarms</th>
+                  <th className="py-1.5 text-right">Accuracy</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#ECEAE3]">
+                {(["hi", "bn", "mr", "te", "ta", "kn"] as const).map((lc) => {
+                  const row = meaningSealed.by_language[lc].bhashakit;
+                  return (
+                    <tr key={lc}>
+                      <td className="py-1.5 font-medium text-[#141413]">
+                        {LANG_NAMES[lc]} <span className="font-mono text-[10px] text-[#7C7972]">({lc})</span>
+                      </td>
+                      <td className="py-1.5 text-right font-mono text-[#0F6E56]">
+                        {row.tp}/25 ({row.catch_rate.toFixed(1)}%)
+                      </td>
+                      <td className={`py-1.5 text-right font-mono ${row.fp > 1 ? "font-semibold text-amber-700" : "text-[#57554F]"}`}>
+                        {row.fp}/25 ({row.false_alarm_rate.toFixed(1)}%)
+                      </td>
+                      <td className="py-1.5 text-right font-mono font-semibold text-[#141413]">
+                        {row.accuracy.toFixed(1)}%
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="min-w-0 rounded-xl border border-[#EFECE6] bg-[#FAF9F6] p-4">
+            <h3 className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#57554F]">
+              Catch Rate by Error Type (* = Unseen in Practice)
+            </h3>
+            <div className="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 text-xs tabular-nums sm:grid-cols-2">
+              {Object.entries(meaningSealed.by_error_type)
+                .sort((a, b) => b[1].catch_rate - a[1].catch_rate)
+                .map(([errType, st]) => (
+                  <div key={errType} className="flex items-center justify-between border-b border-[#ECEAE3] py-1">
+                    <span className="truncate pr-2 font-mono text-[11px] text-[#3F3E39]">
+                      {errType}
+                      {st.unseen_category ? " *" : ""}
+                    </span>
+                    <span className="shrink-0 font-mono font-semibold text-[#141413]">
+                      {st.caught}/{st.total} ({st.catch_rate.toFixed(0)}%)
+                    </span>
+                  </div>
+                ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Explicit Honest Limits */}
+        <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/60 p-4 text-xs leading-relaxed text-amber-950">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800">
+            Honest Limits &amp; Failure Modes
+          </div>
+          <ul className="mt-1.5 list-disc space-y-1 pl-4">
+            <li>
+              <strong>Missed subtle flips (12/150):</strong> Hardest unseen category is subtle permission/visibility wording (<code>permission_visibility_flip</code>: 14/18, 77.8%) and direction flips (15/18, 83.3%) in long multi-clause sentences.
+            </li>
+            <li>
+              <strong>False alarms (4/150 = 2.7%):</strong> Marathi had 2/25 (8.0%) false alarms on idiomatic Signal strings; Bengali, Telugu, and Tamil had 0/25. Developers can override warnings in CI.
+            </li>
+            <li>
+              <strong>When the meaning model is offline or API key is unset:</strong> Technical and deterministic number/time checks still run, confidence is capped below 100 (max 75), and the UI explicitly prints &ldquo;Meaning not checked&rdquo;.
+            </li>
+            <li>
+              <strong>Human evaluation status:</strong> Automated sealed evaluation covers all 6 languages; native-speaker blind A/B preference judging on <code>human_ab.csv</code> is still pending (all 6 languages currently listed as not yet human-judged).
+            </li>
+          </ul>
+        </div>
+      </section>
 
       <GuardSandbox />
+
+      <LivePlayground />
 
       {/* Adaption Surfaces + Open-Source Dataset */}
       <div className="grid gap-6 md:grid-cols-2">

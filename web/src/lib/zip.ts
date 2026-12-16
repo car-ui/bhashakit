@@ -1,33 +1,25 @@
 import JSZip from "jszip";
 
-export const BHASHAKIT_CI_WORKFLOW = `name: BhashaKit i18n Check
+export const BHASHAKIT_CI_WORKFLOW = `name: BhashaKit Localization Check
 
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - 'locales/**'
 
 jobs:
   check-locales:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check Hindi localization (meaning, numbers, placeholders)
+        uses: car-ui/bhashakit@main
         with:
-          python-version: "3.12"
-      - name: Verify JSON & XML syntax + placeholder parity
-        run: |
-          python - << 'EOF'
-          import json, pathlib, re, xml.etree.ElementTree as ET
-          ph_re = re.compile(r"\\{\\{[^{}]+\\}\\}|%(?:\\d+\\$)?[-#+ 0,(]*\\d*(?:\\.\\d+)?[sdifuxX]|\\{\\s*[A-Za-z0-9_]+\\s*\\}")
-          for p in pathlib.Path(".").rglob("*.json"):
-              if "node_modules" in p.parts:
-                  continue
-              json.loads(p.read_text(encoding="utf-8"))
-          for p in pathlib.Path(".").rglob("strings.xml"):
-              ET.parse(p)
-          print("All locale JSON and Android XML files parsed cleanly.")
-          EOF
+          source: 'locales/en.json'
+          target: 'locales/hi.json'
+          lang: 'hi'
+          glossary: 'UPI,OTP'
+          adaption_api_key: \${{ secrets.ADAPTION_API_KEY }}
 `;
 
 export async function downloadLanguagePackZip(

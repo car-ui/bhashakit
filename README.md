@@ -2,23 +2,73 @@
 
 # BhashaKit
 
-### Make any web, Flutter, or Android app speak Bharat — in one click.
+### Your app told a Hindi user the payment went through. It had failed. BhashaKit stops that before it ships.
 
 [![Live Demo](https://img.shields.io/badge/Live%20App-bhashakit.vercel.app-0F6E56?style=for-the-badge)](https://bhashakit.vercel.app)
-[![Demo Video](https://img.shields.io/badge/Demo%20Video-2%3A51%20HD-C84B1F?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/Lxkr5vAKtUE)
-[![Benchmark](https://img.shields.io/badge/Peak%20chrF-73.26%20(100%25%20Safe)-141413?style=for-the-badge)](#evaluation-300-held-out-human-strings)
-[![Adaption AI](https://img.shields.io/badge/Adaption%20AI-5%20Platform%20Surfaces-0F6E56?style=for-the-badge)](#how-adaption-is-used-5-platform-surfaces)
+[![Sealed Meaning Eval](https://img.shields.io/badge/Unseen%20Catches-92.0%25%20(2.7%25%20FPR)-C84B1F?style=for-the-badge)](#sealed-unseen-meaning-evaluation-300-pairs)
+[![GitHub Action](https://img.shields.io/badge/GitHub%20Action-car--ui%2Fbhashakit%40main-141413?style=for-the-badge)](#github-action-runs-in-any-repo)
+[![Adaption AI](https://img.shields.io/badge/Adaption%20AI-%2310%20Language%20%C2%B7%205%20Surfaces-0F6E56?style=for-the-badge)](#how-adaption-is-used-5-platform-surfaces)
 [![License: MIT](https://img.shields.io/badge/License-MIT-57554F?style=for-the-badge)](LICENSE)
 
-Translate apps into **6 Indian languages** (`हिन्दी`, `বাংলা`, `मराठी`, `తెలుగు`, `தமிழ்`, `ಕನ್ನಡ`) with **zero broken placeholders**, automated Indic script/glossary/ICU checks, human-in-the-loop fuzzy Translation Memory, a native AI-agent **MCP server**, and Adaption multi-model `chrF` MBR consensus (**73.26 chrF**, **100.0%** placeholder & script safe, all 6 languages > 70 chrF).
+BhashaKit checks **semantic meaning**, **numbers & Indic digits (`५०० = 500`)**, **time units**, and **placeholders** across **6 Indian languages** (`हिन्दी`, `বাংলা`, `मराठी`, `తెలుగు`, `தமிழ்`, `ಕನ್ನಡ`) on every pull request — showing developers in plain English what their users will actually read.
 
-[Product Showcase](#product-showcase) · [Architecture](#architecture) · [5 Adaption Surfaces](#how-adaption-is-used-5-platform-surfaces) · [Benchmarks](#evaluation-300-held-out-human-strings) · [CLI & MCP](#developer-cli--mcp-server) · [API](#api-endpoints) · [Run Locally](#run-locally--verify)
+[Sealed Meaning Eval](#sealed-unseen-meaning-evaluation-300-pairs) · [GitHub Action](#github-action-runs-in-any-repo) · [Product Showcase](#product-showcase) · [Architecture](#architecture) · [5 Adaption Surfaces](#how-adaption-is-used-5-platform-surfaces) · [Benchmarks](#evaluation-300-held-out-human-strings) · [Run Locally](#run-locally--verify)
 
 </div>
 
 ---
 
-![BhashaKit Landing Page — Interactive 6-Language Localization Diff Preview](docs/screenshots/home.png)
+![BhashaKit First Screen — Live Payment Meaning Guard and Phone Preview](docs/screenshots/home.png)
+
+---
+
+## Sealed Unseen Meaning Evaluation (300 Pairs)
+
+Frozen checker evaluated **once** on 300 unseen pairs (50 per language: 25 untouched human translations + 25 English-perturbed wrong pairs across 10 error categories, including 4 unseen categories never used in practice) drawn from **Signal-Android** (`AGPL-3.0`) and **NewPipe** (`GPL-3.0`), with zero overlap against training or practice data.
+
+Reproduce every number with one command: `python ml/eval_meaning_sealed.py --report`
+
+| System | Wrong Caught (Recall) | False Alarms (FPR) | Accuracy |
+|---|---:|---:|---:|
+| Old technical checks (`run_checks` only) | 0/150 (0.0%) | 0/150 (0.0%) | 50.0% |
+| Plain `"is this translation correct?"` prompt (`deepseek-v4.1-flash-1017`) | 138/150 (92.0%) | 18/150 (12.0%) | 90.0% |
+| **BhashaKit Meaning Guard (`glm-5.2` + deterministic digits/time)** | **138/150 (92.0%)** | **4/150 (2.7%)** | **94.7%** |
+
+**Per-language breakdown (25 wrong + 25 right each):**
+Hindi `22/25` caught (`1/25` false alarm) · Bengali `24/25` (`0/25`) · Marathi `24/25` (`2/25`) · Telugu `22/25` (`0/25`) · Tamil `23/25` (`0/25`) · Kannada `23/25` (`1/25`).
+
+**Honest limits:** Subtle permission/visibility flips (`permission_visibility_flip`: 14/18, 77.8%) are hardest; Marathi had 2/25 false alarms; when `ADAPTION_API_KEY` is unset or the meaning model is unreachable, technical + deterministic number/time checks still run and confidence is capped below 100 (`Meaning not checked`). Translation scores: live default (`deepseek-v4.1-flash-1017`) scores **71.15 chrF** (offline 8-model ensemble: **73.26**; real-app gain on 125 real-app strings: **+1.5 chrF**, `65.1 → 66.6`). Native-speaker A/B preference judging on `ml/data/eval/human_ab.csv` is pending (all 6 languages currently listed as not yet human-judged).
+
+---
+
+## GitHub Action (Runs in Any Repo)
+
+Add `.github/workflows/bhashakit-check.yml` (or scaffold it via `python -m bhashakit init locales/en.json --lang hi,ta --ci`):
+
+```yaml
+name: BhashaKit Localization Check
+on:
+  pull_request:
+    paths:
+      - 'locales/**'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: car-ui/bhashakit@main
+        with:
+          source: 'locales/en.json'
+          target: 'locales/hi.json'
+          lang: 'hi'
+          glossary: 'UPI,OTP'
+          adaption_api_key: ${{ secrets.ADAPTION_API_KEY }}
+```
+
+- Marks the exact failing line in PR diffs with `::error file=...,line=...` and the plain-English `"Reads as ..."` message.
+- Uses `on: pull_request` (never `pull_request_target`).
+- Works even without `ADAPTION_API_KEY` (runs technical + deterministic number/time checks and notes that meaning was not checked).
 
 ---
 

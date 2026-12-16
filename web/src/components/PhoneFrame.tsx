@@ -7,43 +7,6 @@ import { INDIC_LANGUAGES } from "@/lib/api";
 
 type TabId = "home" | "product" | "cart" | "checkout" | "errors";
 
-const PSEUDO_FROM = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-const PSEUDO_TO = "ÀßÇÐÉƑĜĦÎĴĶŁMÑÔṔQŔŠŤÛVWXÝŽàßçðéƒĝħîĵķłmñôṕqŕšťûvwxýž";
-
-function pseudoString(src: string): string {
-  const tokens = src.split(/(\{\{[^{}]+\}\}|<[^>]+>|\$t\([^)]+\))/g);
-  let prose = 0;
-  const body = tokens
-    .map((part) => {
-      if (/^(\{\{[^{}]+\}\}|<[^>]+>|\$t\([^)]+\))$/.test(part)) return part;
-      return part
-        .split("")
-        .map((ch) => {
-          const idx = PSEUDO_FROM.indexOf(ch);
-          if (idx >= 0) {
-            prose += 1;
-            return PSEUDO_TO[idx];
-          }
-          return ch;
-        })
-        .join("");
-    })
-    .join("");
-  const pad = "~".repeat(Math.max(1, Math.round(prose * 0.35)));
-  return `[!! ${body} ${pad} !!]`;
-}
-
-function pseudoTree(node: unknown): unknown {
-  if (typeof node === "string") return pseudoString(node);
-  if (Array.isArray(node)) return node.map(pseudoTree);
-  if (node && typeof node === "object") {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(node)) out[k] = pseudoTree(v);
-    return out;
-  }
-  return node;
-}
-
 function createLocalI18n(resources: Record<string, { translation: Record<string, unknown> }>): I18nInstance {
   const inst = i18next.createInstance();
   inst.use(initReactI18next).init({
@@ -70,7 +33,7 @@ function CartlyScreens({
 }) {
   const { t } = useTranslation();
   const inr = (amount: number) =>
-    new Intl.NumberFormat(activeLang === "en" || activeLang === "pseudo" ? "en-IN" : `${activeLang}-IN`, {
+    new Intl.NumberFormat(activeLang === "en" ? "en-IN" : `${activeLang}-IN`, {
       style: "currency",
       currency: "INR",
       maximumFractionDigits: 0,
@@ -326,16 +289,13 @@ export function PhoneFrame({
   const [activeTab, setActiveTab] = useState<TabId>("home");
   const [highlightEnabled, setHighlightEnabled] = useState<boolean>(false);
 
-  const availableLangs = ["en", ...Object.keys(translatedLocales), ...(enJson ? ["pseudo"] : [])];
+  const availableLangs = ["en", ...Object.keys(translatedLocales)];
   const safeLang = availableLangs.includes(activeLang) ? activeLang : "en";
 
   const i18nInst = useMemo(() => {
     const resources: Record<string, { translation: Record<string, unknown> }> = {
       en: { translation: enJson || {} },
     };
-    if (enJson) {
-      resources.pseudo = { translation: pseudoTree(enJson) as Record<string, unknown> };
-    }
     for (const [code, data] of Object.entries(translatedLocales)) {
       resources[code] = { translation: data };
     }
@@ -349,7 +309,7 @@ export function PhoneFrame({
   }, [i18nInst, safeLang]);
 
   return (
-    <div className="rounded-2xl border border-[#E6E3DC] bg-white p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+    <div className="min-w-0 rounded-2xl border border-[#E6E3DC] bg-white p-3.5 shadow-[0_1px_2px_rgba(20,20,19,0.03)] sm:p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#ECEAE3] pb-3.5">
         <div className="flex flex-wrap gap-1.5">
           {availableLangs.map((code) => {
@@ -357,11 +317,9 @@ export function PhoneFrame({
             const label =
               code === "en"
                 ? "English"
-                : code === "pseudo"
-                  ? "Pseudo-L10n (+35%)"
-                  : meta
-                    ? `${meta.name} (${meta.native})`
-                    : code;
+                : meta
+                  ? `${meta.name} (${meta.native})`
+                  : code;
             return (
               <button
                 key={code}
@@ -390,8 +348,8 @@ export function PhoneFrame({
         </label>
       </div>
 
-      <div className="rounded-xl bg-[#F4F2EC] bg-architectural-grid py-5">
-        <div className="mx-auto w-full max-w-[350px] overflow-hidden rounded-[32px] border-[7px] border-[#181816] bg-[#181816] shadow-[0_18px_40px_rgba(20,20,19,0.18)] xl:max-w-[380px]">
+      <div className="rounded-xl bg-[#F4F2EC] bg-architectural-grid px-2 py-4 sm:px-4 sm:py-5">
+        <div className="mx-auto w-full max-w-[330px] overflow-hidden rounded-[28px] border-[6px] border-[#181816] bg-[#181816] shadow-[0_18px_40px_rgba(20,20,19,0.18)] sm:max-w-[360px] xl:max-w-[380px]">
           {/* Status bar */}
           <div className="flex items-center justify-between bg-[#0F4C3A] px-5 pb-1 pt-2 font-mono text-[10px] text-white/85">
             <span>9:41</span>
