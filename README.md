@@ -7,7 +7,7 @@
 [![Live Demo](https://img.shields.io/badge/Live%20App-bhashakit.vercel.app-0F6E56?style=for-the-badge)](https://bhashakit.vercel.app)
 [![Sealed Meaning Eval](https://img.shields.io/badge/Unseen%20Catches-92.0%25%20(2.7%25%20FPR)-C84B1F?style=for-the-badge)](#sealed-unseen-meaning-evaluation-300-pairs)
 [![GitHub Action](https://img.shields.io/badge/GitHub%20Action-car--ui%2Fbhashakit%40main-141413?style=for-the-badge)](#github-action-runs-in-any-repo)
-[![Adaption AI](https://img.shields.io/badge/Adaption%20AI-%2310%20Language%20%C2%B7%205%20Surfaces-0F6E56?style=for-the-badge)](#how-adaption-is-used-5-platform-surfaces)
+[![Adaption AI](https://img.shields.io/badge/Adaption%20AI-%2313%20Language%20%C2%B7%205%20Surfaces-0F6E56?style=for-the-badge)](#how-adaption-is-used-5-platform-surfaces)
 [![License: MIT](https://img.shields.io/badge/License-MIT-57554F?style=for-the-badge)](LICENSE)
 
 BhashaKit checks **semantic meaning**, **numbers & Indic digits (`५०० = 500`)**, **time units**, and **placeholders** across **6 Indian languages** (`हिन्दी`, `বাংলা`, `मराठी`, `తెలుగు`, `தமிழ்`, `ಕನ್ನಡ`) on every pull request — showing developers in plain English what their users will actually read.
@@ -37,7 +37,7 @@ Reproduce every number with one command: `python ml/eval_meaning_sealed.py --rep
 **Per-language breakdown (25 wrong + 25 right each):**
 Hindi `22/25` caught (`1/25` false alarm) · Bengali `24/25` (`0/25`) · Marathi `24/25` (`2/25`) · Telugu `22/25` (`0/25`) · Tamil `23/25` (`0/25`) · Kannada `23/25` (`1/25`).
 
-**Honest limits:** Subtle permission/visibility flips (`permission_visibility_flip`: 14/18, 77.8%) are hardest; Marathi had 2/25 false alarms; when `ADAPTION_API_KEY` is unset or the meaning model is unreachable, technical + deterministic number/time checks still run and confidence is capped below 100 (`Meaning not checked`). Translation scores: live default (`deepseek-v4.1-flash-1017`) scores **71.15 chrF** (offline 8-model ensemble: **73.26**; real-app gain on 125 real-app strings: **+1.5 chrF**, `65.1 → 66.6`). Native-speaker A/B preference judging on `ml/data/eval/human_ab.csv` is pending (all 6 languages currently listed as not yet human-judged).
+**Honest limits:** Subtle permission/visibility flips (`permission_visibility_flip`: 14/18, 77.8%) are hardest; Marathi had 2/25 false alarms; when `ADAPTION_API_KEY` is unset or the meaning model is unreachable, technical + deterministic number/time checks still run and confidence is capped below 100 (`Meaning not checked`). Translation scores: live default (`deepseek-v4.1-flash-1017`) scores **71.15 chrF** (offline 8-model ensemble: **73.26**; real-app gain on 125 real-app strings: **+1.5 chrF**, `65.1 → 66.6`). Blind native-speaker A/B judging (`ml/data/eval/human_ab.csv`) is completed for **Hindi & Telugu** (**5 wins, 4 ties, 1 loss** — **83.3%** non-tie win rate; Signal-Android's Telugu bug confirmed by a native Telugu speaker), with Bengali, Marathi, Tamil, and Kannada still listed honestly as not yet human-judged.
 
 ---
 
@@ -153,7 +153,7 @@ flowchart LR
 |---|---|---|---|
 | **1** | **Hosted Multi-Model MBR** (`client.chat.completions`) | Parallel inference across `deepseek-v4-flash`, `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash-1017` (`198 ms` p50), and `qwen-SEA-LION-v5-397b-a17b-plus` ranked via character/word `chrF` MBR. | **72.68 chrF** live 5-model MBR · **73.26 chrF** hybrid 8-model MBR (**100.0%** safe) |
 | **2** | **Dual Adaptive Stacks** (`client.responses`) | Two active stacks with `agentic_memory=True` & `self_improvement=True`: `stack/bhashakit-indic-ui` (`86c5a842`, `deepseek-v4.1-flash-1017` translator) + `stack/bhashakit-meaning-guard` (`81a9f63a`, cross-family `glm-5.2` semantic verifier toggleable live in `/model#guard-sandbox`). | **68.94 chrF** (`71.99` bn) + live agentic-memory meaning guard & `/api/metrics` telemetry |
-| **3** | **AutoScientist LoRA (`v1–v4`)** | Three translation LoRAs (`v1` `Qwen3.5-4B` `45b65f2e` **64.06% win**, `v2` `9B` `75aba836`, `v3` `35B-A3B` `31111113`) + `v4` (`43e19814`, `Qwen3.5-4B` trained on 2,400 zero-leakage Semantic Meaning Guard pairs). | **#10 global** in Adaption `Language` · **+12.7 chrF** on 4B (`43.74 → 56.41`, **62.93** w/ BM25) |
+| **3** | **AutoScientist LoRA (`v1–v5`)** | 4 completed LoRAs (`v1` `Qwen3.5-4B` `45b65f2e` **64.06% win**, `v2` `9B` `75aba836` **54.5% Domain Win**, `v3` `35B-A3B` `31111113`, `v4` `4B` Meaning Guard ablation `43e19814` `40.74%`) + `v5` (`7e63c33a`, `NVIDIA-Nemotron-3-Super-120B-A12B-BF16`). | **#13 global** in Adaption `Language` · **+12.7 chrF** on 4B (`43.74 → 56.41`, **62.93** w/ BM25) |
 | **4** | **Adaptive Data + 2 Retrieval Indexes** (`client.datasets`) | Audited 1k sample (`3ef11f8a`, `C 5.0 → B 8.1`); indexed both the 29.2k UI corpus (`c5ace86b`) and the 2.4k zero-leakage Meaning Guard corpus (`23c06cbc`). | Caught `104/1,000` unvalidated placeholder breaks & powers hybrid retrieval |
 | **5** | **2 Custom Domain Eval Judges** (`client.datasets.custom_evals`) | Registered `bhashakit-indic-ui-placeholder-script-eval` (`22928f1f`, 100 rows) + `bhashakit-semantic-meaning-faithfulness-eval` (`a043de2c`, semantic polarity & numeric faithfulness judge on `3ef11f8a`). | Independently grades placeholder integrity, literal back-translation, and polarity/numeric faithfulness |
 

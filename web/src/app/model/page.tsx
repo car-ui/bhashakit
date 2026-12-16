@@ -279,7 +279,7 @@ export default function ModelPage() {
               <strong>When the meaning model is offline or API key is unset:</strong> Technical and deterministic number/time checks still run, confidence is capped below 100 (max 75), and the UI explicitly prints &ldquo;Meaning not checked&rdquo;.
             </li>
             <li>
-              <strong>Human evaluation status:</strong> Automated sealed evaluation covers all 6 languages; native-speaker blind A/B preference judging on <code>human_ab.csv</code> is still pending (all 6 languages currently listed as not yet human-judged).
+              <strong>Human evaluation status:</strong> Blind native-speaker A/B judging completed on <code>hi</code> &amp; <code>te</code> in <code>ml/data/eval/human_ab.csv</code> (<strong>5 wins, 4 ties, 1 loss</strong> — <strong>83.3%</strong> non-tie win rate for BhashaKit; Hindi 3-2-0, Telugu 2-2-1). Signal-Android&apos;s Telugu reversal bug confirmed by a native Telugu speaker. Remaining 4 languages (<code>bn</code>, <code>mr</code>, <code>ta</code>, <code>kn</code>) are not yet human-judged.
             </li>
           </ul>
         </div>
@@ -424,7 +424,7 @@ export default function ModelPage() {
               <code className="rounded bg-white px-1">stack/bhashakit-indic-ui</code> (translation) +{" "}
               <code className="rounded bg-white px-1">stack/bhashakit-meaning-guard</code> (<code className="text-[#141413]">glm-5.2</code>,{" "}
               <code>agentic_memory=True</code>, <code>self_improvement=True</code> — toggleable live in the Guard Sandbox above).
-              Trained <strong className="text-[#141413]">AutoScientist v4</strong> (<code>43e19814</code>, Qwen3.5-4B) on 2,400 zero-leakage Meaning Guard pairs (<code>23c06cbc</code>) with Retrieval Index &amp; Semantic Faithfulness Custom Eval Judge (<code>a043de2c</code>).
+              Completed <strong className="text-[#141413]">AutoScientist v4</strong> (<code>43e19814</code>, Qwen3.5-4B, <code>40.74%</code> win-rate ablation on 2,400 zero-leakage Meaning Guard pairs <code>23c06cbc</code> — validating why production keeps cross-family <code>glm-5.2</code>), Retrieval Index #2, Custom Eval Judge #2 (<code>a043de2c</code>, <code>9.74 → 9.62</code>), and launched <strong className="text-[#141413]">AutoScientist v5</strong> (<code>7e63c33a</code>, <code>NVIDIA-Nemotron-3-Super-120B-A12B-BF16</code>).
             </div>
           </div>
 
