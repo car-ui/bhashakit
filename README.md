@@ -93,23 +93,23 @@ jobs:
   <tr>
     <td width="50%" valign="top">
       <strong>1. Interactive Sample App &amp; Live GitHub PR (<code>/demo</code>)</strong><br />
-      Localize 82 Cartly UI strings, preview Tamil/Hindi UPI checkout &amp; <code>+35%</code> Pseudo-L10n overflow, and open a real PR on <a href="https://github.com/car-ui/bhashakit-demo-shop">car-ui/bhashakit-demo-shop</a>.
+      Stream 5 critical UPI checkout strings live with plain-English <em>Reads as</em> checks, load the 82-string saved preview, and open a verified PR on <a href="https://github.com/car-ui/bhashakit-demo-shop">car-ui/bhashakit-demo-shop</a>.
       <br /><br />
       <img src="docs/screenshots/demo-localized.png" alt="Cartly Sample App Localized in Tamil with Open PR" />
     </td>
     <td width="50%" valign="top">
-      <strong>2. Localization Workbench &amp; JSX Scanner (<code>/translate</code>)</strong><br />
-      Paste a GitHub repo, upload JSON, Flutter <code>.arb</code>, Android XML, or XLIFF 1.2, or scan raw React JSX/TSX with Pre-flight Audit &amp; 5-Model MBR consensus.
+      <strong>2. PR Auditor, Locale Pair Audit &amp; Translate Workbench (<code>/translate</code>)</strong><br />
+      Audit any public GitHub PR or uploaded English+Indic pair with <strong>SARIF 2.1.0</strong>, Markdown &amp; verified fixed-file export, or translate JSON, Flutter <code>.arb</code>, Android XML, XLIFF, and JSX/TSX.
       <br /><br />
-      <img src="docs/screenshots/translate.png" alt="Translate Repo Workbench — 4 Formats and JSX Scanner" />
+      <img src="docs/screenshots/translate.png" alt="Translate Repo Workbench — PR Audit, Locale Pair Audit, and 4 Formats" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>3. Try to Break the Guard + Live Auto-Fix (<code>/model#guard-sandbox</code>)</strong><br />
-      Wired directly to Python <code>POST /api/check</code>. Trigger broken placeholders, Hinglish leaks, or ICU errors — then click <em>Auto-Fix with Adaption AI</em> to repair live.
+      <strong>3. Try to Break the Guard + Adaptive Stack Toggle (<code>/model#guard-sandbox</code>)</strong><br />
+      Wired directly to Python <code>POST /api/check</code>. Test reversed meanings, amount swaps, prompt injections, offline degradation, or toggle live <code>stack/bhashakit-meaning-guard</code> — then click <em>Auto-Fix with Adaption AI</em>.
       <br /><br />
-      <img src="docs/screenshots/guard-sandbox.png" alt="Try to Break the Guard — Deterministic i18n Safety Trace" />
+      <img src="docs/screenshots/guard-sandbox.png" alt="Try to Break the Guard — Semantic and Deterministic Safety Trace" />
     </td>
     <td width="50%" valign="top">
       <strong>4. 21-System Benchmarks &amp; Per-Language Heatmap (<code>/model</code>)</strong><br />
@@ -127,10 +127,10 @@ jobs:
 | Area | What BhashaKit Ships |
 |---|---|
 | **Formats & Extraction** | `i18next` / `next-intl` ICU JSON, **Flutter `.arb`** (`@key.description` context), Android `strings.xml`, XLIFF 1.2, and hardcoded **JSX/TSX code scanner** (`scan-code` + `/api/scan-code`). |
-| **Deterministic Guardrails** | Masks `{{var}}`, `%1$s`, `<xliff:g>`, HTML tags, URLs, and newlines; verifies placeholder multisets, Indic Unicode script (`≥ 60%`), locked glossary (`UPI`, `OTP`), ICU plural syntax, and UI length bounds (`POST /api/check`). |
-| **Translation Quality** | 30,149-pair hybrid BM25 few-shot index + human-in-the-loop fuzzy SQLite/Postgres TM + **Adaption multi-model `chrF` MBR consensus** (**73.26 chrF**, **100.0%** placeholder & script safe). |
-| **Developer Workflows** | 8-command CLI (`audit`, `translate --consensus`, `check`, `init --ci`, diff-aware `sync`, `scan-code`, `pseudoloc`, `doctor`), stdio **MCP Server**, Docker Compose, and one-click GitHub PRs. |
-| **Guided UX & Observability** | Floating **`Guide (0/4)`** walkthrough drawer, dynamic `Step 1/2/3` workspace coaching, `+35%` Pseudo-L10n stress tester, `/api/metrics`, `X-Request-Id` tracing, and thread-safe rate & budget guards. |
+| **Semantic & Deterministic Guards** | Cross-family Adaption verifier (`glm-5.2` / `stack/bhashakit-meaning-guard`) showing plain-English *"Your user reads"* + deterministic Indic digits (`५०० = 500`), currency, 6-language time units, placeholders (`{{var}}`, `%1$s`, `<xliff:g>`), ICU syntax, script (`≥ 60%`), and glossary lock (`POST /api/check`). |
+| **Translation Quality & Postgres TM** | 30,149-pair hybrid BM25 few-shot index + meaning-gated **Managed PostgreSQL** fuzzy TM (saves only after semantic verification passes) + **Adaption multi-model `chrF` MBR consensus** (**73.26 chrF**, **100.0%** placeholder & script safe). |
+| **CI, PR Audit & Security Reports** | Zero-warning Node-24 **GitHub Action** (`uses: car-ui/bhashakit@main`) with line annotations, Job Summary + `Verified Fix` column, **SARIF 2.1.0** export, live **Audit Pull Request** & **Audit Locale Pair** workbench, 8-command CLI, and stdio **MCP Server**. |
+| **Editorial UX & Observability** | Claude-style editorial landing page (Newsreader serif + live Hindi/Telugu bug hero + browser Indic TTS `Listen`), live `/api/metrics` Adaption telemetry, `X-Request-Id` tracing, token-protected `/api/tm/feedback`, and server-verified `/api/pr`. |
 
 ---
 
@@ -138,11 +138,11 @@ jobs:
 
 ```mermaid
 flowchart LR
-  A["GitHub Repo / Upload / Paste / Raw JSX-TSX"] --> B["Extractors (JSON · ARB · XML · XLIFF · JSX)<br/>+ Pre-flight Audit"]
-  B --> C["Mask Placeholders + 30k BM25 Few-Shot<br/>+ Exact & Fuzzy TM"]
-  C --> D["Adaption AI Inference<br/>Single · 5/8-Model chrF MBR · Adaptive Stack"]
-  D --> E["Deterministic Guardrails (checks.py)<br/>+ Batched Auto-Fix & Safe Fallback"]
-  E --> F["Live Preview (+35% Pseudo-L10n)<br/>GitHub PR · .zip + REPORT.md · CLI · MCP"]
+  A["GitHub PR / Uploaded Pair / Repo / JSX-TSX"] --> B["Extractors (JSON · ARB · XML · XLIFF · JSX)<br/>+ Pre-flight Audit"]
+  B --> C["Mask Placeholders + 30k BM25 Few-Shot<br/>+ Meaning-Gated Postgres TM"]
+  C --> D["Adaption AI Translation<br/>deepseek-v4.1-flash · 5-Model MBR · Adaptive Stack"]
+  D --> E["Cross-Family Meaning Guard (glm-5.2 / Stack)<br/>+ Deterministic Digits, Time & Placeholder Checks"]
+  E --> F["GitHub Action Annotations · SARIF 2.1.0 · Verified Fix<br/>Live Phone Preview · .zip + REPORT.md · CLI · MCP"]
 ```
 
 ---
@@ -217,10 +217,10 @@ Run from `api/` via `python -m bhashakit` (auto-loads `.env` via `python-dotenv`
 ```bash
 cd api
 
-# Pre-flight audit, translation (fast or 5-model MBR), and deterministic verification
+# Pre-flight audit, translation (fast or 5-model MBR), and semantic + SARIF verification
 python -m bhashakit audit ../web/public/sample/en.json --strict
 python -m bhashakit translate ../web/public/sample/en.json --lang hi,ta,kn --out ./out --consensus
-python -m bhashakit check ../web/public/sample/en.json ./out/hi.json --lang hi
+python -m bhashakit check ../web/public/sample/en.json ./out/hi.json --lang hi --suggest-fixes --sarif out/bhashakit.sarif
 
 # Incremental lockfile sync, JSX scanner, +35% Pseudo-L10n, environment check & MCP server
 python -m bhashakit init ../web/public/sample/en.json --lang hi,ta,kn --out ./out --consensus --ci
@@ -257,14 +257,14 @@ Live OpenAPI Swagger docs: [`https://bhashakit-api.onrender.com/docs`](https://b
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| `GET` | `/api/health` · `/api/metrics` | Health status, uptime, request/consensus counters, TM & budget snapshot |
+| `GET` | `/api/health` · `/api/metrics` | Health + Postgres status, uptime, request counters, TM, budget & live **Adaption telemetry** |
 | `GET` | `/api/languages` · `/api/sample` | Indic language metadata & bundled Cartly sample `en.json` |
 | `POST` | `/api/extract` · `/api/scan-code` | Parse JSON / Flutter `.arb` / Android XML / XLIFF + Pre-flight Audit, or scan JSX/TSX |
 | `POST` | `/api/repo/scan` · `/api/repo/extract` | Discover & extract locale files from any public GitHub repository |
-| `POST` | `/api/translate` · `/api/check` | Translate (single model or `consensus: true` 5-model MBR) & run deterministic + semantic meaning checks |
+| `POST` | `/api/translate` · `/api/check` | Translate (single model or `consensus: true` 5-model MBR) & run semantic + deterministic checks (supports `use_adaptive_stack: true`) |
 | `POST` | `/api/check-pr` · `/api/check-pair` | Audit any public GitHub PR or uploaded English+Indic locale pair; export **SARIF 2.1.0**, Markdown, and verified fixed target files |
-| `POST` | `/api/build` · `/api/pr` | Rebuild target locale files + `REPORT.md`, or open a live PR on [`car-ui/bhashakit-demo-shop`](https://github.com/car-ui/bhashakit-demo-shop) |
-| `GET` / `POST` | `/api/tm/stats` · `/api/tm/feedback` | Inspect Translation Memory and persist verified human-in-the-loop edits |
+| `POST` | `/api/build` · `/api/pr` | Rebuild target locale files + `REPORT.md`, or open a server-verified PR on [`car-ui/bhashakit-demo-shop`](https://github.com/car-ui/bhashakit-demo-shop) |
+| `GET` / `POST` | `/api/tm/stats` · `/api/tm/feedback` | Inspect Managed Postgres TM and persist verified edits (token-protected & meaning-gated) |
 
 ---
 
@@ -272,11 +272,13 @@ Live OpenAPI Swagger docs: [`https://bhashakit-api.onrender.com/docs`](https://b
 
 ```text
 bhashakit/
-├── api/                  # FastAPI backend (14 endpoints), extractors/builders (JSON/ARB/XML/XLIFF),
-│                         # mask, checks, 30k BM25 fewshot, MBR consensus, fuzzy TM, CLI, MCP server, 49 pytest tests
-├── web/                  # Next.js 16 (App Router, TS, Tailwind), editorial UI, JudgeGuide, GuardSandbox,
-│                         # LivePlayground, PhoneFrame (+35% Pseudo-L10n), eval.json (21 systems), 5 Playwright E2E
-├── ml/                   # Adaption SDK scripts, AutoScientist configs, 300-row eval & prediction logs
+├── action.yml            # Standalone Node-24 GitHub Action (car-ui/bhashakit@main)
+├── api/                  # FastAPI backend (16 endpoints), meaning.py, pr_audit.py (PR/pair/SARIF),
+│                         # extractors/builders (JSON/ARB/XML/XLIFF), 30k BM25, Postgres TM, CLI, MCP, 65 pytest tests
+├── web/                  # Next.js 16 (App Router, TS, Tailwind), editorial landing page, HeroMeaningCheck,
+│                         # PRAuditPanel, PairAuditPanel, GuardSandbox, eval + sealed JSON, 6 Playwright E2E
+├── ml/                   # Adaption SDK scripts, AutoScientist v1–v5, 300-pair sealed meaning eval & human_ab.csv
+├── scripts/smoke_prod.py # 12-check live production verifier (Render + Postgres + Vercel + SARIF)
 ├── docs/screenshots/     # 2× retina screenshots embedded in README
 ├── demo-repo-template/   # Seed storefront pushed to car-ui/bhashakit-demo-shop for live PRs
 ├── docker-compose.yml    # One-command full-stack container setup
@@ -302,7 +304,9 @@ cd ../web && pnpm install && pnpm dev
 # Automated Verification Suite
 cd api && FAKE_LLM=1 pytest -v                                        # 65 pytest tests
 cd ../web && pnpm lint && pnpm build                                  # 0 errors, 8 static routes
-BASE_URL=http://127.0.0.1:3000 pnpm exec playwright test --reporter=list  # 5 E2E tests (1280px & 390px)
+BASE_URL=http://127.0.0.1:3000 pnpm exec playwright test --reporter=list  # 6 E2E tests (1366px, 1920px & 390px)
+python scripts/smoke_prod.py                                          # 12 live production checks
+python ml/eval_meaning_sealed.py --report                             # Reproduce 300-pair unseen meaning benchmark
 ```
 
 ---
