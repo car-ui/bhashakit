@@ -1,4 +1,5 @@
 import evalData from "@/data/eval.json";
+import meaningBtSimilarity from "@/data/meaning_bt_similarity_results.json";
 import meaningPlainGlm from "@/data/meaning_plain_glm_results.json";
 import meaningSealed from "@/data/meaning_sealed_results.json";
 import { LivePlayground } from "@/components/LivePlayground";
@@ -176,6 +177,16 @@ export default function ModelPage() {
                 <td className="py-2.5 pr-4 text-right font-mono">{oldOverall.tp}/150 ({oldOverall.catch_rate.toFixed(1)}%)</td>
                 <td className="py-2.5 pr-4 text-right font-mono">{oldOverall.fp}/150 ({oldOverall.false_alarm_rate.toFixed(1)}%)</td>
                 <td className="py-2.5 text-right font-mono">{oldOverall.accuracy.toFixed(1)}%</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-[#57554F]">
+                  Back-translation + chrF similarity (<code>{meaningBtSimilarity.model}</code>, chrF &lt; {meaningBtSimilarity.best_threshold})
+                </td>
+                <td className="py-2.5 pr-4 text-right font-mono">{meaningBtSimilarity.best.tp}/150 ({meaningBtSimilarity.best.catch_rate.toFixed(1)}%)</td>
+                <td className="py-2.5 pr-4 text-right font-mono font-semibold text-rose-700">
+                  {meaningBtSimilarity.best.fp}/150 ({meaningBtSimilarity.best.false_alarm_rate.toFixed(1)}%)
+                </td>
+                <td className="py-2.5 text-right font-mono">{meaningBtSimilarity.best.accuracy.toFixed(1)}%</td>
               </tr>
               <tr>
                 <td className="py-2.5 pr-4 font-medium text-[#57554F]">

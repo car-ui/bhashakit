@@ -16,6 +16,7 @@ from .glossary import normalize_glossary
 from .mask import mask
 from .meaning import check_meaning_batch, meaning_to_check
 from .pipeline import translate_batch, translate_batch_consensus
+from .pr_audit import audit_locale_pair
 from .scan_jsx import scan_jsx_source
 from .tm import get_tm_stats
 from .units import Unit
@@ -95,6 +96,22 @@ TOOLS: list[dict[str, Any]] = [
         "description": "Return BhashaKit Translation Memory cache entry counts by language.",
         "inputSchema": {"type": "object", "properties": {}},
     },
+    {
+        "name": "bhashakit_audit_pair",
+        "description": "Audit an English source locale file against a translated Indic file; returns plain-English 'Reads as' explanations, SARIF 2.1.0, Markdown report, and a verified patched target file.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "source_filename": {"type": "string", "description": "e.g. en.json or res/values/strings.xml"},
+                "source_content": {"type": "string"},
+                "target_filename": {"type": "string", "description": "e.g. hi.json or res/values-hi/strings.xml"},
+                "target_content": {"type": "string"},
+                "lang": {"type": "string", "enum": ["hi", "bn", "mr", "te", "ta", "kn"]},
+                "glossary": {"type": "array", "items": {"type": "string"}},
+            },
+            "required": ["source_filename", "source_content", "target_filename", "target_content", "lang"],
+        },
+    },
 ]
 
 
@@ -146,6 +163,18 @@ def _call_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
 
     if name == "bhashakit_tm_stats":
         return get_tm_stats()
+
+    if name == "bhashakit_audit_pair":
+        return audit_locale_pair(
+            source_filename=args["source_filename"],
+            source_content=args["source_content"],
+            target_filename=args["target_filename"],
+            target_content=args["target_content"],
+            lang=args["lang"],
+            glossary=args.get("glossary"),
+            suggest_fixes=True,
+            check_meaning=True,
+        )
 
     raise ValueError(f"Unknown tool: {name}")
 

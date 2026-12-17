@@ -247,7 +247,10 @@ def cmd_check(args: argparse.Namespace) -> int:
         })
 
     # Optional: generate and independently re-verify replacement fixes for blocked keys
-    if getattr(args, "suggest_fixes", False) and failures > 0:
+    write_fixed_opt = getattr(args, "write_fixed", "")
+    want_fixes = bool(getattr(args, "suggest_fixes", False) or write_fixed_opt)
+    verified_fix_map: dict[str, str] = {}
+    if want_fixes and failures > 0:
         blocked_units = [u for u in src_units if any(r["key"] == u.key and r["status"] == "BLOCKED" for r in summary_rows)][:5]
         if blocked_units:
             try:
@@ -264,6 +267,8 @@ def cmd_check(args: argparse.Namespace) -> int:
                         m_fix = item.get("meaning") or {}
                         verified = bool(m_fix.get("checked") and m_fix.get("verdict") == "same")
                         fix_map[item["key"]] = (item["translation"], verified)
+                        if verified:
+                            verified_fix_map[item["key"]] = item["translation"]
                 for r in summary_rows:
                     if r["key"] in fix_map:
                         fix_txt, verified = fix_map[r["key"]]
@@ -276,6 +281,19 @@ def cmd_check(args: argparse.Namespace) -> int:
                         sf["suggested_fix"], sf["suggested_fix_verified"] = fix_map[sf["key"]]
             except Exception as exc:
                 print(f"  [note] Fix suggestion skipped ({type(exc).__name__}: {exc})")
+
+    if write_fixed_opt and verified_fix_map:
+        fmt_s, raw_s, _u, _w = _extract_file(src_path)
+        patched_map = dict(tgt_map)
+        patched_map.update(verified_fix_map)
+        dest_fixed = (
+            tgt_path.with_name(f"{tgt_path.stem}.fixed{tgt_path.suffix}")
+            if write_fixed_opt == "AUTO"
+            else Path(write_fixed_opt)
+        )
+        dest_fixed.parent.mkdir(parents=True, exist_ok=True)
+        dest_fixed.write_text(_build_output(fmt_s, raw_s, patched_map, args.lang), encoding="utf-8")
+        print(f"  [wrote-fixed] {dest_fixed} ({len(verified_fix_map)} verified fix(es))")
 
     # Write rich Markdown report directly to GitHub Actions Job Summary when available
     step_summary_path = os.getenv("GITHUB_STEP_SUMMARY", "").strip()
@@ -570,6 +588,7 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--github-annotations", action="store_true", help="Emit ::error file=...,line=... annotations for GitHub Actions")
     p_check.add_argument("--sarif", default="", help="Optional path to write SARIF 2.1.0 report for GitHub Code Scanning")
     p_check.add_argument("--suggest-fixes", action="store_true", help="Generate and re-verify replacement translations for blocked keys")
+    p_check.add_argument("--write-fixed", nargs="?", const="AUTO", default="", help="Write a patched target file containing only meaning-verified fixes (defaults to <target>.fixed.<ext>)")
     p_check.set_defaults(func=cmd_check)
 
     p_tr = sub.add_parser("translate", help="Translate a locale file into Indic languages")

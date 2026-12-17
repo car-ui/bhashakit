@@ -43,11 +43,12 @@ Every placeholder, glossary term, and Devanagari script check passes at `100%`, 
 - **Why English-only perturbation:** Keeping the authentic human Indic translation completely untouched guarantees zero synthetic Indic artifacts and avoids artificially easy detection.
 - **Single-shot freeze:** The checker (`api/bhashakit/meaning.py`) was frozen after passing the 60-pair practice gate (`30/30` caught, `0/30` false alarms) and evaluated **once** on `ml/data/eval/meaning_sealed.jsonl`. We never tuned prompts against the sealed set.
 
-### Results (`ml/data/eval/meaning_sealed_results.json` & `meaning_plain_glm_results.json`)
+### Results (`ml/data/eval/meaning_sealed_results.json`, `meaning_bt_similarity_results.json`, & `meaning_plain_glm_results.json`)
 
 | System | Wrong Caught (Recall) | False Alarms (FPR) | Accuracy | Unchecked |
 |---|---:|---:|---:|---:|
 | Old technical checks (`run_checks` only) | 0/150 (0.0%) | 0/150 (0.0%) | 50.0% | 0 |
+| Back-translation + `chrF` similarity (`glm-5.2`, `<70`, `ml/eval_backtranslation_similarity.py`) | 92/150 (61.3%) | 54/150 (36.0%) | 62.7% | 0 |
 | Plain `"is this translation correct?"` prompt (`deepseek-v4.1-flash-1017`) | 138/150 (92.0%) | 18/150 (12.0%) | 90.0% | 0 |
 | Plain prompt control on same model (`glm-5.2`, `ml/eval_plain_prompt_same_model.py`) | **143/150 (95.3%)** | 5/150 (3.3%) | **96.0%** | 0 |
 | **BhashaKit Meaning Guard (`glm-5.2` + deterministic digits/time)** | 138/150 (92.0%) | **4/150 (2.7%)** | 94.7% | 0 |

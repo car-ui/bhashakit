@@ -39,11 +39,12 @@ A bare LLM prompt can classify a single pair, too — what BhashaKit builds on t
 
 Frozen checker evaluated **once** on 300 unseen pairs (50 per language: **25 untouched real human translations** + **25 wrong pairs made by deterministic English-only perturbations** of negation, numbers, currency, time, and roles across 10 error categories, including 4 unseen categories) drawn from **Signal-Android** (`AGPL-3.0`) and **NewPipe** (`GPL-3.0`), with zero overlap against training or practice data.
 
-Reproduce every number: `python ml/eval_meaning_sealed.py --report` · Control script: `python ml/eval_plain_prompt_same_model.py`
+Reproduce every number: `python ml/eval_meaning_sealed.py --report` · Back-translation similarity: `python ml/eval_backtranslation_similarity.py` · Same-model control: `python ml/eval_plain_prompt_same_model.py`
 
 | System | Wrong Caught (Recall) | False Alarms (FPR) | Accuracy |
 |---|---:|---:|---:|
 | Old technical checks (`run_checks` only) | 0/150 (0.0%) | 0/150 (0.0%) | 50.0% |
+| Back-translation + `chrF` similarity (`glm-5.2`, `<70`) | 92/150 (61.3%) | 54/150 (36.0%) | 62.7% |
 | Plain `"is this translation correct?"` prompt (`deepseek-v4.1-flash-1017`) | 138/150 (92.0%) | 18/150 (12.0%) | 90.0% |
 | Plain prompt control on **same model** (`glm-5.2`) | **143/150 (95.3%)** | 5/150 (3.3%) | **96.0%** |
 | **BhashaKit Meaning Guard (`glm-5.2` + deterministic digits/time)** | 138/150 (92.0%) | **4/150 (2.7%)** | 94.7% |
@@ -51,7 +52,7 @@ Reproduce every number: `python ml/eval_meaning_sealed.py --report` · Control s
 **Per-language breakdown (25 wrong + 25 right each):**
 Hindi `22/25` caught (`1/25` false alarm) · Bengali `24/25` (`0/25`) · Marathi `24/25` (`2/25`) · Telugu `22/25` (`0/25`) · Tamil `23/25` (`0/25`) · Kannada `23/25` (`1/25`).
 
-**Statistical & honest reading (`ml/stats_meaning_sealed.py`):** Recall matches the plain DeepSeek prompt (`92.0%`, 95% CI `86.5–95.4`), while false alarms drop from `12.0%` (`7.7–18.2%`) to `2.7%` (`1.0–6.7%`, `p = 0.003`). However, on the **same model (`glm-5.2`)**, a plain prompt scores `96.0%` (`3.3%` FPR) vs BhashaKit `94.7%` (`2.7%` FPR) — statistically indistinguishable — so we **do not claim a pipeline accuracy win over a `glm-5.2` prompt** on this set. Running our updated deterministic number/word/scale/currency/time checks across the 150 untouched human Signal/NewPipe pairs yields `0/150` false alarms while catching `23/24` numeric/time wrong rows without any LLM call.
+**Statistical & honest reading (`ml/stats_meaning_sealed.py`):** Why back-translation + string similarity fails (`62.7%` acc, `36.0%` FPR at `<70`; only `16.7%` recall at `<50`): polarity reversals (`failed → successful`) and swapped amounts (`₹500 → ₹5000`) retain high `chrF` overlap while valid idioms paraphrase naturally. Recall matches the plain DeepSeek prompt (`92.0%`, 95% CI `86.5–95.4`), while false alarms drop from `12.0%` (`7.7–18.2%`) to `2.7%` (`1.0–6.7%`, `p = 0.003`). However, on the **same model (`glm-5.2`)**, a plain prompt scores `96.0%` (`3.3%` FPR) vs BhashaKit `94.7%` (`2.7%` FPR) — statistically indistinguishable — so we **do not claim a pipeline accuracy win over a `glm-5.2` prompt** on this set. Across our 24-pair hardened clean multi-script suite (`api/tests/test_hardened_corpus.py`) and the 150 untouched human Signal/NewPipe pairs, our deterministic checks trigger `0` false alarms (`0.0%`).
 
 ---
 
@@ -260,7 +261,7 @@ cd api
 # Pre-flight audit, translation (fast or 5-model MBR), and semantic + SARIF verification
 python -m bhashakit audit ../web/public/sample/en.json --strict
 python -m bhashakit translate ../web/public/sample/en.json --lang hi,ta,kn --out ./out --consensus
-python -m bhashakit check ../web/public/sample/en.json ./out/hi.json --lang hi --suggest-fixes --sarif out/bhashakit.sarif
+python -m bhashakit check ../web/public/sample/en.json ./out/hi.json --lang hi --suggest-fixes --write-fixed --sarif out/bhashakit.sarif
 
 # Incremental lockfile sync, JSX scanner, +35% Pseudo-L10n, environment check & MCP server
 python -m bhashakit init ../web/public/sample/en.json --lang hi,ta,kn --out ./out --consensus --ci
