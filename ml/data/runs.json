@@ -214,5 +214,30 @@
   "v6_dataset_rows": 12000,
   "v6_run_id": "4d6fb2e5-1879-44ae-bd3b-a75accca8233",
   "v6_base_model": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
-  "v6_run_status": "running"
+  "v6_run_status": "succeeded",
+  "v6_iterations_completed": 2.0,
+  "v6_best_win_rate": 0.4739,
+  "v6_best_hyperparams": {
+    "training_type": "lora",
+    "n_epochs": 1.0,
+    "learning_rate": 0.0001,
+    "batch_size": "max",
+    "lora_r": 8.0,
+    "lora_alpha": 8.0,
+    "lora_dropout": 0.0,
+    "lora_trainable_modules": "q_proj,v_proj",
+    "lr_scheduler_type": "cosine",
+    "min_lr_ratio": 0.1,
+    "scheduler_num_cycles": 0.5,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "weight_decay": 0.0,
+    "train_on_inputs": false,
+    "dpo_beta": null,
+    "dpo_normalize_logratios_by_length": null,
+    "rpo_alpha": null,
+    "simpo_gamma": null
+  },
+  "v6_download_available": true,
+  "v6_completed_at": "2026-12-16 21:08:44.909000+00:00"
 }
