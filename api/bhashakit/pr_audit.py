@@ -429,7 +429,21 @@ def build_sarif_report(findings: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def _md_escape(text: str, limit: int = 160) -> str:
-    return str(text or "").replace("|", "\\|").replace("\r", " ").replace("\n", " ").strip()[:limit]
+    # Untrusted locale strings end up in a PR comment / downloaded report, so neutralise
+    # table breaks, raw HTML, markdown links/code and spreadsheet-formula prefixes.
+    s = str(text or "").replace("\r", " ").replace("\n", " ").strip()[:limit]
+    s = (
+        s.replace("\\", "\\\\")
+        .replace("|", "\\|")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace("`", "\\`")
+        .replace("[", "\\[")
+        .replace("]", "\\]")
+    )
+    if s[:1] in ("=", "+", "-", "@"):
+        s = "\u200b" + s  # zero-width guard so Excel/Sheets never treat it as a formula
+    return s
 
 
 def build_markdown_audit_report(
