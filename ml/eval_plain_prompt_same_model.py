@@ -1,4 +1,4 @@
-﻿"""Control: plain "is this translation correct?" prompt on the SAME model as the Meaning Guard (glm-5.2).
+"""Control: plain "is this translation correct?" prompt on the SAME model as the Meaning Guard (glm-5.2).
 
 Isolates how much of BhashaKit's false-alarm advantage is the pipeline vs. the model.
 Does not touch the frozen sealed results; writes ml/data/eval/meaning_plain_glm_results.json

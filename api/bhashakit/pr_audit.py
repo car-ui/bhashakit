@@ -173,13 +173,17 @@ def audit_github_pr(
 
         findings: list[dict[str, Any]] = []
         audited_files: list[dict[str, Any]] = []
+        skipped_files: list[dict[str, str]] = []
+        unchecked_overflow = 0
         remaining = max_strings
 
         for tgt_path, lang in indic_files:
             if remaining <= 0:
-                break
+                skipped_files.append({"file": tgt_path, "reason": f"per-PR string cap ({max_strings}) reached"})
+                continue
             tgt_raw = _fetch_raw(client, head_owner, head_repo, head_sha, tgt_path)
             if not tgt_raw:
+                skipped_files.append({"file": tgt_path, "reason": "could not fetch target file from PR head"})
                 continue
             src_raw = None
             src_path_used = ""
@@ -191,17 +195,23 @@ def audit_github_pr(
                     src_path_used = cand_en
                     break
             if not src_raw:
+                skipped_files.append({"file": tgt_path, "reason": "no matching English source locale file found"})
                 continue
 
             try:
                 src_units, _ = _extract_map(src_path_used, src_raw)
                 _, tgt_map = _extract_map(tgt_path, tgt_raw)
             except UnsupportedFormat:
+                skipped_files.append({"file": tgt_path, "reason": "unsupported locale file format"})
                 continue
 
-            slice_units = [u for u in src_units if u.key in tgt_map][:remaining]
+            matched_units = [u for u in src_units if u.key in tgt_map]
+            slice_units = matched_units[:remaining]
+            if len(matched_units) > len(slice_units):
+                unchecked_overflow += len(matched_units) - len(slice_units)
             remaining -= len(slice_units)
             if not slice_units:
+                skipped_files.append({"file": tgt_path, "reason": "no matching source keys present in target file"})
                 continue
 
             meaning_map, _ = check_meaning_batch(
@@ -287,13 +297,16 @@ def audit_github_pr(
     total_blocked = sum(1 for f in findings if f["status"] == "blocked")
     total_warn = sum(1 for f in findings if f["status"] == "warn")
     total_passed = sum(1 for f in findings if f["status"] == "passed")
-    verdict = "blocked" if total_blocked > 0 else ("warn" if total_warn > 0 else "passed")
+    verdict = "blocked" if total_blocked > 0 else ("warn" if (total_warn > 0 or skipped_files or unchecked_overflow > 0) else "passed")
     summary = {
         "files_checked": len(audited_files),
         "strings_checked": len(findings),
         "blocked": total_blocked,
         "warnings": total_warn,
         "passed": total_passed,
+        "skipped_files": skipped_files,
+        "truncated": unchecked_overflow > 0 or any("cap" in s["reason"] for s in skipped_files),
+        "unchecked_strings": unchecked_overflow,
     }
     pr_title = str(pr_data.get("title", ""))
 
@@ -470,6 +483,36 @@ def build_markdown_audit_report(
             f"**Missing:** {summary.get('missing', 0)} · "
             f"**Warnings:** {summary.get('warnings', 0)} · "
             f"**Passed:** {summary.get('passed', 0)}"
+        ),
+        *(
+            [
+                "",
+                "> ⚠️ **Coverage note:** "
+                + "; ".join(
+                    [
+                        *(
+                            [f"{summary['unchecked_strings']} additional string(s) exceeded per-audit cap and were not checked"]
+                            if summary.get("unchecked_strings")
+                            else []
+                        ),
+                        *(
+                            [
+                                f"Skipped {len(summary['skipped_files'])} file(s): "
+                                + ", ".join(f"`{_md_escape(sf['file'], 60)}` ({_md_escape(sf['reason'], 60)})" for sf in summary["skipped_files"][:5])
+                            ]
+                            if summary.get("skipped_files")
+                            else []
+                        ),
+                        *(
+                            [f"Truncated at first {summary.get('strings_checked')} of {summary.get('total_source_strings')} source strings"]
+                            if summary.get("truncated") and summary.get("total_source_strings")
+                            else []
+                        ),
+                    ]
+                ),
+            ]
+            if (summary.get("skipped_files") or summary.get("unchecked_strings") or summary.get("truncated"))
+            else []
         ),
         "",
         "| Key | Status | English Source | Translation | Your User Reads | Detail |"

@@ -42,6 +42,14 @@ test("1. Landing opens on payment bug, fixes live, switches to Signal bug, and f
   await page.getByRole("button", { name: /Signal bug/ }).click();
   await expect(page.getByTestId("hero-status-badge")).toHaveText(/Blocked/i, { timeout: 10_000 });
   await expect(page.getByTestId("hero-reads-as")).toContainText(/requested/i);
+
+  // If live /api/check fails while user edits text or clicks Fix it, never show fake pass or score
+  await page.route("**/api/check", (route) => route.abort());
+  await page.fill("#hero-en-input", "Pay ₹500");
+  await expect(page.getByTestId("hero-status-badge")).toHaveText(/Unavailable|Checking/i, { timeout: 10_000 });
+  await expect(page.getByTestId("hero-verdict-box")).toContainText(/Could not check right now/i, { timeout: 10_000 });
+  expect(await page.locator("text=/100\\/100/").count()).toBe(0);
+  await page.unroute("**/api/check");
 });
 
 test("2. Demo streams 5 strings live and loads saved 82-string preview cleanly", async ({ page }) => {

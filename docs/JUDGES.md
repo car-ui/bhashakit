@@ -1,4 +1,4 @@
-﻿# Judge walkthrough (3 minutes, nothing to install)
+# Judge walkthrough (3 minutes, nothing to install)
 
 **Pitch:** BhashaKit stops a translation that *reverses the meaning* of a string (for example "Payment failed. Do not pay again." shipped to Hindi users as "Payment successful. Please pay again.") before it reaches production.
 
@@ -24,6 +24,7 @@ Open **/translate → Upload a pair**. Upload any `en.json` + `hi.json` (or Andr
 | Adaption usage (stacks, datasets, AutoScientist runs) | `/model` page and README "How Adaption Is Used" |
 
 ## Honest limits
-- Human validation covers Hindi and Telugu only, with a small sample (10 blind pairs: 5 wins, 4 ties, 1 loss for BhashaKit).
-- Back-translation judging is a model, not a human; it can be wrong, which is why the confidence score and human-review path exist.
-- Free-tier hosting means a possible cold start.
+- Human validation has 10 rated blind pairs (`5 wins, 4 ties, 1 loss — 83.3%` non-tie win rate) across Hindi and Telugu in `ml/data/eval/human_ab.csv`; remaining rows (`bn`, `mr`, `ta`, `kn`) are pending.
+- Sealed wrong examples (`150` pairs) are built by deterministic English-only perturbations (`ml/build_meaning_sealed.py`); correct pairs (`150`) are untouched real Signal-Android & NewPipe translations.
+- On the same `glm-5.2` model, a plain prompt scores `96.0%` vs BhashaKit `94.7%` on the 300-pair set (`ml/eval_plain_prompt_same_model.py`) — BhashaKit's value-add is the plain-English *"Reads as"* read-back, offline deterministic digit/scale/currency/time/placeholder checks, re-verified fixes, and PR line annotations / SARIF 2.1.0.
+- Free-tier hosting means a possible cold start (~30 s on first API request after idle).

@@ -1,4 +1,4 @@
-﻿## What changed
+## What changed
 
 ## How it was verified
 - [ ] `pytest` passes (api)

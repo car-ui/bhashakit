@@ -211,43 +211,65 @@ def cmd_check(args: argparse.Namespace) -> int:
         blocked_units = [u for u in src_units if any(r["key"] == u.key and r["status"] == "BLOCKED" for r in summary_rows)][:5]
         if blocked_units:
             try:
-                fix_res = translate_batch(blocked_units, args.lang, glossary=glossary, use_tm=False, check_meaning=True)
-                fix_map = {
-                    item["key"]: item["translation"]
-                    for item in fix_res.get("results", [])
-                    if item.get("status") != "flagged" and item.get("translation")
-                }
+                fix_res = translate_batch(
+                    blocked_units,
+                    args.lang,
+                    glossary=glossary,
+                    use_tm=False,
+                    check_meaning=not no_meaning,
+                )
+                fix_map: dict[str, tuple[str, bool]] = {}
+                for item in fix_res.get("results", []):
+                    if item.get("status") != "flagged" and item.get("translation"):
+                        m_fix = item.get("meaning") or {}
+                        verified = bool(m_fix.get("checked") and m_fix.get("verdict") == "same")
+                        fix_map[item["key"]] = (item["translation"], verified)
                 for r in summary_rows:
                     if r["key"] in fix_map:
-                        r["suggested_fix"] = fix_map[r["key"]]
-                        print(f"  [verified-fix] {r['key']}: {fix_map[r['key']]}")
-            except Exception:
-                pass
+                        fix_txt, verified = fix_map[r["key"]]
+                        r["suggested_fix"] = fix_txt
+                        r["suggested_fix_verified"] = "1" if verified else ""
+                        tag = "[verified-fix]" if verified else "[suggested-fix]"
+                        print(f"  {tag} {r['key']}: {fix_txt}")
+            except Exception as exc:
+                print(f"  [note] Fix suggestion skipped ({type(exc).__name__}: {exc})")
 
     # Write rich Markdown report directly to GitHub Actions Job Summary when available
     step_summary_path = os.getenv("GITHUB_STEP_SUMMARY", "").strip()
     if step_summary_path:
         try:
             def _esc(s: str) -> str:
-                return s.replace("|", "\\|").replace("\n", " ")[:140]
+                out = s.replace("\r", " ").replace("\n", " ").strip()[:140]
+                out = out.replace("\\", "\\\\").replace("|", "\\|").replace("<", "&lt;").replace(">", "&gt;")
+                if out[:1] in ("=", "+", "-", "@"):
+                    out = "\u200b" + out
+                return out
 
             has_fixes = any(r.get("suggested_fix") for r in summary_rows)
+            has_verified_fixes = any(r.get("suggested_fix_verified") for r in summary_rows)
+            fix_hdr = " Verified Fix |" if has_verified_fixes else (" Suggested Fix |" if has_fixes else "")
             verdict_icon = "❌ Blocked" if (failures > 0 or missing > 0) else "✅ Passed"
             md_lines = [
                 f"### BhashaKit Localization Check (`{args.lang}`) — {verdict_icon}",
                 "",
                 f"Checked **{len(src_units)}** strings in `{tgt_path.as_posix()}`: **{failures}** blocked, **{warnings}** warnings, **{missing}** missing.",
                 "",
-                "| Key | Status | English Source | Translation | Your User Reads | Detail |" + (" Verified Fix |" if has_fixes else ""),
+                "| Key | Status | English Source | Translation | Your User Reads | Detail |" + fix_hdr,
                 "|---|---|---|---|---|---|" + ("---|" if has_fixes else ""),
             ]
             for r in summary_rows[:50]:
                 badge = "❌ BLOCKED" if r["status"] in ("BLOCKED", "MISSING") else ("⚠️ WARN" if r["status"] == "WARN" else "✅ PASSED")
-                fix_col = f" {_esc(r.get('suggested_fix', ''))} |" if has_fixes else ""
+                fix_col = ""
+                if has_fixes:
+                    fix_val = r.get("suggested_fix", "")
+                    if fix_val and has_verified_fixes and not r.get("suggested_fix_verified"):
+                        fix_col = f" {_esc(fix_val)} *(unverified)* |"
+                    else:
+                        fix_col = f" {_esc(fix_val)} |" if fix_val else " — |"
                 md_lines.append(
                     f"| `{_esc(r['key'])}` | {badge} | {_esc(r['en'])} | {_esc(r['t'])} | {_esc(r['reads_as'])} | {_esc(r['detail'])} |{fix_col}"
                 )
-            md_lines.append("")
+            md_lines.extend(["", "_Checked semantic meaning, Indic digits/time units, scripts, and placeholders._", ""])
             with Path(step_summary_path).open("a", encoding="utf-8") as sf:
                 sf.write("\n".join(md_lines) + "\n")
         except OSError:

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { GREEN_PR_URL, RED_PR_URL } from "@/lib/api";
+import meaningPlainGlm from "@/data/meaning_plain_glm_results.json";
 import meaningSealed from "@/data/meaning_sealed_results.json";
 
 const ACTION_YAML = `name: BhashaKit Localization Check
@@ -75,23 +76,22 @@ export function LandingShowcase() {
               {bk.catch_rate.toFixed(1)}%
             </div>
             <p className="mt-2 text-sm leading-relaxed text-[#57554F]">
-              {bk.tp} of {bk.tp + bk.fn} reversed or altered meanings caught on unseen{" "}
+              {bk.tp} of {bk.tp + bk.fn} English-perturbed flips caught on{" "}
               <strong className="font-semibold text-[#141413]">Signal-Android</strong> and{" "}
-              <strong className="font-semibold text-[#141413]">NewPipe</strong> strings. Old technical checks caught 0%.
+              <strong className="font-semibold text-[#141413]">NewPipe</strong> pairs (human translations kept untouched; old technical checks caught 0%).
             </p>
           </div>
 
           <div className="md:px-8">
             <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7C7972]">
-              False-Alarm Rate
+              False-Alarm Rate (vs Same-Model Prompt)
             </div>
             <div className="font-serif-display mt-2 text-5xl font-medium text-[#0F6E56] tabular-nums">
               {bk.false_alarm_rate.toFixed(1)}%
             </div>
             <p className="mt-2 text-sm leading-relaxed text-[#57554F]">
-              Only {bk.fp} false alarms across {bk.fp + bk.tn} untouched human translations —{" "}
-              <strong className="font-semibold text-[#141413]">4.4× fewer</strong> than a plain prompt (
-              {naive.false_alarm_rate.toFixed(1)}%).
+              Only {bk.fp} false alarms across {bk.fp + bk.tn} untouched human translations ({bk.accuracy.toFixed(1)}% accuracy; plain prompt on same{" "}
+              <code className="font-mono text-xs text-[#141413]">glm-5.2</code> scores {meaningPlainGlm.accuracy.toFixed(1)}%, {meaningPlainGlm.false_alarm_rate.toFixed(1)}% false alarms; fast baseline: {naive.false_alarm_rate.toFixed(1)}%).
             </p>
           </div>
 
@@ -103,9 +103,9 @@ export function LandingShowcase() {
               26s
             </div>
             <p className="mt-2 text-sm leading-relaxed text-[#57554F]">
-              Runs on every pull request with exact{" "}
+              Runs on every PR with exact{" "}
               <code className="rounded bg-[#ECEAE3] px-1.5 py-0.5 font-mono text-xs text-[#141413]">file:line</code>{" "}
-              annotations, a Job Summary table, and independently re-verified replacement fixes.
+              annotations, plain-English read-back, deterministic digits/time/placeholders, re-verified fixes, and SARIF 2.1.0 across 6 Indian languages.
             </p>
           </div>
         </div>

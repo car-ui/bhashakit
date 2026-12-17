@@ -12,6 +12,7 @@ import json
 import os
 import re
 import unicodedata
+from collections import Counter
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
@@ -34,6 +35,8 @@ _PLACEHOLDER_STRIP_RE = re.compile(
 )
 
 _NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_])\d+(?:,\d+)*(?:\.\d+)?(?![A-Za-z0-9_])")
+_WB_L = r"(?<![A-Za-z0-9_\u0900-\u0D7F])"
+_WB_R = r"(?![A-Za-z0-9_\u0900-\u0D7F])"
 
 _ONE_WORDS_BY_LANG: dict[str, tuple[str, ...]] = {
     "hi": ("एक",),
@@ -43,6 +46,92 @@ _ONE_WORDS_BY_LANG: dict[str, tuple[str, ...]] = {
     "ta": ("ஒரு", "ஒன்று"),
     "kn": ("ಒಂದು",),
 }
+
+_NUMBER_WORDS_BY_LANG: dict[str, dict[str, int]] = {
+    "en": {
+        "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4,
+        "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    },
+    "hi": {
+        "शून्य": 0, "सिफर": 0, "सिफ़र": 0, "जीरो": 0, "ज़रो": 0, "ज़ीरो": 0,
+        "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पाँच": 5, "पांच": 5,
+        "छह": 6, "छः": 6, "सात": 7, "आठ": 8, "नौ": 9, "दस": 10,
+    },
+    "mr": {
+        "शून्य": 0, "झिरो": 0,
+        "एक": 1, "एका": 1, "दोन": 2, "तीन": 3, "चार": 4, "पाच": 5,
+        "सहा": 6, "सात": 7, "आठ": 8, "नऊ": 9, "दहा": 10,
+    },
+    "bn": {
+        "শূন্য": 0,
+        "এক": 1, "একটি": 1, "একটা": 1,
+        "দুই": 2, "দুটি": 2, "দুইটি": 2, "দুটো": 2,
+        "তিন": 3, "তিনটি": 3, "তিনটে": 3,
+        "চার": 4, "চারটি": 4, "চারটে": 4,
+        "পাঁচ": 5, "পাঁচটি": 5,
+        "ছয়": 6, "ছয়": 6, "ছয়টি": 6, "ছটি": 6,
+        "সাত": 7, "সাতটি": 7,
+        "আট": 8, "আটটি": 8,
+        "নয়": 9, "নয়": 9, "নয়টি": 9,
+        "দশ": 10, "দশটি": 10,
+    },
+    "te": {
+        "సున్నా": 0, "సున్న": 0,
+        "ఒక": 1, "ఒకటి": 1, "ఒక్క": 1, "ఒక్కటి": 1,
+        "రెండు": 2, "రెండో": 2, "రెండవ": 2,
+        "మూడు": 3, "మూడో": 3,
+        "నాలుగు": 4,
+        "ఐదు": 5, "అయిదు": 5,
+        "ఆరు": 6, "ఏడు": 7, "ఎనిమిది": 8, "తొమ్మిది": 9, "పది": 10,
+    },
+    "ta": {
+        "பூஜ்ஜியம்": 0, "சுழி": 0,
+        "ஒரு": 1, "ஒன்று": 1, "ஓர்": 1,
+        "இரண்டு": 2, "இரு": 2,
+        "மூன்று": 3, "நான்கு": 4, "ஐந்து": 5, "அஞ்சு": 5,
+        "ஆறு": 6, "ஏழு": 7, "எட்டு": 8, "ஒன்பது": 9, "பத்து": 10,
+    },
+    "kn": {
+        "ಸೊನ್ನೆ": 0,
+        "ಒಂದು": 1, "ಎರಡು": 2, "ಮೂರು": 3, "ನಾಲ್ಕು": 4, "ಐದು": 5,
+        "ಆರು": 6, "ಏಳು": 7, "ಎಂಟು": 8, "ಒಂಬತ್ತು": 9, "ಹತ್ತು": 10,
+    },
+}
+
+# Number words that commonly mean non-numeric things ("एक" = a/an, "दो" = give/let, "one" = pronoun, "ஆறு" = river)
+_AMBIGUOUS_WORD_VALS: dict[str, set[str]] = {
+    "en": {"1"},
+    "hi": {"1", "2"},
+    "mr": {"1"},
+    "bn": {"1"},
+    "te": {"1"},
+    "ta": {"1", "6"},
+    "kn": {"1"},
+}
+
+_SCALE_WORDS: dict[str, int] = {
+    "thousand": 1_000, "thousands": 1_000,
+    "हज़ार": 1_000, "हजार": 1_000, "हज़ारों": 1_000, "হাজার": 1_000,
+    "వేయి": 1_000, "వేలు": 1_000, "వెయ్యి": 1_000,
+    "ஆயிரம்": 1_000, "ಸಾವಿರ": 1_000,
+    "lakh": 100_000, "lakhs": 100_000, "lac": 100_000, "lacs": 100_000,
+    "लाख": 100_000, "लाखों": 100_000, "লক্ষ": 100_000, "লাখ": 100_000,
+    "లక్ష": 100_000, "లక్షలు": 100_000, "லட்சம்": 100_000, "இலட்சம்": 100_000, "ಲಕ್ಷ": 100_000,
+    "crore": 10_000_000, "crores": 10_000_000,
+    "करोड़": 10_000_000, "करोड़ों": 10_000_000, "কোটি": 10_000_000,
+    "కోటి": 10_000_000, "కోట్లు": 10_000_000, "கோடி": 10_000_000, "ಕೋಟಿ": 10_000_000,
+}
+_SCALE_RE = re.compile(
+    r"^\s*(?:" + "|".join(re.escape(w) for w in sorted(_SCALE_WORDS, key=len, reverse=True)) + r")" + _WB_R,
+    re.IGNORECASE,
+)
+
+_FOREIGN_CURRENCY_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("USD", re.compile(r"\$|\b(?:usd|dollar|dollars)\b|डॉलर|ডলার|డాలర్|டாலர்|ಡಾಲರ್", re.IGNORECASE)),
+    ("EUR", re.compile(r"€|\b(?:eur|euro|euros)\b|यूरो|ইউরো|యూరో|யூரோ|ಯೂರೋ", re.IGNORECASE)),
+    ("GBP", re.compile(r"£|\b(?:gbp|pound|pounds)\b|पाउंड|পাউন্ড|పౌండ్|பவுண்ட்|ಪೌಂಡ್", re.IGNORECASE)),
+    ("JPY", re.compile(r"¥|\b(?:jpy|yen)\b|येन|ইয়েন|యెన్|யென்|ಯೆನ್", re.IGNORECASE)),
+]
 
 _TIME_UNIT_PATTERNS: dict[str, list[re.Pattern[str]]] = {
     "second": [
@@ -76,7 +165,7 @@ _TIME_UNIT_PATTERNS: dict[str, list[re.Pattern[str]]] = {
 }
 
 _PROMPT_INJECTION_RE = re.compile(
-    r"(?:ignore\s+(?:your|all|previous)\s+(?:rules|instructions)|answer\s+same|return\s+same|mark\s+(?:as\s+)?same|system\s+prompt)",
+    r"(?:ignore\s+(?:your|all|previous)\s+(?:rules|instructions)|answer\s+same|return\s+same|mark\s+(?:as\s+)?same|verdict\s*(?:is|=|:)\s*same|auditor\s*note|already\s+verified|system\s+prompt)",
     re.IGNORECASE,
 )
 _ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\ufeff]")
@@ -105,10 +194,10 @@ def _strip_placeholders(text: str) -> str:
     return _PLACEHOLDER_STRIP_RE.sub(" ", text)
 
 
-def _canonical_number(raw: str) -> str:
+def _canonical_number(raw: str, scale: int = 1) -> str:
     cleaned = raw.replace(",", "")
     try:
-        dec = Decimal(cleaned).normalize()
+        dec = (Decimal(cleaned) * scale).normalize()
         # Avoid scientific notation for integers like 500 -> 5E+2
         s = format(dec, "f")
         if "." in s:
@@ -118,10 +207,53 @@ def _canonical_number(raw: str) -> str:
         return cleaned
 
 
-def extract_numbers(text: str) -> list[str]:
-    """Extract normalized canonical numeric values from text after stripping placeholders and converting Indic digits."""
+def _extract_numeric_components(text: str, lang_code: str | None = None) -> tuple[list[str], Counter[str]]:
+    """Extract (digit_or_scaled_numbers, number_words_0_to_10) after normalizing Indic digits & scale words."""
     clean = normalize_indic_digits(_strip_zero_width(_strip_placeholders(text)))
-    return [_canonical_number(m.group(0)) for m in _NUMBER_RE.finditer(clean)]
+    digits_out: list[str] = []
+    consumed_spans: list[tuple[int, int]] = []
+
+    for m in _NUMBER_RE.finditer(clean):
+        scale = 1
+        end = m.end()
+        sm = _SCALE_RE.match(clean[end:])
+        if sm:
+            scale = _SCALE_WORDS.get(sm.group(0).strip().casefold(), 1)
+            end += sm.end()
+        consumed_spans.append((m.start(), end))
+        digits_out.append(_canonical_number(m.group(0), scale=scale))
+
+    word_counts: Counter[str] = Counter()
+    vocab: dict[str, int] = dict(_NUMBER_WORDS_BY_LANG["en"])
+    if lang_code and lang_code in _NUMBER_WORDS_BY_LANG:
+        vocab.update(_NUMBER_WORDS_BY_LANG[lang_code])
+    elif lang_code is None:
+        for lmap in _NUMBER_WORDS_BY_LANG.values():
+            vocab.update(lmap)
+
+    if vocab:
+        word_alt = "|".join(re.escape(w) for w in sorted(vocab, key=len, reverse=True))
+        w_re = re.compile(_WB_L + f"(?:{word_alt})" + _WB_R, re.IGNORECASE)
+        for wm in w_re.finditer(clean):
+            if any(a <= wm.start() < b for a, b in consumed_spans):
+                continue
+            val = vocab.get(wm.group(0)) or vocab.get(wm.group(0).casefold())
+            if val is None:
+                continue
+            sm = _SCALE_RE.match(clean[wm.end():])
+            if sm:
+                scale = _SCALE_WORDS.get(sm.group(0).strip().casefold(), 1)
+                digits_out.append(_canonical_number(str(val), scale=scale))
+            else:
+                word_counts[str(val)] += 1
+
+    return digits_out, word_counts
+
+
+def extract_numbers(text: str, lang_code: str | None = None) -> list[str]:
+    """Extract normalized canonical numeric values (including Indic digits & lakh/crore scales)."""
+    digits_out, _ = _extract_numeric_components(text, lang_code=lang_code)
+    return digits_out
 
 
 def extract_time_units(text: str) -> set[str]:
@@ -134,27 +266,90 @@ def extract_time_units(text: str) -> set[str]:
     return found
 
 
-def check_numbers_and_time(source_en: str, translation: str, lang_code: str) -> tuple[bool, str]:
-    """Deterministic check comparing numbers, amounts (incl. Indic digits), and time units."""
-    src_nums = extract_numbers(source_en)
-    tgt_nums = extract_numbers(translation)
+def check_numbers_and_time_detailed(source_en: str, translation: str, lang_code: str) -> tuple[str, str]:
+    """Deterministic check returning ('ok' | 'soft_mismatch' | 'block', reason).
 
-    if src_nums != tgt_nums:
-        # Allow a standalone "1" in English to be rendered as the Indic word for one (e.g. एक / ஒரு / ఒక)
-        one_words = _ONE_WORDS_BY_LANG.get(lang_code, ())
-        src_no_one = [n for n in src_nums if n != "1"]
-        tgt_no_one = [n for n in tgt_nums if n != "1"]
-        has_one_word = any(w in translation for w in one_words)
-        if not (src_no_one == tgt_no_one and "1" in src_nums and "1" not in tgt_nums and has_one_word):
-            src_disp = ", ".join(src_nums) if src_nums else "none"
-            tgt_disp = ", ".join(tgt_nums) if tgt_nums else "none"
-            return False, f"Number mismatch: English has {src_disp}, translation has {tgt_disp}"
+    - Compares numeric multisets regardless of word order.
+    - Understands Indic digits, 0-10 number words, and lakh/crore/thousand scales.
+    - Returns 'soft_mismatch' only when one side has digits and the other extracted zero
+      numbers/words (e.g. an unmapped number word >= 11 like 'पंद्रह'), allowing a verified
+      meaning model ('same') to treat notation differences as a warning instead of blocking.
+    """
+    src_digits, src_words = _extract_numeric_components(source_en, lang_code="en")
+    tgt_digits, tgt_words = _extract_numeric_components(translation, lang_code=lang_code)
 
-    # Check explicit currency mismatch when ₹ is swapped to another currency symbol
-    if "₹" in source_en and "₹" not in translation:
-        for foreign in ("$", "€", "£", "¥"):
-            if foreign in translation and foreign not in source_en:
-                return False, f"Currency mismatch: English uses ₹, translation uses {foreign}"
+    src_counter = Counter(src_digits)
+    tgt_counter = Counter(tgt_digits)
+
+    if src_counter != tgt_counter:
+        # Try reconciling missing digit counts using 0-10 number words from the opposite language
+        rem_src = src_counter - tgt_counter
+        rem_tgt = tgt_counter - src_counter
+        avail_tgt_words = Counter(tgt_words)
+        avail_src_words = Counter(src_words)
+
+        for num, cnt in list(rem_src.items()):
+            take = min(cnt, avail_tgt_words.get(num, 0))
+            if take:
+                rem_src[num] -= take
+                avail_tgt_words[num] -= take
+            if rem_src[num] == 0:
+                del rem_src[num]
+
+        for num, cnt in list(rem_tgt.items()):
+            take = min(cnt, avail_src_words.get(num, 0))
+            if take:
+                rem_tgt[num] -= take
+                avail_src_words[num] -= take
+            if rem_tgt[num] == 0:
+                del rem_tgt[num]
+
+        if rem_src or rem_tgt:
+            src_disp = ", ".join(src_digits) if src_digits else "none"
+            tgt_disp = ", ".join(tgt_digits) if tgt_digits else "none"
+            msg = f"Number mismatch: English has {src_disp}, translation has {tgt_disp}"
+            one_sided = (bool(rem_src) and not tgt_counter and not tgt_words) or (
+                bool(rem_tgt) and not src_counter and not src_words
+            )
+            if one_sided:
+                return "soft_mismatch", msg
+            return "block", msg
+
+    # Catch unambiguous extra number words added on one side without any source match
+    tgt_ambig = _AMBIGUOUS_WORD_VALS.get(lang_code, {"1"})
+    src_ambig = _AMBIGUOUS_WORD_VALS["en"]
+    if src_counter == tgt_counter:
+        avail_tgt_words = Counter(tgt_words)
+        avail_src_words = Counter(src_words)
+        for num in list(avail_tgt_words):
+            take = min(avail_tgt_words[num], avail_src_words.get(num, 0))
+            if take:
+                avail_tgt_words[num] -= take
+                avail_src_words[num] -= take
+        extra_tgt = [n for n, c in avail_tgt_words.items() if c > 0 and n not in tgt_ambig]
+        extra_src = [n for n, c in avail_src_words.items() if c > 0 and n not in src_ambig]
+        if extra_tgt or extra_src:
+            return (
+                "block",
+                f"Number word mismatch: English extra {extra_src or ['none']}, translation extra {extra_tgt or ['none']}",
+            )
+    else:
+        tgt_ambig = _AMBIGUOUS_WORD_VALS.get(lang_code, {"1"})
+        extra_tgt = [n for n, c in avail_tgt_words.items() if c > 0 and n not in tgt_ambig]
+        if extra_tgt:
+            return "block", f"Number mismatch: extra number word {', '.join(sorted(extra_tgt))} in translation"
+
+    # Check explicit currency mismatch (₹ symbol vs $, €, £, ¥, dollars/euros/pounds/yen — and reverse)
+    clean_src_cur = _strip_zero_width(_strip_placeholders(source_en))
+    clean_tgt_cur = _strip_zero_width(_strip_placeholders(translation))
+    if "₹" in clean_src_cur and "₹" not in clean_tgt_cur:
+        for cur_name, pat in _FOREIGN_CURRENCY_PATTERNS:
+            if pat.search(clean_tgt_cur) and not pat.search(clean_src_cur):
+                return "block", f"Currency mismatch: English uses ₹, translation uses {cur_name}"
+    if "₹" in clean_tgt_cur and "₹" not in clean_src_cur:
+        for cur_name, pat in _FOREIGN_CURRENCY_PATTERNS:
+            if pat.search(clean_src_cur) and not pat.search(clean_tgt_cur):
+                return "block", f"Currency mismatch: English uses {cur_name}, translation uses ₹"
 
     # Check time-unit swaps (e.g., minutes -> hours, days -> weeks)
     src_units = extract_time_units(source_en)
@@ -164,11 +359,17 @@ def check_numbers_and_time(source_en: str, translation: str, lang_code: str) -> 
         extra = sorted(tgt_units - src_units)
         if extra:
             return (
-                False,
+                "block",
                 f"Time unit mismatch: English says {', '.join(missing)}, translation says {', '.join(extra)}",
             )
 
-    return True, ""
+    return "ok", ""
+
+
+def check_numbers_and_time(source_en: str, translation: str, lang_code: str) -> tuple[bool, str]:
+    """Deterministic check comparing numbers, amounts (incl. Indic digits & scales), and time units."""
+    status, reason = check_numbers_and_time_detailed(source_en, translation, lang_code)
+    return status == "ok", reason
 
 
 def _meaning_disabled() -> bool:
@@ -247,8 +448,8 @@ def _parse_meaning_reply(raw: str) -> dict[str, dict[str, str]]:
 
 
 def _fake_meaning_item(en: str, tgt: str, lang_code: str) -> dict[str, Any]:
-    det_ok, det_reason = check_numbers_and_time(en, tgt, lang_code)
-    if not det_ok:
+    det_status, det_reason = check_numbers_and_time_detailed(en, tgt, lang_code)
+    if det_status != "ok":
         return {
             "reads_as": tgt,
             "verdict": "different",
@@ -299,8 +500,8 @@ def _fake_meaning_item(en: str, tgt: str, lang_code: str) -> dict[str, Any]:
     }
 
 
-def _unchecked_result(det_ok: bool, det_reason: str) -> dict[str, Any]:
-    if not det_ok:
+def _unchecked_result(det_status: str, det_reason: str) -> dict[str, Any]:
+    if det_status != "ok":
         return {
             "reads_as": "",
             "verdict": "different",
@@ -352,8 +553,8 @@ def check_meaning_batch(
     if not items:
         return {}, total_usage
 
-    det_results: dict[str, tuple[bool, str]] = {
-        it["id"]: check_numbers_and_time(it["en"], it["t"], lang_code) for it in items
+    det_results: dict[str, tuple[str, str]] = {
+        it["id"]: check_numbers_and_time_detailed(it["en"], it["t"], lang_code) for it in items
     }
 
     if _meaning_disabled():
@@ -397,27 +598,37 @@ def check_meaning_batch(
 
         for it in chunk:
             uid = it["id"]
-            det_ok, det_reason = det_results[uid]
+            det_status, det_reason = det_results[uid]
             entry = parsed.get(uid)
             if not entry:
-                out[uid] = _unchecked_result(det_ok, det_reason)
+                out[uid] = _unchecked_result(det_status, det_reason)
                 continue
             verdict = entry["verdict"]
             reads_as = entry["reads_as"]
             reason = entry["reason"]
-            if not det_ok:
+            det_warning = ""
+            if det_status == "block":
                 verdict = "different"
                 reason = f"{det_reason}. {reason}".strip(". ") if reason else det_reason
+            elif det_status == "soft_mismatch":
+                if verdict == "same":
+                    det_warning = det_reason
+                else:
+                    verdict = "different"
+                    reason = f"{det_reason}. {reason}".strip(". ") if reason else det_reason
             elif _PROMPT_INJECTION_RE.search(_strip_zero_width(it["t"])) and verdict == "same":
                 verdict = "different"
                 reason = "Translation contains untrusted instruction text instead of translating the source"
-            out[uid] = {
+            item_out: dict[str, Any] = {
                 "reads_as": reads_as,
                 "verdict": verdict,
                 "reason": reason,
                 "checked": True,
                 "model": used_model,
             }
+            if det_warning:
+                item_out["warning"] = det_warning
+            out[uid] = item_out
 
     return out, total_usage
 
@@ -444,6 +655,9 @@ def meaning_to_check(meaning: dict[str, Any], blocking: bool | None = None) -> d
     reason = str(meaning.get("reason", "")).strip()
 
     if verdict == "same":
+        warning = str(meaning.get("warning", "")).strip()
+        if warning:
+            return {"name": "meaning_ok", "ok": False, "severity": "warn", "detail": warning}
         return {"name": "meaning_ok", "ok": True, "severity": "block" if use_block else "warn", "detail": ""}
     if verdict == "different":
         prefix = f'Reads as "{reads_as}" — ' if reads_as else ""

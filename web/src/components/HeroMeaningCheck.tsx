@@ -91,8 +91,11 @@ export function HeroMeaningCheck() {
   const [checking, setChecking] = useState<boolean>(false);
   const [fixing, setFixing] = useState<boolean>(false);
   const [speaking, setSpeaking] = useState<boolean>(false);
+  const [isSavedPreset, setIsSavedPreset] = useState<boolean>(true);
+  const [checkError, setCheckError] = useState<string>("");
   const [reverifiedNote, setReverifiedNote] = useState<string>("");
   const reqSeqRef = useRef<number>(0);
+  const savedPresetRef = useRef<boolean>(true);
   const [result, setResult] = useState<CheckApiResponse | null>({
     ok: false,
     status: "flagged",
@@ -112,20 +115,41 @@ export function HeroMeaningCheck() {
       verdict: "different",
       reason: EXAMPLES.payment.brokenReason,
       checked: true,
-      model: "glm-5.2",
+      model: "saved",
     },
   });
+
+  const handleUserInputChange = (field: "source" | "translation" | "lang", value: string) => {
+    setIsSavedPreset(false);
+    savedPresetRef.current = false;
+    setReverifiedNote("");
+    setCheckError("");
+    setResult(null);
+    const nextSrc = field === "source" ? value : source;
+    const nextTgt = field === "translation" ? value : translation;
+    setChecking(Boolean(nextSrc.trim() && nextTgt.trim()));
+    if (field === "source") setSource(value);
+    else if (field === "translation") setTranslation(value);
+    else setLang(value);
+  };
 
   const selectExample = (nextMode: "payment" | "signal" | "amount" | "time" | "custom") => {
     setMode(nextMode);
     setReverifiedNote("");
+    setCheckError("");
     if (nextMode === "custom") {
+      setIsSavedPreset(false);
+      savedPresetRef.current = false;
+      setResult(null);
+      setChecking(true);
       setLang("hi");
-      setSource("OTP expires in 10 minutes.");
-      setTranslation("OTP 10 घंटे में समाप्त हो जाएगा।");
+      setSource("Step 1 of 3");
+      setTranslation("3 में से चरण 1");
       return;
     }
     const ex = EXAMPLES[nextMode];
+    setIsSavedPreset(true);
+    savedPresetRef.current = true;
     setLang(ex.lang);
     setSource(ex.source);
     setTranslation(ex.brokenTranslation);
@@ -148,7 +172,7 @@ export function HeroMeaningCheck() {
         verdict: "different",
         reason: ex.brokenReason,
         checked: true,
-        model: "glm-5.2",
+        model: "saved",
       },
     });
   };
@@ -184,10 +208,16 @@ export function HeroMeaningCheck() {
         .then((res) => {
           if (reqSeqRef.current === mySeq) {
             setResult(res);
+            setIsSavedPreset(false);
+            savedPresetRef.current = false;
+            setCheckError("");
           }
         })
         .catch(() => {
-          // Keep current state if aborted or offline
+          if (reqSeqRef.current === mySeq && !ctrl.signal.aborted && !savedPresetRef.current) {
+            setResult(null);
+            setCheckError("Could not check right now. Try again.");
+          }
         })
         .finally(() => {
           if (reqSeqRef.current === mySeq && !ctrl.signal.aborted) {
@@ -203,34 +233,28 @@ export function HeroMeaningCheck() {
 
   const handleFix = async () => {
     setReverifiedNote("");
+    setCheckError("");
     if (mode !== "custom") {
       const ex = EXAMPLES[mode];
       if (source === ex.source && translation === ex.brokenTranslation) {
         setFixing(true);
-        setTranslation(ex.fixedTranslation);
         const mySeq = ++reqSeqRef.current;
         try {
           const verified = await checkTranslationApi(ex.lang, ex.source, ex.fixedTranslation, ["UPI", "OTP"], null, undefined, true);
           if (reqSeqRef.current === mySeq) {
+            setTranslation(ex.fixedTranslation);
             setResult(verified);
+            setIsSavedPreset(false);
+            savedPresetRef.current = false;
             if (verified.ok) setReverifiedNote("Fix re-checked & verified live");
           }
         } catch {
-          setResult({
-            ok: true,
-            status: "ok",
-            confidence: 100,
-            masked_source: ex.source,
-            tokens: [],
-            checks: [{ name: "meaning_ok", ok: true, severity: "block", detail: "" }],
-            meaning: {
-              reads_as: ex.fixedReadsAs,
-              verdict: "same",
-              reason: "Meaning matches English source.",
-              checked: true,
-              model: "glm-5.2",
-            },
-          });
+          if (reqSeqRef.current === mySeq) {
+            setResult(null);
+            setIsSavedPreset(false);
+            savedPresetRef.current = false;
+            setCheckError("Could not check right now. Try again.");
+          }
         } finally {
           setFixing(false);
         }
@@ -240,6 +264,7 @@ export function HeroMeaningCheck() {
 
     // Live translation repair + independent re-verification for any custom string
     setFixing(true);
+    const mySeq = ++reqSeqRef.current;
     try {
       const res = await translateBatchApi(
         lang,
@@ -249,27 +274,47 @@ export function HeroMeaningCheck() {
       );
       const item = res.results[0];
       if (item && item.translation) {
-        setTranslation(item.translation);
         const verified = await checkTranslationApi(lang, source.trim(), item.translation, ["UPI", "OTP"], null, undefined, true);
-        setResult(verified);
-        if (verified.ok) setReverifiedNote("Fix re-checked & verified live");
+        if (reqSeqRef.current === mySeq) {
+          setTranslation(item.translation);
+          setResult(verified);
+          setIsSavedPreset(false);
+          savedPresetRef.current = false;
+          if (verified.ok) setReverifiedNote("Fix re-checked & verified live");
+        }
+      } else if (reqSeqRef.current === mySeq) {
+        setResult(null);
+        setCheckError("Could not check right now. Try again.");
       }
     } catch {
-      // Keep current text if backend is unavailable
+      if (reqSeqRef.current === mySeq) {
+        setResult(null);
+        setIsSavedPreset(false);
+        savedPresetRef.current = false;
+        setCheckError("Could not check right now. Try again.");
+      }
     } finally {
       setFixing(false);
     }
   };
 
   const meaning = result?.meaning;
-  const isBlocked = result ? !result.ok : false;
-  const isUnchecked = meaning?.verdict === "unchecked" || (meaning && !meaning.checked && !isBlocked);
-  const isWarn = !isBlocked && (result?.status === "warn" || meaning?.verdict === "unsure" || isUnchecked);
+  const isErrorState = result === null && Boolean(checkError);
+  const isPendingCheck = result === null && !isErrorState;
+  const isBlocked = Boolean(result && !result.ok);
+  const isUnchecked = Boolean(
+    result && (meaning?.verdict === "unchecked" || (meaning && !meaning.checked && !isBlocked)),
+  );
+  const isWarn = Boolean(
+    result && !isBlocked && (result.status === "warn" || meaning?.verdict === "unsure" || isUnchecked),
+  );
   const isPassed = Boolean(result && result.ok && !isWarn);
 
   const readsAsText =
-    meaning?.reads_as ||
-    (isUnchecked ? "Meaning not checked (meaning model offline)" : isPassed ? source : "");
+    isErrorState || isPendingCheck
+      ? ""
+      : meaning?.reads_as ||
+        (isUnchecked ? "Meaning not checked (meaning model offline)" : isPassed ? source : "");
 
   const failedChecks = (result?.checks || []).filter((c) => !c.ok);
   const activeLangMeta = INDIC_LANGUAGES.find((l) => l.code === lang) || INDIC_LANGUAGES[0];
@@ -351,7 +396,7 @@ export function HeroMeaningCheck() {
                   id="hero-en-input"
                   type="text"
                   value={source}
-                  onChange={(e) => setSource(e.target.value)}
+                  onChange={(e) => handleUserInputChange("source", e.target.value)}
                   className="w-full rounded-xl border border-[#E2DFD7] bg-[#FAF9F6] px-3.5 py-2 text-sm font-semibold text-[#141413] focus:border-[#141413] focus:bg-white focus:outline-none"
                 />
               </div>
@@ -365,7 +410,7 @@ export function HeroMeaningCheck() {
                 <select
                   id="hero-lang-select"
                   value={lang}
-                  onChange={(e) => setLang(e.target.value)}
+                  onChange={(e) => handleUserInputChange("lang", e.target.value)}
                   className="w-full rounded-xl border border-[#E2DFD7] bg-[#FAF9F6] px-2.5 py-2 text-sm font-medium text-[#141413] focus:border-[#141413] focus:bg-white focus:outline-none"
                 >
                   {INDIC_LANGUAGES.map((l) => (
@@ -393,7 +438,7 @@ export function HeroMeaningCheck() {
                 type="text"
                 lang={lang}
                 value={translation}
-                onChange={(e) => setTranslation(e.target.value)}
+                onChange={(e) => handleUserInputChange("translation", e.target.value)}
                 className={`w-full rounded-xl border px-3.5 py-2.5 text-[15px] font-medium focus:outline-none ${
                   isBlocked
                     ? "border-rose-300 bg-rose-50/40 text-[#141413] focus:border-rose-500"
@@ -410,44 +455,81 @@ export function HeroMeaningCheck() {
               className={`rounded-2xl border-2 p-4 transition-colors ${
                 isBlocked
                   ? "border-rose-300 bg-rose-50/80"
-                  : isWarn
-                    ? "border-amber-300 bg-amber-50/80"
-                    : "border-emerald-300 bg-emerald-50/80"
+                  : isPendingCheck
+                    ? "border-[#E2DFD7] bg-[#FAF9F6]"
+                    : isWarn || isErrorState
+                      ? "border-amber-300 bg-amber-50/80"
+                      : "border-emerald-300 bg-emerald-50/80"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#57554F]">
                   Your user reads
                 </span>
-                <span
-                  data-testid="hero-status-badge"
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider ${
-                    isBlocked
-                      ? "bg-rose-700 text-white"
-                      : isWarn
-                        ? "bg-amber-600 text-white"
-                        : "bg-[#0F6E56] text-white"
-                  }`}
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-current opacity-85" />
-                  {isBlocked ? "Blocked" : isUnchecked ? "Meaning not checked" : isWarn ? "Warning" : "Passed"}
-                </span>
+                <div className="flex items-center gap-1.5">
+                  {result && !checking && (
+                    <span className="rounded bg-white/80 px-2 py-0.5 font-mono text-[10px] font-medium text-[#7C7972]">
+                      {isSavedPreset ? "saved result" : "live"}
+                    </span>
+                  )}
+                  <span
+                    data-testid="hero-status-badge"
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider ${
+                      isBlocked
+                        ? "bg-rose-700 text-white"
+                        : isPendingCheck
+                          ? "bg-[#57554F] text-white"
+                          : isWarn || isErrorState
+                            ? "bg-amber-600 text-white"
+                            : "bg-[#0F6E56] text-white"
+                    }`}
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-current opacity-85" />
+                    {isPendingCheck
+                      ? "Checking…"
+                      : isErrorState
+                        ? "Unavailable"
+                        : isBlocked
+                          ? "Blocked"
+                          : isUnchecked
+                            ? "Meaning not checked"
+                            : isWarn
+                              ? "Warning"
+                              : "Passed"}
+                  </span>
+                </div>
               </div>
 
               <div
                 data-testid="hero-reads-as"
                 className={`mt-2 text-lg font-extrabold leading-snug tracking-[-0.015em] sm:text-xl ${
-                  isBlocked ? "text-rose-950" : isWarn ? "text-amber-950" : "text-emerald-950"
+                  isBlocked
+                    ? "text-rose-950"
+                    : isPendingCheck
+                      ? "text-[#57554F]"
+                      : isWarn || isErrorState
+                        ? "text-amber-950"
+                        : "text-emerald-950"
                 }`}
               >
-                {readsAsText ? `“${readsAsText}”` : checking ? "Checking meaning..." : "—"}
+                {isErrorState
+                  ? checkError
+                  : readsAsText
+                    ? `“${readsAsText}”`
+                    : isPendingCheck || checking
+                      ? "Checking…"
+                      : "—"}
               </div>
 
               <p className="mt-1.5 text-xs leading-relaxed text-[#4A4842]">
-                {meaning?.reason ||
-                  (failedChecks.length > 0
-                    ? failedChecks.map((c) => c.detail).join(" · ")
-                    : "Meaning, numbers, script, and placeholders match the English source.")}
+                {isErrorState
+                  ? "Backend did not respond. Verify your connection and retry — no pass or score is shown without a live check."
+                  : isPendingCheck
+                    ? "Running meaning, digit, currency, time-unit, and placeholder checks…"
+                    : meaning?.reason ||
+                      (failedChecks.length > 0
+                        ? failedChecks.map((c) => c.detail).join(" · ")
+                        : "Meaning, numbers, script, and placeholders match the English source.")}
               </p>
 
               {mode === "signal" && EXAMPLES.signal.footnote && (
@@ -468,7 +550,15 @@ export function HeroMeaningCheck() {
                 >
                   {fixing ? "Fixing..." : "Fix it"}
                 </button>
-              ) : (
+              ) : isErrorState ? (
+                <button
+                  type="button"
+                  onClick={() => handleUserInputChange("translation", translation)}
+                  className="inline-flex items-center justify-center rounded-xl bg-[#141413] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2B2B28]"
+                >
+                  Try again
+                </button>
+              ) : !isPendingCheck ? (
                 <button
                   type="button"
                   onClick={() => selectExample(mode === "signal" ? "signal" : "payment")}
@@ -476,7 +566,7 @@ export function HeroMeaningCheck() {
                 >
                   Show broken message again
                 </button>
-              )}
+              ) : null}
 
               <a
                 href={RED_PR_URL}
@@ -544,16 +634,24 @@ export function HeroMeaningCheck() {
                 className={`mt-4 rounded-2xl border p-4 transition-colors ${
                   isBlocked
                     ? "border-rose-300 bg-white shadow-[0_4px_14px_rgba(190,18,60,0.08)]"
-                    : "border-emerald-300 bg-white shadow-[0_4px_14px_rgba(15,110,86,0.08)]"
+                    : isPendingCheck || isErrorState || isWarn
+                      ? "border-[#E6E3DC] bg-white"
+                      : "border-emerald-300 bg-white shadow-[0_4px_14px_rgba(15,110,86,0.08)]"
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <span
                     className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white ${
-                      isBlocked ? "bg-rose-600" : "bg-[#0F6E56]"
+                      isBlocked
+                        ? "bg-rose-600"
+                        : isPendingCheck
+                          ? "bg-[#7C7972]"
+                          : isErrorState || isWarn
+                            ? "bg-amber-600"
+                            : "bg-[#0F6E56]"
                     }`}
                   >
-                    {isBlocked ? "!" : "✓"}
+                    {isBlocked ? "!" : isPendingCheck ? "…" : isErrorState || isWarn ? "?" : "✓"}
                   </span>
                   <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#7C7972]">
                     {mode === "payment" ? "₹1,499 · UPI" : mode === "signal" ? "Group notification" : "App message"}
@@ -580,16 +678,24 @@ export function HeroMeaningCheck() {
                 className={`mt-3.5 rounded-xl px-3 py-2 text-center font-mono text-[10.5px] font-semibold ${
                   isBlocked
                     ? "bg-rose-100 text-rose-900"
-                    : isWarn
-                      ? "bg-amber-100 text-amber-900"
-                      : "bg-emerald-100 text-emerald-900"
+                    : isPendingCheck
+                      ? "bg-[#ECEAE3] text-[#57554F]"
+                      : isWarn || isErrorState
+                        ? "bg-amber-100 text-amber-900"
+                        : "bg-emerald-100 text-emerald-900"
                 }`}
               >
-                {isBlocked
-                  ? "Blocked by BhashaKit before merge"
-                  : isUnchecked
-                    ? "Meaning not checked — warning only"
-                    : "Verified by BhashaKit — safe to ship"}
+                {isPendingCheck
+                  ? "Checking translation live…"
+                  : isErrorState
+                    ? "Not verified — check unavailable"
+                    : isBlocked
+                      ? "Blocked by BhashaKit before merge"
+                      : isUnchecked
+                        ? "Meaning not checked — warning only"
+                        : isWarn
+                          ? "Passed with warning — review advised"
+                          : "Verified by BhashaKit — safe to ship"}
               </div>
             </div>
           </div>

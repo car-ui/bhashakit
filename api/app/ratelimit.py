@@ -18,10 +18,11 @@ class RateLimiter:
         self._daily_date = datetime.now(timezone.utc).date()
         self._daily_strings = 0
 
-    def check_ip(self, ip: str, per_min: int = 60, per_hour: int = 600) -> bool:
+    def check_ip(self, ip: str, per_min: int = 60, per_hour: int = 600, bucket: str = "default") -> bool:
         now = time.monotonic()
+        key = f"{bucket}:{ip}"
         with self._lock:
-            q = self._ip_hits[ip]
+            q = self._ip_hits[key]
             while q and now - q[0] > 3600:
                 q.popleft()
             if len(q) >= per_hour:

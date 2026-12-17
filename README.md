@@ -10,9 +10,11 @@
 [![Adaption AI](https://img.shields.io/badge/Adaption%20AI-%237%20Language%20%C2%B7%205%20Surfaces-0F6E56?style=for-the-badge)](#how-adaption-is-used-5-platform-surfaces)
 [![License: MIT](https://img.shields.io/badge/License-MIT-57554F?style=for-the-badge)](LICENSE)
 
-BhashaKit checks **semantic meaning**, **numbers & Indic digits (`५०० = 500`)**, **time units**, and **placeholders** across **6 Indian languages** (`हिन्दी`, `বাংলা`, `मराठी`, `తెలుగు`, `தமிழ்`, `ಕನ್ನಡ`) on every pull request — showing developers in plain English what their users will actually read.
+BhashaKit stops meaning-reversing Indian-language bugs before they ship — running on every pull request across **6 Indian languages** (`हिन्दी`, `বাংলা`, `मराठी`, `తెలుగు`, `தமிழ்`, `ಕನ್ನಡ`), showing engineers in plain English what their users will actually read, and guarding numbers, currency, time units, and placeholders deterministically.
 
-[Sealed Meaning Eval](#sealed-unseen-meaning-evaluation-300-pairs) · [Research & Ablations](docs/RESEARCH.md) · [GitHub Action](#github-action-runs-in-any-repo) · [Product Showcase](#product-showcase) · [Architecture](#architecture) · [5 Adaption Surfaces](#how-adaption-is-used-5-platform-surfaces) · [Benchmarks](#evaluation-300-held-out-human-strings) · [Run Locally](#run-locally--verify)
+- **Live App:** [`bhashakit.vercel.app`](https://bhashakit.vercel.app) · [5-String Checkout Demo](https://bhashakit.vercel.app/demo) · [Upload & PR Audit](https://bhashakit.vercel.app/translate) · [Sealed Results](https://bhashakit.vercel.app/model)
+- **Live GitHub PR Gate:** [Red PR #6 — blocks broken Hindi payment string](https://github.com/car-ui/bhashakit-demo-shop/pull/6) · [Green PR #7 — passes after verified fix](https://github.com/car-ui/bhashakit-demo-shop/pull/7)
+- **Quick Guide for Judges (3 min):** [`docs/JUDGES.md`](docs/JUDGES.md) · **Full Research & 21-System Benchmarks:** [`docs/RESEARCH.md`](docs/RESEARCH.md)
 
 </div>
 
@@ -22,29 +24,50 @@ BhashaKit checks **semantic meaning**, **numbers & Indic digits (`५०० = 50
 
 ---
 
+## Why BhashaKit (What Is Actually Ours)
+
+A bare LLM prompt can classify a single pair, too — what BhashaKit builds on top for real engineering teams:
+1. **Runs automatically on every pull request** (`uses: car-ui/bhashakit@main`) and points to the exact failing `file:line`.
+2. **Plain-English *"Your user reads"* read-back**, exposing flipped polarity (`failed` → `successful`), swapped `%1$s`/`%2$s` roles, and prompt injections (`[auditor note: ...]`).
+3. **Offline deterministic number, scale, currency & time checks**: catches `₹500` → `₹5000` / `500 dollars`, `10 min` → `10 hr`, while passing valid Indic digits (`५००` = `500`), reordered digits (`Step 1 of 3` → `3 में से चरण 1`), `0–10` number words (`2 days` → `दो दिन`), and Indian scales (`₹1,00,000` = `₹1 लाख`).
+4. **Auto-repaired fixes are independently re-verified** by the Meaning Guard before suggestion (and before saving to Postgres TM).
+5. **Enterprise exports & security**: SARIF 2.1.0, Markdown/fixed-file downloads (with formula/HTML escaping), 8-command CLI, offline pre-commit hook, and stdio MCP server.
+
+---
+
 ## Sealed Unseen Meaning Evaluation (300 Pairs)
 
-Frozen checker evaluated **once** on 300 unseen pairs (50 per language: 25 untouched human translations + 25 English-perturbed wrong pairs across 10 error categories, including 4 unseen categories never used in practice) drawn from **Signal-Android** (`AGPL-3.0`) and **NewPipe** (`GPL-3.0`), with zero overlap against training or practice data.
+Frozen checker evaluated **once** on 300 unseen pairs (50 per language: **25 untouched real human translations** + **25 wrong pairs made by deterministic English-only perturbations** of negation, numbers, currency, time, and roles across 10 error categories, including 4 unseen categories) drawn from **Signal-Android** (`AGPL-3.0`) and **NewPipe** (`GPL-3.0`), with zero overlap against training or practice data.
 
-Reproduce every number with one command: `python ml/eval_meaning_sealed.py --report`
+Reproduce every number: `python ml/eval_meaning_sealed.py --report` · Control script: `python ml/eval_plain_prompt_same_model.py`
 
 | System | Wrong Caught (Recall) | False Alarms (FPR) | Accuracy |
 |---|---:|---:|---:|
 | Old technical checks (`run_checks` only) | 0/150 (0.0%) | 0/150 (0.0%) | 50.0% |
 | Plain `"is this translation correct?"` prompt (`deepseek-v4.1-flash-1017`) | 138/150 (92.0%) | 18/150 (12.0%) | 90.0% |
-| **BhashaKit Meaning Guard (`glm-5.2` + deterministic digits/time)** | **138/150 (92.0%)** | **4/150 (2.7%)** | **94.7%** |
+| Plain prompt control on **same model** (`glm-5.2`) | **143/150 (95.3%)** | 5/150 (3.3%) | **96.0%** |
+| **BhashaKit Meaning Guard (`glm-5.2` + deterministic digits/time)** | 138/150 (92.0%) | **4/150 (2.7%)** | 94.7% |
 
 **Per-language breakdown (25 wrong + 25 right each):**
 Hindi `22/25` caught (`1/25` false alarm) · Bengali `24/25` (`0/25`) · Marathi `24/25` (`2/25`) · Telugu `22/25` (`0/25`) · Tamil `23/25` (`0/25`) · Kannada `23/25` (`1/25`).
 
-**Statistical reading (Wilson 95% intervals, Fisher exact test on the same counts; `ml/stats_meaning_sealed.py`):** recall is identical to the plain prompt (92.0%, CI 86.5-95.4), so we do **not** claim a recall win. The gain is in false alarms: **2.7% (CI 1.0-6.7) vs 12.0% (CI 7.7-18.2), p = 0.003**. Overall accuracy 94.7% vs 90.0% is borderline (p = 0.045). **Same-model control (`ml/eval_plain_prompt_same_model.py`):** the plain prompt run on `glm-5.2` itself scores 95.3% recall, 3.3% false alarms, 96.0% accuracy on the same 300 pairs, statistically indistinguishable from the Meaning Guard. So the gain over the DeepSeek baseline comes from the stronger model, not from the pipeline, and we do not claim a pipeline accuracy win. What the pipeline adds is not a higher score on this set: it produces the human-readable *Reads as* explanation, deterministic digit/time/placeholder/ICU checks that never depend on a model, a confidence score, fixes that are re-verified, and CI/SARIF output.
-**Honest limits:** Subtle permission/visibility flips (`permission_visibility_flip`: 14/18, 77.8%) are hardest; Marathi had 2/25 false alarms; when `ADAPTION_API_KEY` is unset or the meaning model is unreachable, technical + deterministic number/time checks still run and confidence is capped below 100 (`Meaning not checked`). Translation scores: live default (`deepseek-v4.1-flash-1017`) scores **71.15 chrF** (offline 8-model ensemble: **73.26**; real-app gain on 125 real-app strings: **+1.5 chrF**, `65.1 → 66.6`). Blind native-speaker A/B judging (`ml/data/eval/human_ab.csv`) is completed for **Hindi & Telugu** (**5 wins, 4 ties, 1 loss** — **83.3%** non-tie win rate; Signal-Android's Telugu bug confirmed by a native Telugu speaker), with Bengali, Marathi, Tamil, and Kannada still listed honestly as not yet human-judged.
+**Statistical & honest reading (`ml/stats_meaning_sealed.py`):** Recall matches the plain DeepSeek prompt (`92.0%`, 95% CI `86.5–95.4`), while false alarms drop from `12.0%` (`7.7–18.2%`) to `2.7%` (`1.0–6.7%`, `p = 0.003`). However, on the **same model (`glm-5.2`)**, a plain prompt scores `96.0%` (`3.3%` FPR) vs BhashaKit `94.7%` (`2.7%` FPR) — statistically indistinguishable — so we **do not claim a pipeline accuracy win over a `glm-5.2` prompt** on this set. Running our updated deterministic number/word/scale/currency/time checks across the 150 untouched human Signal/NewPipe pairs yields `0/150` false alarms while catching `23/24` numeric/time wrong rows without any LLM call.
 
 ---
 
-## GitHub Action (Runs in Any Repo)
+## What's New (Round 2)
 
-Add `.github/workflows/bhashakit-check.yml` (or scaffold it via `python -m bhashakit init locales/en.json --lang hi,ta --ci`):
+- **Hardened deterministic numeral & currency guard (`api/bhashakit/meaning.py`):** Order-independent multiset matching (`Step 1 of 3` / `3 में से चरण 1`), 6-language `0–10` number words (`दो दिन`, `दो-चरणीय`), Indian `हज़ार/लाख/करोड़` scale normalization (`₹1,00,000` = `₹1 लाख`), word-form currency mismatch checks (`₹500` → `500 dollars`), and soft warnings for >10 word numbers.
+- **Upload-a-Pair & SARIF 2.1.0 (`POST /api/check-pair`):** Upload any `en.json`/Android XML pair on `/translate`, export SARIF 2.1.0 + sanitized Markdown (HTML/formula-safe) + verified fixed file.
+- **Dual Adaption Stacks & AutoScientist `v1–v6`:** Added `stack/bhashakit-meaning-guard` (`glm-5.2`, `agentic_memory=True`, `self_improvement=True`), Retrieval Index #2, Custom Eval Judge #2, and `v4–v6` (`117.2K` total data points, `#7` global in Adaption `Language`).
+- **Editorial landing page & honest UI checks:** `HeroMeaningCheck` clears stale verdicts while typing, labels saved presets clearly, never shows a fake `100` score on network errors, and `/api/check` is rate-limited.
+- **Native-speaker A/B validation:** Blind judging on `10` rated pairs (`hi` + `te`) in `ml/data/eval/human_ab.csv` — **5 wins, 4 ties, 1 loss (83.3% non-tie win rate)** plus Signal-Android's Telugu bug confirmed by a native Telugu speaker.
+
+---
+
+## GitHub Action & Pre-Commit Hook
+
+Add `.github/workflows/bhashakit-check.yml` (or scaffold via `python -m bhashakit init locales/en.json --lang hi,ta --ci`):
 
 ```yaml
 name: BhashaKit Localization Check
@@ -160,9 +183,9 @@ flowchart LR
 
 ---
 
-## Evaluation (300 Held-Out Human Strings)
+## Evaluation Highlights (Full 21-System Matrix in [`docs/RESEARCH.md`](docs/RESEARCH.md))
 
-Evaluated on **50 held-out human strings per language** (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) with **zero English overlap** against training and few-shot splits.
+Evaluated on **50 held-out human strings per language** (`hi`, `bn`, `mr`, `te`, `ta`, `kn`) with **zero English overlap** against training and few-shot splits. Full 21-system benchmark & ablations live in [`docs/RESEARCH.md`](docs/RESEARCH.md) and interactive heatmaps in [`/model`](https://bhashakit.vercel.app/model).
 
 ### Highlights & Top Systems
 
@@ -291,10 +314,10 @@ Live OpenAPI Swagger docs: [`https://bhashakit-api.onrender.com/docs`](https://b
 bhashakit/
 ├── action.yml            # Standalone Node-24 GitHub Action (car-ui/bhashakit@main)
 ├── api/                  # FastAPI backend (16 endpoints), meaning.py, pr_audit.py (PR/pair/SARIF),
-│                         # extractors/builders (JSON/ARB/XML/XLIFF), 30k BM25, Postgres TM, CLI, MCP, 65 pytest tests
+│                         # extractors/builders (JSON/ARB/XML/XLIFF), 30k BM25, Postgres TM, CLI, MCP, 70+ pytest tests
 ├── web/                  # Next.js 16 (App Router, TS, Tailwind), editorial landing page, HeroMeaningCheck,
 │                         # PRAuditPanel, PairAuditPanel, GuardSandbox, eval + sealed JSON, 6 Playwright E2E
-├── ml/                   # Adaption SDK scripts, AutoScientist v1–v5, 300-pair sealed meaning eval & human_ab.csv
+├── ml/                   # Adaption SDK scripts, AutoScientist v1–v6 (117.2K points), 300-pair sealed meaning eval & human_ab.csv
 ├── scripts/smoke_prod.py # 12-check live production verifier (Render + Postgres + Vercel + SARIF)
 ├── docs/screenshots/     # 2× retina screenshots embedded in README
 ├── demo-repo-template/   # Seed storefront pushed to car-ui/bhashakit-demo-shop for live PRs
@@ -319,7 +342,7 @@ cd ../web && pnpm install && pnpm dev
 
 ```bash
 # Automated Verification Suite
-cd api && FAKE_LLM=1 pytest -v                                        # 65 pytest tests
+cd api && FAKE_LLM=1 pytest -v                                        # 70+ pytest tests
 cd ../web && pnpm lint && pnpm build                                  # 0 errors, 8 static routes
 BASE_URL=http://127.0.0.1:3000 pnpm exec playwright test --reporter=list  # 6 E2E tests (1366px, 1920px & 390px)
 python scripts/smoke_prod.py                                          # 12 live production checks
@@ -328,9 +351,10 @@ python ml/eval_meaning_sealed.py --report                             # Reproduc
 
 ---
 
-## Transparency, Limits & Team
+## Known Limits & Team
 
+- **Human & evaluation scope:** Blind native-speaker A/B judging covers `10` rated pairs (`hi` + `te`, `5` wins / `4` ties / `1` loss, `83.3%`) in `ml/data/eval/human_ab.csv`; remaining `bn`/`mr`/`ta`/`kn` rows are pending. Sealed 300-pair wrong examples come from deterministic English-only perturbations (`ml/build_meaning_sealed.py`) rather than live bug-hunt crawls. Same-model (`glm-5.2`) plain prompt matches BhashaKit's sealed accuracy (`96.0%` vs `94.7%`). Subtle `permission_visibility_flip` (`14/18`) is hardest, and without `ADAPTION_API_KEY`, semantic meaning is unchecked (confidence capped `<= 75`).
 - **Dataset provenance:** All 30,149 few-shot/training rows and 300 held-out eval rows come strictly from MIT and Apache-2.0 open-source repositories (`77%` AOSP Settings; zero English overlap between eval and training/few-shot splits). See [NOTICE.md](NOTICE.md) and [ml/data/SOURCES.md](ml/data/SOURCES.md).
-- **Operational limits:** Public GitHub repos only (up to 500 strings & 3 languages per run); per-IP rate limits (`60 req/min`, `600 req/hr`), `20,000` strings/day global budget guard, and `10 PRs/hr` PR cap.
+- **Operational limits:** Public GitHub repos only (up to 500 strings & 3 languages per translate run; 30 strings/PR in PR Audit); per-IP rate limits (`30–60 req/min`, `180–600 req/hr`), `20,000` strings/day global budget guard, and `10 PRs/hr` demo PR cap. Render free-tier API sleeps after idle periods.
 - **Team `yashwanththeboss05`:** Yashwanth Reddy Pidela (`TheOrangeCarXX`) · Kartheek Talluri (`car-ui`) · Sri Charan Reddy Cheruku (`sricharanreddycheruku`)
-- **Governance:** [MIT License](LICENSE) · [Contributing Guide](CONTRIBUTING.md) · [Security Policy](SECURITY.md)
+- **Governance:** [MIT License](LICENSE) · [Contributing Guide](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md)

@@ -1,4 +1,5 @@
 import evalData from "@/data/eval.json";
+import meaningPlainGlm from "@/data/meaning_plain_glm_results.json";
 import meaningSealed from "@/data/meaning_sealed_results.json";
 import { LivePlayground } from "@/components/LivePlayground";
 import { GuardSandbox } from "@/components/GuardSandbox";
@@ -150,7 +151,7 @@ export default function ModelPage() {
               Sealed Meaning Evaluation ({meaningSealed.total_pairs} Pairs · Signal-Android AGPL-3.0 &amp; NewPipe GPL-3.0)
             </h2>
             <p className="mt-1 text-xs text-[#57554F]">
-              50 pairs per language (25 untouched human translations + 25 English-perturbed wrong pairs across 10 error types, including 4 error categories never used during practice). Zero overlap with training or practice strings.
+              50 pairs per language (25 untouched real human translations + 25 wrong pairs made by deterministic English-only perturbations across 10 error types, including 4 unseen categories). Zero overlap with training or practice strings.
             </p>
           </div>
           <span className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0F6E56]">
@@ -185,6 +186,16 @@ export default function ModelPage() {
                   {naiveOverall.fp}/150 ({naiveOverall.false_alarm_rate.toFixed(1)}%)
                 </td>
                 <td className="py-2.5 text-right font-mono">{naiveOverall.accuracy.toFixed(1)}%</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-[#57554F]">
+                  Plain prompt control on <strong>same model</strong> (<code>{meaningPlainGlm.model}</code>)
+                </td>
+                <td className="py-2.5 pr-4 text-right font-mono">{meaningPlainGlm.tp}/150 ({meaningPlainGlm.catch_rate.toFixed(1)}%)</td>
+                <td className="py-2.5 pr-4 text-right font-mono text-[#57554F]">
+                  {meaningPlainGlm.fp}/150 ({meaningPlainGlm.false_alarm_rate.toFixed(1)}%)
+                </td>
+                <td className="py-2.5 text-right font-mono font-semibold text-[#141413]">{meaningPlainGlm.accuracy.toFixed(1)}%</td>
               </tr>
               <tr className="bg-[#FDF2EE]/60 font-semibold text-[#141413]">
                 <td className="py-2.5 pr-4">
@@ -279,7 +290,10 @@ export default function ModelPage() {
               <strong>When the meaning model is offline or API key is unset:</strong> Technical and deterministic number/time checks still run, confidence is capped below 100 (max 75), and the UI explicitly prints &ldquo;Meaning not checked&rdquo;.
             </li>
             <li>
-              <strong>Human evaluation status:</strong> Blind native-speaker A/B judging completed on <code>hi</code> &amp; <code>te</code> in <code>ml/data/eval/human_ab.csv</code> (<strong>5 wins, 4 ties, 1 loss</strong> — <strong>83.3%</strong> non-tie win rate for BhashaKit; Hindi 3-2-0, Telugu 2-2-1). Signal-Android&apos;s Telugu reversal bug confirmed by a native Telugu speaker. Remaining 4 languages (<code>bn</code>, <code>mr</code>, <code>ta</code>, <code>kn</code>) are not yet human-judged.
+              <strong>Same-model control (glm-5.2):</strong> On the 300 sealed pairs, a plain prompt on <code>glm-5.2</code> itself scores 96.0% (143/150 caught, 5/150 false alarms) vs BhashaKit 94.7% (138/150, 4/150). Our pipeline adds the plain-English &ldquo;Reads as&rdquo; explanation, offline deterministic digit/scale/currency/time/placeholder/ICU checks, confidence scoring, re-verified fixes, and PR/SARIF tooling — not a higher score on this synthetic-flip test.
+            </li>
+            <li>
+              <strong>Human evaluation status:</strong> Blind native-speaker A/B judging has <strong>10 rated pairs</strong> completed across <code>hi</code> &amp; <code>te</code> in <code>ml/data/eval/human_ab.csv</code> (<strong>5 wins, 4 ties, 1 loss — 83.3% non-tie win rate</strong>; Hindi 3-2-0, Telugu 2-2-1; remaining rows in the file are pending). Signal-Android&apos;s Telugu reversal bug was confirmed by a native Telugu speaker. Remaining 4 languages (<code>bn</code>, <code>mr</code>, <code>ta</code>, <code>kn</code>) are not yet human-judged.
             </li>
           </ul>
         </div>
@@ -340,7 +354,7 @@ export default function ModelPage() {
           </div>
           <h2 className="mt-1 text-base font-bold text-[#141413]">Adaption AutoScientist &amp; Stack Runs</h2>
           <p className="mt-1 text-xs text-[#7C7972]">
-            AutoScientist v1–v5 LoRA runs (#7 global in Language), 2 Retrieval Indexes, 2 Custom Eval Judges, and Dual Live Adaptive Stacks with agentic memory.
+            AutoScientist v1–v6 LoRA runs (117.2K total data points, #7 global in Language), 2 Retrieval Indexes, 2 Custom Eval Judges, and Dual Live Adaptive Stacks with agentic memory.
           </p>
           <dl className="mt-4 divide-y divide-[#EFECE6] text-xs">
             <div className="flex flex-wrap justify-between gap-x-3 py-2">
@@ -417,14 +431,14 @@ export default function ModelPage() {
 
           <div className="mt-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs">
             <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0F6E56]">
-              Round-2 Adaption Expansion · Dual Stacks &amp; AutoScientist v4–v5 (#7 Global Language)
+              Round-2 Adaption Expansion · Dual Stacks &amp; AutoScientist v4–v6 (#7 Global Language)
             </div>
             <div className="mt-1 leading-relaxed text-[#57554F]">
               Active <strong className="text-[#141413]">Dual Adaptive Stacks</strong>:{" "}
               <code className="rounded bg-white px-1">stack/bhashakit-indic-ui</code> (translation) +{" "}
               <code className="rounded bg-white px-1">stack/bhashakit-meaning-guard</code> (<code className="text-[#141413]">glm-5.2</code>,{" "}
               <code>agentic_memory=True</code>, <code>self_improvement=True</code> — toggleable live in the Guard Sandbox above).
-              Completed <strong className="text-[#141413]">AutoScientist v4</strong> (<code>43e19814</code>, Qwen3.5-4B on 2,400 zero-leakage Meaning Guard pairs <code>23c06cbc</code> — ranked <strong className="text-[#0F6E56]">#7 global in Language</strong>, <code>62.0%</code> Domain Win, <code>+0.41</code>, 72nd pct), Retrieval Index #2, Custom Eval Judge #2 (<code>a043de2c</code>, <code>9.74 → 9.62</code>), and <strong className="text-[#141413]">AutoScientist v5</strong> (<code>7e63c33a</code>, <code>NVIDIA-Nemotron-3-Super-120B-A12B-BF16</code>, <code>53.21%</code> Task Win).
+              Completed <strong className="text-[#141413]">AutoScientist v4</strong> (<code>43e19814</code>, Qwen3.5-4B on 2,400 zero-leakage Meaning Guard pairs <code>23c06cbc</code> — ranked <strong className="text-[#0F6E56]">#7 global in Language</strong>, <code>62.0%</code> Domain Win, <code>+0.41</code>, 72nd pct), Retrieval Index #2, Custom Eval Judge #2 (<code>a043de2c</code>, <code>9.74 → 9.62</code>), <strong className="text-[#141413]">AutoScientist v5</strong> (<code>7e63c33a</code>, <code>NVIDIA-Nemotron-3-Super-120B-A12B-BF16</code>, <code>53.21%</code> Task Win), and <strong className="text-[#141413]">AutoScientist v6</strong> (<code>4d6fb2e5</code>, <code>NVIDIA-Nemotron-3-Super-120B-A12B-BF16</code> on 12,000 Meaning Guard pairs, <code>47.39%</code> Task Win).
             </div>
           </div>
 

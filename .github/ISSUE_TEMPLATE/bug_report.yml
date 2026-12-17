@@ -1,4 +1,4 @@
-﻿name: Bug report
+name: Bug report
 description: A wrong verdict, a missed meaning reversal, or a crash
 body:
   - type: input

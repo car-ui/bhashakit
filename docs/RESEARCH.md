@@ -43,18 +43,21 @@ Every placeholder, glossary term, and Devanagari script check passes at `100%`, 
 - **Why English-only perturbation:** Keeping the authentic human Indic translation completely untouched guarantees zero synthetic Indic artifacts and avoids artificially easy detection.
 - **Single-shot freeze:** The checker (`api/bhashakit/meaning.py`) was frozen after passing the 60-pair practice gate (`30/30` caught, `0/30` false alarms) and evaluated **once** on `ml/data/eval/meaning_sealed.jsonl`. We never tuned prompts against the sealed set.
 
-### Results (`ml/data/eval/meaning_sealed_results.json`)
+### Results (`ml/data/eval/meaning_sealed_results.json` & `meaning_plain_glm_results.json`)
 
 | System | Wrong Caught (Recall) | False Alarms (FPR) | Accuracy | Unchecked |
 |---|---:|---:|---:|---:|
 | Old technical checks (`run_checks` only) | 0/150 (0.0%) | 0/150 (0.0%) | 50.0% | 0 |
 | Plain `"is this translation correct?"` prompt (`deepseek-v4.1-flash-1017`) | 138/150 (92.0%) | 18/150 (12.0%) | 90.0% | 0 |
-| **BhashaKit Meaning Guard (`glm-5.2` + deterministic digits/time)** | **138/150 (92.0%)** | **4/150 (2.7%)** | **94.7%** | **0** |
+| Plain prompt control on same model (`glm-5.2`, `ml/eval_plain_prompt_same_model.py`) | **143/150 (95.3%)** | 5/150 (3.3%) | **96.0%** | 0 |
+| **BhashaKit Meaning Guard (`glm-5.2` + deterministic digits/time)** | 138/150 (92.0%) | **4/150 (2.7%)** | 94.7% | 0 |
 
 **Per-language breakdown (25 wrong / 25 right each):**
 - Hindi: `22/25` caught (`1` FA) · Bengali: `24/25` (`0` FA) · Marathi: `24/25` (`2` FA) · Telugu: `22/25` (`0` FA) · Tamil: `23/25` (`0` FA) · Kannada: `23/25` (`1` FA).
 
-**Deterministic precision check (zero-API cost):** Ran deterministic number, currency, and time-unit guards across **~23,400** real untouched Signal-Android strings across all 6 languages → **`0` false positives (`0.00%`)**.
+**Deterministic guard verification (`ml/data/eval/meaning_sealed.jsonl`):** Running the updated deterministic number, 0–10 Indic word, Indian scale (`hazaar`/`lakh`/`crore`), currency, and time-unit guards (`check_numbers_and_time_detailed`) across all **150** real untouched Signal/NewPipe `"same"` pairs yields **`0/150` false alarms (`0.0%`)**, while catching **`23/24`** numeric/time-unit wrong rows deterministically without an LLM call.
+
+**Same-model interpretation:** On `glm-5.2`, a bare plain prompt matches BhashaKit's accuracy (`96.0%` vs `94.7%`), so the earlier improvement over DeepSeek came from the stronger model rather than prompting alone. BhashaKit's engineering value is the plain-English *Reads as* read-back, deterministic offline checks (digits, Indic number words, lakh/crore scales, currency, time units, placeholders, ICU), re-verified replacement fixes, and PR line annotations / SARIF 2.1.0 integration.
 
 ### Honest Error Analysis
 - **Hardest unseen category:** Subtle `permission_visibility_flip` (`14/18`, `77.8%`) and `direction_role_flip` (`15/18`, `83.3%`) in long multi-clause UI dialogs.
@@ -80,8 +83,8 @@ Every placeholder, glossary term, and Devanagari script check passes at `100%`, 
 - Conducted blind A/B preference judging (system identities hidden during rating) on **Hindi (`hi`)** and **Telugu (`te`)**:
   - **Hindi (`5` pairs):** `3` BhashaKit wins, `2` ties, `0` losses (`100%` non-tie win rate)
   - **Telugu (`5` pairs):** `2` BhashaKit wins, `2` ties, `1` loss (`66.7%` non-tie win rate)
-  - **Combined (`10` pairs):** **`5` wins, `4` ties, `1` loss (`83.3%` non-tie win rate)**
-- **Honest scope:** Bengali, Marathi, Tamil, and Kannada rows in `human_ab.csv` are not yet human-judged and are labeled as pending.
+  - **Combined (`10` rated pairs out of `ml/data/eval/human_ab.csv`):** **`5` wins, `4` ties, `1` loss (`83.3%` non-tie win rate)**
+- **Honest scope:** Only 10 rows (`hi` + `te`) have been rated so far; remaining rows (`bn`, `mr`, `ta`, `kn`) in `human_ab.csv` are unrated / pending.
 
 ---
 
