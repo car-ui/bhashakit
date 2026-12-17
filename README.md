@@ -210,6 +210,22 @@ Evaluated on **50 held-out human strings per language** (`hi`, `bn`, `mr`, `te`,
 
 ---
 
+### Pre-commit hook (offline, no API key)
+
+Catch broken placeholders, ICU plurals and missing keys before they are even committed. `audit` needs no network or key:
+
+```yaml
+# .pre-commit-config.yaml
+repos:
+  - repo: local
+    hooks:
+      - id: bhashakit-audit
+        name: BhashaKit i18n audit
+        entry: python -m bhashakit audit locales/en.json --strict
+        language: system
+        files: ^locales/.*\.json$
+        pass_filenames: false
+```
 ## Developer CLI & MCP Server
 
 Run from `api/` via `python -m bhashakit` (auto-loads `.env` via `python-dotenv`):
