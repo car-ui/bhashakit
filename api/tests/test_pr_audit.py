@@ -212,3 +212,25 @@ def test_cli_check_suggest_fixes_adds_verified_fix_to_step_summary(tmp_path, mon
     assert rc == 1
     md = summary_file.read_text(encoding="utf-8")
     assert "Verified Fix" in md
+
+
+def test_cli_check_sarif_and_no_meaning_unverified_fix(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("FAKE_LLM", "1")
+    en = tmp_path / "en.json"
+    hi = tmp_path / "hi.json"
+    sarif = tmp_path / "out.sarif"
+    summary_file = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary_file))
+
+    en.write_text(json.dumps({"pay_amt": "Pay ₹500 via UPI"}), encoding="utf-8")
+    hi.write_text(json.dumps({"pay_amt": "UPI से ₹5000 का भुगतान करें"}, ensure_ascii=False), encoding="utf-8")
+
+    # --no-meaning must label fixes [suggested-fix] and Suggested Fix, NEVER Verified Fix
+    rc = cli_main(["check", str(en), str(hi), "--lang", "hi", "--no-meaning", "--suggest-fixes", "--sarif", str(sarif)])
+    assert rc == 1
+    out = capsys.readouterr().out
+    assert "[suggested-fix]" in out and "[verified-fix]" not in out
+    md = summary_file.read_text(encoding="utf-8")
+    assert "Suggested Fix" in md and "Verified Fix" not in md
+    doc = json.loads(sarif.read_text(encoding="utf-8"))
+    assert doc["runs"][0]["results"][0]["ruleId"] == "bhashakit/number-or-time-mismatch"

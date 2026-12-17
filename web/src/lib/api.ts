@@ -232,6 +232,9 @@ export interface CheckPRResponse {
     blocked: number;
     warnings: number;
     passed: number;
+    skipped_files?: { file: string; reason: string }[];
+    truncated?: boolean;
+    unchecked_strings?: number;
   };
   files: { file: string; source_file: string; lang: string; checked: number; blocked: number; warnings: number }[];
   findings: PRFinding[];

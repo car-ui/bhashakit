@@ -22,8 +22,9 @@ from .fewshot import _load_index
 from .glossary import normalize_glossary
 from .languages import LANGUAGES, get_language
 from .mask import mask
-from .meaning import check_meaning_batch, meaning_to_check
+from .meaning import check_meaning_batch, check_numbers_and_time_detailed, meaning_to_check
 from .pipeline import translate_batch, translate_batch_consensus
+from .pr_audit import _md_escape, build_sarif_report
 from .pseudoloc import pseudolocalize
 from .scan_jsx import scan_jsx_path
 from .tm import get_tm_stats
@@ -133,11 +134,32 @@ def cmd_check(args: argparse.Namespace) -> int:
         )
         if any(m.get("verdict") == "unchecked" for m in meaning_map.values()):
             print("  [note] Meaning not checked (set ADAPTION_API_KEY for semantic meaning verification); technical & number/time checks ran.")
+    elif no_meaning and present_units:
+        # Offline / --no-meaning still runs deterministic number, scale, currency, and time-unit guards
+        for u, t_text in present_units:
+            det_status, det_reason = check_numbers_and_time_detailed(u.text, t_text, args.lang)
+            if det_status != "ok":
+                meaning_map[u.key] = {
+                    "reads_as": "",
+                    "verdict": "different",
+                    "reason": det_reason,
+                    "checked": False,
+                    "model": "deterministic",
+                }
+            else:
+                meaning_map[u.key] = {
+                    "reads_as": "",
+                    "verdict": "unchecked",
+                    "reason": "Meaning not checked",
+                    "checked": False,
+                    "model": "",
+                }
 
     failures = 0
     warnings = 0
     missing = 0
     summary_rows: list[dict[str, str]] = []
+    sarif_findings: list[dict] = []
     for u in src_units:
         t_text = tgt_map.get(u.key)
         if t_text is None:
@@ -153,6 +175,19 @@ def cmd_check(args: argparse.Namespace) -> int:
                 "reads_as": "",
                 "detail": "Missing translation key",
             })
+            sarif_findings.append({
+                "file": tgt_path.as_posix(),
+                "line": 1,
+                "lang": args.lang,
+                "key": u.key,
+                "english": u.text,
+                "translation": "",
+                "status": "missing",
+                "meaning": None,
+                "checks": [{"name": "missing_key", "ok": False, "severity": "block", "detail": "Missing translation key"}],
+                "suggested_fix": None,
+                "suggested_fix_verified": False,
+            })
             continue
         m_src = mask(u.text, icu_branch=u.icu is not None)
         tgt_masked = t_text
@@ -165,46 +200,51 @@ def cmd_check(args: argparse.Namespace) -> int:
         if m_res is not None:
             checks.append(meaning_to_check(m_res))
         reads_as = str((m_res or {}).get("reads_as", "")).strip()
+        line_no = _find_key_line(raw_tgt, u.key)
         if has_blocking_failure(checks):
             failures += 1
             details = "; ".join(c["detail"] for c in checks if not c["ok"] and c["severity"] == "block")
             print(f"  [fail] {u.key}: {details}")
             if gh_annotations:
-                line_no = _find_key_line(raw_tgt, u.key)
                 print(f"::error file={tgt_path.as_posix()},line={line_no}::{u.key}: {details}")
-            summary_rows.append({
-                "key": u.key,
-                "status": "BLOCKED",
-                "en": u.text,
-                "t": t_text,
-                "reads_as": reads_as,
-                "detail": details,
-            })
+            row_status = "BLOCKED"
+            finding_status = "blocked"
+            detail_str = details
         elif any(not c["ok"] and c["severity"] == "warn" for c in checks):
             warnings += 1
             w_details = "; ".join(c["detail"] for c in checks if not c["ok"] and c["severity"] == "warn")
             print(f"  [warn] {u.key}: {w_details}")
             if gh_annotations and "not checked" not in w_details.lower():
-                line_no = _find_key_line(raw_tgt, u.key)
                 print(f"::warning file={tgt_path.as_posix()},line={line_no}::{u.key}: {w_details}")
-            summary_rows.append({
-                "key": u.key,
-                "status": "WARN",
-                "en": u.text,
-                "t": t_text,
-                "reads_as": reads_as,
-                "detail": w_details,
-            })
+            row_status = "WARN"
+            finding_status = "warn"
+            detail_str = w_details
         else:
-            summary_rows.append({
-                "key": u.key,
-                "status": "PASSED",
-                "en": u.text,
-                "t": t_text,
-                "reads_as": reads_as or u.text,
-                "detail": "Verified",
-                "suggested_fix": "",
-            })
+            row_status = "PASSED"
+            finding_status = "passed"
+            detail_str = "Verified"
+        summary_rows.append({
+            "key": u.key,
+            "status": row_status,
+            "en": u.text,
+            "t": t_text,
+            "reads_as": reads_as or (u.text if row_status == "PASSED" else ""),
+            "detail": detail_str,
+            "suggested_fix": "",
+        })
+        sarif_findings.append({
+            "file": tgt_path.as_posix(),
+            "line": line_no,
+            "lang": args.lang,
+            "key": u.key,
+            "english": u.text,
+            "translation": t_text,
+            "status": finding_status,
+            "meaning": m_res,
+            "checks": checks,
+            "suggested_fix": None,
+            "suggested_fix_verified": False,
+        })
 
     # Optional: generate and independently re-verify replacement fixes for blocked keys
     if getattr(args, "suggest_fixes", False) and failures > 0:
@@ -231,6 +271,9 @@ def cmd_check(args: argparse.Namespace) -> int:
                         r["suggested_fix_verified"] = "1" if verified else ""
                         tag = "[verified-fix]" if verified else "[suggested-fix]"
                         print(f"  {tag} {r['key']}: {fix_txt}")
+                for sf in sarif_findings:
+                    if sf["key"] in fix_map:
+                        sf["suggested_fix"], sf["suggested_fix_verified"] = fix_map[sf["key"]]
             except Exception as exc:
                 print(f"  [note] Fix suggestion skipped ({type(exc).__name__}: {exc})")
 
@@ -238,13 +281,6 @@ def cmd_check(args: argparse.Namespace) -> int:
     step_summary_path = os.getenv("GITHUB_STEP_SUMMARY", "").strip()
     if step_summary_path:
         try:
-            def _esc(s: str) -> str:
-                out = s.replace("\r", " ").replace("\n", " ").strip()[:140]
-                out = out.replace("\\", "\\\\").replace("|", "\\|").replace("<", "&lt;").replace(">", "&gt;")
-                if out[:1] in ("=", "+", "-", "@"):
-                    out = "\u200b" + out
-                return out
-
             has_fixes = any(r.get("suggested_fix") for r in summary_rows)
             has_verified_fixes = any(r.get("suggested_fix_verified") for r in summary_rows)
             fix_hdr = " Verified Fix |" if has_verified_fixes else (" Suggested Fix |" if has_fixes else "")
@@ -263,11 +299,11 @@ def cmd_check(args: argparse.Namespace) -> int:
                 if has_fixes:
                     fix_val = r.get("suggested_fix", "")
                     if fix_val and has_verified_fixes and not r.get("suggested_fix_verified"):
-                        fix_col = f" {_esc(fix_val)} *(unverified)* |"
+                        fix_col = f" {_md_escape(fix_val, 140)} *(unverified)* |"
                     else:
-                        fix_col = f" {_esc(fix_val)} |" if fix_val else " — |"
+                        fix_col = f" {_md_escape(fix_val, 140)} |" if fix_val else " — |"
                 md_lines.append(
-                    f"| `{_esc(r['key'])}` | {badge} | {_esc(r['en'])} | {_esc(r['t'])} | {_esc(r['reads_as'])} | {_esc(r['detail'])} |{fix_col}"
+                    f"| `{_md_escape(r['key'], 140)}` | {badge} | {_md_escape(r['en'], 140)} | {_md_escape(r['t'], 140)} | {_md_escape(r['reads_as'], 140)} | {_md_escape(r['detail'], 140)} |{fix_col}"
                 )
             md_lines.extend(["", "_Checked semantic meaning, Indic digits/time units, scripts, and placeholders._", ""])
             with Path(step_summary_path).open("a", encoding="utf-8") as sf:
@@ -278,39 +314,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     # Optional SARIF 2.1.0 report for GitHub Code Scanning / enterprise CI
     sarif_out = getattr(args, "sarif", "")
     if sarif_out:
-        sarif_results = []
-        for r in summary_rows:
-            if r["status"] in ("BLOCKED", "MISSING", "WARN") and "not checked" not in r["detail"].lower():
-                line_no = 1 if r["status"] == "MISSING" else _find_key_line(raw_tgt, r["key"])
-                level = "error" if r["status"] in ("BLOCKED", "MISSING") else "warning"
-                sarif_results.append({
-                    "ruleId": "bhashakit/meaning-or-i18n-guard",
-                    "level": level,
-                    "message": {"text": f"{r['key']}: {r['detail']}"},
-                    "locations": [{
-                        "physicalLocation": {
-                            "artifactLocation": {"uri": tgt_path.as_posix()},
-                            "region": {"startLine": line_no},
-                        }
-                    }],
-                })
-        sarif_doc = {
-            "version": "2.1.0",
-            "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
-            "runs": [{
-                "tool": {
-                    "driver": {
-                        "name": "BhashaKit",
-                        "informationUri": "https://github.com/car-ui/bhashakit",
-                        "rules": [{
-                            "id": "bhashakit/meaning-or-i18n-guard",
-                            "shortDescription": {"text": "Indic localization meaning, number, time-unit, and placeholder check"},
-                        }],
-                    }
-                },
-                "results": sarif_results,
-            }],
-        }
+        sarif_doc = build_sarif_report(sarif_findings)
         Path(sarif_out).write_text(json.dumps(sarif_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     print(f"Checked {len(src_units)} strings ({args.lang}): {failures} failed, {warnings} warnings, {missing} missing")

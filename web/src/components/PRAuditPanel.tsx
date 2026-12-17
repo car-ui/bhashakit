@@ -193,6 +193,21 @@ export function PRAuditPanel() {
             </div>
           </div>
 
+          {((report.summary.unchecked_strings ?? 0) > 0 || (report.summary.skipped_files?.length ?? 0) > 0) && (
+            <div className="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-2.5 text-xs text-amber-950">
+              <strong className="font-mono text-[10px] uppercase tracking-wider text-amber-800">Coverage note: </strong>
+              {(report.summary.unchecked_strings ?? 0) > 0 && (
+                <span>{report.summary.unchecked_strings} additional string(s) exceeded the 30-string PR cap and were not checked. </span>
+              )}
+              {(report.summary.skipped_files?.length ?? 0) > 0 && (
+                <span>
+                  Skipped {report.summary.skipped_files!.length} file(s):{" "}
+                  {report.summary.skipped_files!.map((sf) => `${sf.file} (${sf.reason})`).join(", ")}.
+                </span>
+              )}
+            </div>
+          )}
+
           {/* Line-by-line Findings */}
           <div className="space-y-2.5">
             {report.findings.map((f) => (

@@ -94,6 +94,7 @@ export function HeroMeaningCheck() {
   const [isSavedPreset, setIsSavedPreset] = useState<boolean>(true);
   const [checkError, setCheckError] = useState<string>("");
   const [reverifiedNote, setReverifiedNote] = useState<string>("");
+  const [retryTick, setRetryTick] = useState<number>(0);
   const reqSeqRef = useRef<number>(0);
   const savedPresetRef = useRef<boolean>(true);
   const [result, setResult] = useState<CheckApiResponse | null>({
@@ -229,7 +230,7 @@ export function HeroMeaningCheck() {
       window.clearTimeout(timer);
       ctrl.abort();
     };
-  }, [lang, source, translation]);
+  }, [lang, source, translation, retryTick]);
 
   const handleFix = async () => {
     setReverifiedNote("");
@@ -553,7 +554,10 @@ export function HeroMeaningCheck() {
               ) : isErrorState ? (
                 <button
                   type="button"
-                  onClick={() => handleUserInputChange("translation", translation)}
+                  onClick={() => {
+                    handleUserInputChange("translation", translation);
+                    setRetryTick((n) => n + 1);
+                  }}
                   className="inline-flex items-center justify-center rounded-xl bg-[#141413] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2B2B28]"
                 >
                   Try again
