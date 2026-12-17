@@ -1,0 +1,13 @@
+﻿name: Bug report
+description: A wrong verdict, a missed meaning reversal, or a crash
+body:
+  - type: input
+    id: lang
+    attributes: {label: Target language}
+  - type: textarea
+    id: strings
+    attributes: {label: English source, translation, and what BhashaKit said}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: What you expected}
